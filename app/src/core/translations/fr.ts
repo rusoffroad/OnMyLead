@@ -3935,6 +3935,7 @@ const dict: Record<string, string> = {
   "It shows as Found on the Web. The organizer can claim it or ask to remove it.": "Il apparaît comme Trouvé sur le Web. L’organisateur peut le revendiquer ou demander son retrait.",
   "Found on the web. Double check the dates and details with the organizer before you go.": "Trouvé sur le Web. Vérifiez les dates et les détails auprès de l’organisateur avant d’y aller.",
   "From {site}": "Depuis {site}",
+  "Photo and details from {site}": "Photo et détails de {site}",
 };
 
 export default dict;

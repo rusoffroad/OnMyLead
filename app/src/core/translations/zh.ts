@@ -3935,6 +3935,7 @@ const dict: Record<string, string> = {
   "It shows as Found on the Web. The organizer can claim it or ask to remove it.": "它会显示为网上找到的活动。主办方可以认领或请求移除。",
   "Found on the web. Double check the dates and details with the organizer before you go.": "网上找到的活动。出发前请向主办方核实日期和详情。",
   "From {site}": "来自 {site}",
+  "Photo and details from {site}": "照片和详情来自 {site}",
 };
 
 export default dict;
