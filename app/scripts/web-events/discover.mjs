@@ -109,6 +109,17 @@ async function discover(site) {
     // A Dealer Spike calendar page links to its list page, which has the events.
     const dsList = /href="(\/[^"]*--xlistevents)"/i.exec(r.text)?.[1];
     if (dsList && !pages.includes(origin + dsList)) pages.push(origin + dsList);
+    // A DX1 calendar page is drawn by script; its list view has the events in the page.
+    if (/dx1-events-calendar-view/.test(r.text) && !/[?&]view=list/.test(base)) {
+      const list = `${base.split('?')[0]}?view=list`;
+      if (!pages.includes(list)) pages.push(list);
+    }
+    // The site's own events pages, wherever its menu puts them (the first few links only).
+    if (p === site.url) {
+      const own = [...r.text.matchAll(/href=["']([^"'#]*(?:event|calendar)[^"'#]*)["']/gi)].map((m) => abs(m[1], base))
+        .filter((u) => u && new URL(u).origin === new URL(base).origin && !/\.(css|js|png|jpe?g|svg|xml|json)(\?|$)|wp-json|event-details|\/feed\/?$/i.test(u));
+      for (const u of [...new Set(own)].slice(0, 4)) if (!pages.includes(u)) pages.push(u);
+    }
     if (platform && !tried.has(base)) {
       tried.add(base);
       const t = await tryFeed({ kind: platform, url: base, how: platform }, site);
