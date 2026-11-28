@@ -222,4 +222,30 @@ end $$;
 -- W10. A rider event can never lose its owner.
 select expect_refused($q$update rider_events set owner_id = null where source = 'rider' and title = 'RUS Offroad Fall Rally'$q$, 'a rider event without an owner');
 
+-- W11. The tighter filter (20261128200000) names what isn't a riding event.
+do $$
+begin
+  if not web_event_not_riding('ATV Workshop: Know Your Margins') or not web_event_not_riding('Roadies Play Off Road Trip: Nashville SC at Cincinnati')
+     or not web_event_not_riding('Pitch Practice- ATV Sylvan') or not web_event_not_riding('Anything', 'Atlanta Tech Village - Sylvan')
+     or not web_event_not_riding('Jeep Sessions Season 1 Premiere') or not web_event_not_riding('Bikepacking 101') then
+    raise exception 'FAIL: W11 a non-riding title passed';
+  end if;
+  if web_event_not_riding('Bayou Jeep Bash 2027') or web_event_not_riding('Tillman Ranch Trail Ride & Bonfire', '3161 Cedar Springs Rd')
+     or web_event_not_riding('Mid-America Offroad') or web_event_not_riding('Bike Night') then
+    raise exception 'FAIL: W11 a riding event was flagged';
+  end if;
+end $$;
+
+-- W12. Dealer website kinds and a source's state (20261128200000).
+reset role;
+insert into web_event_sources (name, url, kind, activity, state) values ('Test Dealer', 'https://dealer.example.com/events', 'room58', 'motorcycle', 'TX');
+do $$
+begin
+  if (select state from web_event_sources where url = 'https://dealer.example.com/events') <> 'TX' then raise exception 'FAIL: W12 state'; end if;
+  if (select count(*) from web_event_sources where kind in ('room58', 'dx1', 'dealerspike')) < 30 then raise exception 'FAIL: W12 dealer sources not seeded'; end if;
+end $$;
+select expect_refused($q$insert into web_event_sources (name, url, kind, activity) values ('Bad', 'https://bad.example.com', 'scrape', 'motorcycle')$q$, 'an unknown kind of source');
+select expect_refused($q$insert into web_event_sources (name, url, kind, activity, state) values ('Bad', 'https://bad2.example.com', 'dx1', 'motorcycle', 'Texas')$q$, 'a state that is not two letters');
+delete from web_event_sources where url = 'https://dealer.example.com/events';
+
 select 'web_events_test passed' as result;

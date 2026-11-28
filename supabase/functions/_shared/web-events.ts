@@ -13,9 +13,12 @@
 // a place that can be found on the map, and (on listings that mix in other things) one of the
 // activity's words in its title. Online events, past events and recurring series are dropped.
 
-export type SourceKind = 'tribe' | 'ics' | 'jsonld';
+// room58, dx1 and dealerspike: the events pages of three website platforms many Harley-Davidson and powersports
+// dealers use (cdn.room58.com, dx1app.com, Dealer Spike's --xlistevents pages). Their events are read from the page itself, at the
+// dealer's own address from its schema.org MotorcycleDealer block unless the event names another.
+export type SourceKind = 'tribe' | 'ics' | 'jsonld' | 'room58' | 'dx1' | 'dealerspike';
 
-export type WebSource = { id: string; name: string; url: string; kind: SourceKind; activity: string; keywords: string[] };
+export type WebSource = { id: string; name: string; url: string; kind: SourceKind; activity: string; keywords: string[]; state?: string | null };
 
 /** A time exactly (ISO with zone), or a wall-clock time at the event's place (zone worked out later). */
 export type Moment = { iso: string } | { wall: string; tz: string | null };
@@ -54,7 +57,7 @@ export const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 
 // ---------------------------------------------------------------------------------------- text
 
-const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', hellip: '…', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', hellip: '…', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', reg: '®', trade: '™', copy: '©' };
 
 export function decodeEntities(s: string): string {
   return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
@@ -109,6 +112,21 @@ function httpUrl(u: unknown, base?: string): string | null {
 // ---------------------------------------------------------------------------------------- relevance
 
 /**
+ * Titles that are never a riding event, whatever words they share with one: lessons, tours for
+ * hire, business workshops, screenings, other sports and bicycles. Mirrored in SQL by
+ * web_event_not_riding() (migration 20261128200000_web_events_tighter), which hid the first run's misses.
+ */
+export const NOT_RIDING =
+  /\b(tours?|rentals?|lessons?|class(es)?|course|certification|boat|marine|yacht|bicycles?|cycling|bikepacking|mountain bik(e|es|ing)|mtb|spin|tennis|golf|texas hold'?em|poker tournament|workshops?|seminar|webinar|conference|networking|pitch|banking|startups?|investors?|premiere|screening|red carpet|soccer|football|basketball|baseball|hockey|watch party|(sc|fc) at|board of directors|board meeting)\b/;
+
+/** Store promotions dealers list on their events pages: sales, offers and gifts with purchase. */
+export const NOT_AN_EVENT =
+  /\b(promotions?|gift with purchase|sales?|specials|black friday|cyber monday|offers?|financing|clearance|trade[- ]in|rebates?|giveaway|closed|holiday hours|store hours|new event|last open day|christmas (eve|day)|new year'?s (eve|day)|thanksgiving( day)?|easter( sunday)?|memorial day|labor day|independence day|\d+% off)\b/;
+
+/** A promotion that is also something to ride to ("Black Friday Bike Night") stays. */
+const RIDING_WORDS = /\b(rides?|run|night|rally|meet|meetup|party|show|bash|fest|festival|cruise|poker|demo|open house|bbq|cookout)\b/;
+
+/**
  * Kept when the source lists only this activity's events (no keywords), or one of its words is in
  * the title, or two of them are in the description. Lessons, tours for hire and online events are
  * not group rides or events riders go to together.
@@ -117,12 +135,18 @@ export function relevant(f: Pick<Found, 'title' | 'details' | 'online'>, keyword
   if (f.online) return false;
   const title = ` ${f.title.toLowerCase()} `;
   if (/\b(online|virtual|webinar|livestream)\b/.test(title)) return false;
+  if (NOT_RIDING.test(title) || (NOT_AN_EVENT.test(title) && !RIDING_WORDS.test(title))) return false;
+  // Store hours a dealer calendar lists as events ("open", "CLOSED").
+  if (/^\s*(open|closed|open late|hours)\s*$/.test(title)) return false;
   if (!keywords.length) return true;
-  if (/\b(tours?|rentals?|lessons?|class(es)?|course|certification|boat|marine|yacht|bicycle|cycling|spin|tennis|golf|texas hold'?em|poker tournament)\b/.test(title)) return false;
+  const body = ` ${f.details.toLowerCase()} `;
+  // "ATV" is also Atlanta Tech Village, a business campus that lists startup workshops.
+  if (/atlanta tech village/.test(body) || /\batv (sylvan|buckhead|workshop)\b/.test(title)) return false;
   const words = keywords.map((k) => k.toLowerCase().trim()).filter(Boolean);
   const has = (text: string, w: string) => new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z0-9]|$)`).test(text);
-  if (words.some((w) => has(title, w))) return true;
-  const body = ` ${f.details.toLowerCase()} `;
+  // "Play Off Road Trip" (a soccer playoff) isn't off-road.
+  const titleWords = title.replace(/\bplay[- ]?offs?\b/g, ' ');
+  if (words.some((w) => has(titleWords, w))) return true;
   return words.filter((w) => has(body, w)).length >= 2;
 }
 
@@ -424,6 +448,172 @@ export function parseJsonLd(html: string, pageUrl: string, src: WebSource): Foun
       online: /Online/i.test(String(e.eventAttendanceMode ?? '')) || /VirtualLocation/.test(String(loc?.['@type'] ?? '')),
       recurring: false,
     });
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------------------- dealer pages
+
+type Place = { name: string; address: string; state: string | null; lat: number | null; lng: number | null };
+
+/** The business itself (a dealer, a park, a club) from the page's schema.org block: its name, address and spot. */
+export function businessPlace(html: string): Place | null {
+  const re = /<script[^>]*type=["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi;
+  let m: RegExpExecArray | null;
+  let found: Place | null = null;
+  const walk = (node: Json, depth: number) => {
+    if (found || !node || typeof node !== 'object' || depth > 5) return;
+    if (Array.isArray(node)) return node.forEach((n) => walk(n, depth + 1));
+    const type = ([] as string[]).concat(node['@type'] ?? []).join(' ');
+    const addr = typeof node.address === 'object' && !Array.isArray(node.address) ? node.address : null;
+    if (/Dealer|Store|LocalBusiness|Organization|Park|Place|SportsClub|AutomotiveBusiness/i.test(type) && addr?.addressLocality) {
+      const state = stateCode(addr.addressRegion);
+      const lat = Number(node.geo?.latitude);
+      const lng = Number(node.geo?.longitude);
+      found = {
+        name: oneLine(node.name, 120),
+        address: [addr.streetAddress, addr.addressLocality, state ?? addr.addressRegion, addr.postalCode].map((x: unknown) => oneLine(x, 80)).filter(Boolean).join(', ').slice(0, 200),
+        state,
+        lat: Number.isFinite(lat) && lat !== 0 ? lat : null,
+        lng: Number.isFinite(lng) && lng !== 0 ? lng : null,
+      };
+      return;
+    }
+    if (node['@graph']) walk(node['@graph'], depth + 1);
+  };
+  while ((m = re.exec(html)) && !found) {
+    try {
+      walk(JSON.parse(m[1].trim().replace(/^<!--|-->$/g, '')), 0);
+    } catch {
+      // a broken block: skip it
+    }
+  }
+  return found;
+}
+
+const MONTHS: Record<string, number> = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
+const pad = (n: number) => String(n).padStart(2, '0');
+
+function clock(h: string, mi: string | undefined, ap: string): string {
+  let hour = Number(h) % 12;
+  if (/p/i.test(ap)) hour += 12;
+  return `${pad(hour)}:${mi ?? '00'}`;
+}
+
+/**
+ * The dates on a dealer page: "December 30, 2026 6:30PM - 9:30PM", "Friday, Dec 25, 2026",
+ * "Friday, Nov 27, 2026 - Saturday, Nov 28, 2026" with a separate "All Day" or "6:00 PM - 9:00 PM".
+ */
+export function dealerDates(when: string, times = ''): { start: string; end: string | null; allDay: boolean } | null {
+  const days = [...when.matchAll(/([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/g)]
+    .map((m) => ({ mo: MONTHS[m[1].toLowerCase().slice(0, 4) === 'sept' ? 'sept' : m[1].toLowerCase().slice(0, 3)], d: Number(m[2]), y: Number(m[3]) }))
+    .filter((x) => x.mo && x.d >= 1 && x.d <= 31);
+  if (!days.length) return null;
+  const day = (x: { y: number; mo: number; d: number }) => `${x.y}-${pad(x.mo)}-${pad(x.d)}`;
+  const clocks = [...`${when} ${times}`.matchAll(/(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?/gi)].map((m) => clock(m[1], m[2], m[3]));
+  const first = day(days[0]);
+  const last = day(days[days.length - 1]);
+  if (!clocks.length) return { start: `${first}T09:00`, end: last !== first ? `${last}T17:00` : null, allDay: true };
+  return { start: `${first}T${clocks[0]}`, end: clocks[1] ? `${last}T${clocks[1]}` : last !== first ? `${last}T17:00` : null, allDay: false };
+}
+
+function dealerFound(o: {
+  title: string; details: string; when: { start: string; end: string | null; allDay: boolean }; place: Place | null;
+  url: string; pageUrl: string; image: string | null; src: WebSource; id: string;
+}): Found {
+  const site = siteName(o.pageUrl);
+  const state = o.place?.state ?? stateCode(o.src.state) ?? null;
+  const tz = stateTimeZone(state);
+  const starts: Moment = { wall: o.when.start, tz };
+  return {
+    key: foundKey(site, o.id, starts),
+    title: o.title,
+    details: o.details,
+    starts,
+    ends: o.when.end ? { wall: o.when.end, tz } : null,
+    allDay: o.when.allDay,
+    location_name: o.place?.name || o.src.name,
+    location_address: o.place?.address ?? '',
+    lat: o.place?.lat ?? null,
+    lng: o.place?.lng ?? null,
+    state,
+    website_url: o.url,
+    source_url: o.url,
+    source_site: site,
+    activity: o.src.activity,
+    image_url: o.image,
+    online: false,
+    recurring: false,
+  };
+}
+
+const textOf = (html: string | undefined, max = 5000) => plainText(html ?? '', max).replace(/\s+\n/g, '\n').trim();
+
+/** A Room58 dealer site's /events page. */
+export function parseRoom58(html: string, pageUrl: string, src: WebSource): Found[] {
+  const place = businessPlace(html);
+  const out: Found[] = [];
+  for (const block of html.split(/class="eventsList-list-item"/).slice(1)) {
+    const title = oneLine(/eventsList-list-title"[^>]*>([\s\S]*?)<\/h3>/.exec(block)?.[1], 100);
+    const href = /href="(\/event\/(\d+)[^"]*)"/.exec(block);
+    const when = dealerDates(plainText(/eventsList-list-title-date"[^>]*>([\s\S]*?)<\/p>/.exec(block)?.[1] ?? '', 300));
+    if (!title || !when) continue;
+    const url = httpUrl(href?.[1], pageUrl) ?? pageUrl;
+    out.push(dealerFound({
+      title, when, place, url, pageUrl, src, id: title.toLowerCase(),
+      details: textOf(/eventsList-list-item-content"[^>]*>\s*<p>([\s\S]*?)<\/p>/.exec(block)?.[1]),
+      image: httpUrl(/eventsList-list-item-img"[^>]*>\s*<img[^>]+src="([^"]+)"/.exec(block)?.[1]?.replace(/^\/\//, 'https://'), pageUrl),
+    }));
+  }
+  return out;
+}
+
+/** A DX1 dealer site's Events Calendar page (?view=list). */
+export function parseDx1(html: string, pageUrl: string, src: WebSource): Found[] {
+  const site = businessPlace(html);
+  const out: Found[] = [];
+  for (const block of html.split(/<li class="event-item/).slice(1)) {
+    const title = oneLine(/class="event-title[^"]*"[^>]*>([\s\S]*?)<\/h3>/.exec(block)?.[1]?.replace(/<!--[\s\S]*?-->/g, ''), 100);
+    const detail = /<i>When:<\/i><\/strong>\s*<span[^>]*>([\s\S]*?)<\/span>\s*<strong[^>]*><\/strong>\s*<span[^>]*>([\s\S]*?)<\/span>/.exec(block);
+    const when = detail ? dealerDates(plainText(detail[1], 200), plainText(detail[2], 100)) : null;
+    if (!title || !when) continue;
+    const loc = /<i>Location:<\/i><\/strong>([\s\S]*?)<\/div>/.exec(block)?.[1] ?? '';
+    const spans = [...loc.matchAll(/<span[^>]*>([\s\S]*?)<\/span>/g)].map((m) => plainText(m[1], 200).replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const here = spans.length ? spans[0] : '';
+    // The event's own place when it isn't the dealer's (a ride starting from a bar, a rally).
+    const elsewhere = here && site && here.toLowerCase() !== site.name.toLowerCase() && !spans.slice(1).join(' ').includes(site.address.split(',')[0]);
+    const lastLine = spans[spans.length - 1] ?? '';
+    const place: Place | null = elsewhere
+      ? { name: here.slice(0, 120), address: spans.slice(1).join(', ').slice(0, 200), state: stateCode(/([A-Za-z ]+)\s+\d{5}/.exec(lastLine)?.[1]?.trim()), lat: null, lng: null }
+      : site;
+    out.push(dealerFound({
+      title, when, place, url: pageUrl, pageUrl, src, id: title.toLowerCase(),
+      details: textOf(/<strong><i>Overview: <\/i><\/strong>([\s\S]*?)<\/div><\/div>/.exec(block)?.[1]),
+      image: (() => {
+        const u = /<img[^>]+src="([^"]+)"/.exec(block)?.[1]?.replace(/^\/\//, 'https://');
+        return u && !/defaultproductimage/.test(u) ? httpUrl(u, pageUrl) : null;
+      })(),
+    }));
+  }
+  return out;
+}
+
+/** A Dealer Spike dealer site's event list (the "--xlistevents" page). */
+export function parseDealerSpike(html: string, pageUrl: string, src: WebSource): Found[] {
+  const place = businessPlace(html);
+  const out: Found[] = [];
+  for (const block of html.split(/class=['"]event-item['"]/).slice(1)) {
+    const link = /<h3>\s*<a href=['"]([^'"]+)['"][^>]*>([\s\S]*?)<\/a>/.exec(block);
+    const title = oneLine(link?.[2], 100);
+    const when = dealerDates(plainText(/class=['"]event-time['"][^>]*>([\s\S]*?)<\/div>/.exec(block)?.[1] ?? '', 300));
+    if (!title || !when) continue;
+    const id = /[?&]id=(\d+)/.exec(link?.[1] ?? '')?.[1];
+    const url = id ? `${new URL(pageUrl).origin}/default.asp?page=xlistevents&id=${id}` : pageUrl;
+    out.push(dealerFound({
+      title, when, place, url, pageUrl, src, id: title.toLowerCase(),
+      details: textOf(/class=['"]short-desc['"][^>]*>([\s\S]*?)<\/span>/.exec(block)?.[1]),
+      image: null,
+    }));
   }
   return out;
 }
