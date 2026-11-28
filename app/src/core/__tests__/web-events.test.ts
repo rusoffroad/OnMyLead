@@ -321,6 +321,13 @@ const DEALERSPIKE = `${DEALER_LD({ '@type': 'AutomotiveBusiness', name: 'Harley-
   <h3><a href='/default.asp?page=xlistevents&id=613300'>Winter Ride</a></h3>
   <div class='event-time'><span>When: </span>Saturday, January 9, 2027 10:00 AM - 2:00 PM</div>
  </div></div>
+ <div  data-categoryname='Event' class='event-item has-image'>
+  <div class='event-image'><a href='/default.asp?page=xlistevents&CalendarIDs=11873&id=613514'><img src='//cdn.dealerspike.com/imglib/v1/300x225/imglib/Calendars/58/toy-run.png' /></a></div>
+  <div class='event-info'>
+  <h3><a href='/default.asp?page=xlistevents&id=613514&eventname=Hog Toy Run&EventCategory=Event'>Hog Toy Run</a> <span class='EventCategory'>(Event)</span></h3>
+  <div class='event-desc'><span class='short-desc'>Registration for the ride begins at 9am.</span></div>
+  <div class='event-time'><span>When: </span>Saturday, January 9, 2027 (All Day Event)</div>
+ </div></div>
  <div  data-categoryname='Events' class='event-item'><div class='event-info'>
   <h3><a href='/default.asp?page=xlistevents&id=613301'>open</a></h3>
   <div class='event-time'><span>When: </span>Monday, January 11, 2027 10:00 AM - 6:00 PM</div>
@@ -368,8 +375,17 @@ describe('dealer website pages', () => {
 
   it('reads a Dealer Spike event list and drops closed days and store hours', () => {
     const out = parseDealerSpike(DEALERSPIKE, 'https://www.hdbloomington.com/--xlistevents', src('dealerspike', 'motorcycle', 'https://www.hdbloomington.com/--xlistevents'));
-    expect(out.map((e) => e.title)).toEqual(['Photos with Santa', 'Christmas Day', 'Winter Ride', 'open']);
+    expect(out.map((e) => e.title)).toEqual(['Photos with Santa', 'Christmas Day', 'Winter Ride', 'Hog Toy Run', 'open']);
+    // An event with a picture has a different class on its block, and the picture comes along.
+    expect(out[3]).toMatchObject({ image_url: 'https://cdn.dealerspike.com/imglib/v1/300x225/imglib/Calendars/58/toy-run.png', source_url: 'https://www.hdbloomington.com/default.asp?page=xlistevents&id=613514' });
+    expect(out[0].image_url).toBeNull();
     expect(out[0]).toMatchObject({ location_name: 'Harley-Davidson® of Bloomington', state: 'IN', source_url: 'https://www.hdbloomington.com/default.asp?page=xlistevents&id=613223', allDay: true });
-    expect(out.filter((e) => relevant(e, [])).map((e) => e.title)).toEqual(['Photos with Santa', 'Winter Ride']);
+    expect(out.filter((e) => relevant(e, [])).map((e) => e.title)).toEqual(['Photos with Santa', 'Winter Ride', 'Hog Toy Run']);
+  });
+
+  it('finds the dealer from the address card in its header when the page has no schema.org block', () => {
+    const card = `<div class="vcard" id="vcard"><div class="fn org">Gruene Harley-Davidson&reg;</div><div class="adr"><div class="street-address">1288 Loop 337</div>
+      <div> <span class="locality">New Braunfels</span>, <span class="region"><abbr class="region" title="Texas">TX</abbr></span> <span class="postal-code">78130</span></div></div></div>`;
+    expect(businessPlace(card)).toEqual({ name: 'Gruene Harley-Davidson®', address: '1288 Loop 337, New Braunfels, TX, 78130', state: 'TX', lat: null, lng: null });
   });
 });
