@@ -488,7 +488,23 @@ export function businessPlace(html: string): Place | null {
       // a broken block: skip it
     }
   }
-  return found;
+  return found ?? vcardPlace(html);
+}
+
+/** The dealer's address from the hCard in its page header, for sites with no schema.org block. */
+function vcardPlace(html: string): Place | null {
+  const card = /class=["']vcard["'][\s\S]{0,1500}/.exec(html)?.[0];
+  if (!card) return null;
+  const part = (cls: string) => plainText(new RegExp(`class=["'](?:[\\w-]+ )*${cls}["'][^>]*>([\\s\\S]*?)</(?:div|span)>`).exec(card)?.[1] ?? '', 120).replace(/\s+/g, ' ').trim();
+  const city = part('locality');
+  const name = part('fn org') || part('org') || part('fn');
+  if (!city || !name) return null;
+  const state = stateCode(/class=["']region["'][^>]*title=["']([^"']+)["']/.exec(card)?.[1] ?? part('region'));
+  return {
+    name: oneLine(name, 120),
+    address: [part('street-address'), city, state, part('postal-code')].filter(Boolean).join(', ').slice(0, 200),
+    state, lat: null, lng: null,
+  };
 }
 
 const MONTHS: Record<string, number> = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
@@ -602,7 +618,7 @@ export function parseDx1(html: string, pageUrl: string, src: WebSource): Found[]
 export function parseDealerSpike(html: string, pageUrl: string, src: WebSource): Found[] {
   const place = businessPlace(html);
   const out: Found[] = [];
-  for (const block of html.split(/class=['"]event-item['"]/).slice(1)) {
+  for (const block of html.split(/class=['"]event-item(?: [\w -]*)?['"]/).slice(1)) {
     const link = /<h3>\s*<a href=['"]([^'"]+)['"][^>]*>([\s\S]*?)<\/a>/.exec(block);
     const title = oneLine(link?.[2], 100);
     const when = dealerDates(plainText(/class=['"]event-time['"][^>]*>([\s\S]*?)<\/div>/.exec(block)?.[1] ?? '', 300));
@@ -612,7 +628,7 @@ export function parseDealerSpike(html: string, pageUrl: string, src: WebSource):
     out.push(dealerFound({
       title, when, place, url, pageUrl, src, id: title.toLowerCase(),
       details: textOf(/class=['"]short-desc['"][^>]*>([\s\S]*?)<\/span>/.exec(block)?.[1]),
-      image: null,
+      image: httpUrl(/class=['"]event-image['"][^>]*>\s*(?:<a[^>]*>)?\s*<img[^>]+src=['"]([^'"]+)['"]/.exec(block)?.[1]?.replace(/^\/\//, 'https://'), pageUrl),
     }));
   }
   return out;

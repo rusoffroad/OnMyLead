@@ -105,7 +105,7 @@ async function discover(site) {
     if (!r.ok || !/html/i.test(r.type)) continue;
     const base = r.url;
     const platform = /class="eventsList-list-item"/.test(r.text) ? 'room58' : /<li class="event-item/.test(r.text) && /dx1app\.com/.test(r.text) ? 'dx1'
-      : /class='event-item'/.test(r.text) && /event-time/.test(r.text) ? 'dealerspike' : null;
+      : /class='event-item[ ']/.test(r.text) && /event-time/.test(r.text) ? 'dealerspike' : null;
     // A Dealer Spike calendar page links to its list page, which has the events.
     const dsList = /href="(\/[^"]*--xlistevents)"/i.exec(r.text)?.[1];
     if (dsList && !pages.includes(origin + dsList)) pages.push(origin + dsList);
