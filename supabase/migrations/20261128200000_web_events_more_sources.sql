@@ -113,3 +113,57 @@ insert into web_event_sources (name, url, kind, activity, keywords, state) value
   ('Harley-Davidson World', 'https://www.harleydavidsonworld.com/--xlistevents', 'dealerspike', 'motorcycle', '{}', 'KY'),
   ('Overlanding Events', 'https://www.overlandingevents.us/events/?ical=1', 'ics', 'offroad', '{overland,overlanding,4x4,off-road,offroad,jeep,trail,expo,rally}', null)
 on conflict (url) do nothing;
+
+-- Near You with the distance set to Anywhere listed found events by date alone, so one 1,500 miles
+-- away could lead the list. With the rider's location known, found events more than 500 miles away
+-- now come after everything else (still by date). Riders' own events keep their order, and a
+-- distance limit still leaves far events out as before.
+create or replace function events_cards(p_scope text, p_lat double precision, p_lng double precision, p_miles int,
+                                        p_activity text, p_web boolean)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare
+  v_me uuid := auth.uid();
+  v_web boolean := coalesce(p_web, false) and web_events_on();
+begin
+  return coalesce((
+    select jsonb_agg(x.j order by x.ord, x.starts_at) from (
+      select e.starts_at,
+        case when p_scope = 'mine' and e.ends_at < now() then 1
+             when p_scope <> 'mine' and e.source <> 'rider' and e.owner_id is null and p_lat is not null and p_lng is not null
+                  and (e.area_lat is null or web_event_miles(p_lat, p_lng, e.area_lat, e.area_lng) > 500) then 1
+             else 0 end as ord,
+        jsonb_build_object(
+          'id', e.id, 'share_code', e.share_code, 'title', e.title, 'starts_at', e.starts_at, 'ends_at', e.ends_at,
+          'location_name', e.location_name, 'state', e.area_state, 'lat', e.area_lat, 'lng', e.area_lng,
+          'status', e.status, 'visibility', e.visibility, 'hidden', e.hidden_at is not null,
+          'presented_by', e.presented_by,
+          'cover_path', (select ph.path from rider_event_photos ph where ph.event_id = e.id order by ph.sort, ph.created_at limit 1),
+          'going', (select count(*) from rider_event_rsvps v where v.event_id = e.id and v.status = 'going'),
+          'rides', (select count(*) from rider_event_rides er where er.event_id = e.id),
+          'agenda', (select count(*) from rider_event_agenda a where a.event_id = e.id),
+          'mine', (select v.status from rider_event_rsvps v where v.event_id = e.id and v.user_id = v_me),
+          'i_host', is_event_host(e.id, v_me),
+          'activity', e.activity,
+          'source', case when e.owner_id is null then e.source else 'rider' end,
+          'source_site', case when e.owner_id is null then e.source_site end,
+          'distance_mi', case when p_lat is not null and p_lng is not null and e.area_lat is not null then
+            round(web_event_miles(p_lat, p_lng, e.area_lat, e.area_lng)::numeric) end
+        ) as j
+      from rider_events e
+      where (e.source = 'rider' or (v_web and e.source <> 'rider'))
+        and (p_activity is null or e.activity = p_activity)
+        and case when p_scope = 'mine' then
+              v_me is not null and e.ends_at > now() - interval '30 days' and event_seen_by(e, v_me)
+              and (is_event_host(e.id, v_me) or exists (select 1 from rider_event_rsvps v where v.event_id = e.id and v.user_id = v_me))
+            else
+              e.visibility = 'public' and e.hidden_at is null and e.status = 'scheduled' and e.ends_at > now()
+              and (v_me is null or e.owner_id is null or not riders_blocked(v_me, e.owner_id))
+              and (p_miles is null or p_miles <= 0 or p_lat is null or p_lng is null or (e.area_lat is not null and
+                web_event_miles(p_lat, p_lng, e.area_lat, e.area_lng) <= p_miles))
+            end
+      order by e.starts_at
+      limit 300
+    ) x), '[]');
+end;
+$$;
+revoke execute on function events_cards(text, double precision, double precision, int, text, boolean) from public, anon, authenticated;
