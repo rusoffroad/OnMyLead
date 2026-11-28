@@ -47,6 +47,7 @@ export default function EventsScreen({ inTab = false }: { inTab?: boolean } = {}
   const { can } = useEntitlements();
   const layout = useLayout();
   const ridesOn = useFlag('find_a_ride');
+  const webOn = useFlag('web_events');
   const views = eventsViews({ signedIn: !!session, ridesOn });
   const { show } = useLocalSearchParams<{ show?: string }>();
   // The view the rider picked; until they pick, the one a link asks for (`?show=rides`), else
@@ -246,7 +247,7 @@ export default function EventsScreen({ inTab = false }: { inTab?: boolean } = {}
           )}
           {!off && tab !== 'rides' ? <ErrorText error={error} /> : null}
 
-          {tab === 'events' && !off ? (
+          {tab === 'events' && !off && webOn ? (
             <View style={styles.webBox}>
               <Pressable
                 accessibilityRole="switch"

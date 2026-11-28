@@ -84,6 +84,12 @@ export const APP_FLAGS = {
     since: '4.0',
   },
   find_a_ride: { group: 'rides', label: 'Find a Ride', hint: 'The Find a Ride button and map, and Public Rides on the home screen. Invite codes and links still work.' },
+  web_events: {
+    group: 'rides',
+    label: 'Events Found on the Web',
+    hint: 'Public events the finder reads from event calendars and listings once a day (Admin > Web Events), shown in Events tagged Found on the Web, and Paste an Event Link (app 4.1). Off hides every found event and stops the finder; riders’ own events are not affected.',
+    since: '4.1',
+  },
   scout: { group: 'rides', label: 'Places to Ride', hint: 'The Places to Ride switch on the Find tab (off-road parks, OHV areas and trails near the rider, and Suggest a Place). Place pages already open still work.' },
   activities: {
     group: 'rides',
