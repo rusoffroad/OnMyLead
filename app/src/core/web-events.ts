@@ -31,10 +31,14 @@ export function foundNote(): string {
   return tc('Found on the web. Double check the dates and details with the organizer before you go.');
 }
 
-/** "From lightningcustoms.com", or "From Facebook". */
-export function foundFrom(site: string | null | undefined): string | null {
+/**
+ * "From lightningcustoms.com", or "From Facebook". With a photo (copied from the listing) it credits
+ * both: "Photo and details from lightningcustoms.com".
+ */
+export function foundFrom(site: string | null | undefined, withPhoto = false): string | null {
   const s = site?.trim().replace(/^www\./, '');
-  return s ? tc('From {site}', { site: s }) : null;
+  if (!s) return null;
+  return withPhoto ? tc('Photo and details from {site}', { site: s }) : tc('From {site}', { site: s });
 }
 
 /**

@@ -260,7 +260,7 @@ export default function EventPage() {
         <Icon name="warning" size={20} color={Home.gold} />
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={styles.foundTitle}>{foundNote()}</Text>
-          {foundFrom(e.source_site) ? <Text style={styles.muted}>{foundFrom(e.source_site)}</Text> : null}
+          {foundFrom(e.source_site) ? <Text style={styles.muted}>{foundFrom(e.source_site, !!cover)}</Text> : null}
         </View>
       </View>
       {e.source_url ? (

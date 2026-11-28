@@ -212,6 +212,7 @@ describe('Found on the Web in the app', () => {
     expect([isFound({ source: 'web' }), isFound({ source: 'link' }), isFound({ source: 'rider' }), isFound({})]).toEqual([true, true, false, false]);
     expect(foundFrom('www.eventbrite.com')).toBe('From eventbrite.com');
     expect(foundFrom(null)).toBeNull();
+    expect(foundFrom('eventbrite.com', true)).toBe('Photo and details from eventbrite.com');
   });
 
   it('Create a Group Ride starts from the event’s name, day and place', () => {

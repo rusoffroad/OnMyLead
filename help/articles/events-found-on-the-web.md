@@ -23,7 +23,7 @@ Besides the events riders post, Events also shows public events that OnMyLead fi
 
 ## How to Spot One
 
-A found event carries a **Found on the Web** tag on its card and on its page. Its card also says where it came from, like **From eventbrite.com**.
+A found event carries a **Found on the Web** tag on its card and on its page. Its card also says where it came from, like **From eventbrite.com**. When the event has a photo from its listing, the page says **Photo and details from** and the site.
 
 On its page, a gold note says **Found on the web. Double check the dates and details with the organizer before you go.** Under it:
 
