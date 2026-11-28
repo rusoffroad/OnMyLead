@@ -23,7 +23,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 
 import {
   feedUrl, geocodeQuery, isFacebook, MAX_IMAGE_BYTES, MAX_PER_SOURCE, pageMeta, parseDealerSpike, parseDx1, parseIcs, parseJsonLd, parseRoom58, parseTribe, photoName,
-  relevant, robotsAllows, stateFromGeocoder, toIngestRow, USER_AGENT, type Found, type IngestRow, type WebSource,
+  relevant, robotsAllows, stateCode, stateFromGeocoder, toIngestRow, townOf, USER_AGENT, type Found, type IngestRow, type WebSource,
 } from '../_shared/web-events.ts';
 
 const env = (k: string) => Deno.env.get(k) ?? '';
@@ -114,31 +114,72 @@ async function readSource(src: WebSource): Promise<Found[]> {
 
 let lastLookup = 0;
 
-async function placeFor(query: string): Promise<{ lat: number; lng: number; state: string | null } | null> {
-  const { data: cached } = await service.from('web_event_geocodes').select('lat, lng, state').eq('query', query).maybeSingle();
-  if (cached) return cached.lat == null || cached.lng == null ? null : { lat: cached.lat, lng: cached.lng, state: cached.state };
-  let hit: { lat: number; lng: number; state: string | null } | null = null;
-  try {
-    const token = env('MAPBOX_TOKEN');
-    if (token) {
+type Hit = { lat: number; lng: number; state: string | null };
+
+/**
+ * One place lookup. `answered` is false when no geocoder gave a real answer (it refused us, timed
+ * out or was down), so the caller doesn't remember "not found" for a place nobody looked up.
+ * Mapbox when MAPBOX_TOKEN is set; else OpenStreetMap's Nominatim, then Photon (the same map data,
+ * another free service) when Nominatim refuses or finds nothing.
+ */
+async function lookup(query: string): Promise<{ answered: boolean; hit: Hit | null }> {
+  let answered = false;
+  const token = env('MAPBOX_TOKEN');
+  if (token) {
+    try {
       const u = `https://api.mapbox.com/search/geocode/v6/forward?q=${encodeURIComponent(query)}&country=us&limit=1&access_token=${token}`;
       const r = await get(u, 'application/json', 512 * 1024);
-      const f = r.ok ? JSON.parse(new TextDecoder().decode(r.body))?.features?.[0] : null;
-      if (f?.geometry?.coordinates) hit = { lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], state: stateFromGeocoder(f) };
-    } else {
-      const wait = lastLookup + 1100 - Date.now();
-      if (wait > 0) await new Promise((ok) => setTimeout(ok, wait));
-      lastLookup = Date.now();
-      const u = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&countrycodes=us&q=${encodeURIComponent(query)}`;
-      const r = await get(u, 'application/json', 512 * 1024);
-      const f = r.ok ? JSON.parse(new TextDecoder().decode(r.body))?.[0] : null;
-      if (f?.lat) hit = { lat: Number(f.lat), lng: Number(f.lon), state: stateFromGeocoder(f) };
+      if (r.ok) {
+        answered = true;
+        const f = JSON.parse(new TextDecoder().decode(r.body))?.features?.[0];
+        if (f?.geometry?.coordinates) return { answered, hit: { lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], state: stateFromGeocoder(f) } };
+      }
+    } catch {
+      // try the free services
+    }
+  }
+  const wait = lastLookup + 1100 - Date.now();
+  if (wait > 0) await new Promise((ok) => setTimeout(ok, wait));
+  lastLookup = Date.now();
+  try {
+    const u = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&countrycodes=us&q=${encodeURIComponent(query)}`;
+    const r = await get(u, 'application/json', 512 * 1024);
+    if (r.ok) {
+      answered = true;
+      const f = JSON.parse(new TextDecoder().decode(r.body))?.[0];
+      if (f?.lat) return { answered, hit: { lat: Number(f.lat), lng: Number(f.lon), state: stateFromGeocoder(f) } };
     }
   } catch {
-    return null; // try again next run
+    // try Photon
   }
-  await service.from('web_event_geocodes').upsert({ query, lat: hit?.lat ?? null, lng: hit?.lng ?? null, state: hit?.state ?? null });
-  return hit;
+  try {
+    const u = `https://photon.komoot.io/api?limit=1&lang=en&q=${encodeURIComponent(query)}`;
+    const r = await get(u, 'application/json', 512 * 1024);
+    if (r.ok) {
+      answered = true;
+      const f = JSON.parse(new TextDecoder().decode(r.body))?.features?.[0];
+      const c = f?.geometry?.coordinates;
+      if (c && f.properties?.countrycode === 'US') return { answered, hit: { lng: Number(c[0]), lat: Number(c[1]), state: stateCode(f.properties?.state) } };
+    }
+  } catch {
+    // nobody answered
+  }
+  return { answered, hit: null };
+}
+
+async function placeFor(query: string, widen = true): Promise<Hit | null> {
+  const { data: cached } = await service.from('web_event_geocodes').select('lat, lng, state').eq('query', query).maybeSingle();
+  if (cached?.lat != null && cached?.lng != null) return { lat: cached.lat, lng: cached.lng, state: cached.state };
+  let hit: Hit | null = null;
+  if (!cached) {
+    const got = await lookup(query);
+    hit = got.hit;
+    // Only a real answer is remembered; a refusal is tried again next run.
+    if (got.answered) await service.from('web_event_geocodes').upsert({ query, lat: hit?.lat ?? null, lng: hit?.lng ?? null, state: hit?.state ?? null });
+  }
+  // A street address nobody knows still has a town: better on the map there than not at all.
+  const town = widen && !hit ? townOf(query) : null;
+  return hit ?? (town && town !== query ? await placeFor(town, false) : null);
 }
 
 // ---------------------------------------------------------------------------------------- photos
@@ -218,7 +259,8 @@ async function runSource(src: WebSource, deadline: number): Promise<SourceResult
       if (o.id && o.needs_photo && img && Date.now() < deadline + 20_000) await copyPhoto(o.id, img);
     }
   }
-  const message = `${found.length} read, ${added} new, ${updated} updated`;
+  const why = Object.entries(skipped).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => `${n} ${k}`).join(', ');
+  const message = `${found.length} read, ${added} new, ${updated} updated${why ? `; left out: ${why}` : ''}`;
   await service.rpc('web_source_ran', { p_source: src.id, p_ok: true, p_message: message, p_found: found.length, p_added: added });
   return { id: src.id, name: src.name, ok: true, message, found: found.length, added, updated, skipped };
 }

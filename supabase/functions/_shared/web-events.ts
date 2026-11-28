@@ -688,6 +688,12 @@ export function geocodeQuery(f: Pick<Found, 'location_name' | 'location_address'
   return q.slice(0, 300);
 }
 
+/** "Constableville, NY" from "4591 Kraeger Rd, Constableville, NY, 13325": the town of an address, or null. */
+export function townOf(query: string): string | null {
+  const m = /(?:^|,)\s*([A-Za-z][A-Za-z .'-]{1,40}),\s*([A-Z]{2})(?:,?\s*\d{5}(?:-\d{4})?)?\s*$/.exec(query);
+  return m && stateCode(m[2]) ? `${m[1].trim()}, ${m[2]}` : null;
+}
+
 /** Two-letter state from an OpenStreetMap or Mapbox place answer. */
 export function stateFromGeocoder(o: Json): string | null {
   const iso = o?.address?.['ISO3166-2-lvl4'] ?? o?.properties?.context?.region?.region_code_full;
