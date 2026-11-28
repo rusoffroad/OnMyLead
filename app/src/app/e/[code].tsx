@@ -259,8 +259,7 @@ export default function EventPage() {
       <View style={styles.foundHead}>
         <Icon name="warning" size={20} color={Home.gold} />
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={styles.foundTitle}>{t(FOUND_TAG)}</Text>
-          <ThemedText type="small" themeColor="textSecondary">{foundNote()}</ThemedText>
+          <Text style={styles.foundTitle}>{foundNote()}</Text>
           {foundFrom(e.source_site) ? <Text style={styles.muted}>{foundFrom(e.source_site)}</Text> : null}
         </View>
       </View>
@@ -734,7 +733,7 @@ const styles = themedStyles(() => ({
   heroLine: { color: '#DCE4EF', fontFamily: font(600), fontSize: 15 },
   found: { gap: 12, padding: 14, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(230,194,122,0.45)', backgroundColor: 'rgba(230,194,122,0.08)' },
   foundHead: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
-  foundTitle: { color: Home.gold, fontFamily: font(700), fontSize: 15 },
+  foundTitle: { color: Home.gold, fontFamily: font(600), fontSize: 15, lineHeight: 21 },
   warn: { flexDirection: 'row', gap: 10, padding: 14, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(240,62,62,0.5)', backgroundColor: 'rgba(240,62,62,0.08)' },
   newNote: { flexDirection: 'row', gap: 10, padding: 14, borderRadius: 16, backgroundColor: 'rgba(87,227,195,0.08)', borderWidth: 1, borderColor: 'rgba(87,227,195,0.35)' },
   rsvpRow: { flexDirection: 'row', gap: 10 },
