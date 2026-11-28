@@ -4,7 +4,7 @@
 // (Facebook and any other event page) come through here too. Facebook is never read on a timer.
 //
 // POST { action } with either
-//   x-onmylead-push-secret  (pg_cron every 3 hours, web_events_nightly(); the same secret as ride
+//   x-onmylead-push-secret  (pg_cron every hour, web_events_nightly(); the same secret as ride
 //                            chat push)                         run     read the sources that are due
 //   an admin's Authorization (two-factor)                        run     { source_id?, all? } Find Now
 //   a rider's Authorization                                      preview { url, activity }  what a link shows
@@ -22,7 +22,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 import {
-  feedUrl, geocodeQuery, isFacebook, MAX_IMAGE_BYTES, MAX_PER_SOURCE, pageMeta, parseIcs, parseJsonLd, parseTribe, photoName,
+  feedUrl, geocodeQuery, isFacebook, MAX_IMAGE_BYTES, MAX_PER_SOURCE, pageMeta, parseDealerSpike, parseDx1, parseIcs, parseJsonLd, parseRoom58, parseTribe, photoName,
   relevant, robotsAllows, stateFromGeocoder, toIngestRow, USER_AGENT, type Found, type IngestRow, type WebSource,
 } from '../_shared/web-events.ts';
 
@@ -97,6 +97,12 @@ async function readSource(src: WebSource): Promise<Found[]> {
       if (!body?.next_rest_url || !got.length) break;
     } else if (src.kind === 'ics') {
       found.push(...parseIcs(text, src));
+    } else if (src.kind === 'room58') {
+      found.push(...parseRoom58(text, url, src));
+    } else if (src.kind === 'dx1') {
+      found.push(...parseDx1(text, url, src));
+    } else if (src.kind === 'dealerspike') {
+      found.push(...parseDealerSpike(text, url, src));
     } else {
       found.push(...parseJsonLd(text, url, src));
     }
@@ -220,7 +226,7 @@ async function runSource(src: WebSource, deadline: number): Promise<SourceResult
 async function run(opts: { sourceId?: string; all?: boolean } = {}): Promise<{ results: SourceResult[]; left: number }> {
   const { data: on } = await service.rpc('web_events_on');
   if (on === false) return { results: [], left: 0 };
-  const { data, error } = await service.from('web_event_sources').select('id, name, url, kind, activity, keywords, enabled, last_run_at')
+  const { data, error } = await service.from('web_event_sources').select('id, name, url, kind, activity, keywords, enabled, last_run_at, state')
     .eq('enabled', true).order('last_run_at', { ascending: true, nullsFirst: true });
   if (error) throw new Error(error.message);
   const now = Date.now();

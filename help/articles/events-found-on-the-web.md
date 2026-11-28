@@ -15,11 +15,12 @@ sources:
   - supabase/functions/find-web-events/index.ts
   - supabase/functions/_shared/web-events.ts
   - supabase/migrations/20261128100000_web_events.sql
+  - supabase/migrations/20261128200000_web_events_more_sources.sql
 related: [events, create-a-ride, activities, free-vs-pro]
 keywords: [found on the web, web events, scraped, imported, event finder, facebook event, paste link, event link, claim event, remove event, my event, organizer, turn off web events]
 ---
 
-Besides the events riders post, Events also shows public events that OnMyLead finds on the web: rallies, poker runs, ride weekends, car shows, cruise nights and snowmobile rides. It looks for every activity (Offroad, Motorcycle, Road Trip and Snowmobile) on event calendars and event listing sites, about once a day. Seeing them is free on every plan.
+Besides the events riders post, Events also shows public events that OnMyLead finds on the web: rallies, poker runs, ride weekends, car shows, cruise nights and snowmobile rides. It looks for every activity (Offroad, Motorcycle, Road Trip and Snowmobile) about once a day: on event calendars and listing sites, and on the events pages of Harley-Davidson and other motorcycle dealers, snowmobile clubs and associations, and off-road parks. Seeing them is free on every plan.
 
 ## How to Spot One
 

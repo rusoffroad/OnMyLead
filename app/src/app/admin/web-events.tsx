@@ -20,10 +20,13 @@ const KINDS: { value: WebSourceRow['kind']; label: string }[] = [
   { value: 'tribe', label: 'Events Calendar Feed' },
   { value: 'ics', label: 'iCalendar Feed' },
   { value: 'jsonld', label: 'Event Page or Listing' },
+  { value: 'room58', label: 'Dealer Site (Room58)' },
+  { value: 'dx1', label: 'Dealer Site (DX1)' },
+  { value: 'dealerspike', label: 'Dealer Site (Dealer Spike)' },
 ];
 
 /**
- * Events Found on the Web (4.1). The finder reads these sources once a day (every 3 hours it
+ * Events Found on the Web (4.1). The finder reads these sources once a day (every hour it
  * picks up the ones that are due) and publishes what it finds with no approval step. Here the
  * owner adds or pauses sources, runs Find Now, and answers organizers' claims. A bad find is hidden
  * on the Events page (filter Found on the Web); Ask to Remove from a rider hides one at once and
@@ -37,7 +40,7 @@ export default function AdminWebEvents() {
   const toast = useToast();
   const [busy, setBusy] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
-  const [form, setForm] = useState({ name: '', url: '', kind: 'jsonld' as WebSourceRow['kind'], activity: 'offroad', keywords: '' });
+  const [form, setForm] = useState({ name: '', url: '', kind: 'jsonld' as WebSourceRow['kind'], activity: 'offroad', keywords: '', state: '' });
 
   const findNow = async (sourceId?: string) => {
     setBusy(sourceId ?? 'all');
@@ -83,9 +86,10 @@ export default function AdminWebEvents() {
       const id = await adminSaveWebSource(null, {
         name: form.name.trim(), url: form.url.trim(), kind: form.kind, activity: form.activity,
         keywords: form.keywords.split(',').map((k) => k.trim()).filter(Boolean),
+        state: form.state.trim().toUpperCase() || null,
       });
       setAdding(false);
-      setForm({ name: '', url: '', kind: 'jsonld', activity: 'offroad', keywords: '' });
+      setForm({ name: '', url: '', kind: 'jsonld', activity: 'offroad', keywords: '', state: '' });
       sources.reload();
       await findNow(id);
     } catch (e) {
@@ -168,6 +172,7 @@ export default function AdminWebEvents() {
               onChange={(keywords) => setForm({ ...form, keywords })}
               placeholder="utv, sxs, side by side"
             />
+            <Input label="State (2 letters, for a dealer page that doesn't say it)" value={form.state} onChange={(state) => setForm({ ...form, state })} placeholder="TX" />
             <AdminButton title="Add and Read It Now" kind="primary" loading={busy === 'add'} onPress={add} />
           </View>
         ) : null}
@@ -188,6 +193,7 @@ export default function AdminWebEvents() {
               <Text style={styles.sub}>
                 {s.last_run_at ? `Read ${fmtAgo(s.last_run_at)}: ${s.last_message ?? ''}` : 'Not read yet.'}
                 {s.keywords.length ? ` Words: ${s.keywords.join(', ')}.` : ''}
+                {s.state ? ` ${s.state}.` : ''}
               </Text>
             </View>
             <View style={styles.actions}>

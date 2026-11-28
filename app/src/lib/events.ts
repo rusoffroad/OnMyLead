@@ -219,7 +219,8 @@ export async function makeCover(photoId: string) {
 // ---- Admin ----
 
 export type WebSourceRow = {
-  id: string; name: string; url: string; kind: 'tribe' | 'ics' | 'jsonld'; activity: string; keywords: string[]; enabled: boolean;
+  id: string; name: string; url: string; kind: 'tribe' | 'ics' | 'jsonld' | 'room58' | 'dx1' | 'dealerspike'; activity: string; keywords: string[]; enabled: boolean;
+  state?: string | null;
   last_run_at: string | null; last_ok: boolean | null; last_message: string | null; last_found: number | null; last_added: number | null; live: number;
 };
 export type WebRequestRow = {

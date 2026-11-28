@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  geocodeQuery, isFacebook, pageMeta, parseIcs, parseJsonLd, parseTribe, photoName, relevant, resolveTimes, robotsAllows,
+  businessPlace, dealerDates, geocodeQuery, isFacebook, pageMeta, parseDealerSpike, parseDx1, parseIcs, parseJsonLd, parseRoom58, parseTribe, photoName,
+  relevant, resolveTimes, robotsAllows,
   stateCode, stateFromGeocoder, toIngestRow, wallToIso, type WebSource,
 } from '../../../../supabase/functions/_shared/web-events';
 import { cleanEventLink, dayFromParam, foundActions, foundFrom, isFound, rideForEventHref, webEventsOn } from '../web-events';
@@ -143,6 +144,14 @@ describe('schema.org event pages and listings', () => {
     expect(relevant({ title: 'Vegas Sunset ATV Tours', details: '', online: false }, ['atv'])).toBe(false);
     expect(relevant({ title: 'Big Rally', details: 'Bring your snowmobile. Sled games and a snowmobile parade.', online: false }, ['snowmobile', 'sled'])).toBe(true);
     expect(relevant({ title: 'Anything', details: '', online: false }, [])).toBe(true);
+    const off = ['off-road', 'off road', 'offroad', 'jeep', 'atv', 'utv'];
+    for (const title of ['Roadies Play Off Road Trip: Nashville SC at Cincinnati', 'JEEP SESSIONS SEASON 1 PREMIERE THE RED CARPET KICKOFF',
+      'Pitch Practice- ATV Sylvan', 'ATV Workshop: Know Your Margins', 'Bikepacking 101: The Mystical Magical world of off road bike touring']) {
+      expect(relevant({ title, details: '', online: false }, off)).toBe(false);
+    }
+    for (const title of ['Tillman Ranch Trail Ride & Bonfire ATV', 'Bayou Jeep Bash 2027', 'Mid-America Offroad', 'Off Road Days Winter Series at Sterling Ranch']) {
+      expect(relevant({ title, details: '', online: false }, off)).toBe(true);
+    }
   });
 });
 
@@ -235,5 +244,132 @@ describe('Found on the Web in the app', () => {
     expect(foundActions({ source: 'web', my_requests: ['claim'] }, true)).toMatchObject({ claim: false, claimPending: true });
     expect(foundActions({ source: 'web' }, false)).toMatchObject({ createRide: true, claim: false, remove: false });
     expect(foundActions({ source: 'rider' }, true)).toEqual({ createRide: false, claim: false, claimPending: false, remove: false });
+  });
+});
+
+// Dealer website platforms (shapes from blackgoldhd.com, longhornhd.com and hdbloomington.com, 2026-11-28, trimmed).
+const DEALER_LD = (o: Record<string, unknown>) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o })}</script>`;
+const ROOM58 = `${DEALER_LD({ '@type': 'MotorcycleDealer', name: 'Black Gold Harley-Davidson&reg;', address: { '@type': 'PostalAddress', streetAddress: '1007 State Highway 121', addressLocality: 'Allen', postalCode: '75013' }, geo: { '@type': 'GeoCoordinates', latitude: 33.14, longitude: -96.68 } })}
+<div class="eventsList-list">
+<div class="eventsList-list-item">
+  <header class="eventsList-list-item-header">
+    <a href="/event/52910/bike-night-the-elwood"><h3 class="eventsList-list-title">Bike Night at The Elwood</h3></a>
+    <p class="eventsList-list-title-date"><span class="icon-container"><span class="icon icon--year"></span>
+      December 30, 2026 6:30PM          -               9:30PM   </span></p>
+  </header>
+  <a href="/event/52910/bike-night-the-elwood" class="eventsList-list-item-img"><img src="//cdn.room58.com/2026/11/11/elwood.jpg" alt="" /></a>
+  <div class="eventsList-list-item-content"><p>Door prizes every 30 minutes.</p><a class="eventsList-list-item-content-link" href="/event/52910/x">Find out more</a></div>
+</div>
+<div class="eventsList-list-item">
+  <header class="eventsList-list-item-header"><a href="/event/52823/x"><h3 class="eventsList-list-title">November Store Promotions</h3></a>
+    <p class="eventsList-list-title-date"><span>November 01, 2026 12:00PM - November 30, 2026 7:00PM</span></p></header>
+  <div class="eventsList-list-item-content"><p>Save big.</p></div>
+</div>
+<div class="eventsList-list-item"><header><h3 class="eventsList-list-title">Dealership Holiday Hours</h3></header></div>
+</div>`;
+
+const DX1 = `${DEALER_LD({ '@type': 'MotorcycleDealer', name: 'Longhorn Harley-Davidson', address: { '@type': 'PostalAddress', streetAddress: '2830 W I-20', addressLocality: 'Grand Prairie', addressRegion: 'TX', postalCode: '75052' }, geo: { latitude: 32.67, longitude: -97.05 } })}
+<ol><li class="event-item col-md-12"><div class="row">
+ <div class="event-img"><img src="//cdpcdn.dx1app.com/products-private/prod/a/F1_480px.jpg" alt="x" /></div>
+ <h3 class="event-title col-xs-12">
+   <!-- <engage:eventlink> -->
+   Toy Run to the Children&#39;s Hospital
+   <!-- </engage:eventlink> -->
+ </h3>
+ <div class="event-detail row col-md-12">
+   <strong class="col-xs-4 col-sm-3"><i>When:</i></strong>
+   <span class="col-xs-8 col-sm-9">
+     Saturday, Dec 12, 2026
+   </span>
+   <strong class="col-xs-4 col-sm-3"></strong>
+   <span class="col-xs-8 col-sm-9">
+     10:00 AM - 2:00 PM
+   </span>
+ </div>
+ <div class="event-detail row col-md-12">
+   <strong class="col-xs-4 col-sm-3"><i>Location:</i></strong>
+   <span class="col-xs-8 col-sm-9">Cook Children's Medical Center</span>
+   <strong class="col-xs-4 col-sm-3"></strong><span class="col-xs-8 col-sm-9">801 7th Ave</span>
+   <span class="col-xs-4 col-sm-3"></span><span class="col-xs-8 col-sm-9">Fort Worth, Texas 76104</span>
+ </div>
+ <div class="overview"><div class="more1 collapse"><strong><i>Overview: </i></strong><div><p>Bring a new, unwrapped toy.</p></div></div></div>
+</div></li>
+<li class="event-item col-md-12"><div class="row">
+ <h3 class="event-title col-xs-12">Black Friday Weekend</h3>
+ <div class="event-detail row col-md-12">
+   <strong class="col-xs-4 col-sm-3"><i>When:</i></strong>
+   <span class="col-xs-8 col-sm-9">Friday, Nov 27, 2026 - Saturday, Nov 28, 2026</span>
+   <strong class="col-xs-4 col-sm-3"></strong>
+   <span class="col-xs-8 col-sm-9">All Day</span>
+ </div>
+ <div class="event-detail row col-md-12"><strong><i>Location:</i></strong><span>Longhorn Harley-Davidson</span><strong></strong><span>2830 W. Interstate - 20</span></div>
+</div></li></ol>`;
+
+const DEALERSPIKE = `${DEALER_LD({ '@type': 'AutomotiveBusiness', name: 'Harley-Davidson&reg; of Bloomington', address: { '@type': 'PostalAddress', streetAddress: '522 West Gourley Pike', addressLocality: 'Bloomington', addressRegion: 'IN', postalCode: '47404' } })}
+<div class='event-by-date-results'><div class='event-month events-december'>
+ <div  data-categoryname='Events' class='event-item'><div class='event-info'>
+  <h3><a href='/default.asp?page=xlistevents&id=613223&eventname=Photos with Santa&EventCategory=Events'>Photos with Santa</a> <span class='EventCategory'>(Events)</span></h3>
+  <div class='event-desc'><span class='short-desc'>Bring your camera and come get your pictures taken with Santa! </span></div>
+  <div class='event-time'><span>When: </span>Saturday, December 12, 2026 (All Day Event)</div>
+ </div></div>
+ <div  data-categoryname='Events' class='event-item'><div class='event-info'>
+  <h3><a href='/default.asp?page=xlistevents&id=613225&eventname=Christmas Day'>Christmas Day</a></h3>
+  <div class='event-desc'><span class='short-desc'>Closed</span></div>
+  <div class='event-time'><span>When: </span>Friday, December 25, 2026 (All Day Event)</div>
+ </div></div>
+ <div  data-categoryname='Events' class='event-item'><div class='event-info'>
+  <h3><a href='/default.asp?page=xlistevents&id=613300'>Winter Ride</a></h3>
+  <div class='event-time'><span>When: </span>Saturday, January 9, 2027 10:00 AM - 2:00 PM</div>
+ </div></div>
+ <div  data-categoryname='Events' class='event-item'><div class='event-info'>
+  <h3><a href='/default.asp?page=xlistevents&id=613301'>open</a></h3>
+  <div class='event-time'><span>When: </span>Monday, January 11, 2027 10:00 AM - 6:00 PM</div>
+ </div></div>
+</div></div>`;
+
+describe('dealer website pages', () => {
+  it('reads dates the way dealer pages write them', () => {
+    expect(dealerDates('December 30, 2026 6:30PM - 9:30PM')).toEqual({ start: '2026-12-30T18:30', end: '2026-12-30T21:30', allDay: false });
+    expect(dealerDates('Friday, Nov 27, 2026 - Saturday, Nov 28, 2026', 'All Day')).toEqual({ start: '2026-11-27T09:00', end: '2026-11-28T17:00', allDay: true });
+    expect(dealerDates('January 01, 2027 7:00AM - 12:00PM')).toEqual({ start: '2027-01-01T07:00', end: '2027-01-01T12:00', allDay: false });
+    expect(dealerDates('Saturday, December 12, 2026 (All Day Event)')).toEqual({ start: '2026-12-12T09:00', end: null, allDay: true });
+    expect(dealerDates('Saturday, Sept 12, 2026 12:00 PM')).toEqual({ start: '2026-09-12T12:00', end: null, allDay: false });
+    expect(dealerDates('Coming soon')).toBeNull();
+  });
+
+  it('finds the dealer itself from its schema.org block', () => {
+    expect(businessPlace(DX1)).toEqual({ name: 'Longhorn Harley-Davidson', address: '2830 W I-20, Grand Prairie, TX, 75052', state: 'TX', lat: 32.67, lng: -97.05 });
+    expect(businessPlace('<p>no data</p>')).toBeNull();
+  });
+
+  it('reads a Room58 events page at the dealer, with the state from the source when the page leaves it out', () => {
+    const s = { ...src('room58', 'motorcycle', 'https://blackgoldhd.com/events'), state: 'TX' };
+    const out = parseRoom58(ROOM58, 'https://blackgoldhd.com/events', s);
+    expect(out.map((e) => e.title)).toEqual(['Bike Night at The Elwood', 'November Store Promotions']);
+    const e = out[0];
+    expect(e).toMatchObject({
+      location_name: 'Black Gold Harley-Davidson®', lat: 33.14, lng: -96.68, state: 'TX', image_url: 'https://cdn.room58.com/2026/11/11/elwood.jpg',
+      source_url: 'https://blackgoldhd.com/event/52910/bike-night-the-elwood', source_site: 'blackgoldhd.com', details: 'Door prizes every 30 minutes.',
+    });
+    expect(resolveTimes(e, e.state)).toEqual({ starts_at: '2026-12-31T00:30:00.000Z', ends_at: '2026-12-31T03:30:00.000Z' });
+    expect(relevant(out[1], [])).toBe(false);
+  });
+
+  it('reads a DX1 events page, using the event\'s own place when it is somewhere else', () => {
+    const out = parseDx1(DX1, 'https://www.longhornhd.com/Events/Events-Calendar?view=list', src('dx1', 'motorcycle', 'https://www.longhornhd.com/Events/Events-Calendar?view=list'));
+    expect(out).toHaveLength(2);
+    expect(out[0]).toMatchObject({
+      title: "Toy Run to the Children's Hospital", location_name: "Cook Children's Medical Center", location_address: '801 7th Ave, Fort Worth, Texas 76104',
+      state: 'TX', lat: null, details: 'Bring a new, unwrapped toy.', image_url: 'https://cdpcdn.dx1app.com/products-private/prod/a/F1_480px.jpg', allDay: false,
+    });
+    expect(out[1]).toMatchObject({ location_name: 'Longhorn Harley-Davidson', lat: 32.67, allDay: true, image_url: null });
+    expect(relevant(out[1], [])).toBe(false);
+  });
+
+  it('reads a Dealer Spike event list and drops closed days and store hours', () => {
+    const out = parseDealerSpike(DEALERSPIKE, 'https://www.hdbloomington.com/--xlistevents', src('dealerspike', 'motorcycle', 'https://www.hdbloomington.com/--xlistevents'));
+    expect(out.map((e) => e.title)).toEqual(['Photos with Santa', 'Christmas Day', 'Winter Ride', 'open']);
+    expect(out[0]).toMatchObject({ location_name: 'Harley-Davidson® of Bloomington', state: 'IN', source_url: 'https://www.hdbloomington.com/default.asp?page=xlistevents&id=613223', allDay: true });
+    expect(out.filter((e) => relevant(e, [])).map((e) => e.title)).toEqual(['Photos with Santa', 'Winter Ride']);
   });
 });

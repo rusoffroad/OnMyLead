@@ -222,4 +222,48 @@ end $$;
 -- W10. A rider event can never lose its owner.
 select expect_refused($q$update rider_events set owner_id = null where source = 'rider' and title = 'RUS Offroad Fall Rally'$q$, 'a rider event without an owner');
 
+-- W11. The tighter filter (20261128200000) names what isn't a riding event.
+do $$
+begin
+  if not web_event_not_riding('ATV Workshop: Know Your Margins') or not web_event_not_riding('Roadies Play Off Road Trip: Nashville SC at Cincinnati')
+     or not web_event_not_riding('Pitch Practice- ATV Sylvan') or not web_event_not_riding('Anything', 'Atlanta Tech Village - Sylvan')
+     or not web_event_not_riding('Jeep Sessions Season 1 Premiere') or not web_event_not_riding('Bikepacking 101') then
+    raise exception 'FAIL: W11 a non-riding title passed';
+  end if;
+  if web_event_not_riding('Bayou Jeep Bash 2027') or web_event_not_riding('Tillman Ranch Trail Ride & Bonfire', '3161 Cedar Springs Rd')
+     or web_event_not_riding('Mid-America Offroad') or web_event_not_riding('Bike Night') then
+    raise exception 'FAIL: W11 a riding event was flagged';
+  end if;
+end $$;
+
+-- W12. Dealer website kinds and a source's state (20261128200000).
+reset role;
+insert into web_event_sources (name, url, kind, activity, state) values ('Test Dealer', 'https://dealer.example.com/events', 'room58', 'motorcycle', 'TX');
+do $$
+begin
+  if (select state from web_event_sources where url = 'https://dealer.example.com/events') <> 'TX' then raise exception 'FAIL: W12 state'; end if;
+  if (select count(*) from web_event_sources where kind in ('room58', 'dx1', 'dealerspike')) < 30 then raise exception 'FAIL: W12 dealer sources not seeded'; end if;
+end $$;
+select expect_refused($q$insert into web_event_sources (name, url, kind, activity) values ('Bad', 'https://bad.example.com', 'scrape', 'motorcycle')$q$, 'an unknown kind of source');
+select expect_refused($q$insert into web_event_sources (name, url, kind, activity, state) values ('Bad', 'https://bad2.example.com', 'dx1', 'motorcycle', 'Texas')$q$, 'a state that is not two letters');
+delete from web_event_sources where url = 'https://dealer.example.com/events';
+
+-- W13. With a location and no distance limit, found events far away come after the rest.
+reset role;
+do $$
+declare
+  o jsonb := web_events_ingest(null, jsonb_build_array(
+    jsonb_build_object('key', 'w13|far', 'title', 'Far Away Jeep Bash', 'starts_at', pg_temp.wd(2), 'location_name', 'Wildwood Boardwalk', 'lat', 38.99, 'lng', -74.81,
+      'source_url', 'https://example.org/far', 'source_site', 'example.org', 'activity', 'offroad'),
+    jsonb_build_object('key', 'w13|near', 'title', 'Nearby Trail Day', 'starts_at', pg_temp.wd(40), 'location_name', 'Sand Flats', 'lat', 38.58, 'lng', -109.52,
+      'source_url', 'https://example.org/near', 'source_site', 'example.org', 'activity', 'offroad')));
+  l jsonb := events_cards('upcoming', 38.57, -109.55, null, 'offroad', true);
+  far int; near int;
+begin
+  select min(i) into far from generate_series(0, jsonb_array_length(l) - 1) i where l -> i ->> 'title' = 'Far Away Jeep Bash';
+  select min(i) into near from generate_series(0, jsonb_array_length(l) - 1) i where l -> i ->> 'title' = 'Nearby Trail Day';
+  if far is null or near is null or far < near then raise exception 'FAIL: W13 far found event ahead of a near one (far %, near %)', far, near; end if;
+  if jsonb_array_length(events_cards('upcoming', 38.57, -109.55, 100, 'offroad', true)) >= jsonb_array_length(l) then raise exception 'FAIL: W13 distance limit'; end if;
+end $$;
+
 select 'web_events_test passed' as result;
