@@ -190,6 +190,7 @@ function RootLayout() {
         <Stack.Screen name="spot/[id]" options={{ title: tr('Place to Ride') }} />
         <Stack.Screen name="spot/suggest" options={{ title: tr('Suggest a Place') }} />
         <Stack.Screen name="events/new" options={{ title: tr('Create an Event') }} />
+        <Stack.Screen name="events/link" options={{ title: tr('Paste an Event Link') }} />
         <Stack.Screen name="e/[code]" options={{ title: '' }} />
         <Stack.Screen name="ride/[id]/live" options={{ title: tr('Ride Mode'), headerShown: false }} />
         <Stack.Screen name="ride/[id]/route" options={{ title: tr('Route'), headerShown: false }} />

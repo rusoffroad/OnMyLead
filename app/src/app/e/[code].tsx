@@ -15,7 +15,7 @@ import { ProLock } from '@/components/pro-gate';
 import { ReportSheet } from '@/components/report-sheet';
 import { RiderDot } from '@/components/convoy';
 import { ThemedText } from '@/components/themed-text';
-import { Button, ErrorText, Screen } from '@/components/ui';
+import { Button, ErrorText, Field, Screen } from '@/components/ui';
 import { APP_STORE_URL, PLAY_STORE_URL } from '@/constants/site';
 import { storeLink } from '@/lib/found-us';
 import { Colors, font, Radius, Spacing, themedStyles } from '@/constants/theme';
@@ -24,18 +24,19 @@ import {
   type AgendaItem, type EventDetail, type EventRide, type Person, type Rsvp,
 } from '@/core/events';
 import { isAndroid } from '@/core/ride-link';
+import { FOUND_TAG, foundActions, foundFrom, foundNote, isFound, rideForEventHref } from '@/core/web-events';
 import { useLayout } from '@/hooks/use-layout';
 import { track } from '@/lib/analytics';
 import { confirmAsync, showNotice } from '@/lib/confirm';
 import { openDirections } from '@/lib/directions';
 import {
   addCohost, deleteEvent, getEvent, linkableRides, makeCover, photoUrl, pickEventPhotos, removeCohost, removeEventPhoto, rsvp,
-  setEventCancelled, setRideManager, unlinkRide, uploadEventPhoto, type LinkableRide,
+  requestWebEventChange, setEventCancelled, setRideManager, unlinkRide, uploadEventPhoto, type LinkableRide,
 } from '@/lib/events';
 import { useFriends } from '@/lib/friends';
 import { rideMates } from '@/lib/groups';
 import { shareEvent } from '@/lib/share-event';
-import { useCan } from '@/lib/pro';
+import { requirePro, useCan } from '@/lib/pro';
 import { useSession } from '@/lib/session';
 import { t } from '@/lib/i18n';
 
@@ -70,6 +71,9 @@ export default function EventPage() {
   const [mates, setMates] = useState<Person[]>([]);
   const [reporting, setReporting] = useState(false);
   const [notFound, setNotFound] = useState<string | null>(null);
+  // Found on the Web (4.1): Claim This Event or Ask to Remove, with a note.
+  const [asking, setAsking] = useState<'claim' | 'remove' | null>(null);
+  const [askNote, setAskNote] = useState('');
 
   const load = useCallback(async () => {
     try {
@@ -190,6 +194,35 @@ export default function EventPage() {
     }
   };
 
+  const found = isFound(e);
+  const can = foundActions(e, !!session);
+  const createRide = () => {
+    if (!session) return router.push('/sign-in?mode=create');
+    if (requirePro('create_ride')) router.push(rideForEventHref(e) as never);
+  };
+  const sendAsk = async () => {
+    const kind = asking;
+    if (!kind) return;
+    setBusy('ask');
+    setError(null);
+    try {
+      const r = await requestWebEventChange(e.id, kind, askNote);
+      setAsking(null);
+      setAskNote('');
+      if (r === 'removed') {
+        showNotice(t('Event Removed'), t('It no longer shows in OnMyLead. Thanks for letting us know.'));
+        router.replace('/events');
+        return;
+      }
+      showNotice(t('Claim Sent'), t('The OnMyLead team checks it and makes you the host, usually within a day.'));
+      await load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t('Something went wrong.'));
+    } finally {
+      setBusy(null);
+    }
+  };
+
   // ---------------------------------------------------------------- pieces
 
   const hero = (
@@ -201,6 +234,7 @@ export default function EventPage() {
         {phase === 'cancelled' ? <Pill text={t('Cancelled')} tone="out" /> : null}
         {phase === 'over' ? <Pill text={t('Over')} tone="dark" /> : null}
         {e.visibility === 'unlisted' ? <Pill text={t('Link Only')} tone="dark" /> : null}
+        {found ? <Pill text={FOUND_TAG} tone="dark" /> : null}
       </View>
       <View style={styles.heroFoot}>
         <DateStub iso={e.starts_at} size="lg" />
@@ -216,6 +250,26 @@ export default function EventPage() {
     <View style={styles.warn}>
       <Icon name="warning" size={20} color={Colors.danger} />
       <ThemedText type="small" style={{ flex: 1 }}>{t('The OnMyLead team hid this event, so only its hosts can see it.{v} Questions? Use Contact Us.', { v: e.hidden_reason ? ` ${t('Reason: {reason}', { reason: e.hidden_reason })}` : '' })}</ThemedText>
+    </View>
+  ) : null;
+
+  // Found on the Web (4.1): where it came from, the double-check note, and a group ride for it.
+  const foundCard = found ? (
+    <View style={styles.found}>
+      <View style={styles.foundHead}>
+        <Icon name="warning" size={20} color={Home.gold} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={styles.foundTitle}>{t(FOUND_TAG)}</Text>
+          <ThemedText type="small" themeColor="textSecondary">{foundNote()}</ThemedText>
+          {foundFrom(e.source_site) ? <Text style={styles.muted}>{foundFrom(e.source_site)}</Text> : null}
+        </View>
+      </View>
+      {e.source_url ? (
+        <Button title={t('See the Original Listing')} kind="secondary" onPress={() => Linking.openURL(e.source_url!)} />
+      ) : null}
+      {can.createRide && phase !== 'over' && phase !== 'cancelled' ? (
+        <Button title={t('Create a Group Ride for This Event')} onPress={createRide} />
+      ) : null}
     </View>
   ) : null;
 
@@ -397,6 +451,11 @@ export default function EventPage() {
       {session && !e.am_host && e.owner ? (
         <Button title={t('Report This Event')} kind="ghost" onPress={() => setReporting(true)} />
       ) : null}
+      {can.claim ? <Button title={t('Is This Your Event? Claim It')} kind="ghost" onPress={() => setAsking('claim')} /> : null}
+      {can.claimPending ? (
+        <ThemedText type="small" themeColor="textSecondary" style={{ textAlign: 'center' }}>{t('Your claim is waiting for the OnMyLead team.')}</ThemedText>
+      ) : null}
+      {can.remove ? <Button title={t('Ask to Remove This Event')} kind="ghost" onPress={() => setAsking('remove')} /> : null}
     </View>
   );
 
@@ -413,6 +472,7 @@ export default function EventPage() {
     <>
       {hero}
       {hiddenNote}
+      {foundCard}
       {newNote}
       {rsvpRow}
       {getApp}
@@ -480,6 +540,27 @@ export default function EventPage() {
           setPhotoMenu(null);
           if (p) act('photo', () => removeEventPhoto(p.id));
         }} />
+      </BottomSheet>
+      <BottomSheet visible={!!asking} onClose={() => setAsking(null)} title={asking === 'claim' ? t('Claim This Event') : t('Remove This Event?')}>
+        <ThemedText type="small" themeColor="textSecondary">
+          {asking === 'claim'
+            ? t('Organizers can run their event on OnMyLead: edit it, add photos, the agenda and group rides. Tell us who you are with the event so we can check.')
+            : t('It comes off OnMyLead right away for everyone. Tell us why if you like, for example that you are the organizer or the details are wrong.')}
+        </ThemedText>
+        <Field
+          label={asking === 'claim' ? t('Who You Are With the Event') : t('Why (Optional)')}
+          value={askNote}
+          onChangeText={setAskNote}
+          multiline
+          maxLength={1000}
+          placeholder={asking === 'claim' ? t('I run the event for our club. Reach me at ...') : ''}
+        />
+        <Button
+          title={asking === 'claim' ? t('Send Claim') : t('Remove Event')}
+          kind={asking === 'remove' ? 'danger' : 'primary'}
+          loading={busy === 'ask'}
+          onPress={sendAsk}
+        />
       </BottomSheet>
       <ReportSheet
         target={reporting && e.owner ? { kind: 'event', eventId: e.id, ownerId: e.owner.id, name: e.title } : null}
@@ -651,6 +732,9 @@ const styles = themedStyles(() => ({
   heroFoot: { position: 'absolute', left: 16, right: 16, bottom: 16, flexDirection: 'row', alignItems: 'flex-end', gap: 14 },
   title: { color: Colors.text, fontFamily: font(800, 'display'), fontSize: 32, lineHeight: 34 },
   heroLine: { color: '#DCE4EF', fontFamily: font(600), fontSize: 15 },
+  found: { gap: 12, padding: 14, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(230,194,122,0.45)', backgroundColor: 'rgba(230,194,122,0.08)' },
+  foundHead: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
+  foundTitle: { color: Home.gold, fontFamily: font(700), fontSize: 15 },
   warn: { flexDirection: 'row', gap: 10, padding: 14, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(240,62,62,0.5)', backgroundColor: 'rgba(240,62,62,0.08)' },
   newNote: { flexDirection: 'row', gap: 10, padding: 14, borderRadius: 16, backgroundColor: 'rgba(87,227,195,0.08)', borderWidth: 1, borderColor: 'rgba(87,227,195,0.35)' },
   rsvpRow: { flexDirection: 'row', gap: 10 },

@@ -32,6 +32,7 @@ import { clockText, minutesText, parseTime, shiftClock } from '@/core/time';
 import { cleanShareCode, friendlyShareCodeError } from '@/core/share-code';
 import { createRide, getPrivateDetails, getRide, getRideRoute, saveRideRoute } from '@/lib/api';
 import { linkRide } from '@/lib/events';
+import { dayFromParam } from '@/core/web-events';
 import { useEntitlements } from '@/lib/entitlements';
 import { inviteGroupToRide, myGroups, type RidingGroup } from '@/lib/groups';
 import { currentPosition, positionIfAllowed, stateAt } from '@/lib/location';
@@ -60,16 +61,17 @@ export default function NewRideScreen() {
 function NewRide() {
   // Activities (4.0): the ride is for the activity picked on Home (Offroad while the switcher is off).
   const activity = useDiscoverActivity();
-  const { type, copy, trail, group, event, spot, lat, lng, state } = useLocalSearchParams<{ type?: string; copy?: string; trail?: string; group?: string; event?: string; spot?: string; lat?: string; lng?: string; state?: string }>();
+  const { type, copy, trail, group, event, spot, lat, lng, state, name: nameParam, day: dayParam } = useLocalSearchParams<{ type?: string; copy?: string; trail?: string; group?: string; event?: string; spot?: string; lat?: string; lng?: string; state?: string; name?: string; day?: string }>();
   const [fromSpot] = useState(() => (copy ? null : spotFromParams({ spot, lat, lng, state })));
   const { session, loading } = useSession();
   const { ent } = useEntitlements();
   const allowance = rideAllowanceText(ent);
-  const [name, setName] = useState('');
+  // 4.1: "Create a Group Ride for This Event" on a found event starts from its name and day.
+  const [name, setName] = useState<string>(() => (copy ? '' : String(nameParam ?? '').slice(0, 60)));
   const [description, setDescription] = useState('');
   // Opens on today at the next quarter hour (core/quick-ride): a ride from here, right now, is two taps.
   const [start] = useState(() => defaultWhen(new Date()));
-  const [day, setDay] = useState<number>(() => start.day.getTime());
+  const [day, setDay] = useState<number>(() => (copy ? null : dayFromParam(dayParam))?.getTime() ?? start.day.getTime());
   const [meetTime, setMeetTime] = useState(() => minutesText(start.minutes));
   const [departTime, setDepartTime] = useState('');
   const [finishTime, setFinishTime] = useState('');

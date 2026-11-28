@@ -15,6 +15,7 @@ import {
   agendaByDay, agendaKindLabel, agendaKindTone, agendaTime, cardPlace, dateBlock, eventDates, eventPhase, isRusOffroad, presenterLabel,
   type AgendaItem, type EventCard, type Person,
 } from '@/core/events';
+import { FOUND_TAG, foundFrom, isFound } from '@/core/web-events';
 import { photoUrl } from '@/lib/events';
 import { openStore } from '@/lib/rus';
 
@@ -96,6 +97,7 @@ export function EventCardView({ e, width, compact }: { e: EventCard; width?: num
           {phase === 'over' ? <Pill text={t('Over')} tone="dark" /> : null}
           {e.i_host ? <Pill text={t('Hosting')} tone="gold" /> : e.mine === 'going' ? <Pill text={t('Going')} tone="dark" /> : e.mine === 'interested' ? <Pill text={t('Interested')} tone="dark" /> : null}
           {e.visibility === 'unlisted' && e.i_host ? <Pill text={t('Link Only')} tone="dark" /> : null}
+          {isFound(e) ? <Pill text={FOUND_TAG} tone="dark" /> : null}
         </View>
       </View>
       <View style={styles.cardBody}>
@@ -103,6 +105,7 @@ export function EventCardView({ e, width, compact }: { e: EventCard; width?: num
         <Text style={styles.cardTitle} numberOfLines={2}>{e.title}</Text>
         <Text style={styles.muted} numberOfLines={1}>{eventDates(e.starts_at, e.ends_at)}</Text>
         <Text style={styles.muted} numberOfLines={1}>{cardPlace(e)}</Text>
+        {isFound(e) && foundFrom(e.source_site) ? <Text style={styles.muted} numberOfLines={1}>{foundFrom(e.source_site)}</Text> : null}
         <View style={styles.cardFoot}>
           {e.going ? <Foot icon="people" text={`${e.going.toLocaleString('en-US')} Going`} /> : null}
           {e.rides ? <Foot icon="go" text={`${e.rides} ${e.rides === 1 ? t('Ride') : t('Rides')}`} /> : null}
