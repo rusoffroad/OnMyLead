@@ -104,6 +104,14 @@ export type EventDetail = {
   rides: EventRide[];
   rsvp: { going: number; interested: number; mine: Rsvp | null };
   going_riders: Person[];
+  /** Found on the Web (20261128100000): 'web' or 'link' until an organizer claims it. Missing before. */
+  source?: 'rider' | 'web' | 'link';
+  source_url?: string | null;
+  source_site?: string | null;
+  found_at?: string | null;
+  claimed?: boolean;
+  /** This rider's open requests on a found event ('claim'). */
+  my_requests?: string[];
 };
 
 export type EventCard = {
@@ -114,6 +122,9 @@ export type EventCard = {
   mine: Rsvp | null; i_host: boolean; distance_mi: number | null;
   /** Who presents (sponsors) the event, set from Admin > Events. Missing before 20261104130000. */
   presented_by?: string | null;
+  /** Found on the Web (events_list_v2): where it came from. Missing from older lists. */
+  source?: 'rider' | 'web' | 'link';
+  source_site?: string | null;
 };
 
 /** "Presented by RUS Offroad": the gold mark on a sponsored event's card and page. Null when nobody presents it. */

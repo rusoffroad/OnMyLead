@@ -182,3 +182,9 @@ export const SHOWCASE_WEATHER: boolean = true;
  * stores and the activities flag is switched on.
  */
 export const SHOWCASE_ACTIVITIES: boolean = true;
+
+/**
+ * Events Found on the Web: public events the daily finder reads for every activity, tagged Found on
+ * the Web, plus Paste an Event Link. Off until the app version with it (4.1) is live in the stores.
+ */
+export const SHOWCASE_WEB_EVENTS: boolean = false;

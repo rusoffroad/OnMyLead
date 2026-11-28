@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Linking, ScrollView, Text, View } from 'react-native';
 
 import {
   AdminButton, AdminColors, AdminPage, Empty, ErrorNote, FilterChips, Loading, Pager, Panel, StatusBadge, useConfirm, useToast,
@@ -13,7 +13,7 @@ import { useAdminData } from '@/lib/admin';
 import { adminEvents, adminRemoveEventPhoto, adminSetEventHidden, adminSetEventPresenter, getEvent, photoUrl, type AdminEventRow } from '@/lib/events';
 
 const PAGE = 50;
-type Filter = 'reported' | 'upcoming' | 'presented' | 'hidden' | 'all';
+type Filter = 'reported' | 'upcoming' | 'web' | 'presented' | 'hidden' | 'all';
 
 /**
  * Events riders posted (2.0). Reported events come first. Hide an event (only its hosts still see
@@ -103,6 +103,7 @@ export default function AdminEvents() {
         options={[
           { value: 'reported', label: 'Reported' },
           { value: 'upcoming', label: 'Upcoming' },
+          { value: 'web', label: 'Found on the Web' },
           { value: 'presented', label: 'Presented By' },
           { value: 'hidden', label: 'Hidden' },
           { value: 'all', label: 'All' },
@@ -124,11 +125,15 @@ export default function AdminEvents() {
                 {e.hidden_at ? <StatusBadge label="Hidden" tone="warn" /> : null}
                 {e.status === 'cancelled' ? <StatusBadge label="Cancelled" tone="muted" /> : null}
                 {e.visibility === 'unlisted' ? <StatusBadge label="Link Only" tone="neutral" /> : null}
+                {e.source && e.source !== 'rider' && !e.owner_id ? <StatusBadge label={e.source === 'link' ? 'Pasted Link' : 'Found on the Web'} tone="trial" /> : null}
                 {e.presented_by ? <StatusBadge label={`Presented by ${e.presented_by}`} tone="pro" /> : null}
                 {e.open_reports ? <StatusBadge label={`${e.open_reports} Open ${e.open_reports === 1 ? 'Report' : 'Reports'}`} tone="danger" /> : null}
               </View>
               <Text style={styles.sub}>{eventDates(e.starts_at, e.ends_at)} at {e.location_name}{e.state ? `, ${e.state}` : ''}</Text>
-              <Text style={styles.sub}>Posted by {e.owner_name || 'Rider'} {fmtAgo(e.created_at)}</Text>
+              <Text style={styles.sub}>
+                {e.owner_id ? `Posted by ${e.owner_name || 'Rider'} ${fmtAgo(e.created_at)}` : `Found on ${e.source_site || 'the web'} ${fmtAgo(e.created_at)}`}
+                {e.claimed_at ? `, claimed by ${e.owner_name || 'Rider'}` : ''}
+              </Text>
               <Text style={styles.sub}>
                 {e.going} going, {e.rides} {e.rides === 1 ? 'ride' : 'rides'}, {e.photos} {e.photos === 1 ? 'photo' : 'photos'}, {e.reports} {e.reports === 1 ? 'report' : 'reports'} in all
               </Text>
@@ -143,7 +148,8 @@ export default function AdminEvents() {
             </View>
           </View>
           <View style={styles.actions}>
-            <AdminButton small title="Host" onPress={() => router.push(`/admin/users/${e.owner_id}`)} />
+            {e.owner_id ? <AdminButton small title="Host" onPress={() => router.push(`/admin/users/${e.owner_id}`)} /> : null}
+            {e.source_url ? <AdminButton small title="Source" onPress={() => Linking.openURL(e.source_url!)} /> : null}
             <AdminButton small title="Open Event Page" onPress={() => router.push(`/e/${e.share_code}`)} />
             <AdminButton small title={e.presented_by ? 'Presenter' : 'Present This Event'} loading={busy === e.id} onPress={() => present(e)} />
             {e.photos ? <AdminButton small title={open?.id === e.id ? 'Hide Photos' : 'Photos'} onPress={() => showPhotos(e)} /> : null}

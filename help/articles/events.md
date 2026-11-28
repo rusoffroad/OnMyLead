@@ -4,7 +4,7 @@ summary: Find rallies, poker runs and ride weekends, see the agenda and join the
 category: joining
 order: 60
 release: "2.0"
-updated: 2026-11-19
+updated: 2026-11-28
 sources:
   - app/src/core/activities.ts
   - app/src/app/(tabs)/events-tab.tsx
@@ -26,7 +26,8 @@ sources:
   - supabase/migrations/20261102950000_events.sql
   - supabase/migrations/20261110100000_event_group_invite.sql
   - app/src/components/group-invite.tsx
-related: [crop-a-photo, home-screen, join-a-ride, create-a-ride, organizer-controls, free-vs-pro, report-and-block]
+  - supabase/migrations/20261128100000_web_events.sql
+related: [events-found-on-the-web, crop-a-photo, home-screen, join-a-ride, create-a-ride, organizer-controls, free-vs-pro, report-and-block]
 keywords: [presented by, sponsor, sponsored event, event or public ride, difference, event vs ride, event, events, rally, poker run, concert, raffle, show, meetup, ride weekend, agenda, schedule, co-host, ride manager, going, interested, rsvp, event link, invite group, invite all, invite riders to event]
 ---
 
@@ -72,6 +73,10 @@ From 3.0, tap **Events** in the tab bar, or the **Events** tile on Home next to 
 
 :::release 3.0
 From 3.0, the next event coming up leads **Coming Up** as a big photo with its dates, who presents it, the place, how many are going and how many group rides it has. Tap **I'm Going** right on it (tap again to take it back), or **Share** to send its link. The rest follow under **Near You**.
+:::
+
+:::release 4.1
+From 4.1, Events also shows public events OnMyLead finds on the web, tagged **Found on the Web**, and Pro riders can **Paste an Event Link** from Facebook or any site. Turn off **Show Events Found on the Web** to see only events riders posted. See [Events Found on the Web](/help/events-found-on-the-web).
 :::
 
 2. **Coming Up** lists public events, soonest first. With location allowed, it shows the ones within your distance (the same distance as Public Rides Near You); tap the distance chip to change it.

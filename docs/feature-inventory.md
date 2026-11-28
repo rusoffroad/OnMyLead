@@ -211,6 +211,7 @@ Android; **[flag]** behind a remote feature flag (`app_settings.flags`); **[Pro]
 - Events card on Home opens Events: public events coming up near you and Yours (hosting, co-hosting, going or interested).
 - Event page (onmylead.com/e/CODE, works signed out): dates, public place with Directions, photos, details, website, Going / Interested, Share, an Agenda by day (group rides, poker runs, concerts, raffles, shows, contests, food, vendors, meetups), and the event's Group Rides with labels and a Ride Manager each.
 - Pro creates events (Public or Link Only); the owner adds up to 10 co-hosts; hosts add photos, agenda items and the rides they organize; a Ride Manager becomes the ride's Co-Organizer. Cancel or delete; Report This Event; Admin > Events hides events and takes down photos.
+- Events Found on the Web (4.1) **[flag web_events, on]**: a daily finder adds public events from event calendars and listings for every activity, tagged Found on the Web with a double-check note and a link to the source; riders turn them off on Events; any Pro rider creates a group ride for one; Pro riders Paste an Event Link (Facebook or any page); organizers claim or ask to remove; Admin > Web Events manages sources and claims.
 - Invite a Group (3.0): hosts tap Invite All next to a saved riding group on the event page; everyone gets a notification that opens the event.
 
 ### Garage, Trips and Extras

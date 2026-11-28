@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Platform, Pressable, Switch, Text, View } from 'react-native';
 
 import { EventOrRide } from '@/components/events/event-or-ride';
 import { FeaturedEvent } from '@/components/events/featured-event';
@@ -18,6 +18,7 @@ import {
   eventPhase, eventsViews, EVENTS_AND_RIDES_TITLE, EVENTS_NOT_SWITCHED_ON, pickEventsView, sortCards, type EventCard, type EventsView,
 } from '@/core/events';
 import { parseRadius, RADIUS_STORAGE_KEY } from '@/core/home';
+import { isFound, WEB_EVENTS_KEY, webEventsOn } from '@/core/web-events';
 import { useLayout } from '@/hooks/use-layout';
 import { discoverPublicRides, publicRidesNear } from '@/lib/api';
 import { useFlag } from '@/lib/app-settings';
@@ -25,7 +26,7 @@ import { useEntitlements } from '@/lib/entitlements';
 import { myEvents, upcomingEvents } from '@/lib/events';
 import { positionIfAllowed } from '@/lib/location';
 import { requirePro } from '@/lib/pro';
-import { setSyncedItem } from '@/lib/settings-sync';
+import { onSyncedChange, setSyncedItem } from '@/lib/settings-sync';
 import { useSession } from '@/lib/session';
 import type { Ride } from '@/lib/types';
 import { currentLocale, t } from '@/lib/i18n';
@@ -46,6 +47,7 @@ export default function EventsScreen({ inTab = false }: { inTab?: boolean } = {}
   const { can } = useEntitlements();
   const layout = useLayout();
   const ridesOn = useFlag('find_a_ride');
+  const webOn = useFlag('web_events');
   const views = eventsViews({ signedIn: !!session, ridesOn });
   const { show } = useLocalSearchParams<{ show?: string }>();
   // The view the rider picked; until they pick, the one a link asks for (`?show=rides`), else
@@ -67,6 +69,16 @@ export default function EventsScreen({ inTab = false }: { inTab?: boolean } = {}
   const [radiusOpen, setRadiusOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [ridesError, setRidesError] = useState<string | null>(null);
+  // 4.1: events found on the web, unless the rider turned them off (follows their account).
+  const [web, setWeb] = useState<boolean | null>(null);
+  useEffect(() => {
+    AsyncStorage.getItem(WEB_EVENTS_KEY).then((v) => setWeb(webEventsOn(v))).catch(() => setWeb(true));
+    return onSyncedChange(WEB_EVENTS_KEY, (v) => setWeb(webEventsOn(v)));
+  }, []);
+  const pickWeb = (on: boolean) => {
+    setWeb(on);
+    setSyncedItem(WEB_EVENTS_KEY, on ? 'on' : 'off').catch(() => {});
+  };
 
 
   // Same distance as Public Rides Near You on the home screen.
@@ -76,19 +88,19 @@ export default function EventsScreen({ inTab = false }: { inTab?: boolean } = {}
 
   useFocusEffect(
     useCallback(() => {
-      if (radius == null) return;
+      if (radius == null || web == null) return;
       setError(null);
       positionIfAllowed()
         .then(async (at) => {
           setLocated(!!at);
-          setUpcoming(await upcomingEvents(at, radius || null, activity));
+          setUpcoming(await upcomingEvents(at, radius || null, activity, web));
         })
         .catch((e) => {
           setUpcoming([]);
           setError(e instanceof Error ? e.message : String(e));
         });
       if (session) myEvents().then((m) => setMine(sortCards(m))).catch(() => setMine([]));
-    }, [radius, session, activity]),
+    }, [radius, session, activity, web]),
   );
 
   // Group rides load when that view is open: nearest first with location, every public ride without.
@@ -134,7 +146,8 @@ export default function EventsScreen({ inTab = false }: { inTab?: boolean } = {}
   const columns = layout.expanded ? 3 : layout.wide ? 2 : 1;
   const off = error === EVENTS_NOT_SWITCHED_ON;
   // The next event coming up leads as a full photo (3.0); the rest follow as cards.
-  const featured = tab === 'events' && list?.length ? list.find((e) => eventPhase(e) !== 'over' && eventPhase(e) !== 'cancelled') ?? null : null;
+  // Found on the web events (4.1) never lead: the featured photo is for events riders posted.
+  const featured = tab === 'events' && list?.length ? list.find((e) => !isFound(e) && eventPhase(e) !== 'over' && eventPhase(e) !== 'cancelled') ?? null : null;
   const rest = list ? list.filter((e) => e !== featured) : [];
 
   return (
@@ -234,6 +247,44 @@ export default function EventsScreen({ inTab = false }: { inTab?: boolean } = {}
           )}
           {!off && tab !== 'rides' ? <ErrorText error={error} /> : null}
 
+          {tab === 'events' && !off && webOn ? (
+            <View style={styles.webBox}>
+              <Pressable
+                accessibilityRole="switch"
+                accessibilityState={{ checked: web !== false }}
+                onPress={() => pickWeb(web === false)}
+                style={styles.webRow}>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={styles.webTitle}>{t('Show Events Found on the Web')}</Text>
+                  <ThemedText type="small" themeColor="textSecondary">
+                    {t('Public events OnMyLead finds on event calendars and websites for your activity. Double check details with the organizer.')}
+                  </ThemedText>
+                </View>
+                <Switch
+                  value={web !== false}
+                  onValueChange={pickWeb}
+                  trackColor={{ true: Colors.accent, false: Colors.backgroundSelected }}
+                  thumbColor="#FFFFFF"
+                  ios_backgroundColor={Colors.backgroundSelected}
+                  {...(Platform.OS === 'web' ? { activeThumbColor: '#FFFFFF' } : {})}
+                  accessibilityElementsHidden
+                  importantForAccessibility="no"
+                />
+              </Pressable>
+              <Button
+                title={t('Paste an Event Link')}
+                kind="secondary"
+                onPress={() => {
+                  if (!session) return router.push('/sign-in?mode=create');
+                  if (requirePro('create_events')) router.push('/events/link');
+                }}
+              />
+              <ThemedText type="small" themeColor="textSecondary">
+                {t('Saw an event on Facebook or another site? Paste its link and it shows here for every rider.')}
+              </ThemedText>
+            </View>
+          ) : null}
+
           <EventOrRide from="events" />
         </View>
       </Screen>
@@ -311,4 +362,7 @@ const styles = themedStyles(() => ({
   gridRow: { flexDirection: 'row', gap: Spacing.three, alignItems: 'stretch' },
   empty: { gap: 6, padding: Spacing.four, borderRadius: 22, borderWidth: 1, borderColor: Home.line, borderStyle: 'dashed' },
   emptyTitle: { color: Colors.text, fontFamily: font(700, 'display'), fontSize: 22 },
+  webBox: { gap: Spacing.two, padding: Spacing.three, borderRadius: 18, ...TileSurface },
+  webRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three },
+  webTitle: { color: Colors.text, fontFamily: font(700), fontSize: 16 },
 }));
