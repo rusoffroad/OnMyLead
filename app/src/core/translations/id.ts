@@ -3936,6 +3936,15 @@ const dict: Record<string, string> = {
   "Found on the web. Double check the dates and details with the organizer before you go.": "Ditemukan di web. Pastikan tanggal dan detail ke penyelenggara sebelum berangkat.",
   "From {site}": "Dari {site}",
   "Photo and details from {site}": "Foto dan detail dari {site}",
+  "Events Near You": "Acara di Dekat Anda",
+  "At most once a week, one new event within 50 miles of where you last looked at Events. Off also forgets that area.": "Paling banyak seminggu sekali, satu acara baru dalam jarak 50 mil dari tempat Anda terakhir melihat Acara. Mematikannya juga menghapus area itu.",
+  "Events Near You is off. Turn it back on in Settings > Notifications.": "Acara di Dekat Anda mati. Nyalakan lagi di Pengaturan > Notifikasi.",
+  "Couldn’t turn it off. Try in Settings > Notifications.": "Tidak bisa mematikannya. Coba di Pengaturan > Notifikasi.",
+  "You got this notification because this event is new and near you. They come at most once a week.": "Anda menerima notifikasi ini karena acara ini baru dan dekat dengan Anda. Notifikasi ini datang paling banyak seminggu sekali.",
+  "Turn Off Events Near You": "Matikan Acara di Dekat Anda",
+  "Events Near You notifications are not switched on yet. They start working with the next server update.": "Notifikasi Acara di Dekat Anda belum diaktifkan. Notifikasi mulai berfungsi pada pembaruan server berikutnya.",
+  "Farther Away": "Lebih Jauh",
+  "Nothing within {v} miles yet, so these are farther away.": "Belum ada apa pun dalam {v} mil, jadi ini yang lebih jauh.",
 };
 
 export default dict;

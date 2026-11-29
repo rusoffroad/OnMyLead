@@ -4,7 +4,7 @@ summary: Your location is never public. See what strangers, riders on your ride 
 category: safety-privacy
 order: 30
 release: "1.0"
-updated: 2026-11-19
+updated: 2026-11-29
 sources:
   - app/src/lib/usage.ts
   - app/src/core/usage.ts
@@ -141,4 +141,8 @@ You can delete your account and its data at any time. See [Delete Your Account](
 ## Events
 
 An event's place is picked by its host and is shown to everyone who sees the event, so hosts are asked to pick a public spot. It's stored to about 100 m. Events never show any rider's location. Anyone with an event's link can see it, but the names of its hosts, Ride Managers and riders going only show to signed-in riders.
+:::
+
+:::release 4.1
+To tell you about a new event near you (the **Events Near You** notification), OnMyLead keeps the area where you last opened Events, rounded to about 7 miles. Only the server uses it, nobody can see it, and it's deleted when you turn **Events Near You** off in [Notification Settings](/help/notification-settings).
 :::

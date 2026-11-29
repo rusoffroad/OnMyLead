@@ -3936,6 +3936,15 @@ const dict: Record<string, string> = {
   "Found on the web. Double check the dates and details with the organizer before you go.": "웹에서 찾은 이벤트입니다. 가기 전에 날짜와 세부 정보를 주최자에게 확인하세요.",
   "From {site}": "{site}에서",
   "Photo and details from {site}": "사진과 정보 출처: {site}",
+  "Events Near You": "내 주변 이벤트",
+  "At most once a week, one new event within 50 miles of where you last looked at Events. Off also forgets that area.": "일주일에 최대 한 번, 마지막으로 이벤트를 본 곳에서 50마일 이내의 새 이벤트 하나를 알려 드립니다. 끄면 해당 지역 정보도 지워집니다.",
+  "Events Near You is off. Turn it back on in Settings > Notifications.": "내 주변 이벤트가 꺼져 있습니다. 설정 > 알림에서 다시 켜세요.",
+  "Couldn’t turn it off. Try in Settings > Notifications.": "끌 수 없습니다. 설정 > 알림에서 시도해 보세요.",
+  "You got this notification because this event is new and near you. They come at most once a week.": "이 이벤트가 새로 등록되었고 가까이 있어서 이 알림을 받았습니다. 알림은 일주일에 최대 한 번 옵니다.",
+  "Turn Off Events Near You": "내 주변 이벤트 끄기",
+  "Events Near You notifications are not switched on yet. They start working with the next server update.": "내 주변 이벤트 알림이 아직 켜지지 않았습니다. 다음 서버 업데이트부터 작동합니다.",
+  "Farther Away": "더 먼 곳",
+  "Nothing within {v} miles yet, so these are farther away.": "{v}마일 이내에는 아직 없어서 더 먼 곳의 이벤트를 보여 드립니다.",
 };
 
 export default dict;

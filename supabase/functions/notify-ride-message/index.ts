@@ -54,6 +54,8 @@ import { channelFor, fcmAccessToken, readServiceAccount, sendFcm, SIREN_CHANNEL 
 
 const SOCIAL_EVENTS = new Set(['invite', 'leader_ride']);
 const ACCOUNT_EVENTS = new Set(['trial', 'badge', 'trail_hidden']);
+// Events Near You (migration 20261128500000_events_near_push.sql).
+const EVENT_NEAR_EVENTS = new Set(['event_near']);
 const GROUP_EVENTS = new Set(['group_message']);
 const DM_EVENTS = new Set(['direct_message']);
 const FRIEND_EVENTS = new Set(['friend_request', 'friend_accept']);
@@ -92,7 +94,9 @@ Deno.serve(async (req) => {
 
 // deno-lint-ignore no-explicit-any
 async function sendPushes(event: any): Promise<{ sent: number; removed?: number; note?: string } | { error: string }> {
-  const batch = ACCOUNT_EVENTS.has(event.type)
+  const batch = EVENT_NEAR_EVENTS.has(event.type)
+    ? 'push_batch_events_near'
+    : ACCOUNT_EVENTS.has(event.type)
     ? 'push_batch_account'
     : SOCIAL_EVENTS.has(event.type)
       ? 'push_batch_social'

@@ -90,6 +90,13 @@ export const APP_FLAGS = {
     hint: 'Public events the finder reads from event calendars and listings once a day (Admin > Web Events), shown in Events tagged Found on the Web, and Paste an Event Link (app 4.1). Off hides every found event and stops the finder; riders’ own events are not affected.',
     since: '4.1',
   },
+  events_near_push: {
+    group: 'rides',
+    label: 'Events Near You Notifications',
+    hint: 'Turn on once 4.1 is live in both stores. At most one notification a week per rider about a new event within 50 miles of where they last looked at Events, in the daytime and outside quiet hours. Riders turn it off with Events Near You in Settings > Notifications (app 4.1), or from the event page the notification opens.',
+    offUntilSet: true,
+    since: '4.1',
+  },
   scout: { group: 'rides', label: 'Places to Ride', hint: 'The Places to Ride switch on the Find tab (off-road parks, OHV areas and trails near the rider, and Suggest a Place). Place pages already open still work.' },
   activities: {
     group: 'rides',

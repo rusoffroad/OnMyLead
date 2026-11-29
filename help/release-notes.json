@@ -3,7 +3,7 @@
     "version": "4.1",
     "title": "Events Found on the Web",
     "intro": "OnMyLead 4.1 fills Events with public rallies, poker runs, car shows and sled rides it finds on the web for every activity, and lets you add any event from a link.",
-    "whatsNew": "What's new in 4.1:\n\n\u2022 Events now shows public events OnMyLead finds on the web for your activity, tagged Found on the Web, with a link to the original listing.\n\u2022 Create a group ride for any found event.\n\u2022 Paste an event link from Facebook or any site to add it for every rider.\n\u2022 Don't want them? Turn off Show Events Found on the Web.",
+    "whatsNew": "What's new in 4.1:\n\n\u2022 Events now shows public events OnMyLead finds on the web for your activity, tagged Found on the Web, with a link to the original listing.\n\u2022 Create a group ride for any found event.\n\u2022 Paste an event link from Facebook or any site to add it for every rider.\n\u2022 Don't want them? Turn off Show Events Found on the Web.\n\u2022 Events Near You: one notification a week at most about a new event within 50 miles. Easy to turn off.",
     "apple": null,
     "google": null,
     "notes": [
@@ -11,7 +11,9 @@
       {"kind": "new", "text": "Create a Group Ride for This Event on any found event: the ride starts with the event's name, day and place."},
       {"kind": "new", "text": "Paste an Event Link (Pro): add an event from Facebook, a club website or any event page for every rider."},
       {"kind": "new", "text": "Organizers can claim a found event to run it on OnMyLead, or ask for it to be removed."},
-      {"kind": "new", "text": "Show Events Found on the Web on Events turns them off if you only want events riders posted."}
+      {"kind": "new", "text": "Show Events Found on the Web on Events turns them off if you only want events riders posted."},
+      {"kind": "new", "text": "Events Near You: at most once a week, a notification about one new event within 50 miles. Turn it off in one tap from the event it opens, or in Settings > Notifications."},
+      {"kind": "improved", "text": "When nothing is within your distance, Events shows events farther away instead of an empty page, and the distance chip stays so you can widen it."}
     ]
   },
   {

@@ -67,6 +67,7 @@ export default function EventsScreen({ inTab = false }: { inTab?: boolean } = {}
   const [radius, setRadius] = useState<number | null>(null);
   const [located, setLocated] = useState(false);
   const [radiusOpen, setRadiusOpen] = useState(false);
+  const [widened, setWidened] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [ridesError, setRidesError] = useState<string | null>(null);
   // 4.1: events found on the web, unless the rider turned them off (follows their account).
@@ -93,7 +94,12 @@ export default function EventsScreen({ inTab = false }: { inTab?: boolean } = {}
       positionIfAllowed()
         .then(async (at) => {
           setLocated(!!at);
-          setUpcoming(await upcomingEvents(at, radius || null, activity, web));
+          let got = await upcomingEvents(at, radius || null, activity, web);
+          // Nothing inside the rider's distance: show what there is farther away instead of an empty page.
+          const wider = !!at && !!radius && got.length === 0;
+          if (wider) got = await upcomingEvents(at, null, activity, web);
+          setWidened(wider && got.length > 0);
+          setUpcoming(got);
         })
         .catch((e) => {
           setUpcoming([]);
@@ -221,6 +227,11 @@ export default function EventsScreen({ inTab = false }: { inTab?: boolean } = {}
                     ? t('Nothing within {v} miles yet. Widen the distance, or create one and it shows here for everyone.', { v: radius.toLocaleString('en-US') })
                     : t('Create one and it shows here for everyone.')}
               </ThemedText>
+              {tab === 'events' && located && radius != null ? (
+                <View style={{ alignSelf: 'flex-start', marginTop: 6 }}>
+                  <RadiusChip radius={radius} onPress={() => setRadiusOpen(true)} />
+                </View>
+              ) : null}
             </View>
           ) : (
             <View style={{ gap: Spacing.three }}>
@@ -228,8 +239,10 @@ export default function EventsScreen({ inTab = false }: { inTab?: boolean } = {}
               {tab === 'events' && radius != null ? (
                 <View style={styles.sectionHead}>
                   <View style={{ flex: 1, minWidth: 0 }}>
-                    <Text style={styles.section} accessibilityRole="header">{located ? t('Near You') : t('Coming Up')}</Text>
-                    {!located ? (
+                    <Text style={styles.section} accessibilityRole="header">{widened ? t('Farther Away') : located ? t('Near You') : t('Coming Up')}</Text>
+                    {widened && radius ? (
+                      <ThemedText type="small" themeColor="textSecondary">{t('Nothing within {v} miles yet, so these are farther away.', { v: radius.toLocaleString('en-US') })}</ThemedText>
+                    ) : !located ? (
                       <ThemedText type="small" themeColor="textSecondary">{t('Public events everywhere. Allow location to see the ones near you first.')}</ThemedText>
                     ) : null}
                   </View>

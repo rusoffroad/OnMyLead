@@ -4,7 +4,7 @@ summary: Find rallies, poker runs and ride weekends, see the agenda and join the
 category: joining
 order: 60
 release: "2.0"
-updated: 2026-11-28
+updated: 2026-11-29
 sources:
   - app/src/core/activities.ts
   - app/src/app/(tabs)/events-tab.tsx
@@ -81,6 +81,10 @@ From 4.1, Events also shows public events OnMyLead finds on the web, tagged **Fo
 
 2. **Coming Up** lists public events, soonest first. With location allowed, it shows the ones within your distance (the same distance as Public Rides Near You); tap the distance chip to change it.
 3. Tap an event to open it.
+
+:::release 4.1
+From 4.1, when nothing is within your distance, Events shows events **Farther Away** instead of an empty page, and the distance chip stays so you can widen it. You can also get a notification about a new event near you, at most once a week. Turn it off with **Events Near You** in [Notification Settings](/help/notification-settings).
+:::
 
 **Yours** lists the events you host, co-host, or said you're going or interested in, including ones from the last 30 days.
 

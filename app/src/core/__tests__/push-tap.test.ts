@@ -75,5 +75,8 @@ describe('event invite taps', () => {
   it('falls back to the event id', () => {
     expect(tapTarget({ type: 'event_invite', eventId: '0f0e' })).toBe('/e/0f0e');
     expect(tapTarget({ type: 'event_invite' })).toBeNull();
+    // Events Near You (4.1): the same page, told it came from that push.
+    expect(tapTarget({ type: 'event_invite', eventId: 'e1', eventCode: 'AB12CD34', near: true })).toBe('/e/AB12CD34?near=1');
+    expect(tapTarget(tapData({ body: JSON.stringify({ type: 'event_invite', eventCode: 'AB12CD34', near: true }) }))).toBe('/e/AB12CD34?near=1');
   });
 });
