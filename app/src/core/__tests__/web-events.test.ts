@@ -153,6 +153,16 @@ describe('schema.org event pages and listings', () => {
       expect(relevant({ title, details: '', online: false }, off)).toBe(true);
     }
   });
+
+  it('drops in-store holiday filler from dealer calendars, and keeps what riders go to', () => {
+    for (const title of ['FREE Gift Wrapping & Hot Cocoa EVERY WEEKEND \'Til Christmas!',
+      'Ladies\' Night Out Paint & Sip Party', 'Guys Night Out Shopping Event with Rams Cheerleaders']) {
+      expect(relevant({ title, details: '', online: false }, [])).toBe(false);
+    }
+    for (const title of ['Annual Polar Bear Run', 'Holiday Open House', 'HOG Breakfast', 'Hogs & Dogs', 'Bike Night at The Elwood', 'Santa Toy Run', 'Photos With Santa & The Elves EVERY SATURDAY']) {
+      expect(relevant({ title, details: '', online: false }, [])).toBe(true);
+    }
+  });
 });
 
 describe('pasted links', () => {
