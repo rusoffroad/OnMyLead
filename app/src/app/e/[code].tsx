@@ -24,6 +24,7 @@ import {
   type AgendaItem, type EventDetail, type EventRide, type Person, type Rsvp,
 } from '@/core/events';
 import { isAndroid } from '@/core/ride-link';
+import { saveNotificationSettings } from '@/lib/notification-settings';
 import { FOUND_TAG, foundActions, foundFrom, foundNote, isFound, rideForEventHref } from '@/core/web-events';
 import { useLayout } from '@/hooks/use-layout';
 import { track } from '@/lib/analytics';
@@ -51,7 +52,9 @@ type PeoplePick = { kind: 'cohost' } | { kind: 'manager'; ride: EventRide } | nu
  * and their managers, and co-hosts.
  */
 export default function EventPage() {
-  const { code, new: justCreated } = useLocalSearchParams<{ code: string; new?: string }>();
+  const { code, new: justCreated, near } = useLocalSearchParams<{ code: string; new?: string; near?: string }>();
+  // Opened from an Events Near You notification (4.1): offer the off switch right here.
+  const [nearOff, setNearOff] = useState<'ask' | 'off' | 'failed'>('ask');
   const { session } = useSession();
   // 4.0 plan: co-hosting is Pro. A Free co-host sees the event as a guest, with a Pro row for the host tools.
   const cohostOk = useCan('event_cohost');
@@ -272,6 +275,26 @@ export default function EventPage() {
     </View>
   ) : null;
 
+  const nearCard = near === '1' && session ? (
+    <View style={styles.near}>
+      <Icon name="bell" size={20} color={Colors.textSecondary} />
+      <View style={{ flex: 1, gap: 8 }}>
+        <Text style={styles.muted}>
+          {nearOff === 'off' ? t('Events Near You is off. Turn it back on in Settings > Notifications.')
+            : nearOff === 'failed' ? t('Couldn’t turn it off. Try in Settings > Notifications.')
+            : t('You got this notification because this event is new and near you. They come at most once a week.')}
+        </Text>
+        {nearOff === 'ask' ? (
+          <Button
+            title={t('Turn Off Events Near You')}
+            kind="secondary"
+            onPress={() => saveNotificationSettings({ events_near_you: false }).then(() => setNearOff('off'), () => setNearOff('failed'))}
+          />
+        ) : null}
+      </View>
+    </View>
+  ) : null;
+
   const presented = <PresentedBy name={e.presented_by} />;
   const facts = (
     <View style={styles.facts}>
@@ -471,6 +494,7 @@ export default function EventPage() {
     <>
       {hero}
       {hiddenNote}
+      {nearCard}
       {foundCard}
       {newNote}
       {rsvpRow}
@@ -731,6 +755,7 @@ const styles = themedStyles(() => ({
   heroFoot: { position: 'absolute', left: 16, right: 16, bottom: 16, flexDirection: 'row', alignItems: 'flex-end', gap: 14 },
   title: { color: Colors.text, fontFamily: font(800, 'display'), fontSize: 32, lineHeight: 34 },
   heroLine: { color: '#DCE4EF', fontFamily: font(600), fontSize: 15 },
+  near: { flexDirection: 'row', gap: 12, padding: 14, borderRadius: 16, borderWidth: 1, borderColor: Colors.border, backgroundColor: 'rgba(255,255,255,0.04)' },
   found: { gap: 12, padding: 14, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(230,194,122,0.45)', backgroundColor: 'rgba(230,194,122,0.08)' },
   foundHead: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   foundTitle: { color: Home.gold, fontFamily: font(600), fontSize: 15, lineHeight: 21 },

@@ -266,4 +266,63 @@ begin
   if jsonb_array_length(events_cards('upcoming', 38.57, -109.55, 100, 'offroad', true)) >= jsonb_array_length(l) then raise exception 'FAIL: W13 distance limit'; end if;
 end $$;
 
+-- W14. Events Near You (20261128500000_events_near_push.sql): looking at Events keeps a rounded area,
+-- the weekly push picks one new nearby event, only when the feature is on, and never twice.
+reset role;
+revoke execute on function events_near_send(), event_near_pick(uuid), events_near_push_on(), push_batch_events_near(jsonb) from anon, authenticated;
+revoke select, insert, update, delete on rider_event_areas, event_near_pushes from anon, authenticated;
+insert into push_tokens (user_id, token, platform) values ('00000000-0000-0000-0000-0000000e0e03', 'tok-rita-events-near-000000', 'ios') on conflict do nothing;
+select as_user('00000000-0000-0000-0000-0000000e0e03');
+set role authenticated;
+select jsonb_array_length(events_list_v2('offroad', 'upcoming', 38.5733, -109.5498, 50, true)) > 0 as listed;
+select expect_refused($q$select * from rider_event_areas$q$, 'a rider reading saved areas');
+select expect_refused($q$select events_near_send()$q$, 'a rider running the Events Near You timer');
+reset role;
+do $$
+declare
+  v_rita uuid := '00000000-0000-0000-0000-0000000e0e03';
+  a rider_event_areas;
+  v_pick uuid;
+  v_title text;
+  n int;
+begin
+  select * into a from rider_event_areas where user_id = v_rita;
+  if a.lat <> 38.6 or a.lng <> -109.5 or a.activity <> 'offroad' then raise exception 'FAIL: W14 area not rounded to a tenth: %', a; end if;
+  -- Off by default: nothing goes out.
+  if events_near_send() <> 0 or exists (select 1 from event_near_pushes) then raise exception 'FAIL: W14 sent while the feature is off'; end if;
+  -- "Nearby Trail Day" (W13: 40 days out, a few miles away, just added) is the pick; the far one never is.
+  v_pick := event_near_pick(v_rita);
+  select title into v_title from rider_events where id = v_pick;
+  if v_title is distinct from 'Nearby Trail Day' then raise exception 'FAIL: W14 picked %', v_title; end if;
+  -- The push itself: needs the sent row, opens the event, says how far.
+  if exists (select 1 from push_batch_events_near(jsonb_build_object('type', 'event_near', 'event', v_pick, 'user', v_rita))) then
+    raise exception 'FAIL: W14 a push with no sent row';
+  end if;
+  insert into event_near_pushes (user_id, event_id) values (v_rita, v_pick);
+  select count(*) into n from push_batch_events_near(jsonb_build_object('type', 'event_near', 'event', v_pick, 'user', v_rita)) b
+    where b.title = 'Near You: Nearby Trail Day' and b.data ->> 'type' = 'event_invite' and (b.data ->> 'near')::boolean and b.body like '%mi away. Tap to see the event.';
+  if n <> 1 then raise exception 'FAIL: W14 push wording or data'; end if;
+  -- Told once: the same event is never picked again.
+  if event_near_pick(v_rita) is not distinct from v_pick then raise exception 'FAIL: W14 picked the same event twice'; end if;
+  -- A rider who turned found events off isn't told about one.
+  delete from event_near_pushes;
+  insert into rider_settings (user_id, settings) values (v_rita, '{"events.webFound.v1": {"v": "off", "at": 1}}')
+    on conflict (user_id) do update set settings = excluded.settings;
+  if event_near_pick(v_rita) is not null then raise exception 'FAIL: W14 found event picked with found events off'; end if;
+  delete from rider_settings where user_id = v_rita;
+  -- Turning Events Near You off stops the push and forgets the area.
+  insert into notification_settings (user_id, events_near_you) values (v_rita, false)
+    on conflict (user_id) do update set events_near_you = false;
+  if exists (select 1 from rider_event_areas where user_id = v_rita) then raise exception 'FAIL: W14 area kept after turning it off'; end if;
+end $$;
+select as_user('00000000-0000-0000-0000-0000000e0e03');
+set role authenticated;
+select jsonb_array_length(events_list_v2('offroad', 'upcoming', 38.5733, -109.5498, 50, true)) > 0 as listed;
+reset role;
+do $$ begin
+  if exists (select 1 from rider_event_areas where user_id = '00000000-0000-0000-0000-0000000e0e03') then raise exception 'FAIL: W14 area saved while Events Near You is off'; end if;
+end $$;
+update notification_settings set events_near_you = true where user_id = '00000000-0000-0000-0000-0000000e0e03';
+delete from push_tokens where token = 'tok-rita-events-near-000000';
+
 select 'web_events_test passed' as result;

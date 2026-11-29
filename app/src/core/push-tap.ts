@@ -23,6 +23,7 @@ export type TapData = {
   waypointId?: unknown;
   eventId?: unknown;
   eventCode?: unknown;
+  near?: unknown;
 };
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -74,7 +75,8 @@ export function tapTarget(data: TapData | undefined): string | null {
   }
   // "Eve invited you to Moab Spring Rally" (3.0): the event page.
   const eventCode = id(data.eventCode) ?? id(data.eventId);
-  if (data.type === 'event_invite' && eventCode) return `/e/${encodeURIComponent(eventCode)}`;
+  // "Near You: Hog Toy Run" (4.1) opens the same page, which then offers to turn those off.
+  if (data.type === 'event_invite' && eventCode) return `/e/${encodeURIComponent(eventCode)}${data.near === true || data.near === 'true' ? '?near=1' : ''}`;
   // "Your shared trail is hidden": the rider's trails in Map Mode.
   if (data.type === 'trail_hidden') return '/nav/trails';
   const rideId = id(data.rideId);

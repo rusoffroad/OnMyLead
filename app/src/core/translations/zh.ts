@@ -3936,6 +3936,15 @@ const dict: Record<string, string> = {
   "Found on the web. Double check the dates and details with the organizer before you go.": "网上找到的活动。出发前请向主办方核实日期和详情。",
   "From {site}": "来自 {site}",
   "Photo and details from {site}": "照片和详情来自 {site}",
+  "Events Near You": "附近的活动",
+  "At most once a week, one new event within 50 miles of where you last looked at Events. Off also forgets that area.": "每周最多一次，推送一个距离你上次查看活动的位置 50 英里内的新活动。关闭后也会清除该区域。",
+  "Events Near You is off. Turn it back on in Settings > Notifications.": "附近的活动已关闭。可在设置 > 通知中重新开启。",
+  "Couldn’t turn it off. Try in Settings > Notifications.": "无法关闭。请在设置 > 通知中重试。",
+  "You got this notification because this event is new and near you. They come at most once a week.": "你收到此通知是因为这个活动是新的，而且就在你附近。每周最多一次。",
+  "Turn Off Events Near You": "关闭附近的活动",
+  "Events Near You notifications are not switched on yet. They start working with the next server update.": "附近的活动通知尚未开启。下次服务器更新后即可使用。",
+  "Farther Away": "更远的活动",
+  "Nothing within {v} miles yet, so these are farther away.": "{v} 英里内暂时没有活动，所以这些在更远的地方。",
 };
 
 export default dict;

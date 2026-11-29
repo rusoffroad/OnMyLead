@@ -6,7 +6,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Button, Choice, ErrorText, Screen } from '@/components/ui';
 import { Colors, font, Radius, RideColors, Spacing, themedStyles } from '@/constants/theme';
 import {
-  ACCOUNT_SETTINGS, DEFAULT_SETTINGS, DM_TOPICS, FEED_TOPICS, formatClock, FRIEND_TOPICS, GROUP_CHAT_TOPICS, GROUP_TOPICS, quietLengthHours, quietSegments, REMINDER_OPTIONS, stepClock, TOPIC_GROUPS,
+  ACCOUNT_SETTINGS, DEFAULT_SETTINGS, DM_TOPICS, EVENT_TOPICS, FEED_TOPICS, formatClock, FRIEND_TOPICS, GROUP_CHAT_TOPICS, GROUP_TOPICS, quietLengthHours, quietSegments, REMINDER_OPTIONS, stepClock, TOPIC_GROUPS,
   type NotificationSettings,
 } from '@/core/notifications';
 import { loadNotificationSettings, saveNotificationSettings } from '@/lib/notification-settings';
@@ -70,8 +70,10 @@ export default function NotificationsScreen() {
       const friendsOff = FRIEND_TOPICS.some((k) => k in patch) && /friend_requests|schema cache/i.test((e as Error).message);
       const feedOff = FEED_TOPICS.some((k) => k in patch) && /feed_activity|schema cache/i.test((e as Error).message);
       const accountOff = ACCOUNT_SETTINGS.some((k) => k in patch) && /account_push|account_emails|schema cache/i.test((e as Error).message);
+      const eventsOff = EVENT_TOPICS.some((k) => k in patch) && /events_near_you|schema cache/i.test((e as Error).message);
       setError(
-        feedOff ? tr('Likes and Comments notifications are not switched on yet. They start working with the next server update.')
+        eventsOff ? tr('Events Near You notifications are not switched on yet. They start working with the next server update.')
+        : feedOff ? tr('Likes and Comments notifications are not switched on yet. They start working with the next server update.')
         : friendsOff ? tr('Friend Request notifications are not switched on yet. They start working with the next server update.')
         : dmOff ? tr('Direct Message notifications are not switched on yet. They start working with the next server update.')
         : chatOff ? tr('Riding Group Chat notifications are not switched on yet. They start working with the next server update.')

@@ -3936,6 +3936,15 @@ const dict: Record<string, string> = {
   "Found on the web. Double check the dates and details with the organizer before you go.": "Encontrado na web. Confirme as datas e os detalhes com o organizador antes de ir.",
   "From {site}": "De {site}",
   "Photo and details from {site}": "Foto e detalhes de {site}",
+  "Events Near You": "Eventos perto de você",
+  "At most once a week, one new event within 50 miles of where you last looked at Events. Off also forgets that area.": "No máximo uma vez por semana, um evento novo a até 50 milhas de onde você viu Eventos pela última vez. Desativar também esquece essa área.",
+  "Events Near You is off. Turn it back on in Settings > Notifications.": "Eventos perto de você está desativado. Ative de novo em Ajustes > Notificações.",
+  "Couldn’t turn it off. Try in Settings > Notifications.": "Não foi possível desativar. Tente em Ajustes > Notificações.",
+  "You got this notification because this event is new and near you. They come at most once a week.": "Você recebeu esta notificação porque este evento é novo e está perto de você. Elas chegam no máximo uma vez por semana.",
+  "Turn Off Events Near You": "Desativar Eventos perto de você",
+  "Events Near You notifications are not switched on yet. They start working with the next server update.": "As notificações de Eventos perto de você ainda não estão ativadas. Elas começam a funcionar com a próxima atualização do servidor.",
+  "Farther Away": "Mais longe",
+  "Nothing within {v} miles yet, so these are farther away.": "Ainda não há nada a até {v} milhas, então estes ficam mais longe.",
 };
 
 export default dict;

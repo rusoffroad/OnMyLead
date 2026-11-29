@@ -3936,6 +3936,15 @@ const dict: Record<string, string> = {
   "Found on the web. Double check the dates and details with the organizer before you go.": "ウェブで見つけたイベントです。出かける前に日程と詳細を主催者に確認してください。",
   "From {site}": "{site}より",
   "Photo and details from {site}": "写真と詳細は{site}より",
+  "Events Near You": "近くのイベント",
+  "At most once a week, one new event within 50 miles of where you last looked at Events. Off also forgets that area.": "週に最大1回、最後にイベントを見た場所から50マイル以内の新しいイベントを1件お知らせします。オフにするとそのエリアも消去されます。",
+  "Events Near You is off. Turn it back on in Settings > Notifications.": "近くのイベントはオフです。設定 > 通知でオンに戻せます。",
+  "Couldn’t turn it off. Try in Settings > Notifications.": "オフにできませんでした。設定 > 通知でお試しください。",
+  "You got this notification because this event is new and near you. They come at most once a week.": "このイベントが新しく、近くで開催されるため、この通知が届きました。届くのは週に最大1回です。",
+  "Turn Off Events Near You": "近くのイベントをオフにする",
+  "Events Near You notifications are not switched on yet. They start working with the next server update.": "近くのイベントの通知はまだ有効になっていません。次のサーバー更新から使えるようになります。",
+  "Farther Away": "もっと遠く",
+  "Nothing within {v} miles yet, so these are farther away.": "{v}マイル以内にはまだ何もないため、もっと遠くのイベントを表示しています。",
 };
 
 export default dict;

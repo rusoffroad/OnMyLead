@@ -4,7 +4,7 @@ summary: Choose which ride, chat, group and account notifications you get, set a
 category: account
 order: 30
 release: "1.0"
-updated: 2026-11-19
+updated: 2026-11-29
 sources:
   - supabase/functions/rider-email/index.ts
   - supabase/functions/_shared/rider-email.ts
@@ -20,6 +20,7 @@ sources:
   - app/src/app/(tabs)/profile.tsx
   - supabase/migrations/20261101500000_rider_badges.sql
   - supabase/migrations/20261101700000_out_riding.sql
+  - supabase/migrations/20261128500000_events_near_push.sql
 related: [emergency-siren, notifications-inbox, getting-started, status-buttons, ride-chat, group-chat, follow-leaders, emergency-and-safety, pro-trial, troubleshooting]
 keywords: [notifications, push, alerts, mute, quiet hours, do not disturb, reminder, lock screen, preview, emails, sound]
 ---
@@ -100,6 +101,12 @@ Messages riders type in Ride Mode with **✎ Message** follow the **Rider Status
 :::
 :::release 2.1
 - **Likes and Comments** also covers a rider liking or replying to your comment. Likes on one comment come at most once every 15 minutes too.
+:::
+
+:::release 4.1
+### Events
+
+- **Events Near You**: at most once a week, a notification about one new event within 50 miles of where you last looked at Events. It comes in the daytime, never in your quiet hours, and never twice for the same event. Tapping it opens the event, where **Turn Off Events Near You** stops them in one tap. To know what's near you, OnMyLead keeps the area where you last opened Events, rounded to about 7 miles. Turning this off deletes it. See [Events Found on the Web](/help/events-found-on-the-web).
 :::
 
 ### Your Account

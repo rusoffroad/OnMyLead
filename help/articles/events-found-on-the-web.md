@@ -59,3 +59,7 @@ Organizers stay in charge of their events.
 - **Ask to Remove This Event** takes it off OnMyLead for everyone right away. Tell us why if you like.
 
 Both need you to be signed in. It's the same on iPhone, iPad, Android and the website.
+
+## Hear About New Events Near You
+
+At most once a week, OnMyLead can send you a notification about one new event within 50 miles, found on the web or posted by a rider. Tap it to open the event. To stop them, tap **Turn Off Events Near You** on that event's page, or switch off **Events Near You** in [Notification Settings](/help/notification-settings). If you turned off **Show Events Found on the Web**, you're only told about events riders posted.

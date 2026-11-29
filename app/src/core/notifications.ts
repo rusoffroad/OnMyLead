@@ -10,7 +10,7 @@ import { tc } from './i18n';
 
 export type NotificationTopic =
   | 'rider_status' | 'announcements' | 'leader_messages' | 'chat' | 'ride_changes' | 'new_riders'
-  | 'ride_invites' | 'followed_leaders' | 'group_chat' | 'direct_messages' | 'friend_requests' | 'feed_activity' | 'account_push';
+  | 'ride_invites' | 'followed_leaders' | 'group_chat' | 'direct_messages' | 'friend_requests' | 'feed_activity' | 'account_push' | 'events_near_you';
 
 export type NotificationSettings = Record<NotificationTopic, boolean> & {
   /** Off: notifications say a message arrived, not what it says. */
@@ -42,6 +42,7 @@ export const DEFAULT_SETTINGS: NotificationSettings = {
   friend_requests: true,
   feed_activity: true,
   account_push: true,
+  events_near_you: true,
   previews: true,
   reminder_minutes: 60,
   quiet_hours: false,
@@ -90,6 +91,12 @@ export const TOPIC_GROUPS: TopicGroup[] = [
     ],
   },
   {
+    title: 'Events',
+    topics: [
+      { key: 'events_near_you', title: 'Events Near You', detail: 'At most once a week, one new event within 50 miles of where you last looked at Events. Off also forgets that area.' },
+    ],
+  },
+  {
     title: 'Your Account',
     topics: [
       { key: 'account_push', title: 'Badges and Pro Trial', detail: 'When you earn a badge, when a trail you shared is hidden, and a week, 3 days and a day before your Pro Trial ends.' },
@@ -108,6 +115,9 @@ export const FRIEND_TOPICS: NotificationTopic[] = ['friend_requests'];
 
 /** The topic that arrived with Social (migration 20261102900000_social_hub.sql). */
 export const FEED_TOPICS: NotificationTopic[] = ['feed_activity'];
+
+/** The topic that arrived with Events Near You (4.1, migration 20261128500000_events_near_push.sql). */
+export const EVENT_TOPICS: NotificationTopic[] = ['events_near_you'];
 
 /** Settings that arrived with OnMyLead Pro (migration 20261018000000_pro_entitlements.sql). */
 export const ACCOUNT_SETTINGS: (keyof NotificationSettings)[] = ['account_push', 'account_emails'];
@@ -129,7 +139,7 @@ export function settingsFromRow(row: Partial<Record<keyof NotificationSettings, 
   if (!row) return s;
   for (const k of [
     'rider_status', 'announcements', 'leader_messages', 'chat', 'ride_changes', 'new_riders', 'ride_invites', 'followed_leaders',
-    'group_chat', 'direct_messages', 'friend_requests', 'feed_activity', 'account_push', 'previews', 'quiet_hours', 'ride_emails', 'account_emails',
+    'group_chat', 'direct_messages', 'friend_requests', 'feed_activity', 'account_push', 'events_near_you', 'previews', 'quiet_hours', 'ride_emails', 'account_emails',
   ] as const) {
     if (typeof row[k] === 'boolean') s[k] = row[k] as boolean;
   }
