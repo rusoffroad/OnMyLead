@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   businessPlace, dealerDates, geocodeQuery, isFacebook, pageMeta, parseDealerSpike, parseDx1, parseIcs, parseJsonLd, parseRoom58, parseTribe, photoName,
   relevant, resolveTimes, robotsAllows,
-  stateCode, stateFromGeocoder, toIngestRow, wallToIso, type WebSource,
+  stateCode, stateFromGeocoder, toIngestRow, townOf, wallToIso, type WebSource,
 } from '../../../../supabase/functions/_shared/web-events';
 import { cleanEventLink, dayFromParam, foundActions, foundFrom, isFound, rideForEventHref, webEventsOn } from '../web-events';
 
@@ -333,6 +333,16 @@ const DEALERSPIKE = `${DEALER_LD({ '@type': 'AutomotiveBusiness', name: 'Harley-
   <div class='event-time'><span>When: </span>Monday, January 11, 2027 10:00 AM - 6:00 PM</div>
  </div></div>
 </div></div>`;
+
+describe('placing an event on the map', () => {
+  it('falls back to the town when nobody knows the street address', () => {
+    expect(townOf('4591 Kraeger Rd, Constableville, NY, 13325')).toBe('Constableville, NY');
+    expect(townOf('1201-1323 Gaukel Dr, Onawa, IA 51040')).toBe('Onawa, IA');
+    expect(townOf('St. Louis, MO')).toBe('St. Louis, MO');
+    expect(townOf('High Octane Saloon')).toBeNull();
+    expect(townOf('Somewhere, ZZ')).toBeNull();
+  });
+});
 
 describe('dealer website pages', () => {
   it('reads dates the way dealer pages write them', () => {
