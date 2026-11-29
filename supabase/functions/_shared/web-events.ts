@@ -123,6 +123,10 @@ export const NOT_RIDING =
 export const NOT_AN_EVENT =
   /\b(promotions?|gift with purchase|sales?|specials|black friday|cyber monday|offers?|financing|clearance|trade[- ]in|rebates?|giveaway|closed|holiday hours|store hours|new event|last open day|christmas (eve|day)|new year'?s (eve|day)|thanksgiving( day)?|easter( sunday)?|memorial day|labor day|independence day|\d+% off)\b/;
 
+/** In-store filler on dealer calendars (Santa photos and open houses stay): never a ride or a meet, even as a "party" or "night out". */
+export const STORE_FILLER =
+  /\b(gift wrapping|paint (&|and|n|'n') sip|shopping (event|night|party|spree))\b/;
+
 /** A promotion that is also something to ride to ("Black Friday Bike Night") stays. */
 const RIDING_WORDS = /\b(rides?|run|night|rally|meet|meetup|party|show|bash|fest|festival|cruise|poker|demo|open house|bbq|cookout)\b/;
 
@@ -135,6 +139,7 @@ export function relevant(f: Pick<Found, 'title' | 'details' | 'online'>, keyword
   if (f.online) return false;
   const title = ` ${f.title.toLowerCase()} `;
   if (/\b(online|virtual|webinar|livestream)\b/.test(title)) return false;
+  if (STORE_FILLER.test(title)) return false;
   if (NOT_RIDING.test(title) || (NOT_AN_EVENT.test(title) && !RIDING_WORDS.test(title))) return false;
   // Store hours a dealer calendar lists as events ("open", "CLOSED").
   if (/^\s*(open|closed|open late|hours)\s*$/.test(title)) return false;

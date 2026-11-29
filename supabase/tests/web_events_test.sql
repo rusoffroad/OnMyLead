@@ -325,4 +325,12 @@ end $$;
 update notification_settings set events_near_you = true where user_id = '00000000-0000-0000-0000-0000000e0e03';
 delete from push_tokens where token = 'tok-rita-events-near-000000';
 
+-- W15. Store filler (20261129100000_web_events_store_filler.sql).
+do $$ begin
+  if not web_event_store_filler('FREE Gift Wrapping & Hot Cocoa') or not web_event_store_filler('Ladies'' Night Out Paint & Sip Party')
+     or not web_event_store_filler('Guys Night Out Shopping Event') then raise exception 'FAIL: W15 store filler kept'; end if;
+  if web_event_store_filler('Photos With Santa') or web_event_store_filler('Annual Polar Bear Run') or web_event_store_filler('Holiday Open House') then
+    raise exception 'FAIL: W15 a real event dropped'; end if;
+end $$;
+
 select 'web_events_test passed' as result;
