@@ -3,7 +3,7 @@
   "bundleId": "com.rusoffroad.onmylead.app",
   "appleId": "6822352321",
   "country": "us",
-  "live": "4.0.2",
+  "live": "4.1",
   "prelaunch": {
     "version": "1.0",
     "notice": "OnMyLead 1.0 for iPhone, iPad and Android is with Apple and Google for store review. These guides describe that first release."
@@ -108,9 +108,10 @@
       "build": "22",
       "iosBuild": "38",
       "commit": "145c94d",
-      "status": "submitted",
+      "status": "live",
       "submitted": "2026-11-29",
-      "notes": "Events Found on the Web (found events for every activity, Create a Group Ride for a found event, Paste an Event Link, claim or remove), Events Near You (one push a week at most, ships switched off until 4.1 is live in both stores) and Farther Away on Events. Two clean test passes, installed on Chris's iPhone, submitted from the Mac thread after Chris's typed OK 2026-11-29 03:42Z: Android versionCode 22 to production as a full rollout ~04:20Z (Play page shows 4.1 on 2026-11-29); iOS build 38 (replaced build 37) Waiting for Review with automatic release."
+      "notes": "Events Found on the Web (found events for every activity, Create a Group Ride for a found event, Paste an Event Link, claim or remove), Events Near You (one push a week at most, ships switched off until 4.1 is live in both stores) and Farther Away on Events. Two clean test passes, installed on Chris's iPhone, submitted from the Mac thread after Chris's typed OK 2026-11-29 03:42Z: Android versionCode 22 to production as a full rollout ~04:20Z (Play page shows 4.1 on 2026-11-29); iOS build 38 (replaced build 37) Waiting for Review with automatic release. Apple finished review 2026-11-30 ~00:10Z (eligible for distribution, automatic release). Live on Google Play 2026-11-29 and the App Store 2026-11-30.",
+      "released": "2026-11-30"
     }
   ],
   "unreleased": [

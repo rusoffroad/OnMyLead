@@ -4,7 +4,7 @@
     "title": "Events Found on the Web",
     "intro": "OnMyLead 4.1 fills Events with public rallies, poker runs, car shows and sled rides it finds on the web for every activity, and lets you add any event from a link.",
     "whatsNew": "What's new in 4.1:\n\n\u2022 Events now shows public events OnMyLead finds on the web for your activity, tagged Found on the Web, with a link to the original listing.\n\u2022 Create a group ride for any found event.\n\u2022 Paste an event link from Facebook or any site to add it for every rider.\n\u2022 Don't want them? Turn off Show Events Found on the Web.\n\u2022 Events Near You: one notification a week at most about a new event within 50 miles. Easy to turn off.",
-    "apple": null,
+    "apple": "2026-11-30",
     "google": "2026-11-29",
     "notes": [
       {"kind": "new", "text": "Events shows public events found on the web for Offroad, Motorcycle, Road Trip and Snowmobile, with their photos, a Found on the Web tag, a reminder to double check details with the organizer and a link to the original listing."},

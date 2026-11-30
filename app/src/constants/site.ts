@@ -185,6 +185,6 @@ export const SHOWCASE_ACTIVITIES: boolean = true;
 
 /**
  * Events Found on the Web: public events the daily finder reads for every activity, tagged Found on
- * the Web, plus Paste an Event Link. Off until the app version with it (4.1) is live in the stores.
+ * the Web, plus Paste an Event Link. On since 4.1 went live in both stores (2026-11-30).
  */
-export const SHOWCASE_WEB_EVENTS: boolean = false;
+export const SHOWCASE_WEB_EVENTS: boolean = true;
