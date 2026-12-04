@@ -4,8 +4,9 @@ summary: Quick answers about free rides, the Pro Trial, privacy, editing rides, 
 category: troubleshooting
 order: 20
 release: "1.0"
-updated: 2026-11-29
+updated: 2026-12-04
 sources:
+  - supabase/migrations/20261204100000_auto_close_idle_rides.sql
   - app/src/app/ride/[id]/edit.tsx
   - supabase/migrations/20261018000000_pro_entitlements.sql
   - app/src/core/pro.ts
@@ -71,7 +72,7 @@ Yes, until the ride goes live. On the ride page, tap **Edit Ride Details** in th
 
 ## My Ride Still Says Live. How Do I End It?
 
-Rides don't end on their own. The organizer taps **End Ride for Everyone** on the ride page. Ending a ride stops everyone's location sharing for that ride.
+The organizer taps **End Ride for Everyone** on the ride page. Ending a ride stops everyone's location sharing for that ride. If nobody ends it, OnMyLead ends a live ride by itself after 3 days with no activity past its date.
 
 :::release 3.2
 In Ride Mode, the organizer can also tap **‹ Exit**, then **End Ride for Everyone**.
