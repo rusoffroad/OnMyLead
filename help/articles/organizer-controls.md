@@ -4,8 +4,9 @@ summary: Everything you can do as a ride's organizer, from starting Ride Mode an
 category: rides
 order: 40
 release: "1.0"
-updated: 2026-11-29
+updated: 2026-12-04
 sources:
+  - supabase/migrations/20261204100000_auto_close_idle_rides.sql
   - app/src/app/ride/[id]/edit.tsx
   - app/src/app/e/[code].tsx
   - app/src/app/r/[code].tsx
@@ -60,7 +61,7 @@ You can also end it from [Ride Mode](/help/ride-mode): tap **‹ Exit** at the t
 Ending the ride stops everyone's location sharing for this ride. Riders then see their ride summary on the ride page. See [Ride Summary and Ride Again](/help/ride-summary-and-ride-again).
 
 :::warning
-A live ride doesn't end by itself. Remember to tap **End Ride for Everyone** when you're done, so location sharing for the ride stops.
+Remember to tap **End Ride for Everyone** when you're done, so location sharing for the ride stops. If a live ride is left open, OnMyLead ends it by itself once it has had no activity (no tracks, chat, status taps or regroup points) for 3 days after its date. Its ride summary uses the time of its last activity.
 :::
 
 ## Hand Off the Whole Ride
