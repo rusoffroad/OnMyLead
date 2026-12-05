@@ -288,8 +288,11 @@ declare
 begin
   select * into a from rider_event_areas where user_id = v_rita;
   if a.lat <> 38.6 or a.lng <> -109.5 or a.activity <> 'offroad' then raise exception 'FAIL: W14 area not rounded to a tenth: %', a; end if;
-  -- Off by default: nothing goes out.
+  -- Switched off (Admin > Features), nothing goes out. 20261130000000 turned it on, so switch it off
+  -- here; otherwise this check failed between 10 AM and 6 PM Central, when the push is allowed to send.
+  update app_settings set value = value || '{"events_near_push": false}'::jsonb where key = 'flags';
   if events_near_send() <> 0 or exists (select 1 from event_near_pushes) then raise exception 'FAIL: W14 sent while the feature is off'; end if;
+  update app_settings set value = value || '{"events_near_push": true}'::jsonb where key = 'flags';
   -- "Nearby Trail Day" (W13: 40 days out, a few miles away, just added) is the pick; the far one never is.
   v_pick := event_near_pick(v_rita);
   select title into v_title from rider_events where id = v_pick;
