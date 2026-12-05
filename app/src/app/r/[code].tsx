@@ -139,6 +139,15 @@ export default function RidePage() {
     }
   }
 
+  // The first load failed: say why and offer a retry, instead of "Loading…" forever.
+  if (ride === undefined && error) {
+    return (
+      <Screen>
+        <ErrorText error={error} />
+        <Button title={tr('Try Again')} kind="secondary" onPress={() => { setError(null); load(); }} />
+      </Screen>
+    );
+  }
   if (ride === undefined) return <Screen><ThemedText themeColor="textSecondary">{tr('Loading…')}</ThemedText></Screen>;
   if (ride === null) return <Screen><ThemedText>{tr('We couldn’t find that ride. Check the link or code.')}</ThemedText></Screen>;
 
