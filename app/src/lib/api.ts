@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { isTransientError } from '@/core/errors';
 import Constants from 'expo-constants';
 import * as Crypto from 'expo-crypto';
 import { Platform } from 'react-native';
@@ -213,15 +214,28 @@ export async function getMembers(rideId: string): Promise<RideMember[]> {
   );
 }
 
+/**
+ * Your rides. The last answer is kept on this phone, so a request that fails (no answer, a timeout)
+ * shows the rides you had instead of an empty list where a live ride seems to vanish.
+ */
 export async function myRides(): Promise<(RideMember & { rides: Ride })[]> {
   const uid = await currentUserId();
-  return unwrap(
-    await supabase
-      .from('ride_members')
-      .select('*, rides(*)')
-      .eq('user_id', uid)
-      .in('status', ['joined', 'pending', 'waitlisted', 'invited']),
-  );
+  const key = `my-rides.v1.${uid}`;
+  try {
+    const rows = unwrap<(RideMember & { rides: Ride })[]>(
+      await supabase
+        .from('ride_members')
+        .select('*, rides(*)')
+        .eq('user_id', uid)
+        .in('status', ['joined', 'pending', 'waitlisted', 'invited']),
+    );
+    AsyncStorage.setItem(key, JSON.stringify(rows)).catch(() => {});
+    return rows;
+  } catch (e) {
+    const saved = await AsyncStorage.getItem(key).catch(() => null);
+    if (saved && isTransientError(e instanceof Error ? e.message : null)) return JSON.parse(saved);
+    throw e;
+  }
 }
 
 /** Upcoming and live public rides, optionally only those whose meeting area is inside a box. */
