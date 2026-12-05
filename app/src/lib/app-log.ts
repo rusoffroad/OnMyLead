@@ -2,6 +2,7 @@ import { AppState, Platform } from 'react-native';
 
 import { addEntry, formatLog, requestLine, type LogEntry, type LogKind } from '@/core/app-log';
 import { rememberScreen } from '@/core/contact';
+import { isNoAnswer, nextRoute, START_ROUTE, type FetchRoute } from '@/core/stuck-connection';
 import { requestTimeoutMs } from '@/core/request-timeout';
 
 /**
@@ -87,16 +88,45 @@ export const loggedFetch: typeof fetch = async (input, init) => {
   const cap = requestTimeoutMs(url, !!init?.signal);
   const controller = cap != null ? new AbortController() : null;
   const timer = controller && cap != null ? setTimeout(() => controller.abort(), cap) : null;
+  const viaAlternate = route.useAlternate && alternateFetch != null;
   try {
-    const res = await fetch(input, controller ? { ...init, signal: controller.signal } : init);
+    const res = viaAlternate
+      ? ((await alternateFetch!(url, { ...(init as object), signal: controller?.signal ?? init?.signal ?? undefined } as never)) as unknown as Response)
+      : await fetch(input, controller ? { ...init, signal: controller.signal } : init);
     if (!res.ok) logEvent('request', requestLine(method, url, res.status));
+    noteOutcome('answer');
     return res;
   } catch (e) {
     // An abort from our own cap reads as a timeout, which the outbox treats as no answer.
     const err = controller?.signal.aborted ? new Error('Network request timed out') : e;
     logEvent('request', requestLine(method, url, (err as Error)?.message ?? 'no response'));
+    noteOutcome(isNoAnswer((err as Error)?.message) ? 'no-answer' : 'other-error');
     throw err;
   } finally {
     if (timer) clearTimeout(timer);
   }
 };
+
+/**
+ * Expo's own fetch, a second way to reach the server with its own connections. After a run of
+ * requests that got no answer at all, requests switch to the other one (core/stuck-connection.ts).
+ * Phones only; the website keeps the browser's fetch.
+ */
+const alternateFetch: ((url: string, init?: object) => Promise<unknown>) | null = (() => {
+  if (Platform.OS === 'web') return null;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    return (require('expo/fetch') as { fetch: (url: string, init?: object) => Promise<unknown> }).fetch;
+  } catch {
+    return null;
+  }
+})();
+
+let route: FetchRoute = START_ROUTE;
+function noteOutcome(outcome: 'answer' | 'no-answer' | 'other-error') {
+  const next = nextRoute(route, outcome);
+  if (next.useAlternate !== route.useAlternate && alternateFetch) {
+    logEvent('request', `Requests kept getting no answer: switching to ${next.useAlternate ? 'Expo' : 'the standard'} connection`);
+  }
+  route = next;
+}
