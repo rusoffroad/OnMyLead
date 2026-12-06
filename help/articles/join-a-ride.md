@@ -6,6 +6,9 @@ order: 20
 release: "1.0"
 updated: 2026-12-06
 sources:
+  - app/src/core/share-code.ts
+  - app/src/components/home/ride-actions.tsx
+  - supabase/migrations/20261206900000_easy_ride_codes.sql
   - app/src/core/offline-ride.ts
   - app/src/lib/outbox.ts
   - app/src/components/events/part-of-event.tsx
@@ -45,24 +48,26 @@ If you aren't signed in, the button says **Sign In to Join**. See [Sign In](/hel
 :::release 3.0
 1. On the **Home** tab, tap **Join a Ride**.
 :::
-2. Type the invite code, for example 7F3A9C21.
+2. Type the invite code, for example RED-FOX-TRAIL.
 3. Tap **Open**.
 4. On the ride page, tap **Join Ride**.
 :::
 
 :::release 2.0
 :::until 3.0
-1. On the **Rides** tab, type the invite code in the **Join a Ride** card at the top, for example 7F3A9C21.
+1. On the **Rides** tab, type the invite code in the **Join a Ride** card at the top, for example RED-FOX-TRAIL.
 :::
 :::release 3.0
-1. On the **Home** tab, type the invite code in the **Join a Ride** card at the top, for example 7F3A9C21.
+1. On the **Home** tab, type the invite code in the **Join a Ride** card at the top, for example RED-FOX-TRAIL.
 :::
 2. Tap **Join**.
 3. On the ride page, tap **Join Ride**.
 :::
 
+A new ride's code is three words, like RED-FOX-TRAIL. Type it any way you like: capital or small letters, and spaces, dashes or nothing between the words (red fox trail and redfoxtrail open the same ride). Older rides keep their letters-and-numbers code, like 7F3A9C21, and it still works; an O typed for a 0 or an I or L typed for a 1 is fine.
+
 :::release 1.0.3
-Some organizers pick their own code, like MOAB-2026. Type it with the dashes. Capital or small letters both work.
+Some organizers pick their own code, like MOAB-2026. Spaces or dashes between its words both work.
 :::
 
 ## Join With a QR Code

@@ -4,7 +4,7 @@ summary: Send your ride by text, email or any app, copy its link, show a QR code
 category: joining
 order: 30
 release: "1.0"
-updated: 2026-12-05
+updated: 2026-12-06
 sources:
   - app/src/components/invite-card.tsx
   - app/src/components/group-invite.tsx
@@ -50,7 +50,7 @@ The **Invite Code** is shown in big letters on the card. Friends can type it on 
 :::
 
 :::release 1.0.3
-Want a code that's easy to say out loud, like MOAB-2026? The ride's organizers can tap **Choose Your Own Code** under the QR code, type a new one and tap **Save Code**. OnMyLead checks right away that no other ride uses it. The old link, QR code and code stop working; riders already on the ride stay on it. See [Choose Your Own Code](/help/custom-codes).
+A new ride's code is three words, like RED-FOX-TRAIL, so it's easy to read out at the trailhead, and riders can type it with spaces or small letters. Want your own, like MOAB-2026? The ride's organizers can tap **Choose Your Own Code** under the QR code, type a new one and tap **Save Code**. OnMyLead checks right away that no other ride uses it. The old link, QR code and code stop working; riders already on the ride stay on it. See [Choose Your Own Code](/help/custom-codes).
 :::
 
 ## Show a QR Code

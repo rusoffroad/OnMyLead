@@ -47,6 +47,7 @@ import type { GroupChatSummary } from '@/core/group-chat';
 import { createQuota, firstName, greeting, homeHeader, parseRadius, RADIUS_STORAGE_KEY, toolkitFor } from '@/core/home';
 import { historySplit } from '@/core/pro';
 import { rowActionFor } from '@/core/row-swipe';
+import { joinCode } from '@/core/share-code';
 import { useLayout } from '@/hooks/use-layout';
 import { useTheme } from '@/hooks/use-theme';
 import { deleteRide, discoverPublicRides, getMembers, leaveRide, myRideName, myRides, publicRidesNear } from '@/lib/api';
@@ -306,7 +307,8 @@ export default function HomeScreen() {
   const others = nearby.filter((r) => !mineIds.has(r.id));
   const openCode = () => {
     if (code.trim().length < 4) return;
-    router.push(`/r/${code.trim().toUpperCase()}`);
+    // Forgiving: "red fox trail" opens RED-FOX-TRAIL (core/share-code.ts joinCode).
+    router.push(`/r/${encodeURIComponent(joinCode(code))}`);
   };
 
   // The group card shows the group with the newest chat, else the first one (yours first).

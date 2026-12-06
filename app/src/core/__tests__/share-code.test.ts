@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   BLOCKED_SHARE_CODE_PARTS, BLOCKED_SHARE_CODE_WORDS, RESERVED_SHARE_CODE_PARTS, RESERVED_SHARE_CODES,
-  cleanShareCode, codeTextSize, friendlyShareCodeError, isMadeCode, shareCodeErrorStatus, shareCodeLine, shareCodeOk,
+  cleanShareCode, codeTextSize, friendlyShareCodeError, isMadeCode, joinCode, RIDE_CODE_EXAMPLE, shareCodeErrorStatus, shareCodeLine, shareCodeOk,
   shareCodeProblem, shareCodesNotSwitchedOn, typingShareCode,
 } from '../share-code';
 
@@ -95,5 +95,38 @@ describe('codeTextSize', () => {
     expect(codeTextSize('7F3A9C21', 28).fontSize).toBe(28);
     expect(codeTextSize('ABCDEFGHIJKLMNOPQRST', 28).fontSize).toBe(14);
     expect(codeTextSize('MOAB-RUN-2026', 28).fontSize).toBeLessThan(28);
+  });
+});
+
+describe('joinCode', () => {
+  it('turns what a rider types into the code', () => {
+    expect(joinCode('red fox trail')).toBe('RED-FOX-TRAIL');
+    expect(joinCode('  Red  Fox - Trail ')).toBe('RED-FOX-TRAIL');
+    expect(joinCode('red_fox.trail')).toBe('RED-FOX-TRAIL');
+    expect(joinCode('RED-FOX-TRAIL')).toBe('RED-FOX-TRAIL');
+    expect(joinCode('7f3a 9c21')).toBe('7F3A-9C21'); // the server also matches it without the dash
+    expect(joinCode('7F3A9C21')).toBe('7F3A9C21');
+    expect(joinCode('moab-2026')).toBe('MOAB-2026');
+    expect(joinCode('')).toBe('');
+    expect(joinCode(null)).toBe('');
+    expect(joinCode(' - ')).toBe('');
+  });
+  it('the placeholder looks like a real code', () => {
+    expect(shareCodeProblem(joinCode(RIDE_CODE_EXAMPLE))).toBeNull();
+  });
+});
+
+describe('made ride codes', () => {
+  const sql = readFileSync(join(__dirname, '../../../../supabase/migrations/20261206900000_easy_ride_codes.sql'), 'utf8');
+  const words = [...(sql.match(/-- ride-code-words:start([\s\S]*?)-- ride-code-words:end/)?.[1] ?? '').matchAll(/'([A-Z]+)'/g)].map((m) => m[1]);
+  it('are three words that fit a code and pass the app\'s rules', () => {
+    expect(words.length).toBeGreaterThanOrEqual(1200);
+    for (const w of words) expect(w).toMatch(/^[A-Z]{3,6}$/);
+    const longest = [...words].sort((a, b) => b.length - a.length).slice(0, 3).join('-');
+    expect(longest.length).toBeLessThanOrEqual(20);
+    for (const w of words) expect(shareCodeProblem(`${w}-${w}-${w}`)).toBeNull();
+  });
+  it('the placeholder is made of real words', () => {
+    for (const w of RIDE_CODE_EXAMPLE.split(' ')) expect(words).toContain(w);
   });
 });

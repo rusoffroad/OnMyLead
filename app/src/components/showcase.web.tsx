@@ -7,6 +7,7 @@ import { APP_STORE_URL, COMPANY, PLAY_STORE_URL, PRO_DEAL, PRO_PRICES, proDealLi
 import type { SocialProvider } from '@/core/auth-link';
 import { FREE_MAP_HOURS, FREE_MAP_HOURS_4 } from '@/core/pro';
 import { REFERRAL_PRICE, referralsSwitchedOn } from '@/core/referrals';
+import { joinCode, RIDE_CODE_EXAMPLE } from '@/core/share-code';
 import { useAppSettings } from '@/lib/app-settings';
 import { useSocialProviders } from '@/lib/session';
 
@@ -252,7 +253,9 @@ export function Showcase() {
             <p>
               Every ride has its own QR code. Hold up your phone at the trailhead and riders scan it with their camera to
               land right on the ride in OnMyLead, or get the app if they don’t have it yet. Anyone on the ride can send
-              the code by text or email too, and organizers can pick a code that’s easy to say, like MOAB-2026.
+              the code by text or email too. Every new ride’s code is three plain words, like RED-FOX-TRAIL, so it’s easy
+              to read out and type in any way: capitals or not, with spaces or without. Organizers can pick their own,
+              like MOAB-2026.
             </p>
             <p className="qr-small">The code only opens the ride’s invite. No location is ever in it.</p>
             <InviteCode />
@@ -400,7 +403,7 @@ export function Showcase() {
               {SHOWCASE_PHOTO_CROP ? (
                 <Feature title="Crop Every Photo">Frame every photo before it goes up: your profile picture, group photo, garage, posts, events, trails and bug report screenshots. Drag and zoom it, pick a shape where you can, and tap Use Photo. The same on iPhone, iPad, Android and onmylead.com.</Feature>
               ) : null}
-              <Feature title="Pick Your Own Code">Give your ride, riding group or friend link a code that’s easy to say at the trailhead, like MOAB-2026. OnMyLead checks as you type that nobody else has it.</Feature>
+              <Feature title="Pick Your Own Code">Every new ride already gets an easy three-word code like RED-FOX-TRAIL. Want your own? Give your ride, riding group or friend link a code like MOAB-2026. OnMyLead checks as you type that nobody else has it.</Feature>
               <Feature title="Starlink Page">Plan power for your dish on the trail: watts, battery and solar, plus live status when you’re on its network.{SHOWCASE_REDESIGN_3 ? ' On its Wi-Fi, Home shows a Starlink card with speed, latency, sky blocked and how many devices are connected.' : ''}</Feature>
               <Feature title="Gear from RUS Offroad">Suggestions for what to bring, from the people who build the parts.</Feature>
               <Feature title="Your Location Is Never Public">Share with your ride or with people you pick, for 15 minutes to 8 hours, until an end date up to a year out, or until you turn it off, and stop with one tap. Strangers see a rounded area; the exact meeting spot is only for riders who join.</Feature>
@@ -962,7 +965,7 @@ function Pricing() {
 /** Ride invites work on the web: a code opens the ride's preview page. */
 function InviteCode() {
   const [code, setCode] = useState('');
-  const clean = code.trim().toUpperCase();
+  const clean = joinCode(code);
   return (
     <form
       className="invite"
@@ -976,7 +979,7 @@ function InviteCode() {
           id="invite-code"
           value={code}
           onChange={(e) => setCode(e.target.value)}
-          placeholder="e.g. K2M8Q4ZT"
+          placeholder={`e.g. ${RIDE_CODE_EXAMPLE}`}
           autoCapitalize="characters"
           autoComplete="off"
           spellCheck={false}
