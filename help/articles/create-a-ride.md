@@ -6,6 +6,7 @@ order: 10
 release: "1.0"
 updated: 2026-12-06
 sources:
+  - app/src/components/home/start-tiles.tsx
   - app/src/components/meet-point-mapbox-map.tsx
   - app/src/components/meet-point-map.tsx
   - app/src/app/ride/new.tsx
@@ -261,6 +262,10 @@ Pro bought on Android through Google Play lifts the monthly limit the same way, 
 
 :::release 2.0
 On Home, the **Create a Ride** card shows where you stand: **1 Left This Month** or **None Left This Month** on Free, and **Unlimited** on Pro or the trial. On Free, tap the label to see what Pro adds.
+
+:::release 5.0
+From 5.0, Home's tile is called **Create**: tap it and pick **Group Ride** (or **Event**). On Free the tile shows the same **1 Left This Month** or **None Left This Month**, and **Group Ride** carries the **Pro** tag on the plan where creating rides is Pro. **Create** is also at the top right of the **Rides** tab.
+:::
 :::
 
 :::release 2.0

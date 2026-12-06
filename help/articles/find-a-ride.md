@@ -6,6 +6,7 @@ order: 10
 release: "1.0"
 updated: 2026-12-06
 sources:
+  - app/src/components/home/start-tiles.tsx
   - app/src/core/activities.ts
   - app/src/app/(tabs)/find.tsx
   - app/src/components/ride-tile.tsx
@@ -33,6 +34,10 @@ Looking for people to ride with? The **Rides** tab shows public rides near you o
 
 :::release 3.0
 From 3.0 this tab is called **Rides**. It sits next to **Home** in the tab bar, and everything below works the same.
+
+:::release 5.0
+From 5.0 the **Rides** tab is where you find somewhere to ride. A switch at the top picks **Group Rides** (everything on this page), **Events** (rallies, poker runs and ride weekends, and **Yours**; see [Events](/help/events)) or **Places to Ride** (on a narrow phone it says **Places**; see [Find Places to Ride With Scout](/help/scout)). **Create**, at the top right, asks **Group Ride** or **Event**. On Home, **Rides Near You** shows the three nearest public rides; **See All** opens this tab.
+:::
 :::
 
 

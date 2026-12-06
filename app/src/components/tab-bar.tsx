@@ -13,18 +13,19 @@ import { t as tr } from '@/lib/i18n';
 export type TabSpec = { name: string; title: string; a11y?: string; icon: IconName; needsAccount?: boolean; railOnly?: boolean; hidden?: boolean };
 
 /**
- * The places in the app (3.0): Home, Rides, Events and Social, with Map Mode's key in the middle.
- * Riding Groups open from Social and Home, and You from the photo at the top of Home (and the end
- * of the tablet rail).
+ * The places in the app (redesign, Chris 2026-12-06): Home, Rides, the Map Mode key, Social and You.
+ * Rides holds group rides, events and Places to Ride, so Events is no longer a tab of its own (it
+ * comes back only when Find a Ride is switched off; its old links open Rides on Events). You is a
+ * tab on the phone too; your photo at the top of Home still opens it. Riding Groups open from Social.
  */
 export const TABS: TabSpec[] = [
   { name: 'index', title: 'Home', icon: 'home' },
-  { name: 'find', title: 'Rides', icon: 'flag' },
-  // 3.1: the area is "Events and Group Rides"; the bar keeps the short name so it fits beside Rides.
+  { name: 'find', title: 'Rides', a11y: 'Rides: group rides, events and places to ride', icon: 'flag' },
+  // 3.1: the area is "Events and Group Rides"; the bar keeps the short name. Shown only with Find a Ride off.
   { name: 'events-tab', title: 'Events', a11y: 'Events and Group Rides', icon: 'calendar' },
   { name: 'social-tab', title: 'Social', icon: 'people', needsAccount: true },
   { name: 'groups', title: 'Groups', icon: 'people', needsAccount: true, hidden: true },
-  { name: 'profile', title: 'You', icon: 'person', railOnly: true },
+  { name: 'profile', title: 'You', icon: 'person' },
 ];
 
 /** Map Mode's key sits right after this tab: the middle of the bar, under the thumb. */
