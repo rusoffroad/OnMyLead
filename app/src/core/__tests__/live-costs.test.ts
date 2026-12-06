@@ -14,7 +14,27 @@ import {
   TRACK_FLUSH_MIN_GAP_MS,
   TRACK_FLUSH_STUCK_MS,
   TRACK_QUEUE_MAX_POINTS,
+  BACKUP_POLL_WHILE_LIVE_SEC,
+  LIVE_FLOWING_SEC,
+  shouldBackupPoll,
 } from '../live-costs';
+import { VIEWER_OFFLINE_SEC } from '../freshness';
+
+describe('shouldBackupPoll', () => {
+  const t0 = 5_000_000;
+  it('reloads on every tick when live updates are quiet or never came', () => {
+    expect(shouldBackupPoll(t0, null, t0 - 1000)).toBe(true);
+    expect(shouldBackupPoll(t0, t0 - LIVE_FLOWING_SEC * 1000, t0 - 1000)).toBe(true);
+  });
+  it('reloads once a minute while live updates flow', () => {
+    expect(shouldBackupPoll(t0, t0 - 2000, null)).toBe(true);
+    expect(shouldBackupPoll(t0, t0 - 2000, t0 - 15_000)).toBe(false);
+    expect(shouldBackupPoll(t0, t0 - 2000, t0 - BACKUP_POLL_WHILE_LIVE_SEC * 1000)).toBe(true);
+  });
+  it('notices quiet before this phone would show No Service', () => {
+    expect(LIVE_FLOWING_SEC).toBeLessThan(VIEWER_OFFLINE_SEC);
+  });
+});
 
 describe('positionsFilter', () => {
   it('listens only to the given riders, sorted and de-duplicated', () => {

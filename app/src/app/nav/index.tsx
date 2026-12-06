@@ -53,7 +53,7 @@ import { usePanelFold } from '@/hooks/use-panel-fold';
 import { useRememberedToggle } from '@/hooks/use-remembered-toggle';
 import { useRouteDraft } from '@/hooks/use-route-draft';
 import { useActivity } from '@/lib/activity';
-import { useTilt } from '@/hooks/use-tilt';
+import { useTiltFeed } from '@/hooks/use-tilt';
 import { useTrailMap } from '@/hooks/use-trail-map';
 import { useWaypointImport } from '@/hooks/use-waypoint-import';
 import { confirmAsync, showNotice } from '@/lib/confirm';
@@ -69,7 +69,7 @@ import { useMapModeTime } from '@/lib/map-mode-time';
 import { useScreenUsage } from '@/lib/usage';
 import { mapTimeLeftText } from '@/core/map-mode-time';
 import { useTiltSettings } from '@/lib/tilt';
-import { TiltTile } from '@/components/tilt-tile';
+import { LiveTiltTile } from '@/components/tilt-tile';
 import { clearTrackLine, flushTrackLine, recordTrackFixes, setTrackLineOn, useTrackDays } from '@/lib/track-line';
 import { setSyncedItem } from '@/lib/settings-sync';
 import { MusicButton, MusicSheet } from '@/components/music-controls';
@@ -1077,7 +1077,8 @@ function ExplorePanel({
   // The Tilt tile under the dash (phones and tablets; the website has no motion sensors).
   const tiltSettings = useTiltSettings();
   const tiltOn = Platform.OS !== 'web' && tiltSettings.show;
-  const tilt = useTilt(tiltSettings, tiltOn);
+  // The tile reads the live tilt itself (LiveTiltTile); this screen only keeps the feed and its warnings running.
+  useTiltFeed(tiltSettings, tiltOn);
   return (
     <>
       {followed ? (
@@ -1119,7 +1120,7 @@ function ExplorePanel({
           {following ? <Gauge small value={hdg} unit={deg} label={tr('Heading')} /> : <Gauge small value={movV} unit={movU} label={tr('Moving')} />}
         </View>
       </View>
-      {tiltOn ? <TiltTile bar reading={tilt} limits={tiltSettings.limits} /> : null}
+      {tiltOn ? <LiveTiltTile bar settings={tiltSettings} /> : null}
       {open ? (
         noLocation ? (
           <Text style={styles.hint}>{tr('Location is off for OnMyLead, so the map can’t show where you are. Turn it on in Settings to record and follow trails.')}</Text>

@@ -4,7 +4,7 @@ summary: Quick answers about free rides, the Pro Trial, privacy, editing rides, 
 category: troubleshooting
 order: 20
 release: "1.0"
-updated: 2026-12-05
+updated: 2026-12-06
 sources:
   - supabase/migrations/20261204100000_auto_close_idle_rides.sql
   - app/src/app/ride/[id]/edit.tsx

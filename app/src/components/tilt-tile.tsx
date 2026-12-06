@@ -3,12 +3,23 @@ import { Pressable, Text, View, type StyleProp, type ViewStyle } from 'react-nat
 
 import { Colors, font, Glass, GlassSurface, themedStyles } from '@/constants/theme';
 import { degrees, describeTilt, overallLevel, pitchSide, rollSide, tiltLevel, type TiltLimits } from '@/core/tilt';
-import type { TiltReading } from '@/hooks/use-tilt';
+import { useTilt, type TiltReading } from '@/hooks/use-tilt';
+import type { TiltSettings } from '@/lib/tilt';
 import { Icon } from './icon';
 import { LEVEL_INK } from './tilt-gauge';
 
 import { t as tr } from '@/lib/i18n';
 export const TILT_TILE_H = 48;
+
+/**
+ * The Tilt tile reading the live feed itself, so only the tile redraws as the reading changes
+ * (up to 10 times a second), not the screen and map around it. The screen keeps the feed and its
+ * warnings running with useTiltFeed.
+ */
+export function LiveTiltTile({ settings, bar, style }: { settings: TiltSettings; bar?: boolean; style?: StyleProp<ViewStyle> }) {
+  const reading = useTilt(settings, true, true);
+  return <TiltTile reading={reading} limits={settings.limits} bar={bar} style={style} />;
+}
 
 /**
  * The Tilt tile in Map Mode and Ride Mode: roll and pitch at a glance, green to amber to red as the

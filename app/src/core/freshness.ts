@@ -75,21 +75,42 @@ export function viewerOfflineSince(lastHeardAt: number, now: number): number | n
   return now - lastHeardAt >= VIEWER_OFFLINE_SEC * 1000 ? lastHeardAt : null;
 }
 
+/** A change of direction this big since the last send counts as a turn (see shouldSendFix). */
+export const TURN_DEG = 20;
+
+type Fix = { at: number; lat: number; lng: number; /** GPS course in degrees, null or negative when unknown. */ course?: number | null };
+
+/** Smallest angle between two compass courses, 0 to 180. */
+export function courseChangeDeg(a: number, b: number): number {
+  const d = Math.abs((((a - b) % 360) + 360) % 360);
+  return d > 180 ? 360 - d : d;
+}
+
 /**
- * Should this phone send the newest fix? Sends on the first fix, after moving `minMoveM`, or once
- * `heartbeatSec` has passed, so a parked rider still shows as live rather than lost. Battery Saver
- * (core/battery.ts) passes larger values, always under LIVE_SEC.
+ * Should this phone send the newest fix? Sends on the first fix, or once `heartbeatSec` has passed,
+ * so a parked rider still shows as live rather than lost. Otherwise it needs to have moved
+ * `minMoveM`, and then `minGapSec` since the last send, unless the rider is turning (course changed
+ * TURN_DEG or more): straight stretches at speed send less, while bends still send at every
+ * `minMoveM` so the leader's line keeps the shape of the trail. Battery Saver (core/battery.ts)
+ * passes larger values, always under LIVE_SEC.
  */
 export function shouldSendFix(
-  last: { at: number; lat: number; lng: number } | null,
-  next: { at: number; lat: number; lng: number },
+  last: Fix | null,
+  next: Fix,
   distanceM: (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => number,
   minMoveM = 25,
   heartbeatSec = HEARTBEAT_SEC,
+  minGapSec = 0,
 ): boolean {
   if (!last) return true;
-  if (next.at - last.at >= heartbeatSec * 1000) return true;
-  return distanceM(last, next) >= minMoveM;
+  const elapsedMs = next.at - last.at;
+  if (elapsedMs >= heartbeatSec * 1000) return true;
+  if (distanceM(last, next) < minMoveM) return false;
+  if (elapsedMs >= minGapSec * 1000) return true;
+  const known = (c: number | null | undefined): c is number => c != null && Number.isFinite(c) && c >= 0;
+  // Course unknown at either end: no way to tell a turn, so send as before rather than cut a corner.
+  if (!known(last.course) || !known(next.course)) return true;
+  return courseChangeDeg(last.course, next.course) >= TURN_DEG;
 }
 
 /** Sharing stops on this phone at the share's own end time, even with no service to hear it. */

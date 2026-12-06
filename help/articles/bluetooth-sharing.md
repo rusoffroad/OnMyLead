@@ -4,7 +4,7 @@ summary: With no cell service, riders on the same ride pass spots, status taps a
 category: ride-mode
 order: 25
 release: "2.1"
-updated: 2026-11-19
+updated: 2026-12-06
 sources:
   - app/src/core/nearby.ts
   - app/src/lib/nearby.ts
@@ -95,7 +95,12 @@ With it off, your phone doesn't use Bluetooth for OnMyLead at all. Your status t
 
 ## Battery
 
+:::until 4.2
 Bluetooth uses far less battery than GPS, but it adds a little to Ride Mode's battery use. The radio works hardest when you have no service or there are phones in range, which is when it matters. With service and nobody in range it idles, and with [Max Battery Saver](/help/battery-saver) on it slows down too. Phones that come into range are picked up either way.
+:::
+:::release 4.2
+Bluetooth uses far less battery than GPS, but it adds a little to Ride Mode's battery use. The radio works hardest when you have no service, which is when it matters. While you have service it idles, even with other riders right next to you, because the server already keeps everyone's spot up to date; with [Max Battery Saver](/help/battery-saver) on it slows down with no service too. Phones that come into range are picked up either way, and **EMERGENCY** and other taps still go out over Bluetooth right away.
+:::
 
 ## On Each Device
 

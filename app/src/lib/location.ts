@@ -86,10 +86,10 @@ async function writeContext(ctx: TrackContext) {
   await AsyncStorage.setItem(CONTEXT_KEY, JSON.stringify(ctx));
 }
 
-// The phone reports fixes about once a second; only every 25 m or 15 s goes anywhere (wider on
-// Battery Saver, see core/battery), so a parked rider still shows as live to the group (see
-// core/freshness). Kept in memory: a cold start just sends.
-let lastSent: { at: number; lat: number; lng: number } | null = null;
+// The phone reports fixes about once a second; only every 25 m (no more than every 5 s on a
+// straight, core/freshness) or 15 s goes anywhere (wider on Battery Saver, see core/battery), so a
+// parked rider still shows as live to the group. Kept in memory: a cold start just sends.
+let lastSent: { at: number; lat: number; lng: number; course: number | null } | null = null;
 /** When queued track points last went up (this process); null sends the first batch at once. */
 let lastTrackFlushAt: number | null = null;
 /** Track uploads in a row that didn't get through (backs the next one off, core/live-costs). */
@@ -108,9 +108,9 @@ export async function handleLocations(locations: Location.LocationObject[]) {
   for (const l of locations) {
     if ((l.coords.speed ?? 0) >= MOVING_SPEED_MPS) movedAt = Math.max(movedAt ?? 0, l.timestamp);
   }
-  const next = { at: latest.timestamp, lat: latest.coords.latitude, lng: latest.coords.longitude };
+  const next = { at: latest.timestamp, lat: latest.coords.latitude, lng: latest.coords.longitude, course: latest.coords.heading ?? null };
   const plan = await batteryPlan();
-  if (!shouldSendFix(lastSent, next, distanceM, plan.sendEveryM, plan.heartbeatSec)) return;
+  if (!shouldSendFix(lastSent, next, distanceM, plan.sendEveryM, plan.heartbeatSec, plan.minSendSec)) return;
   lastSent = next;
 
   const ctx = await readContext();
@@ -166,8 +166,8 @@ export async function handleLocations(locations: Location.LocationObject[]) {
       await stopSendingLocation();
       return;
     }
-    // The track goes up in batches (each upload carries the whole track, so per-fix uploads
-    // multiplied server traffic); stopping the share sends whatever is left.
+    // The track goes up in batches of new points every few minutes (core/live-costs); stopping the
+    // share sends whatever is left.
     if (!error) {
       const pending = Object.values(await readQueue()).reduce((n, pts) => n + (pts?.length ?? 0), 0);
       if (!trackFlushBusy() && shouldFlushTrack(lastTrackFlushAt, Date.now(), pending, trackFlushFailures)) await flushTrack(userId);
@@ -206,6 +206,33 @@ function trackFlushBusy(): boolean {
   return false;
 }
 
+/**
+ * Add points to the end of this rider's track for a ride. The server appends them
+ * (append_ride_track), so only the new points travel. Older builds download the whole track and
+ * send it all back every two minutes, which grows with the ride (megabytes on a 30-hour ride) and
+ * keeps the radio and the database busy. A server without the function (it goes live with the
+ * merge, so only briefly) gets that old whole-track save.
+ */
+async function appendTrack(rideId: string, userId: string, pending: QueuedPoint[]): Promise<{ error: { code?: string } | null; status: number }> {
+  const res = await supabase.rpc('append_ride_track', { p_ride: rideId, p_points: pending });
+  if (!isMissingFunction(res.error)) return { error: res.error, status: res.status };
+  const { data: existing, error: readError, status: readStatus } = await supabase
+    .from('ride_tracks')
+    .select('points')
+    .eq('ride_id', rideId)
+    .eq('user_id', userId)
+    .maybeSingle();
+  if (readError) return { error: readError, status: readStatus };
+  const points = [...((existing?.points as QueuedPoint[] | undefined) ?? []), ...pending];
+  const { error, status } = await supabase
+    .from('ride_tracks')
+    .upsert({ ride_id: rideId, user_id: userId, points, updated_at: new Date().toISOString() });
+  return { error, status };
+}
+
+/** PostgREST's answer when the function isn't on the server yet. */
+const isMissingFunction = (e: { code?: string } | null) => e?.code === 'PGRST202' || e?.code === '42883';
+
 async function runTrackFlush(userId: string) {
   lastTrackFlushAt = Date.now();
   // The old single list can't say which ride its points belong to, so it is dropped rather than
@@ -219,20 +246,7 @@ async function runTrackFlush(userId: string) {
       continue;
     }
     try {
-      const { data: existing, error: readError } = await supabase
-        .from('ride_tracks')
-        .select('points')
-        .eq('ride_id', rideId)
-        .eq('user_id', userId)
-        .maybeSingle();
-      if (readError) {
-        failed = true;
-        continue;
-      }
-      const points = [...((existing?.points as QueuedPoint[] | undefined) ?? []), ...pending];
-      const { error, status } = await supabase
-        .from('ride_tracks')
-        .upsert({ ride_id: rideId, user_id: userId, points, updated_at: new Date().toISOString() });
+      const { error, status } = await appendTrack(rideId, userId, pending);
       // Refused for good (not a joined rider of that ride any more): those points can never go
       // up, so they are dropped instead of being sent again and again.
       const refused = !!error && isTrackRefused({ code: error.code, status });
