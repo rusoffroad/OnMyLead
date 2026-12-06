@@ -1133,7 +1133,7 @@ const dict: Record<string, string> = {
   "The Tilt tile over the map.": "지도 위의 기울기 타일.",
   "Every vehicle tips at a different angle. These are reminders, not a promise you won’t roll. On a motorcycle, turn Warn Me off: leaning into turns is normal.": "차량마다 넘어지는 각도가 다릅니다. 이것은 알림일 뿐 전복되지 않는다는 보장이 아닙니다. 오토바이에서는 경고 받기를 끄세요: 회전할 때 기우는 것은 정상입니다.",
   "Crash Alert": "사고 알림",
-  "In Ride Mode, a hard hit or a rollover followed by a stop starts a 30 second countdown. If you don’t tap I’m OK, your group gets an EMERGENCY alert with your location. A dropped phone doesn’t set it off.": "라이드 모드에서 강한 충격이나 전복 후 정지가 감지되면 30초 카운트다운이 시작됩니다. 괜찮아요를 탭하지 않으면 그룹이 내 위치와 함께 긴급 알림을 받습니다. 휴대폰을 떨어뜨린 것으로는 작동하지 않습니다.",
+  "In Ride Mode, a hard hit or a rollover followed by a stop starts a 60 second countdown. If you don’t tap I’m OK, your group gets an EMERGENCY alert with your location. A dropped phone doesn’t set it off.": "라이드 모드에서 강한 충격이나 전복 후 정지가 감지되면 60초 카운트다운이 시작됩니다. 괜찮아요를 탭하지 않으면 그룹이 내 위치와 함께 긴급 알림을 받습니다. 휴대폰을 떨어뜨린 것으로는 작동하지 않습니다.",
   "Sensitivity": "민감도",
   "Crash Alert tells your group only. It doesn’t call 911 or emergency services. It works while Ride Mode is open, and with no signal the alert sends as soon as your phone reconnects.": "사고 알림은 그룹에게만 알립니다. 911이나 긴급 서비스에 전화하지 않습니다. 라이드 모드가 열려 있는 동안 작동하며, 신호가 없으면 휴대폰이 다시 연결되는 즉시 알림이 전송됩니다.",
   "Crash Alert {v}": "사고 알림 {v}",

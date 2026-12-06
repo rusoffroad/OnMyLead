@@ -138,7 +138,7 @@ function TiltMeter() {
             <Text style={styles.cardTitle}>{tr('Crash Alert')}</Text>
           </View>
           <ThemedText type="small" themeColor="textSecondary">
-            {tr('In Ride Mode, a hard hit or a rollover followed by a stop starts a 30 second countdown. If you don’t tap I’m OK, your group gets an EMERGENCY alert with your location. A dropped phone doesn’t set it off.')}
+            {tr('In Ride Mode, a hard hit or a rollover followed by a stop starts a 60 second countdown. If you don’t tap I’m OK, your group gets an EMERGENCY alert with your location. A dropped phone doesn’t set it off.')}
           </ThemedText>
           <View accessibilityRole="radiogroup" style={{ gap: Spacing.one, opacity: crash.enabled ? 1 : 0.5 }}>
             <Text style={styles.rowTitle}>{tr('Sensitivity')}</Text>
