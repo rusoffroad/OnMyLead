@@ -7,6 +7,7 @@ import { SocialButton } from '@/components/social-button';
 import { ThemedText } from '@/components/themed-text';
 import { Button, Card, ErrorText, Field, PasswordField, Screen, Segmented } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
+import { isBrandNewAccount } from '@/core/duplicate-accounts';
 import { BANNED_MESSAGE, isBannedError } from '@/core/moderation';
 import { track } from '@/lib/analytics';
 import { signInWithApple } from '@/lib/apple-sign-in';
@@ -16,11 +17,13 @@ import {
   sendPasswordReset,
   signInWithPassword,
   signInWithProvider,
+  signOut,
   signUpWithPassword,
   useSocialProviders,
   type SocialProvider,
 } from '@/lib/session';
 import { t } from '@/lib/i18n';
+import { supabase } from '@/lib/supabase';
 
 type Mode = 'sign_in' | 'create';
 
@@ -33,6 +36,8 @@ export default function SignIn() {
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Set when Sign In with Apple, Google or Facebook just made a brand-new account (see social()).
+  const [newAccount, setNewAccount] = useState<SocialProvider | null>(null);
 
   async function run(key: string, fn: () => Promise<void>) {
     setBusy(key);
@@ -82,6 +87,16 @@ export default function SignIn() {
             : await signInWithProvider(p);
       if (result !== 'signed_in') return;
       track('sign_in', { method: p });
+      // A rider who taps Sign In expects their existing account. If this sign-in made a new one
+      // (Apple's Hide My Email, or a different email than before), say so before they get going,
+      // so they don't end up with two accounts and their Pro and rides on the other one.
+      if (mode === 'sign_in') {
+        const { data } = await supabase.auth.getUser();
+        if (isBrandNewAccount(data.user?.created_at)) {
+          setNewAccount(p);
+          return;
+        }
+      }
       done();
     });
 
@@ -101,6 +116,23 @@ export default function SignIn() {
         ]}
       />
 
+      {newAccount ? (
+        <Card style={{ borderLeftWidth: 4, borderLeftColor: Colors.sky, gap: Spacing.two }}>
+          <ThemedText type="smallBold" accessibilityRole="header">{t('This Is a New OnMyLead Account')}</ThemedText>
+          <ThemedText accessibilityLiveRegion="polite">
+            {t('We didn’t find an account for this {provider} sign-in, so we made a new one. If you already have an OnMyLead account, sign out and sign in the way you did before (for example with your email), so your rides and Pro stay in one place.', {
+              provider: newAccount === 'apple' ? 'Apple' : newAccount === 'google' ? 'Google' : 'Facebook',
+            })}
+          </ThemedText>
+          <Button title={t('Keep This New Account')} onPress={() => { setNewAccount(null); done(); }} />
+          <Button title={t('Sign Out, I Have an Account')} kind="secondary" loading={busy === 'signout'}
+            onPress={() => run('signout', async () => {
+              await signOut();
+              setNewAccount(null);
+              setNotice(t('Signed out. Sign in the way you did before.'));
+            })} />
+        </Card>
+      ) : null}
       {providers.length ? (
         <>
           <View style={{ gap: Spacing.two }}>
