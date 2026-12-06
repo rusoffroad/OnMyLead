@@ -3945,6 +3945,13 @@ const dict: Record<string, string> = {
   "Events Near You notifications are not switched on yet. They start working with the next server update.": "附近的活动通知尚未开启。下次服务器更新后即可使用。",
   "Farther Away": "更远的活动",
   "Nothing within {v} miles yet, so these are farther away.": "{v} 英里内暂时没有活动，所以这些在更远的地方。",
+  "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "保留完整轨迹线暂不可用。下次服务器更新后即可使用。",
+  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "在每位骑手的地图上显示你带过的路线。队伍最后一名骑手经过后即消失。",
+  "Trackline Behind the Group": "队伍后方的轨迹线",
+  "The whole line stays on the map for the ride.": "整条线在本次骑行中一直留在地图上。",
+  "Clears behind the last rider, so old passes don’t confuse anyone.": "在最后一名骑手身后消失，旧的路线不会让人困惑。",
+  "Disappearing": "消失",
+  "Permanent": "保留",
 };
 
 export default dict;

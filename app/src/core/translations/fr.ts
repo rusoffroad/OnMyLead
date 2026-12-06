@@ -3945,6 +3945,13 @@ const dict: Record<string, string> = {
   "Events Near You notifications are not switched on yet. They start working with the next server update.": "Les notifications Événements près de vous ne sont pas encore activées. Elles fonctionneront avec la prochaine mise à jour du serveur.",
   "Farther Away": "Plus loin",
   "Nothing within {v} miles yet, so these are farther away.": "Rien à moins de {v} miles pour l’instant, voici donc ceux qui sont plus loin.",
+  "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "Garder toute la trace n’est pas encore disponible. Cela fonctionnera avec la prochaine mise à jour du serveur.",
+  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "Montre où vous avez mené sur la carte de chaque pilote. Elle s’efface dès que le dernier du groupe est passé.",
+  "Trackline Behind the Group": "Trace derrière le groupe",
+  "The whole line stays on the map for the ride.": "Toute la trace reste sur la carte pendant la sortie.",
+  "Clears behind the last rider, so old passes don’t confuse anyone.": "S’efface derrière le dernier pilote, pour que les anciens passages ne trompent personne.",
+  "Disappearing": "Éphémère",
+  "Permanent": "Permanente",
 };
 
 export default dict;

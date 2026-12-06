@@ -47,6 +47,8 @@ export type Ride = {
   details_changed?: string[] | null;
   /** Whether Ride Mode draws the Leader Trackline (the leader's switch). Missing before 20261104210000: on. */
   leader_trackline?: boolean;
+  /** 'clear': the trackline clears behind the last rider; 'keep': it stays for the ride. Missing before 20261206600000: clear. */
+  leader_trackline_mode?: 'clear' | 'keep';
 };
 
 export type RidePrivateDetails = {
