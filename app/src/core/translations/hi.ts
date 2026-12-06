@@ -3945,6 +3945,13 @@ const dict: Record<string, string> = {
   "Events Near You notifications are not switched on yet. They start working with the next server update.": "आपके पास के इवेंट नोटिफ़िकेशन अभी चालू नहीं हैं। ये अगले सर्वर अपडेट से काम करने लगेंगे।",
   "Farther Away": "और दूर",
   "Nothing within {v} miles yet, so these are farther away.": "{v} मील के अंदर अभी कुछ नहीं है, इसलिए ये और दूर के हैं।",
+  "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "पूरी ट्रैकलाइन रखना अभी उपलब्ध नहीं है। यह अगले सर्वर अपडेट के साथ काम करेगा।",
+  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "हर राइडर के नक्शे पर दिखाता है कि आपने कहाँ से अगुवाई की। कतार का आखिरी राइडर गुज़रते ही यह मिट जाती है।",
+  "Trackline Behind the Group": "ग्रुप के पीछे की ट्रैकलाइन",
+  "The whole line stays on the map for the ride.": "पूरी लाइन राइड भर नक्शे पर रहती है।",
+  "Clears behind the last rider, so old passes don’t confuse anyone.": "आखिरी राइडर के पीछे मिट जाती है, ताकि पुराने रास्ते किसी को उलझाएँ नहीं।",
+  "Disappearing": "मिटने वाली",
+  "Permanent": "स्थायी",
 };
 
 export default dict;

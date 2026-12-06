@@ -3945,6 +3945,13 @@ const dict: Record<string, string> = {
   "Events Near You notifications are not switched on yet. They start working with the next server update.": "내 주변 이벤트 알림이 아직 켜지지 않았습니다. 다음 서버 업데이트부터 작동합니다.",
   "Farther Away": "더 먼 곳",
   "Nothing within {v} miles yet, so these are farther away.": "{v}마일 이내에는 아직 없어서 더 먼 곳의 이벤트를 보여 드립니다.",
+  "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "전체 트랙라인 유지는 아직 사용할 수 없습니다. 다음 서버 업데이트부터 작동합니다.",
+  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "모든 라이더의 지도에 당신이 이끈 길을 보여 줍니다. 마지막 라이더가 지나가면 사라집니다.",
+  "Trackline Behind the Group": "그룹 뒤 트랙라인",
+  "The whole line stays on the map for the ride.": "전체 라인이 라이딩 내내 지도에 남습니다.",
+  "Clears behind the last rider, so old passes don’t confuse anyone.": "마지막 라이더 뒤에서 사라지므로 예전 경로로 헷갈리지 않습니다.",
+  "Disappearing": "사라짐",
+  "Permanent": "유지",
 };
 
 export default dict;

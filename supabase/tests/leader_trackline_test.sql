@@ -85,4 +85,46 @@ set role authenticated;
 select expect_refused($$select set_leader_trackline('0d9d9d9d-0d9d-0d9d-0d9d-0d9d9d9d9d9d', null)$$, 'a null trackline choice was taken');
 reset role;
 
+-- T6 (20261206120000). A ride starts with the line clearing behind the group.
+do $$ begin
+  if (select leader_trackline_mode from rides where id = '0d9d9d9d-0d9d-0d9d-0d9d-0d9d9d9d9d9d') <> 'clear' then
+    raise exception 'FAIL: a ride should start with the trackline clearing behind the group';
+  end if;
+end $$;
+
+-- T7. The leader can make it permanent for the ride, and back; riders and outsiders can't.
+select as_user('00000000-0000-0000-0000-000000000d92');
+set role authenticated;
+select set_leader_trackline_mode('0d9d9d9d-0d9d-0d9d-0d9d-0d9d9d9d9d9d', 'keep');
+reset role;
+select as_user('00000000-0000-0000-0000-000000000d93');
+set role authenticated;
+select expect_refused($$select set_leader_trackline_mode('0d9d9d9d-0d9d-0d9d-0d9d-0d9d9d9d9d9d', 'clear')$$, 'a rider changed the trackline mode');
+do $$ begin
+  if (select leader_trackline_mode from rides where id = '0d9d9d9d-0d9d-0d9d-0d9d-0d9d9d9d9d9d') <> 'keep' then
+    raise exception 'FAIL: the leader could not make the trackline permanent (or a rider cannot read it)';
+  end if;
+end $$;
+reset role;
+select as_user('00000000-0000-0000-0000-000000000d94');
+set role authenticated;
+select expect_refused($$select set_leader_trackline_mode('0d9d9d9d-0d9d-0d9d-0d9d-0d9d9d9d9d9d', 'clear')$$, 'an outsider changed the trackline mode');
+reset role;
+select as_user('00000000-0000-0000-0000-000000000d91');
+set role authenticated;
+select set_leader_trackline_mode('0d9d9d9d-0d9d-0d9d-0d9d-0d9d9d9d9d9d', 'clear');
+reset role;
+
+-- T8. Anything but the two choices is refused.
+select as_user('00000000-0000-0000-0000-000000000d92');
+set role authenticated;
+select expect_refused($$select set_leader_trackline_mode('0d9d9d9d-0d9d-0d9d-0d9d-0d9d9d9d9d9d', 'sometimes')$$, 'an unknown trackline mode was taken');
+select expect_refused($$select set_leader_trackline_mode('0d9d9d9d-0d9d-0d9d-0d9d-0d9d9d9d9d9d', null)$$, 'a null trackline mode was taken');
+reset role;
+do $$ begin
+  if (select leader_trackline_mode from rides where id = '0d9d9d9d-0d9d-0d9d-0d9d-0d9d9d9d9d9d') <> 'clear' then
+    raise exception 'FAIL: the trackline mode changed when it should not have';
+  end if;
+end $$;
+
 select 'leader trackline tests passed' as result;

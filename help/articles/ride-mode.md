@@ -124,7 +124,13 @@ Riders glide smoothly to each new position instead of jumping, and with [Follow 
 :::
 
 :::release 2.1
+:::until 4.2
 A blue line follows behind the leader, showing exactly where they rode. When the leader crosses back over it or doubles back, the older pass fades so the fresh line stands out. The leader can turn it off. See [Follow the Leader's Trackline](/help/leader-trackline).
+:::
+
+:::release 4.2
+A blue line follows behind the leader, showing exactly where they rode. It clears once the last rider in line has passed, so coming back over ground the ride already covered shows no old line. The leader can keep the whole line for the ride instead, or turn it off. See [Follow the Leader's Trackline](/help/leader-trackline).
+:::
 :::
 
 You don't need to leave Ride Mode to see new riders. Someone who joins the ride while you're on the map appears within a few seconds of starting to share, and a rider whose share ends or who leaves the ride drops off the map within about 15 seconds.

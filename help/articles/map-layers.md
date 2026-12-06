@@ -4,7 +4,7 @@ summary: Switch between satellite and topo, pick which roads, trails and land bo
 category: routes-maps
 order: 50
 release: "1.0"
-updated: 2026-11-26
+updated: 2026-12-06
 sources:
   - app/src/hooks/use-dot-size.ts
   - app/src/components/trail-map-overlay.tsx
@@ -74,6 +74,10 @@ Tap it to open the **Map Style** panel. Tap it again to close the panel.
 Tap it to open **Map Settings** (below). Swipe the sheet down, tap the map, or tap **X** to close it.
 
 In Ride Mode the leader and the ride's organizers also see **Leader Trackline** in Map Settings, to turn the line behind the leader on or off for everyone. See [Follow the Leader's Trackline](/help/leader-trackline).
+
+:::release 4.2
+With the line on, they also pick **Disappearing** (the line clears once the last rider in line has passed it) or **Permanent** (the whole line stays for the ride).
+:::
 :::
 
 :::release 2.1
