@@ -156,10 +156,10 @@ Keep **Precise Location** on for OnMyLead (on Android, **Use precise location**)
 On Android, when you start sharing, OnMyLead asks once to change to a precise location if you allowed only an approximate one, and to turn on Google Location Accuracy if it's off.
 :::
 
-:::until 4.2
+:::until 5.0
 Your phone sends a new position each time you move about 25 meters (80 feet), and at least every 15 seconds while you're stopped, so the group can tell you're still there.
 :::
-:::release 4.2
+:::release 5.0
 Your phone sends a new position each time you move about 25 meters (80 feet), but no more than once every 5 seconds on a straight stretch (through bends it keeps sending every 25 meters), and at least every 15 seconds while you're stopped, so the group can tell you're still there.
 :::
 

@@ -92,7 +92,7 @@ export const SHOWCASE_INTERSECTION_ZOOM: boolean = true;
 export const SHOWCASE_LEADER_TRACKLINE: boolean = true;
 /**
  * The Leader Trackline line says it clears behind the last rider (Disappearing, the default) or
- * stays for the ride (Permanent). Off until the app version with it (4.2) is live in the stores.
+ * stays for the ride (Permanent). Off until the app version with it (5.0) is live in the stores.
  */
 export const SHOWCASE_TRACKLINE_CLEARS: boolean = false;
 /** The group spread ruler line in the showcase (leader-to-last-rider distance under the leader line). Off until 2.1 is live in the stores. */
@@ -207,6 +207,6 @@ export const SHOWCASE_WEB_EVENTS: boolean = true;
 /**
  * Remove a Rider (Chris 2026-12-06, after the Hidden Falls ride): the leader and organizers take a
  * rider who went home without leaving off the ride. Off until the build with it is live in both
- * stores; then flip on (help text is in :::release 4.2 blocks).
+ * stores; then flip on (help text is in :::release 5.0 blocks).
  */
 export const SHOWCASE_REMOVE_RIDER: boolean = false;

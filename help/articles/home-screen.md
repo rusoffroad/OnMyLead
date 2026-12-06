@@ -131,16 +131,6 @@ Upcoming public rides, nearest first, as cards you swipe sideways. Tap the dista
 
 **Home**, **Rides** (public rides on the map), the blue **Map Mode** key, **Events** and **Social**. Your riding groups are in **Social** (tap **Riding Groups**) and on Home under **Your Group**.
 
-:::release 4.2
-## Back to Your Ride
-
-While you're on a live ride, a **Your Ride** bar sits right on top of the tab bar on every tab: **Live Now**, the ride's name and a red **Ride Mode** button. Tap it to go straight back into Ride Mode, wherever you are in the app. It's there for any ride you've joined, whether you organize it, lead it or ride along, and it stays for the whole ride, even one that runs over several days.
-
-Before the ride starts, the bar shows up 2 hours before the meeting time, in blue, with **Meets in 25 Min** (or **Meeting Now**) and **Open Ride**, which opens the ride page for directions, chat and, for organizers, **Start Ride Mode**. If the ride never starts, the bar goes away 12 hours after the meeting time.
-
-The bar goes away when the ride ends, or when you leave the ride. Ride requests, waitlists and invitations don't show it, only rides you've joined. On a tablet sideways (and on a big window on onmylead.com) it's a **Your Ride** tile at the bottom of the rail down the left edge.
-:::
-
 ## Your App Version
 
 The very bottom of Home shows which version of OnMyLead you have, like **Version 3.0 (11)**. Tell us this number when you [contact support](/help/contact-support).
