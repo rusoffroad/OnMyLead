@@ -2,13 +2,20 @@
  * Crash Alert: spots a likely crash from the phone's motion sensors and GPS speed while Ride Mode
  * is open, so the app can start an "I'm OK" countdown before telling the group.
  *
- * A crash here is a hard hit or a rollover while riding, followed by the vehicle stopping. A hard
- * bump that keeps rolling isn't one, and neither is a phone lifted out of its mount while parked:
- * the vehicle has to have been moving in the last few seconds. A dropped phone isn't one either: a
- * drop starts with a moment of free fall (the phone feels close to 0 g), so a hit right after a fall
- * is ignored, and a phone left lying at an angle doesn't count as a rollover until it is back in
- * its mount. The countdown is still there for anything that slips through. Pure logic: the screen
- * feeds in samples.
+ * A crash here is a hard hit or a rollover while riding, followed by the vehicle stopping quickly
+ * and staying stopped. A hard bump that keeps rolling isn't one, and neither is a phone lifted out of
+ * its mount while parked: the vehicle has to have been moving in the last few seconds (for a hit, at
+ * a real riding speed). A hit has to last more than one sensor reading, so the rattle of a phone in
+ * its mount over a rock doesn't count, and with no GPS speed the phone itself has to go still before
+ * the vehicle counts as stopped. A dropped phone isn't a crash either: a drop starts with a moment of
+ * free fall (the phone feels close to 0 g), so a hit right after a fall is ignored, and a phone left
+ * lying at an angle doesn't count as a rollover until it is back in its mount. The countdown is
+ * still there for anything that slips through, and a crash alert still waiting for signal is taken
+ * back if the rider rides on (rodeOnStep). Pure logic: the screen feeds in samples.
+ *
+ * Tuned after the Hidden Falls ride (Dec 2026), where four phones on rough trails sent false
+ * "Possible Crash" alerts from hard bumps: the old Normal level (4 g from one reading, stopped for
+ * 3 s any time within 15 s, no GPS speed counting as stopped, a 30 s countdown) was far too eager.
  */
 
 export type CrashSensitivity = 'low' | 'normal' | 'high';
@@ -27,10 +34,17 @@ const G = 9.81;
 
 /** Hit size (g, without gravity) and tip angle (degrees) that count as a crash at each sensitivity. */
 export const CRASH_THRESHOLDS: Record<CrashSensitivity, { impactG: number; rolloverDeg: number }> = {
-  low: { impactG: 6, rolloverDeg: 75 },
-  normal: { impactG: 4, rolloverDeg: 60 },
-  high: { impactG: 2.5, rolloverDeg: 50 },
+  low: { impactG: 8, rolloverDeg: 75 },
+  normal: { impactG: 6, rolloverDeg: 60 },
+  high: { impactG: 4, rolloverDeg: 50 },
 };
+
+/** A hit has to last: the peak plus the reading next to it at least this share of the hit size. */
+export const IMPACT_SUSTAIN_SHARE = 0.5;
+/** A hit only counts at a real riding speed (a bump at walking pace over rocks isn't a crash)... */
+export const IMPACT_MIN_MPS = 4.5; // ~10 mph
+/** ...reached this recently. */
+export const IMPACT_RECENT_MS = 5_000;
 
 /** Faster than a walk: the vehicle was riding. */
 export const RIDING_MPS = 2.2; // ~5 mph
@@ -38,16 +52,18 @@ export const RIDING_MPS = 2.2; // ~5 mph
 export const RECENT_RIDING_MS = 10_000;
 /** A tip past the rollover angle must last this long (a rock crawl lean that snaps back doesn't). */
 export const ROLLOVER_HOLD_MS = 1_500;
-/** After a hit, the vehicle has this long to come to a stop... */
-export const SETTLE_WINDOW_MS = 15_000;
-/** ...and must stay stopped this long. */
-export const SETTLE_HOLD_MS = 3_000;
+/** After a hit, the vehicle has this long to come to a stop (a crash stops it fast)... */
+export const SETTLE_WINDOW_MS = 8_000;
+/** ...and must stay stopped this long (a rider who stops to look and rides on isn't hurt). */
+export const SETTLE_HOLD_MS = 10_000;
 /** Stopped: slower than this. */
 export const STOPPED_MPS = 1.0;
-/** Riding on at this speed after a hit means it was a bump, not a crash. */
-export const DROVE_ON_MPS = 4.5; // ~10 mph
-/** The countdown before the group is told. */
-export const COUNTDOWN_S = 30;
+/** Moving on at this speed after a hit means it was a bump, not a crash. */
+export const DROVE_ON_MPS = RIDING_MPS;
+/** With no GPS speed, the phone counts as stopped only while it feels less than this (g, without gravity). */
+export const STILL_G = 0.3;
+/** The countdown before the group is told: long enough to notice it over a rough trail. */
+export const COUNTDOWN_S = 60;
 /** Quiet time after an alarm (cancelled or sent) before another can start. */
 export const REARM_MS = 60_000;
 /** Free fall: the phone feels less than this (g, with gravity) ... */
@@ -89,10 +105,16 @@ export type CrashState = {
   displaced?: boolean;
   /** Since when a displaced phone has been back near level. */
   levelSince?: number | null;
+  /** Readings in a row strong enough to be part of a hit, and whether one of them reached the hit size. */
+  strongRun?: number;
+  strongPeak?: boolean;
+  /** Last time the vehicle went at a real riding speed (IMPACT_MIN_MPS). */
+  lastFastAt?: number | null;
 };
 
 export const INITIAL_CRASH: CrashState = {
   lastRidingAt: null, tippedSince: null, suspect: null, quietUntil: 0, fallingSince: null, droppedAt: null, displaced: false, levelSince: null,
+  strongRun: 0, strongPeak: false, lastFastAt: null,
 };
 
 export type CrashStep = { state: CrashState; alarm: CrashCause | null };
@@ -120,6 +142,8 @@ export function crashStep(state: CrashState, s: CrashSample, sensitivity: CrashS
   const speed = s.speedMps != null && Number.isFinite(s.speedMps) && s.speedMps >= 0 ? s.speedMps : null;
   const lastRidingAt = speed != null && speed >= RIDING_MPS ? s.t : state.lastRidingAt;
   const ridingRecently = lastRidingAt != null && s.t - lastRidingAt <= RECENT_RIDING_MS;
+  const lastFastAt = speed != null && speed >= IMPACT_MIN_MPS ? s.t : (state.lastFastAt ?? null);
+  const fastRecently = lastFastAt != null && s.t - lastFastAt <= IMPACT_RECENT_MS;
 
   // A drop: the phone fell freely for a moment.
   const falling = s.feltG != null && Number.isFinite(s.feltG) && s.feltG < FREE_FALL_G;
@@ -138,7 +162,14 @@ export function crashStep(state: CrashState, s: CrashSample, sensitivity: CrashS
       levelSince = null;
     }
   } else if (fell) levelSince = null;
-  const drop = { fallingSince, droppedAt, displaced, levelSince };
+  // A hit: readings in a row at least half the hit size, one of them the full size. A single spike
+  // (the phone rattling in its mount) never counts.
+  const g = s.userAccel ? mag(s.userAccel) / G : 0;
+  const strong = Number.isFinite(g) && g >= th.impactG * IMPACT_SUSTAIN_SHARE;
+  const strongRun = strong ? (state.strongRun ?? 0) + 1 : 0;
+  const strongPeak = strong && (!!state.strongPeak || g >= th.impactG);
+  const hit = strongRun >= 2 && strongPeak;
+  const drop = { fallingSince, droppedAt, displaced, levelSince, strongRun, strongPeak, lastFastAt };
 
   const tipped =
     !displaced &&
@@ -149,8 +180,7 @@ export function crashStep(state: CrashState, s: CrashSample, sensitivity: CrashS
   const quiet = s.t < state.quietUntil;
 
   if (!suspect && !quiet && ridingRecently && !falling && !justDropped) {
-    const g = s.userAccel ? mag(s.userAccel) / G : 0;
-    if (Number.isFinite(g) && g >= th.impactG) suspect = { cause: 'impact', at: s.t, stoppedSince: null };
+    if (hit && fastRecently) suspect = { cause: 'impact', at: s.t, stoppedSince: null };
     else if (tippedSince != null && s.t - tippedSince >= ROLLOVER_HOLD_MS) suspect = { cause: 'rollover', at: s.t, stoppedSince: null };
   }
 
@@ -159,8 +189,9 @@ export function crashStep(state: CrashState, s: CrashSample, sensitivity: CrashS
     if (speed != null && speed >= DROVE_ON_MPS && s.t - suspect.at > 2_000) {
       return { state: { lastRidingAt, tippedSince, suspect: null, quietUntil: state.quietUntil, ...drop }, alarm: null };
     }
-    // Stopped (or no GPS speed at all, as when the phone is wedged under a seat): watch it stay put.
-    const stopped = speed == null || speed < STOPPED_MPS;
+    // Stopped: GPS says so, or with no GPS speed (a phone wedged under a seat) the phone is still.
+    const still = Number.isFinite(g) && g < STILL_G;
+    const stopped = speed != null ? speed < STOPPED_MPS : still;
     const stoppedSince = stopped ? (suspect.stoppedSince ?? s.t) : null;
     if (stoppedSince != null && s.t - stoppedSince >= SETTLE_HOLD_MS) {
       return {
@@ -168,13 +199,32 @@ export function crashStep(state: CrashState, s: CrashSample, sensitivity: CrashS
         alarm: suspect.cause,
       };
     }
-    if (s.t - suspect.at > SETTLE_WINDOW_MS) {
+    // It has to stop soon after the hit, then stay stopped.
+    if (stoppedSince == null && s.t - suspect.at > SETTLE_WINDOW_MS) {
       return { state: { lastRidingAt, tippedSince, suspect: null, quietUntil: state.quietUntil, ...drop }, alarm: null };
     }
     suspect = { ...suspect, stoppedSince };
   }
 
   return { state: { lastRidingAt, tippedSince, suspect, quietUntil: state.quietUntil, ...drop }, alarm: null };
+}
+
+/** Riding on this long after a crash alert means the rider is fine. */
+export const RODE_ON_MS = 30_000;
+
+export type RodeOnState = { since: number | null };
+
+/**
+ * After a crash alert has gone out (or is waiting for signal): the rider riding on at DROVE_ON_MPS
+ * or faster for RODE_ON_MS means they are fine, so an alert still waiting for signal can be taken
+ * back instead of reaching the group much later (Hidden Falls: one arrived 42 minutes late). A
+ * reading under walking pace starts the clock again; a missing one changes nothing.
+ */
+export function rodeOnStep(state: RodeOnState, speedMps: number | null, t: number): { state: RodeOnState; rodeOn: boolean } {
+  if (speedMps == null || !Number.isFinite(speedMps)) return { state, rodeOn: false };
+  if (speedMps < DROVE_ON_MPS) return { state: { since: null }, rodeOn: false };
+  const since = state.since ?? t;
+  return { state: { since }, rodeOn: t - since >= RODE_ON_MS };
 }
 
 /** Starts the quiet time when the rider taps I'm OK, so one crash doesn't alarm twice. */

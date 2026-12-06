@@ -1133,7 +1133,7 @@ const dict: Record<string, string> = {
   "The Tilt tile over the map.": "मैप के ऊपर झुकाव टाइल।",
   "Every vehicle tips at a different angle. These are reminders, not a promise you won’t roll. On a motorcycle, turn Warn Me off: leaning into turns is normal.": "हर गाड़ी अलग कोण पर पलटती है। ये याद दिलाने के लिए हैं, यह वादा नहीं कि आप नहीं पलटेंगे। मोटरसाइकिल पर मुझे चेतावनी दें बंद रखें: मोड़ पर झुकना सामान्य है।",
   "Crash Alert": "क्रैश अलर्ट",
-  "In Ride Mode, a hard hit or a rollover followed by a stop starts a 30 second countdown. If you don’t tap I’m OK, your group gets an EMERGENCY alert with your location. A dropped phone doesn’t set it off.": "राइड मोड में ज़ोरदार टक्कर या पलटने के बाद रुकने पर 30 सेकंड की उलटी गिनती शुरू होती है। अगर आप मैं ठीक हूं टैप नहीं करते, तो आपके ग्रुप को आपकी लोकेशन के साथ इमरजेंसी अलर्ट मिलता है। फ़ोन गिरने से यह चालू नहीं होता।",
+  "In Ride Mode, a hard hit or a rollover followed by a stop starts a 60 second countdown. If you don’t tap I’m OK, your group gets an EMERGENCY alert with your location. A dropped phone doesn’t set it off.": "राइड मोड में ज़ोरदार टक्कर या पलटने के बाद रुकने पर 60 सेकंड की उलटी गिनती शुरू होती है। अगर आप मैं ठीक हूं टैप नहीं करते, तो आपके ग्रुप को आपकी लोकेशन के साथ इमरजेंसी अलर्ट मिलता है। फ़ोन गिरने से यह चालू नहीं होता।",
   "Sensitivity": "संवेदनशीलता",
   "Crash Alert tells your group only. It doesn’t call 911 or emergency services. It works while Ride Mode is open, and with no signal the alert sends as soon as your phone reconnects.": "क्रैश अलर्ट सिर्फ़ आपके ग्रुप को बताता है। यह 911 या इमरजेंसी सेवाओं को कॉल नहीं करता। यह राइड मोड खुला रहने पर काम करता है, और सिग्नल न होने पर फ़ोन दोबारा जुड़ते ही अलर्ट भेजा जाता है।",
   "Crash Alert {v}": "क्रैश अलर्ट {v}",

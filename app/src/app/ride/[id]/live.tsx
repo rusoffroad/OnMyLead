@@ -100,7 +100,7 @@ import { useFlag } from '@/lib/app-settings';
 import {
   nearbyAvailable, nearbyBridge, onNearbyEvent, setNearbyConditions, setNearbyRelayOnly, setNearbySharing, startNearby, stopNearby, useBluetoothSharingSetting, useNearby,
 } from '@/lib/nearby';
-import { flushOutbox, sendQuickReplyReliably, sendStatusReliably, withTimeout } from '@/lib/outbox';
+import { flushOutbox, removeFromOutbox, sendQuickReplyReliably, sendStatusReliably, withTimeout } from '@/lib/outbox';
 import { cachedRide, rememberRide } from '@/lib/ride-cache';
 import { useSession } from '@/lib/session';
 import { setCrashSettings, useTiltSettings } from '@/lib/tilt';
@@ -1222,9 +1222,8 @@ export default function RideMode() {
     else Alert.alert(t('No Location Yet'), t('Press and hold the map where you want the waypoint.'));
   }
 
-  async function sendEmergency() {
+  async function sendEmergency(tapId: string = newTapId()) {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
-    const tapId = newTapId();
     showMine(tapId, 'emergency');
     await broadcast.send(
       { id: tapId, kind: 'status', label: t('EMERGENCY Alert'), urgent: true },
@@ -1234,13 +1233,25 @@ export default function RideMode() {
 
   // Crash Alert: a crash while riding starts the I'm OK countdown; at zero the group gets the
   // EMERGENCY alert plus a chat line saying why, both through the outbox (so they go out on reconnect).
-  const crash = useCrashAlert(tiltSettings.crash, !!mine);
+  // Riding on afterwards means the rider is fine: an alert still waiting for signal is taken back
+  // (from the outbox, and from nearby phones over Bluetooth) so it can't reach the group much later.
+  // One that already went out stays: the rider takes it back from its card.
+  const crash = useCrashAlert(tiltSettings.crash, !!mine, (ids) => {
+    void Promise.all(ids.map((i) => removeFromOutbox(i).catch(() => false))).then((dropped) => {
+      if (!dropped.some(Boolean)) return;
+      if (broadcast.card && ids.includes(broadcast.card.id)) broadcast.dismiss();
+      speak('You’re riding again, so your crash alert was not sent.');
+    });
+  });
   function sendCrashAlert(cause: CrashCause) {
     crash.dismiss();
-    void sendEmergency();
+    const sosId = newTapId();
+    const replyId = newTapId();
+    crash.sent([sosId, replyId]);
+    void sendEmergency(sosId);
     const body = crashMessage(cause);
     // Urgent, so the card stays up as long as the EMERGENCY it follows.
-    void broadcast.send({ id: newTapId(), kind: 'reply', label: body, urgent: true }, (tid) => sendQuickReplyReliably(id, body, tid));
+    void broadcast.send({ id: replyId, kind: 'reply', label: body, urgent: true }, (tid) => sendQuickReplyReliably(id, body, tid));
   }
 
   // CarPlay map (Navigation entitlement; builds without it ignore `map`): the ride route and the
