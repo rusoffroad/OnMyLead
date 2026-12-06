@@ -3977,6 +3977,15 @@ const dict: Record<string, string> = {
   "Clears behind the last rider, so old passes don’t confuse anyone.": "Hilang di belakang pengendara terakhir, agar jejak lama tidak membingungkan siapa pun.",
   "Disappearing": "Menghilang",
   "Permanent": "Permanen",
+  "Create a group ride or an event": "Buat riding grup atau acara",
+  "Places": "Tempat",
+  "{name} is live. Back to Your Ride": "{name} sedang berlangsung. Kembali ke riding-mu",
+  "Back to Your Ride": "Kembali ke riding-mu",
+  "Open the Rides tab: every ride, event and place near you": "Buka tab Riding: semua riding, acara, dan tempat di dekatmu",
+  "Group ride or event": "Riding grup atau acara",
+  "Map, record, go offline": "Peta, rekam, offline",
+  "Pick a day and a meeting point, then share a code. Lead on a route or Follow the Leader.": "Pilih hari dan titik kumpul, lalu bagikan kode. Pimpin lewat rute atau dengan Ikuti Pemimpin.",
+  "A rally, poker run or show. Add an agenda and group rides to it.": "Rally, poker run, atau pameran. Tambahkan agenda dan riding grup.",
 };
 
 export default dict;

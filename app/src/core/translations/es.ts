@@ -3977,6 +3977,15 @@ const dict: Record<string, string> = {
   "Clears behind the last rider, so old passes don’t confuse anyone.": "Se borra detrás del último piloto, para que las pasadas antiguas no confundan a nadie.",
   "Disappearing": "Se borra",
   "Permanent": "Permanente",
+  "Create a group ride or an event": "Crea una ruta en grupo o un evento",
+  "Places": "Lugares",
+  "{name} is live. Back to Your Ride": "{name} está en marcha. Vuelve a tu ruta",
+  "Back to Your Ride": "Vuelve a tu ruta",
+  "Open the Rides tab: every ride, event and place near you": "Abre la pestaña Rutas: todas las rutas, eventos y lugares cerca de ti",
+  "Group ride or event": "Ruta en grupo o evento",
+  "Map, record, go offline": "Mapa, graba, sin conexión",
+  "Pick a day and a meeting point, then share a code. Lead on a route or Follow the Leader.": "Elige un día y un punto de encuentro, y comparte un código. Guía por una ruta o con Sigue al líder.",
+  "A rally, poker run or show. Add an agenda and group rides to it.": "Una concentración, un poker run o una exhibición. Añade una agenda y rutas en grupo.",
 };
 
 export default dict;

@@ -3977,6 +3977,15 @@ const dict: Record<string, string> = {
   "Clears behind the last rider, so old passes don’t confuse anyone.": "在最后一名骑手身后消失，旧的路线不会让人困惑。",
   "Disappearing": "消失",
   "Permanent": "保留",
+  "Create a group ride or an event": "创建群组骑行或活动",
+  "Places": "地点",
+  "{name} is live. Back to Your Ride": "{name} 正在进行。返回你的骑行",
+  "Back to Your Ride": "返回你的骑行",
+  "Open the Rides tab: every ride, event and place near you": "打开骑行标签：附近所有骑行、活动和地点",
+  "Group ride or event": "群组骑行或活动",
+  "Map, record, go offline": "地图、记录、离线",
+  "Pick a day and a meeting point, then share a code. Lead on a route or Follow the Leader.": "选一天和集合点，然后分享代码。按路线带队，或用跟随领队。",
+  "A rally, poker run or show. Add an agenda and group rides to it.": "集会、扑克骑行或展会。添加日程和群组骑行。",
 };
 
 export default dict;
