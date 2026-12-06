@@ -158,6 +158,10 @@ With **Follow Me** on (it is unless you turn it off), the map moves with you so 
 To look around, drag or pinch the map. It pauses (the button shows **Paused**) until you tap it or **Center on Me** again. The map also holds still while the **Measure** tab is open, and when you jump to a place with search. Tap **Following** to turn Follow Me off; the map then stays where you put it, even while you record. See [Follow Me on the Map](/help/follow-me).
 :::
 
+:::release 5.0
+From 5.0 the map keeps your dot in the middle as you move (**Keep Me Centered**, on unless you turn it off in Map Settings), and pinching or double-tapping to zoom keeps it following. Only dragging pauses it, and it picks back up by itself once you leave the map alone and move on about 50 m (160 ft). Jumping to a place with search or showing imported waypoints still holds the map there until you tap **Center on Me**.
+:::
+
 :::release 2.1
 :::until 3.0
 From 2.1 the map zooms out one step the first time your dot nears an edge, then the next time centers on your dot and moves with you so it stays on screen, and zooms in as you come up on a junction of roads or trails, then back out once you're through. Your own dot (Red, White and Blue unless you pick another Dot Style in Map Settings) has its arrow built in, and the arrow follows your phone's compass when you stop. Turn the junction zoom off with **Zoom In at Intersections** in the **You** tab.

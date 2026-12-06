@@ -4,7 +4,7 @@ summary: Invite a riding buddy who's new to OnMyLead. When they finish their fir
 category: pro
 order: 45
 release: "2.0"
-updated: 2026-11-19
+updated: 2026-12-06
 sources:
   - app/src/app/invite-friends.tsx
   - app/src/components/invite-promo.tsx

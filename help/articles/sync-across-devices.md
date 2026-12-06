@@ -4,7 +4,7 @@ summary: Sign in with the same account on your iPhone, iPad, Android phone, tabl
 category: account
 order: 25
 release: "2.0"
-updated: 2026-11-28
+updated: 2026-12-06
 sources:
   - app/src/lib/map-waypoints.ts
   - app/src/core/map-waypoints.ts
@@ -47,6 +47,9 @@ Syncing your settings and trails is a Pro feature. See [Free and Pro](/help/free
 - **Zoom In at Intersections**
 - **Zoom Out at the Edge**
 - **Dot Style** and **Dot Size**
+:::
+:::release 5.0
+- **Keep Me Centered**
 :::
 - The **Track Line** switch (the line itself stays on each device, see below)
 - **Directions**: which maps app Navigate opens. If you picked Apple Maps, an Android phone asks each time, since it doesn't have Apple Maps.

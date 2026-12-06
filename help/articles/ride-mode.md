@@ -179,7 +179,12 @@ From 2.1 your dot moves through the middle of the map; near an edge the map zoom
 :::
 :::
 :::release 3.1
+:::until 5.0
 From 2.1 your dot moves through the middle of the map; near an edge the map zooms out one step, and the next time it centers on your dot and moves with you so you're always on screen. Turn on **Zoom In at Intersections** in **You** (your picture at the top of Home) or Map Settings and the map zooms in as you come up on a junction so you see the turn, then zooms back out. It's off unless you turn it on. See [Follow Me on the Map](/help/follow-me).
+:::
+:::
+:::release 5.0
+From 5.0 the map keeps your dot in the middle as you ride (**Keep Me Centered**, on unless you turn it off in Map Settings). Pinch or double-tap to zoom and it keeps following at your new zoom; only dragging the map pauses it, and it picks back up by itself once you leave the map alone and ride on. Turn on **Zoom In at Intersections** in **You** (your picture at the top of Home) or Map Settings and the map zooms in as you come up on a junction so you see the turn, then zooms back out. See [Follow Me on the Map](/help/follow-me).
 :::
 :::
 
