@@ -1,6 +1,6 @@
 ---
 title: Your Home Screen
-summary: What's on your home screen. Map Mode, joining and starting rides, events, who's out riding, your rides, your group and your feed, and how to customize it.
+summary: What's on your home screen. Joining a ride, riding solo, creating a ride or event, your rides, rides near you, the tabs, and how to customize it.
 category: getting-started
 order: 15
 release: "2.0"
@@ -28,12 +28,14 @@ sources:
   - app/src/components/launch-cover.tsx
   - app/src/core/home-layout.ts
   - app/src/components/tab-bar.tsx
+  - app/src/app/(tabs)/_layout.tsx
   - supabase/migrations/20261102300000_home_feed.sql
 related: [scout, join-a-ride, create-a-ride, find-a-ride, navigation-mode, riding-groups, friends, follow-leaders, badges-and-ranks, use-onmylead-on-a-tablet]
-keywords: [back to my ride, get back to my ride, your ride bar, return to ride mode, places to ride, create a ride, one screen, home, starlink card, starlink on home, customize home, reorder home, hide sections, out riding now, up next, ride solo, home screen, rides tab, main screen, feed, activity, customize feed, who sees my activity, toolkit, public rides near me, distance, radius, 500 miles, rides left, unlimited, your group]
+keywords: [create button, group ride or event, you tab, events tab moved, where did events go, where did places to ride go, where are my badges, back to my ride, get back to my ride, your ride bar, return to ride mode, places to ride, create a ride, one screen, home, starlink card, starlink on home, customize home, reorder home, hide sections, out riding now, up next, ride solo, home screen, rides tab, main screen, feed, activity, customize feed, who sees my activity, toolkit, public rides near me, distance, radius, 500 miles, rides left, unlimited, your group]
 ---
 
 :::release 3.0
+:::until 5.0
 :::until 4.0
 **Home** is the first tab. It opens on a satellite map of your area with your greeting. Under it are the four things riders do most: **Map Mode**, **Join a Ride**, **Start a Ride** and **Events**. Below those are the sections you pick, like who's out riding and what's up next.
 :::
@@ -129,16 +131,6 @@ Upcoming public rides, nearest first, as cards you swipe sideways. Tap the dista
 
 **Home**, **Rides** (public rides on the map), the blue **Map Mode** key, **Events** and **Social**. Your riding groups are in **Social** (tap **Riding Groups**) and on Home under **Your Group**.
 
-:::release 5.0
-## Back to Your Ride
-
-While you're on a live ride, a **Your Ride** bar sits right on top of the tab bar on every tab: **Live Now**, the ride's name and a red **Ride Mode** button. Tap it to go straight back into Ride Mode, wherever you are in the app. It's there for any ride you've joined, whether you organize it, lead it or ride along, and it stays for the whole ride, even one that runs over several days.
-
-Before the ride starts, the bar shows up 2 hours before the meeting time, in blue, with **Meets in 25 Min** (or **Meeting Now**) and **Open Ride**, which opens the ride page for directions, chat and, for organizers, **Start Ride Mode**. If the ride never starts, the bar goes away 12 hours after the meeting time.
-
-The bar goes away when the ride ends, or when you leave the ride. Ride requests, waitlists and invitations don't show it, only rides you've joined. On a tablet sideways (and on a big window on onmylead.com) it's a **Your Ride** tile at the bottom of the rail down the left edge.
-:::
-
 ## Your App Version
 
 The very bottom of Home shows which version of OnMyLead you have, like **Version 3.0 (11)**. Tell us this number when you [contact support](/help/contact-support).
@@ -150,6 +142,106 @@ In landscape, and on a big window, Map Mode, Join a Ride, Start a Ride, Events a
 ## On the Website
 
 When you're signed in at onmylead.com, **Home** is the same home screen.
+:::
+:::release 5.0
+**Home** is the first tab. It's built around the three things riders open the app for: joining a ride, riding, and creating a ride or event. Everything else is one tap away in the tabs.
+
+## At the Top
+
+- **Good Morning**, **Good Afternoon** or **Good Evening** with your ride name, over a satellite map of your area. If you haven't allowed location, the map shows a riding area instead. The home screen never asks for your location. On smaller phones the greeting is left out to make room.
+- **Your activity** (Offroad, Motorcycle, Road Trip or Snowmobile), when activities are on. Tap it to switch. See [Switch Activities](/help/activities).
+- **The bell** opens your notifications, with a red number for new ones. See [See and Clear Your Notifications](/help/notifications-inbox).
+- **Your picture** (or your first letter) opens **You**, the same as the **You** tab.
+- When you're signed out, a flag lets you pick the app's language. Signed in, it's in **You**. See [Change the App's Language](/help/language).
+
+Your badges moved from the top of Home to **You**, under your name. See [Earn Badges and Ranks](/help/badges-and-ranks).
+
+## When Your Ride Is Live
+
+While a ride you joined is live, Home starts with a red **Live Now** card with the ride's name and a big **Back to Your Ride** button. Tap it to go straight back into Ride Mode.
+
+## Join a Ride
+
+The big red card. Type the invite code from the ride leader and tap **Join**. You can also open a ride's link, or scan its QR code with your phone's camera (the QR button on the card explains how). Joining is **Unlimited** on every plan. See [Join a Ride](/help/join-a-ride).
+
+## Ride Solo and Create
+
+Two tiles under Join a Ride:
+
+- **Ride Solo** opens Map Mode, your own offroad map: trails, recording, Track Line, drawing a custom trail and offline maps. Nobody else sees where you are. The blue **Map Mode** key in the middle of the tab bar opens it too. See [Navigate Offroad and Map Your Own Trails](/help/navigation-mode).
+- **Create** asks what you're making: a **Group Ride** or an **Event**. **Group Ride** opens Create a Ride, and **Event** opens the event form. On Free the tile says how many rides you have left this month (**1 Left This Month**, or **None Left This Month**, which opens Pro), and Create a Ride and events show a **Pro** tag when your plan doesn't include them. See [Create a Ride](/help/create-a-ride), [Events](/help/events) and [Free and Pro](/help/free-vs-pro).
+
+**Create** is also at the top right of the **Rides** tab.
+
+## Starlink
+
+When your phone or tablet is on a Starlink's Wi-Fi, a **Starlink** card shows under the tiles with whether the dish is **Online**, **Down** and **Up** speeds, **Latency**, **Sky Blocked**, and how many devices are connected. Tap it to open the [Starlink page](/help/starlink). When no Starlink is connected, the card isn't there.
+
+- **iPhone and iPad:** the card starts showing after you've connected to your dish once on the Starlink page and allowed local network access.
+- **Android phones and tablets:** it shows on its own when you join the Starlink's Wi-Fi.
+- **Website:** browsers can't reach the dish, so there's no card.
+
+In Snowmobile, a **Snow Near You** card shows the snow where you are and today's avalanche danger. See [Switch Activities](/help/activities#snow-near-you).
+
+## Your Sections
+
+These show by default:
+
+- **Up Next**: ride invites from your riding groups, your next ride (tap **All** to see every ride you're on), and your next event, or the next public event near you.
+- **Rides Near You**: the three nearest public rides coming up. Tap the distance chip (**Within 500 mi** at first) to pick **50 mi**, **100 mi**, **250 mi**, **500 mi**, **1,000 mi** or **Anywhere**. **See All** opens the **Rides** tab with every ride, event and place. Signed out, this is the section Home shows.
+
+Swipe a ride in Up Next left to delete it (if you organize it) or leave it. On onmylead.com, click **Delete** or **Leave** at the end of the row. The app always asks first.
+
+Everything else Home used to show is still there for you to turn on in **Customize Home**, and each one also has its own place in the app:
+
+- **Out Riding Now**: friends who are out riding right now, with the spot they named (never where they are). Also in **Social** and [Who's Riding](/help/out-riding).
+- **Your Group**: your riding group with the newest chat message, with **Group Chat** and **Plan a Group Ride**. Also in **Social**, under **Riding Groups**.
+- **Feed**: what your friends, riders you follow and your riding groups have been up to, with **Customize** and **Open Social**. Also in **Social**. See [Like, Comment and Post in Social](/help/social).
+- **Places to Ride**: off-road parks, forests, OHV areas, trails and tracks near you. Also in the **Rides** tab, under **Places to Ride**. See [Find Places to Ride With Scout](/help/scout).
+- **Your Toolkit**: shortcuts to **Who's Riding**, **Friends & Social**, **Garage**, **Trip Planner**, **Offline Maps**, **Starlink**, **Battery Saver** and **Share Location**. Also in **You**.
+- **Past Rides**: rides that ended. Free shows your last few; see [Free and Pro](/help/free-vs-pro).
+
+If you had already set up your own Home before this update, it stays the way you set it.
+
+In your first month, Home asks once, under your sections: **How Did You Find OnMyLead?** Tap where you heard about us, or **Not Now**, and it won't ask again. Your answer is only counted, never shown to other riders.
+
+## Customize Home
+
+1. Scroll to the bottom of Home and tap **Customize Home**.
+2. Turn each section on or off with its switch.
+3. Use the up and down arrows to move a section higher or lower.
+4. Tap **Done**.
+
+Join a Ride, Ride Solo and Create always show first. **Reset to Default** puts everything back. Your layout is saved to your account, so it's the same on your phone, tablet and the website.
+
+## The Tab Bar
+
+**Home**, **Rides**, the blue **Map Mode** key in the middle, **Social** and **You**.
+
+- **Rides** is where you find somewhere to ride: **Group Rides** (public rides near you or in a state, on a map), **Events** (rallies, poker runs and ride weekends, and **Yours**) and **Places to Ride**. **Events** used to be its own tab; old links to it open **Rides** on **Events**. See [Find a Ride](/help/find-a-ride) and [Events](/help/events).
+- **Social** has your friends, activity, posts and **Riding Groups**.
+- **You** has your profile, badges, Garage, Offline Maps, settings and help. It used to open only from your picture on Home.
+
+## Back to Your Ride
+
+While you're on a live ride, a **Your Ride** bar sits right on top of the tab bar on every tab: **Live Now**, the ride's name and a red **Ride Mode** button. Tap it to go straight back into Ride Mode, wherever you are in the app. It's there for any ride you've joined, whether you organize it, lead it or ride along, and it stays for the whole ride, even one that runs over several days.
+
+Before the ride starts, the bar shows up 2 hours before the meeting time, in blue, with **Meets in 25 Min** (or **Meeting Now**) and **Open Ride**, which opens the ride page for directions, chat and, for organizers, **Start Ride Mode**. If the ride never starts, the bar goes away 12 hours after the meeting time.
+
+The bar goes away when the ride ends, or when you leave the ride. Ride requests, waitlists and invitations don't show it, only rides you've joined. On a tablet sideways (and on a big window on onmylead.com) it's a **Your Ride** tile at the bottom of the rail down the left edge.
+
+## Your App Version
+
+The very bottom of Home shows which version of OnMyLead you have, like **Version 5.0 (30)**. Tell us this number when you [contact support](/help/contact-support).
+
+## On a Tablet
+
+In landscape, and on a big window, Join a Ride, Ride Solo, Create and Customize Home are on the left and your sections are on the right, with the tabs in a rail down the left edge. In portrait it's one column, like a phone. See [Use OnMyLead on a Tablet](/help/use-onmylead-on-a-tablet).
+
+## On the Website
+
+When you're signed in at onmylead.com, **Home** is the same home screen.
+:::
 :::
 
 :::until 3.0

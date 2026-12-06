@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useState } from 'react';
 import { Platform, Pressable, Switch, Text, View } from 'react-native';
 
 import { EventOrRide } from '@/components/events/event-or-ride';
@@ -40,13 +40,18 @@ type Near = Ride & { distanceMi?: number };
  * to, under one switch. Anyone, signed in or not, sees events and rides; only Pro riders create
  * events. `/events?show=rides` opens on Group Rides.
  */
-export default function EventsScreen({ inTab = false }: { inTab?: boolean } = {}) {
+/**
+ * `embedded` (redesign, Chris 2026-12-06): drawn inside the Rides tab under its switcher (`top`).
+ * The Rides tab owns the header (and its Create), and Group Rides is the tab's own first view, so
+ * here it's Events and Yours only.
+ */
+export default function EventsScreen({ inTab = false, embedded = false, top }: { inTab?: boolean; embedded?: boolean; top?: ReactNode } = {}) {
   // Activities (4.0): only the rider's activity while the switcher is on.
   const activity = useDiscoverActivity();
   const { session } = useSession();
   const { can } = useEntitlements();
   const layout = useLayout();
-  const ridesOn = useFlag('find_a_ride');
+  const ridesOn = useFlag('find_a_ride') && !embedded;
   const webOn = useFlag('web_events');
   const views = eventsViews({ signedIn: !!session, ridesOn });
   const { show } = useLocalSearchParams<{ show?: string }>();
@@ -160,7 +165,7 @@ export default function EventsScreen({ inTab = false }: { inTab?: boolean } = {}
     <>
       {/* 3.0: Create sits in the header, top right, instead of a big button over the list. */}
       {/* 3.1: the full name fits a phone header because Create shrinks to its + on a phone. */}
-      <Stack.Screen
+      {embedded ? null : <Stack.Screen
         options={{
           title: t(EVENTS_AND_RIDES_TITLE),
           // In the tab the header title is the big 30 pt one; it shrinks to fit a phone.
@@ -187,10 +192,11 @@ export default function EventsScreen({ inTab = false }: { inTab?: boolean } = {}
             </Pressable>
           ),
         }}
-      />
+      />}
       <PageHead><title>{t('Events and Group Rides | OnMyLead')}</title></PageHead>
       <Screen width="wide">
         <View style={{ gap: Spacing.four }}>
+          {top}
           {views.length > 1 ? (
             <Segmented<EventsView>
               options={views.map((v) => ({

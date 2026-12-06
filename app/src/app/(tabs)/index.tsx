@@ -6,21 +6,20 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppNotices } from '@/components/app-notices';
 import { ActivityChip, ActivitySheet } from '@/components/home/activity-switcher';
-import { HeroBadges } from '@/components/badge-strip';
 import { FeedList, FeedSheet } from '@/components/home/feed';
 import { GroupCard, NoGroupCard } from '@/components/home/group-card';
 import { CustomizeHomeSheet } from '@/components/home/customize-home';
 import { EventsCard } from '@/components/home/events-card';
 import { HomeHero, ON_MAP, useHeroMap } from '@/components/home/hero';
-import { MapModeBanner } from '@/components/home/map-mode-card';
 import { OutRidingNow } from '@/components/home/out-riding-now';
 import { HeadLink, Home, homeStyles, Initial, SectionHead } from '@/components/home/parts';
-import { PublicRidesRail, RadiusChip, RadiusSheet } from '@/components/home/public-rides';
+import { RadiusChip, RadiusSheet } from '@/components/home/public-rides';
 import { PlacesCard } from '@/components/home/places-card';
-import { ActionTiles, JoinHero } from '@/components/home/ride-actions';
+import { JoinHero } from '@/components/home/ride-actions';
+import { CreateSheet, StartTiles } from '@/components/home/start-tiles';
 import { StarlinkHomeCard } from '@/components/home/starlink-card';
 import { SnowNearYouCard } from '@/components/home/snow-card';
-import { HelpRow, Toolkit } from '@/components/home/toolkit';
+import { Toolkit } from '@/components/home/toolkit';
 import { Icon } from '@/components/icon';
 import { InboxBell } from '@/components/inbox-bell';
 import { InvitePromo } from '@/components/invite-promo';
@@ -39,7 +38,6 @@ import { activityById } from '@/core/activities';
 import { flagOn } from '@/core/app-settings';
 import { DEFAULT_HOME_LAYOUT, HOME_LAYOUT_KEY, parseHomeLayout, serializeHomeLayout, shownSections, type HomeLayout, type HomeSection } from '@/core/home-layout';
 import { READABLE_WIDTH } from '@/core/layout';
-import type { MyBadges } from '@/core/badges';
 import { deletePrompt, leavePrompt, ridersToTell } from '@/core/cancel';
 import { DEFAULT_FEED_SETTINGS, FEED_NOT_SWITCHED_ON, type FeedSettings } from '@/core/feed';
 import type { SocialItem } from '@/core/social';
@@ -55,7 +53,6 @@ import { setActivity, useActivity, wearActivity } from '@/lib/activity';
 import { useAppSettings } from '@/lib/app-settings';
 import { rememberMyRides } from '@/lib/current-ride';
 import { appVersionLabel } from '@/lib/app-update';
-import { fetchMyBadges } from '@/lib/badges';
 import { confirmAsync, showNotice } from '@/lib/confirm';
 import { useEntitlements } from '@/lib/entitlements';
 import { FeedOffError, homeFeed, myFeedSettings, saveFeedSettings } from '@/lib/feed';
@@ -63,10 +60,8 @@ import { myGroupChats } from '@/lib/group-chat';
 import { myGroups, type RidingGroup } from '@/lib/groups';
 import { positionIfAllowed } from '@/lib/location';
 import { currentNotificationSettings } from '@/lib/notification-settings';
-import { requirePro } from '@/lib/pro';
 import { syncRideReminders } from '@/lib/push';
 import { onSyncedChange, setSyncedItem } from '@/lib/settings-sync';
-import { publicTrailsIn } from '@/lib/nav-trails';
 import { useSession } from '@/lib/session';
 import { isBackendConfigured } from '@/lib/supabase';
 import { askForTracking } from '@/lib/ad-tracking';
@@ -78,8 +73,7 @@ import { currentLocale, t } from '@/lib/i18n';
 
 /** Feed posts shown before Show More: enough to feel alive, not enough to scroll past everything else. */
 const FEED_SHOWN = 4;
-/** Public ride cards in the rail. Find a Ride has every one of them on the map. */
-const RAIL_MAX = 10;
+
 
 type Mine = RideMember & { rides: Ride };
 type Near = Ride & { distanceMi?: number };
@@ -87,14 +81,14 @@ type Near = Ride & { distanceMi?: number };
 // How tall the map header is and how far the Map Mode banner reaches up over it: homeHeader in
 // core/home.ts (shorter on phones since 4.0, so every card fits on one screen).
 
-/** Rider trails around a spot, counted once per app session (it's a line on the banner, not a live number). */
-let trailCount: number | null = null;
+/** Rides Near You on Home: a short list; the Rides tab has every one of them. */
+const NEAR_SHOWN = 3;
 
 export default function HomeScreen() {
   const theme = useTheme();
   const layout = useLayout();
   const { session, loading } = useSession();
-  const { ent } = useEntitlements();
+  const { ent, can } = useEntitlements();
   const { settings } = useAppSettings();
   const findOn = flagOn(settings, 'find_a_ride');
   const navOn = flagOn(settings, 'nav_mode');
@@ -123,7 +117,6 @@ export default function HomeScreen() {
   const [rideName, setRideName] = useState<string | null>(null);
   const [groups, setGroups] = useState<RidingGroup[] | null>(null);
   const [chats, setChats] = useState<GroupChatSummary[]>([]);
-  const [badges, setBadges] = useState<MyBadges | null>(null);
   const [feed, setFeed] = useState<SocialItem[] | null>(null);
   const [feedOff, setFeedOff] = useState(false);
   const [feedSettings, setFeedSettings] = useState<FeedSettings>(DEFAULT_FEED_SETTINGS);
@@ -132,7 +125,7 @@ export default function HomeScreen() {
   const [moreRides, setMoreRides] = useState(false);
   const [homeLayout, setHomeLayout] = useState<HomeLayout>(DEFAULT_HOME_LAYOUT);
   const [customizing, setCustomizing] = useState(false);
-  const [trailsNear, setTrailsNear] = useState<number | null>(trailCount);
+  const [creating, setCreating] = useState(false);
   const insets = useSafeAreaInsets();
   // The one-time Invite Friends pop-up only ever opens while Home is on screen.
   const [focused, setFocused] = useState(false);
@@ -154,7 +147,6 @@ export default function HomeScreen() {
     setRideName(null);
     setGroups(null);
     setChats([]);
-    setBadges(null);
     setFeed(null);
     setFeedSettings(DEFAULT_FEED_SETTINGS);
     setError(null);
@@ -178,24 +170,6 @@ export default function HomeScreen() {
     setHomeLayout(l);
     setSyncedItem(HOME_LAYOUT_KEY, serializeHomeLayout(l)).catch(() => {});
   };
-
-  // The rider-trail count on the Map Mode banner, near wherever the phone is (only if location is allowed).
-  useEffect(() => {
-    if (!navOn || trailCount != null) return;
-    let gone = false;
-    positionIfAllowed()
-      .then(async (at) => {
-        if (!at) return;
-        const d = 0.75;
-        const found = await publicTrailsIn({ minLat: at.lat - d, maxLat: at.lat + d, minLng: at.lng - d, maxLng: at.lng + d });
-        trailCount = found.length;
-        if (!gone) setTrailsNear(found.length);
-      })
-      .catch(() => {});
-    return () => {
-      gone = true;
-    };
-  }, [navOn]);
 
   // How far Public Rides Near You looks, remembered on this phone.
   useEffect(() => {
@@ -226,7 +200,6 @@ export default function HomeScreen() {
       myRideName().then(setRideName).catch(() => setRideName(null));
       myGroups().then(setGroups).catch(() => setGroups([]));
       myGroupChats().then(setChats).catch(() => setChats([]));
-      fetchMyBadges().then(setBadges).catch(() => setBadges(null));
       if (feedOn) {
         homeFeed(20)
           .then((f) => {
@@ -321,8 +294,6 @@ export default function HomeScreen() {
 
   const name = firstName(rideName);
   const versionLine = appVersionLabel();
-  const narrowColumn = layout.expanded;
-  const railWidth = narrowColumn ? 250 : Math.min(300, Math.round(Math.min(layout.width, 800) * 0.72));
 
   const pickRadius = (mi: number) => {
     setRadius(mi);
@@ -364,8 +335,6 @@ export default function HomeScreen() {
       <View style={[styles.heroInner, { maxWidth: layout.expanded ? 1200 : READABLE_WIDTH, paddingBottom: head.overlap + (compact ? 4 : 18) }]}>
         {header}
         <View style={{ flex: 1 }} />
-        {/* Badges at the very top, just above the greeting (Chris 2026-11-10). */}
-        {session && badges ? <HeroBadges mine={badges} /> : null}
         {head.greeting ? hello : null}
       </View>
     </HomeHero>
@@ -374,22 +343,11 @@ export default function HomeScreen() {
   const nudgeAndLive = (
     <>
       <AppNotices />
-      {session ? <FoundUsCard /> : null}
       {session && rideName === '' ? (
         <Pressable accessibilityRole="button" onPress={() => router.push('/ride-name')} style={styles.nudge}>
           <View style={{ flex: 1 }}>
             <ThemedText type="heading">{t('Pick Your Ride Name')}</ThemedText>
             <ThemedText type="small" themeColor="textSecondary">{t('Other riders see you as Rider until you do. A nickname works.')}</ThemedText>
-          </View>
-          <Icon name="chevron" color={theme.textSecondary} />
-        </Pressable>
-      ) : null}
-      {live ? (
-        <Pressable accessibilityRole="button" onPress={() => router.push(`/ride/${live.ride_id}/live`)} style={styles.live}>
-          <View style={styles.liveDot} />
-          <View style={{ flex: 1 }}>
-            <ThemedText type="heading" numberOfLines={1}>{live.rides.name}</ThemedText>
-            <ThemedText type="small" themeColor="textSecondary">{t('Your ride is live. Tap to open Ride Mode')}</ThemedText>
           </View>
           <Icon name="chevron" color={theme.textSecondary} />
         </Pressable>
@@ -401,24 +359,40 @@ export default function HomeScreen() {
     </>
   );
 
-  // 3.0 (approved mock v4, Chris 2026-11-10): Map Mode first, over the bottom of the map header,
-  // then the red Join a Ride, then Create a Ride and Events side by side, then Places to Ride (4.0,
-  // its own card underneath). These always lead; the sections under them are the rider's to show,
-  // hide and order (Customize Home). On a phone they sit a little tighter so they fit on one screen.
+  // While your ride is live it leads Home: one big way back in (redesign, Chris 2026-12-06).
+  const liveHero = live ? (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t('{name} is live. Back to Your Ride', { name: live.rides.name })}
+      onPress={() => router.push(`/ride/${live.ride_id}/live`)}
+      style={({ pressed }) => [styles.live, pressed && { opacity: 0.9 }]}>
+      <View style={styles.liveTop}>
+        <View style={styles.liveDot} />
+        <Text style={styles.liveKicker}>{t('Live Now')}</Text>
+      </View>
+      <Text style={styles.liveName} numberOfLines={1}>{live.rides.name}</Text>
+      <View style={styles.liveButton}>
+        <Icon name="go" size={20} color="#fff" strokeWidth={2.3} />
+        <Text style={styles.liveButtonText}>{t('Back to Your Ride')}</Text>
+      </View>
+    </Pressable>
+  ) : null;
+
+  // Redesign (Chris 2026-12-06, "Open the app. Start riding."): the three jobs lead. Join a Ride
+  // (red, with the code box), then Ride Solo (the map) and Create (group ride or event). Places to
+  // Ride, Events and the rest moved to the Rides tab, Social and You (and Customize Home).
   const actions = (
     <View style={{ gap: head.tight ? 8 : compact ? 10 : 12, marginTop: -head.overlap }}>
-      {navOn ? <MapModeBanner image={heroUrl} trailsNear={trailsNear} compact={compact} tight={head.tight} line={t(act.mapLine)} /> : null}
+      {liveHero}
       <JoinHero code={code} onCode={setCode} onOpen={openCode} compact={compact} tight={head.tight} activity={activitiesOn ? activity : undefined} />
-      <ActionTiles
-        compact={compact}
-        tight={head.tight}
+      <StartTiles
+        image={heroUrl}
+        mapOn={navOn}
         quota={session ? createQuota(ent) : null}
-        createLine={act.createLine ? t(act.createLine) : undefined}
-        eventsLine={t(act.eventsLine)}
+        onCreate={() => setCreating(true)}
+        compact={compact}
         activity={activitiesOn ? activity : undefined}
-        onStart={() => (session ? requirePro('create_ride') && router.push('/ride/new') : router.push('/sign-in'))}
       />
-      {placesOn ? <PlacesCard compact={compact} tight={head.tight} line={t(act.placesLine)} activity={activitiesOn ? activity : undefined} /> : null}
       {nudgeAndLive}
       {!loading && !session ? (
         <Button title={t('Sign In or Create a Free Account')} kind="ghost" onPress={() => router.push('/sign-in?mode=create')} />
@@ -461,9 +435,20 @@ export default function HomeScreen() {
   ) : null;
 
   const publicBlock = findOn ? (
-    <Block title={t('Public Rides Near You')} right={radius != null ? <RadiusChip radius={located ? radius : 0} onPress={() => setRadiusOpen(true)} /> : undefined}>
+    <Block
+      title={t('Rides Near You')}
+      right={(
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+          {radius != null ? <RadiusChip radius={located ? radius : 0} onPress={() => setRadiusOpen(true)} /> : null}
+          <HeadLink title={t('See All')} onPress={() => router.push('/find')} label={t('Open the Rides tab: every ride, event and place near you')} />
+        </View>
+      )}>
       {others.length ? (
-        <PublicRidesRail rides={others.slice(0, RAIL_MAX)} width={railWidth} />
+        <RowGroup>
+          {others.slice(0, NEAR_SHOWN).map((r) => (
+            <RideRow key={r.id} ride={r} note={r.distanceMi != null ? t('{n} mi away', { n: Math.round(r.distanceMi).toLocaleString(currentLocale()) }) : undefined} />
+          ))}
+        </RowGroup>
       ) : (
         <Text style={homeStyles.muted}>
           {radius != null && located && radius > 0
@@ -471,10 +456,13 @@ export default function HomeScreen() {
             : t('No public rides coming up. Create one and it shows here for everyone.')}
         </Text>
       )}
-      {others.length > RAIL_MAX ? (
-        <Button title={t('See All {n} on the Map', { n: others.length })} kind="secondary" onPress={() => router.push('/find')} />
-      ) : null}
     </Block>
+  ) : null;
+
+  // Places to Ride (4.0) as a Home section for riders who want it (off by default since the redesign;
+  // it lives in the Rides tab).
+  const placesBlock = placesOn ? (
+    <PlacesCard compact={compact} tight={head.tight} line={t(act.placesLine)} activity={activitiesOn ? activity : undefined} />
   ) : null;
 
   // Out Riding Now has the friends who are out, so the feed under it doesn't repeat them.
@@ -534,6 +522,7 @@ export default function HomeScreen() {
 
   const sheets = (
     <>
+      <CreateSheet visible={creating} onClose={() => setCreating(false)} signedIn={!!session} quota={session ? createQuota(ent) : null} canEvents={can('create_events')} />
       <CustomizeHomeSheet visible={customizing} layout={homeLayout} onClose={() => setCustomizing(false)} onSave={saveLayout} />
       <RadiusSheet visible={radiusOpen} radius={radius ?? 0} located={located} onPick={pickRadius} onClose={() => setRadiusOpen(false)} />
       {activitiesOn ? (
@@ -570,6 +559,8 @@ export default function HomeScreen() {
     group: groupBlock,
     feed: feedBlock,
     public: publicBlock,
+    places: placesBlock,
+    toolkit: toolkitBlock,
     past: pastBlock,
   };
   // Signed out, Public Rides Near You is what there is to see, whatever the layout says.
@@ -593,21 +584,19 @@ export default function HomeScreen() {
               <View style={styles.column}>
                 {actions}
                 {customize}
-                <HelpRow />
               </View>
               <View style={[styles.column, { paddingTop: Spacing.two }]}>
                 {sectionList}
-                {toolkitBlock}
+                {session ? <FoundUsCard /> : null}
               </View>
             </View>
           ) : (
             <>
               {actions}
               {sectionList}
-              {/* Your Toolkit always sits at the bottom (Chris 2026-11-10). */}
-              {toolkitBlock}
+              {/* One-time "How did you find us?" sits under the rider's own sections, never over the main actions. */}
+              {session ? <FoundUsCard /> : null}
               {customize}
-              <HelpRow />
             </>
           )}
           <ErrorText error={error} />
@@ -647,8 +636,18 @@ const styles = themedStyles(() => ({
   customizeText: { color: Colors.text, fontFamily: font(700), fontSize: 15.5 },
   columns: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.five },
   column: { flex: 1, minWidth: 0, gap: 28 },
-  live: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: Radius.card, borderWidth: 2, borderColor: Colors.accent, padding: 14, backgroundColor: Home.panel },
-  liveDot: { width: 12, height: 12, borderRadius: 6, backgroundColor: Colors.accent },
+  live: {
+    gap: 6, borderRadius: 22, borderWidth: 2, borderColor: Colors.accent, padding: 16, backgroundColor: Home.panel,
+    boxShadow: '0px 14px 30px -14px rgba(229, 38, 46, 0.6)',
+  },
+  liveTop: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  liveDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: Colors.accent },
+  liveKicker: { color: Colors.accent, fontFamily: font(700), fontSize: 14 },
+  liveName: { color: Colors.text, fontFamily: font(800, 'display'), fontSize: 30, lineHeight: 33 },
+  liveButton: {
+    marginTop: 6, minHeight: 56, borderRadius: 14, backgroundColor: Colors.accent, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9,
+  },
+  liveButtonText: { color: '#fff', fontFamily: font(700, 'display'), fontSize: 20 },
   version: { color: Home.muted, fontFamily: font(500), fontSize: 12, lineHeight: 16, textAlign: 'center', opacity: 0.7, marginTop: -12 },
   nudge: {
     flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: Radius.card, padding: 14, borderLeftWidth: 4, borderLeftColor: Colors.sky,

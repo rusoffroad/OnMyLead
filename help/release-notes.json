@@ -3,10 +3,12 @@
     "version": "5.0",
     "title": "Fixes From the First Big Group Ride",
     "intro": "OnMyLead 5.0 fixes what riders ran into on the first big group ride.",
-    "whatsNew": "What's new in 5.0:\n\n\u2022 The leader's trackline now clears once the last rider in line has passed, so doubling back never shows an old line. The leader can keep it for the whole ride in Map Settings.",
+    "whatsNew": "What's new in 5.0:\n\n\u2022 The leader's trackline now clears once the last rider in line has passed, so doubling back never shows an old line. The leader can keep it for the whole ride in Map Settings.\n\u2022 A simpler Home: Join a Ride, Ride Solo and Create up top. Tabs are Home, Rides (rides, events and places), Map Mode, Social and You.",
     "apple": null,
     "google": null,
     "notes": [
+      {"kind": "improved", "text": "A simpler Home built around what you open the app for: Join a Ride, Ride Solo and Create (one button for a group ride or an event), then your next ride and rides near you. Everything else is still there, in Customize Home and the tabs."},
+      {"kind": "improved", "text": "The tabs are now Home, Rides, Map Mode, Social and You. Rides has group rides, events and Places to Ride in one place, and You is its own tab."},
       {"kind": "improved", "text": "The Leader Trackline clears once the last rider in line has passed it, so coming back over ground the ride already covered shows no old line. In Map Settings the leader picks Disappearing (the default) or Permanent for the ride."},
       {"kind": "improved", "text": "Ride codes are easy now. A new ride gets three plain words, like RED-FOX-TRAIL, instead of random letters and numbers, and you can type a code any way: capitals or not, with spaces or without. Codes from older rides still work."},
       {"kind": "fixed", "text": "Signing in with Apple, Google or Facebook no longer quietly leaves you with a second account. If that sign-in makes a new account, the app says so, so you can sign out and sign in the way you did before."}

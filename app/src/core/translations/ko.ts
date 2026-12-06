@@ -3977,6 +3977,15 @@ const dict: Record<string, string> = {
   "Clears behind the last rider, so old passes don’t confuse anyone.": "마지막 라이더 뒤에서 사라지므로 예전 경로로 헷갈리지 않습니다.",
   "Disappearing": "사라짐",
   "Permanent": "유지",
+  "Create a group ride or an event": "그룹 라이드나 이벤트 만들기",
+  "Places": "장소",
+  "{name} is live. Back to Your Ride": "{name} 진행 중. 내 라이드로 돌아가기",
+  "Back to Your Ride": "내 라이드로 돌아가기",
+  "Open the Rides tab: every ride, event and place near you": "라이드 탭 열기: 근처의 모든 라이드, 이벤트, 장소",
+  "Group ride or event": "그룹 라이드나 이벤트",
+  "Map, record, go offline": "지도, 기록, 오프라인",
+  "Pick a day and a meeting point, then share a code. Lead on a route or Follow the Leader.": "날짜와 모임 장소를 고르고 코드를 공유하세요. 경로로 이끌거나 리더 따라가기로 달리세요.",
+  "A rally, poker run or show. Add an agenda and group rides to it.": "랠리, 포커런, 쇼. 일정과 그룹 라이드를 추가하세요.",
 };
 
 export default dict;
