@@ -5,12 +5,14 @@ import {
   positionsFilter,
   rosterKey,
   capTrackQueue,
+  isTrackFlushStuck,
   isTrackRefused,
   shouldFlushTrack,
   TRACK_FLUSH_EVERY_MS,
   TRACK_FLUSH_MAX_BACKOFF_MS,
   TRACK_FLUSH_MAX_PENDING,
   TRACK_FLUSH_MIN_GAP_MS,
+  TRACK_FLUSH_STUCK_MS,
   TRACK_QUEUE_MAX_POINTS,
 } from '../live-costs';
 
@@ -98,5 +100,21 @@ describe('capTrackQueue', () => {
     expect(capped).toHaveLength(TRACK_QUEUE_MAX_POINTS);
     expect(capped[0]).toBe(5);
     expect(capTrackQueue([1, 2])).toEqual([1, 2]);
+  });
+});
+
+describe('isTrackFlushStuck', () => {
+  it('is never stuck without a start time', () => {
+    expect(isTrackFlushStuck(null, 1_000_000)).toBe(false);
+  });
+  it('waits TRACK_FLUSH_STUCK_MS before calling an upload stuck', () => {
+    const start = 1_000_000;
+    expect(isTrackFlushStuck(start, start + 20_000)).toBe(false);
+    expect(isTrackFlushStuck(start, start + TRACK_FLUSH_STUCK_MS - 1)).toBe(false);
+    expect(isTrackFlushStuck(start, start + TRACK_FLUSH_STUCK_MS)).toBe(true);
+    expect(isTrackFlushStuck(start, start + 5 * 3_600_000)).toBe(true);
+  });
+  it('outlasts any healthy upload (two 20 s requests per ride)', () => {
+    expect(TRACK_FLUSH_STUCK_MS).toBeGreaterThan(2 * 20_000 * 3);
   });
 });

@@ -17,7 +17,7 @@ import { guessState, normalizeState } from '@/core/discovery';
 import { shareStillOn, shouldSendFix } from '@/core/freshness';
 import { sharingRefused } from '@/core/share-refused';
 import { distanceM } from '@/core/geo';
-import { capTrackQueue, isTrackRefused, shouldFlushTrack } from '@/core/live-costs';
+import { capTrackQueue, isTrackFlushStuck, isTrackRefused, shouldFlushTrack } from '@/core/live-costs';
 import { foregroundPermission as askOnlyIfNeeded } from '@/core/location-permission';
 import { isApproximatePermission, shouldAskForGoogleAccuracy, shouldAskForPrecise } from '@/core/precise-location';
 import type { BatteryPlan } from '@/core/battery';
@@ -26,6 +26,7 @@ import { supabase } from './supabase';
 import { nearbyOwnFix } from './nearby';
 import { singleFlight } from './single-flight';
 import { recordTrackFixes } from './track-line';
+import { logEvent } from './app-log';
 
 export const LOCATION_TASK = 'ride-location-updates';
 /**
@@ -95,6 +96,8 @@ let lastTrackFlushAt: number | null = null;
 let trackFlushFailures = 0;
 /** The upload running now, so fixes that arrive meanwhile don't start a second one. */
 let trackFlushRunning: Promise<void> | null = null;
+/** When that upload started; one running past TRACK_FLUSH_STUCK_MS is set aside (core/live-costs). */
+let trackFlushStartedAt: number | null = null;
 let movedAt: number | null = null;
 
 export async function handleLocations(locations: Location.LocationObject[]) {
@@ -167,7 +170,7 @@ export async function handleLocations(locations: Location.LocationObject[]) {
     // multiplied server traffic); stopping the share sends whatever is left.
     if (!error) {
       const pending = Object.values(await readQueue()).reduce((n, pts) => n + (pts?.length ?? 0), 0);
-      if (!trackFlushRunning && shouldFlushTrack(lastTrackFlushAt, Date.now(), pending, trackFlushFailures)) await flushTrack(userId);
+      if (!trackFlushBusy() && shouldFlushTrack(lastTrackFlushAt, Date.now(), pending, trackFlushFailures)) await flushTrack(userId);
     }
   } catch {
     // No service: the point is queued above and goes up with the next fix that gets through.
@@ -179,12 +182,28 @@ export async function handleLocations(locations: Location.LocationObject[]) {
  * running waits for that one instead of starting another.
  */
 export function flushTrack(userId: string): Promise<void> {
-  if (!trackFlushRunning) {
-    trackFlushRunning = runTrackFlush(userId).finally(() => {
-      trackFlushRunning = null;
+  if (!trackFlushBusy()) {
+    const run = runTrackFlush(userId).finally(() => {
+      // A stuck upload that settles late must not clear the one that replaced it.
+      if (trackFlushRunning === run) {
+        trackFlushRunning = null;
+        trackFlushStartedAt = null;
+      }
     });
+    trackFlushRunning = run;
+    trackFlushStartedAt = Date.now();
   }
-  return trackFlushRunning;
+  return trackFlushRunning as Promise<void>;
+}
+
+/** An upload is running and hasn't been at it so long that it must be stuck. */
+function trackFlushBusy(): boolean {
+  if (!trackFlushRunning) return false;
+  if (!isTrackFlushStuck(trackFlushStartedAt, Date.now())) return true;
+  logEvent('warn', 'Track upload stuck, starting a new one');
+  trackFlushRunning = null;
+  trackFlushStartedAt = null;
+  return false;
 }
 
 async function runTrackFlush(userId: string) {
