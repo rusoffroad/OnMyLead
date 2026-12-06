@@ -90,6 +90,11 @@ export const SHOWCASE_INTERSECTION_ZOOM: boolean = true;
  * leader crosses back over it). Off until the app version with it (2.1) is live in the stores.
  */
 export const SHOWCASE_LEADER_TRACKLINE: boolean = true;
+/**
+ * The Leader Trackline line says it clears behind the last rider (Disappearing, the default) or
+ * stays for the ride (Permanent). Off until the app version with it (4.2) is live in the stores.
+ */
+export const SHOWCASE_TRACKLINE_CLEARS: boolean = false;
 /** The group spread ruler line in the showcase (leader-to-last-rider distance under the leader line). Off until 2.1 is live in the stores. */
 export const SHOWCASE_SPREAD_RULER: boolean = true;
 /** The Park Trails line in the showcase. Off until the app version with park trails (2.1) is live in the stores. */

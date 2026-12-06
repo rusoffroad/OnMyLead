@@ -4,7 +4,7 @@ summary: Browse public rides near you, near a place you search, or anywhere in a
 category: joining
 order: 10
 release: "1.0"
-updated: 2026-12-05
+updated: 2026-12-06
 sources:
   - app/src/core/activities.ts
   - app/src/app/(tabs)/find.tsx

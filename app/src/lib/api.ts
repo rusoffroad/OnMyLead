@@ -342,6 +342,12 @@ export async function setLeaderTrackline(rideId: string, on: boolean) {
   track('leader_trackline_set', { on });
 }
 
+/** The leader (or an organizer) picks whether the trackline clears behind the group or stays for the whole ride. */
+export async function setLeaderTracklineMode(rideId: string, mode: 'clear' | 'keep') {
+  unwrap(await supabase.rpc('set_leader_trackline_mode', { p_ride: rideId, p_mode: mode }));
+  track('leader_trackline_mode_set', { mode });
+}
+
 /** Name the one rider at the rear (stored as the 'sweep' role), or clear it with null. */
 export async function setTailGunner(rideId: string, userId: string | null) {
   unwrap(await supabase.rpc('set_tail_gunner', { p_ride: rideId, p_user: userId }));

@@ -4,7 +4,7 @@ summary: A line in the leader's blue shows where the leader went in Ride Mode. O
 category: ride-mode
 order: 15
 release: "2.1"
-updated: 2026-11-19
+updated: 2026-12-06
 sources:
   - app/src/core/leader-trackline.ts
   - app/src/hooks/use-leader-trackline.ts
@@ -15,13 +15,26 @@ sources:
   - app/src/components/group-mapbox-map.tsx
   - app/src/components/group-map.tsx
   - supabase/migrations/20261104210000_leader_trackline.sql
+  - supabase/migrations/20261206600000_leader_trackline_mode.sql
+  - app/src/app/ride/[id]/live.tsx
 related: [ride-mode, leader-sweep-and-tail-gunner, map-layers, privacy]
-keywords: [trackline, track line, trail line, breadcrumb, leader line, leader path, where did the leader go, follow the leader, blue line, faded line, dashed line, double back, crossing]
+keywords: [trackline, track line, trail line, breadcrumb, leader line, leader path, where did the leader go, follow the leader, blue line, faded line, dashed line, double back, crossing, disappearing, permanent, clear the line, last rider, old line]
 ---
 
 In Ride Mode, a line follows behind the leader on every rider's map, in the same blue as the leader's dot. It shows exactly where the leader rode, so at a fork, a wash or a faint two-track you can see which way they went.
 
 The line starts when you open Ride Mode and grows as the leader moves. The leader sees it on their own map too.
+
+:::release 4.2
+## The Line Clears Behind the Group
+
+The line disappears once the last rider in line has passed it. It always reaches back to just behind the last rider's dot, so everyone in the group still has the leader's line ahead of them, and when the ride comes back over ground it already covered there's no old line to confuse anyone.
+
+- Only riders who have ridden on the leader's line hold it back. A rider who went another way doesn't.
+- A rider who leaves the ride, or whose phone hasn't shared a spot for 15 minutes (the app closed, or they headed home without leaving the ride), stops holding it back. If they share a spot again, the line comes back behind them.
+- Until anyone else is on the line, for example while the group is still at the meeting spot, the whole line stays.
+- The leader can keep the whole line for the ride instead: see **Disappearing or Permanent** below.
+:::
 
 ## When the Leader Crosses Their Own Line
 
@@ -35,6 +48,15 @@ The line is on for every ride unless the leader turns it off. Turning it off hid
 
 1. In Ride Mode, tap the round **Map Settings** button on the map.
 2. Under **Leader Trackline**, tap the row to switch between **On for Everyone** and **Off for Everyone**.
+
+:::release 4.2
+### Disappearing or Permanent
+
+With the line on, **Trackline Behind the Group** under it picks how long the line stays, for everyone on the ride:
+
+- **Disappearing** (the default): the line clears once the last rider in line has passed it.
+- **Permanent**: the whole line stays on the map for the ride.
+:::
 
 The switch shows for the leader and the ride's organizers. If nobody has the Leader role, the organizer leads. Riders see the line but not the switch. With no signal the switch can't save; try again when you have service.
 

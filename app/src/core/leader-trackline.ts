@@ -9,10 +9,17 @@
  * "old" line and the line from there on is the fresh one, drawn on top. So where two passes share
  * a trail, the bright line is always the newest pass and riders follow the right one.
  *
+ * By default the line also clears behind the group: once the last rider in line has passed a part
+ * of it, that part is taken off the map, so when the ride comes back over ground it has already
+ * covered there is no old line to confuse anyone (TrailTail). The leader can keep the whole line
+ * for the ride instead (rides.leader_trackline_mode 'keep').
+ *
  * Pure, so it is tested without a phone.
  */
+import type { LeaderTrail } from './freeride';
 import { distanceM, type LatLng } from './geo';
 import { tc } from './i18n';
+import { cumulativeM, OFF_ROUTE_M, toSegment } from './route';
 
 /** A newer spot this close to an older part of the line counts as back on it. */
 export const TRACKLINE_CROSS_M = 15;
@@ -300,8 +307,113 @@ export function keepSame(prev: TracklinePieces | null | undefined, next: Trackli
 
 const sameSpot = (a: LatLng, b: LatLng) => a.lat === b.lat && a.lng === b.lng;
 
+/**
+ * How long the line stays: 'clear' takes it off behind the last rider in line (the default),
+ * 'keep' keeps the whole line for the ride (how it worked before 4.2).
+ */
+export type TracklineMode = 'clear' | 'keep';
+
+/** The ride's choice. Rides saved before the column, and anything unknown, clear behind the group. */
+export function tracklineMode(ride: { leader_trackline_mode?: string | null } | null | undefined): TracklineMode {
+  return ride?.leader_trackline_mode === 'keep' ? 'keep' : 'clear';
+}
+
+/** This much line stays behind the last rider, so the line visibly runs up to their dot. */
+export const TRACKLINE_TAIL_KEEP_M = 60;
+/**
+ * A rider whose last spot is older than this (they closed the app, went home without leaving the
+ * ride, or lost signal for a long time) stops holding the line back for everyone else. Their spot
+ * is remembered, so the line comes back behind them as soon as they share a spot again.
+ */
+export const TRACKLINE_TAIL_STALE_MS = 15 * 60_000;
+
+/** GPS wander can put a rider this far back along the trail without them really going back. */
+export const TRACKLINE_TAIL_JITTER_M = 50;
+
+/** A rider behind the leader: where they are and when that spot is from (ms). */
+export type TailRider = { id: string; at: LatLng | null; atMs: number | null };
+
+/**
+ * Where the line clears to: remembers how far along the leader's trail each rider behind the
+ * leader has got, and gives the first trail spot still to draw, just behind the last of them.
+ *
+ * - Only riders who have been on the leader's trail hold it back. A rider who took another way,
+ *   or was already behind when this phone started keeping the trail, has no spot on it.
+ * - Riders behind the leader move forward along the leader's trail, so each rider only moves
+ *   forward on it: their first spot picks the earliest of the passes it is about equally close to,
+ *   and later spots the nearest pass ahead of where they had got (less a little GPS wander). On an
+ *   out-and-back a rider on the way out never clears the line ahead of them, and once they turn
+ *   round they move on to the way back even though both passes share the trail.
+ * - A rider who leaves the ride (no longer in the list) or has had no spot for
+ *   TRACKLINE_TAIL_STALE_MS stops holding it back.
+ * - With nobody on the trail behind the leader, nothing is cleared.
+ */
+export class TrailTail {
+  /** Meters along the trail (counting what was dropped off its start) each rider has reached. */
+  private reached: Record<string, number> = {};
+  private trailOf: string | null = null;
+
+  /** Index of the first spot of `trail.points` still to draw (0: the whole line). */
+  cut(trail: LeaderTrail | null | undefined, riders: TailRider[], now = Date.now()): number {
+    if (!trail || trail.points.length < 2) return 0;
+    const key = `${trail.rideId}:${trail.leaderId}`;
+    if (key !== this.trailOf) {
+      this.reached = {};
+      this.trailOf = key;
+    }
+    const cum = cumulativeM(trail.points);
+    let tail = Infinity;
+    const here = new Set<string>();
+    for (const r of riders) {
+      if (r.id === trail.leaderId) continue;
+      here.add(r.id);
+      const fresh = r.atMs != null && now - r.atMs <= TRACKLINE_TAIL_STALE_MS;
+      if (r.at && fresh) {
+        const was = this.reached[r.id];
+        const along = forwardOnTrail(trail.points, cum, r.at, was != null ? was - trail.droppedM : null);
+        if (along != null) this.reached[r.id] = Math.max(was ?? -Infinity, trail.droppedM + along);
+      }
+      const at = this.reached[r.id];
+      if (fresh && at != null) tail = Math.min(tail, at);
+    }
+    for (const id of Object.keys(this.reached)) if (!here.has(id)) delete this.reached[id];
+    if (!Number.isFinite(tail)) return 0;
+    const upTo = tail - trail.droppedM - TRACKLINE_TAIL_KEEP_M;
+    if (upTo <= 0) return 0;
+    // The last spot at or before upTo; the leader's newest piece always stays.
+    let i = 0;
+    while (i + 1 < cum.length - 1 && cum[i + 1] <= upTo) i++;
+    return i;
+  }
+}
+
+/**
+ * How far along the trail spot p is, for a rider who had got to `fromM` (null: no spot yet): of the
+ * passes about equally close (as locateOnRoute), the first one not behind `fromM` (less
+ * TRACKLINE_TAIL_JITTER_M). Null when p is off the trail, or only near parts already behind them.
+ */
+function forwardOnTrail(points: LatLng[], cum: number[], p: LatLng, fromM: number | null): number | null {
+  const hits: { alongM: number; distM: number }[] = [];
+  let best = Infinity;
+  for (let i = 1; i < points.length; i++) {
+    const { t, distM } = toSegment(p, points[i - 1], points[i]);
+    hits.push({ alongM: cum[i - 1] + t * (cum[i] - cum[i - 1]), distM });
+    if (distM < best) best = distM;
+  }
+  if (best > OFF_ROUTE_M) return null;
+  const floor = fromM == null ? -Infinity : fromM - TRACKLINE_TAIL_JITTER_M;
+  let pick: number | null = null;
+  for (const h of hits) {
+    if (h.distM <= Math.min(OFF_ROUTE_M, best + Math.max(40, best * 0.25)) && h.alongM >= floor && (pick == null || h.alongM < pick)) pick = h.alongM;
+  }
+  return pick;
+}
+
 /** What to tell the leader when the switch didn't save. */
 export function tracklineError(message: string): string {
+  if (/set_leader_trackline_mode|leader_trackline_mode/.test(message) && /could not find|schema cache|does not exist/i.test(message)) {
+    return tc('Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.');
+  }
   if (/set_leader_trackline|leader_trackline/.test(message) && /could not find|schema cache|does not exist/i.test(message)) {
     return tc('Turning off the trackline isn’t switched on yet. It starts working with the next server update.');
   }

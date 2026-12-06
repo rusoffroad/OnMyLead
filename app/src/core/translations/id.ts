@@ -3945,6 +3945,13 @@ const dict: Record<string, string> = {
   "Events Near You notifications are not switched on yet. They start working with the next server update.": "Notifikasi Acara di Dekat Anda belum diaktifkan. Notifikasi mulai berfungsi pada pembaruan server berikutnya.",
   "Farther Away": "Lebih Jauh",
   "Nothing within {v} miles yet, so these are farther away.": "Belum ada apa pun dalam {v} mil, jadi ini yang lebih jauh.",
+  "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "Menyimpan seluruh jejak belum tersedia. Akan berfungsi dengan pembaruan server berikutnya.",
+  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "Menunjukkan jalur yang Anda pimpin di peta setiap pengendara. Hilang setelah pengendara terakhir lewat.",
+  "Trackline Behind the Group": "Jejak di Belakang Grup",
+  "The whole line stays on the map for the ride.": "Seluruh jejak tetap di peta selama perjalanan.",
+  "Clears behind the last rider, so old passes don’t confuse anyone.": "Hilang di belakang pengendara terakhir, agar jejak lama tidak membingungkan siapa pun.",
+  "Disappearing": "Menghilang",
+  "Permanent": "Permanen",
 };
 
 export default dict;
