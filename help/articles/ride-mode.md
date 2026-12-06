@@ -6,7 +6,7 @@ order: 10
 release: "1.0"
 updated: 2026-12-06
 sources:
-  - supabase/migrations/20261206420000_remove_ride_member.sql
+  - supabase/migrations/20261206700000_remove_ride_member.sql
   - app/src/core/offline-ride.ts
   - app/src/lib/ride-cache.ts
   - app/src/core/map-controls.ts

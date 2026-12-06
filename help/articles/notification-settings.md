@@ -6,7 +6,7 @@ order: 30
 release: "1.0"
 updated: 2026-12-06
 sources:
-  - supabase/migrations/20261206420000_remove_ride_member.sql
+  - supabase/migrations/20261206700000_remove_ride_member.sql
   - supabase/functions/rider-email/index.ts
   - supabase/functions/_shared/rider-email.ts
   - supabase/migrations/20261110100000_event_group_invite.sql

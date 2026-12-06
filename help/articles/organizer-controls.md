@@ -7,7 +7,7 @@ release: "1.0"
 updated: 2026-12-06
 sources:
   - app/src/components/rider-list.tsx
-  - supabase/migrations/20261206420000_remove_ride_member.sql
+  - supabase/migrations/20261206700000_remove_ride_member.sql
   - supabase/migrations/20261204100000_auto_close_idle_rides.sql
   - app/src/app/ride/[id]/edit.tsx
   - app/src/app/e/[code].tsx

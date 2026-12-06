@@ -25,7 +25,7 @@
 // added on a live ride ({"type":"waypoint"}) comes from push_batch_waypoint (migration
 // 20261104150000_waypoint_alerts.sql). "You're off <ride>" for a rider the leader took off a ride
 // ({"type":"ride_removed"}) comes from push_batch_ride_removed (migration
-// 20261206420000_remove_ride_member.sql).
+// 20261206700000_remove_ride_member.sql).
 // Chat pushes skip riders who blocked the sender (blockersOf, migration
 // 20261020000000_blocked_riders.sql); status taps such as Need Help and EMERGENCY never do.
 //

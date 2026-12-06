@@ -7,7 +7,7 @@ release: "1.0"
 updated: 2026-12-06
 sources:
   - app/src/components/rider-list.tsx
-  - supabase/migrations/20261206420000_remove_ride_member.sql
+  - supabase/migrations/20261206700000_remove_ride_member.sql
   - app/src/components/rider-pin.tsx
   - app/src/components/rider-puck.tsx
   - app/src/components/rider-dot.tsx
