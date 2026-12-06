@@ -25,7 +25,7 @@ In Ride Mode, a line follows behind the leader on every rider's map, in the same
 
 The line starts when you open Ride Mode and grows as the leader moves. The leader sees it on their own map too.
 
-:::release 4.2
+:::release 5.0
 ## The Line Clears Behind the Group
 
 The line disappears once the last rider in line has passed it. It always reaches back to just behind the last rider's dot, so everyone in the group still has the leader's line ahead of them, and when the ride comes back over ground it already covered there's no old line to confuse anyone.
@@ -49,7 +49,7 @@ The line is on for every ride unless the leader turns it off. Turning it off hid
 1. In Ride Mode, tap the round **Map Settings** button on the map.
 2. Under **Leader Trackline**, tap the row to switch between **On for Everyone** and **Off for Everyone**.
 
-:::release 4.2
+:::release 5.0
 ### Disappearing or Permanent
 
 With the line on, **Trackline Behind the Group** under it picks how long the line stays, for everyone on the ride:

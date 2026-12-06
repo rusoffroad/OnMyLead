@@ -1,9 +1,9 @@
 [
   {
-    "version": "4.2",
+    "version": "5.0",
     "title": "Fixes From the First Big Group Ride",
-    "intro": "OnMyLead 4.2 fixes what riders ran into on the first big group ride.",
-    "whatsNew": "What's new in 4.2:\n\n\u2022 The leader's trackline now clears once the last rider in line has passed, so doubling back never shows an old line. The leader can keep it for the whole ride in Map Settings.",
+    "intro": "OnMyLead 5.0 fixes what riders ran into on the first big group ride.",
+    "whatsNew": "What's new in 5.0:\n\n\u2022 The leader's trackline now clears once the last rider in line has passed, so doubling back never shows an old line. The leader can keep it for the whole ride in Map Settings.",
     "apple": null,
     "google": null,
     "notes": [

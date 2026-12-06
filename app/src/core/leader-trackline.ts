@@ -309,7 +309,7 @@ const sameSpot = (a: LatLng, b: LatLng) => a.lat === b.lat && a.lng === b.lng;
 
 /**
  * How long the line stays: 'clear' takes it off behind the last rider in line (the default),
- * 'keep' keeps the whole line for the ride (how it worked before 4.2).
+ * 'keep' keeps the whole line for the ride (how it worked before 5.0).
  */
 export type TracklineMode = 'clear' | 'keep';
 

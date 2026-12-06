@@ -129,7 +129,7 @@ Upcoming public rides, nearest first, as cards you swipe sideways. Tap the dista
 
 **Home**, **Rides** (public rides on the map), the blue **Map Mode** key, **Events** and **Social**. Your riding groups are in **Social** (tap **Riding Groups**) and on Home under **Your Group**.
 
-:::release 4.2
+:::release 5.0
 ## Back to Your Ride
 
 While you're on a live ride, a **Your Ride** bar sits right on top of the tab bar on every tab: **Live Now**, the ride's name and a red **Ride Mode** button. Tap it to go straight back into Ride Mode, wherever you are in the app. It's there for any ride you've joined, whether you organize it, lead it or ride along, and it stays for the whole ride, even one that runs over several days.
