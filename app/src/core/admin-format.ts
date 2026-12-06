@@ -106,6 +106,7 @@ export function actionLabel(action: string): string {
     'user.delete_failed': 'Account Deletion Failed',
     'user.mark_test': 'Marked as Test Account',
     'user.unmark_test': 'Counted as a Rider Again',
+    'account.merge': 'Merged a Duplicate Account',
     'ride.remove': 'Removed Ride',
     'profile_photo.remove': 'Removed Profile Picture',
     'group_photo.remove': 'Removed Group Photo',

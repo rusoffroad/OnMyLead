@@ -337,3 +337,17 @@ export const userBadges = (userId: string) => adminRpc<AdminBadge[]>('admin_user
 export const badgeHolders = (badge: HonorKey) => adminRpc<BadgeHolder[]>('admin_badge_holders', { p_badge: badge });
 export const grantBadge = (userId: string, badge: HonorKey) => adminRpc<boolean>('admin_grant_badge', { p_user: userId, p_badge: badge });
 export const revokeBadge = (userId: string, badge: HonorKey) => adminRpc<boolean>('admin_revoke_badge', { p_user: userId, p_badge: badge });
+
+// Duplicate accounts: riders who ended up with two accounts (Sign in with Apple with Hide My Email,
+// or a social sign-in while their email account wasn't confirmed yet). 20261206960000.
+export type DuplicateAccount = {
+  id: string; display_name: string | null; email: string | null; email_confirmed_at: string | null;
+  apple_relay: boolean; providers: string[]; created_at: string | null;
+  last_sign_in_at: string | null; last_active_at: string | null;
+};
+export type DuplicateGroup = { name: string; accounts: DuplicateAccount[] };
+export const duplicateAccounts = () => adminRpc<DuplicateGroup[]>('admin_duplicate_accounts');
+export type MergeResult = { sign_ins: number; comp_grants: number; badges: number; rides_left: number; store_subscriptions_left: number };
+/** Moves `from`'s Apple/Google/Facebook sign-in, complimentary Pro and badges onto `into`. */
+export const mergeAccounts = (from: string, into: string) =>
+  adminRpc<MergeResult>('admin_merge_accounts', { p_from: from, p_into: into });

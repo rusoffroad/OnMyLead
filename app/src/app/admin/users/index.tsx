@@ -12,9 +12,11 @@ import { combineTotals, fmtAverage } from '@/core/admin-reviews';
 import * as admin from '@/lib/admin';
 import * as growth from '@/lib/admin-growth';
 import * as reviews from '@/lib/admin-reviews';
+import { signInLabel } from '@/core/duplicate-accounts';
 
 // Badge holders ('ambassador', 'founder') are listed from the badge itself, not from admin_users.
-type Filter = admin.UserFilter | admin.HonorKey;
+// 'duplicates' lists riders with more than one account (admin_duplicate_accounts).
+type Filter = admin.UserFilter | admin.HonorKey | 'duplicates';
 const FILTERS: { value: Filter; label: string }[] = [
   { value: 'all', label: 'All' },
   { value: 'free', label: 'Free' },
@@ -27,6 +29,7 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: 'suspended', label: 'Suspended' },
   { value: 'deletion', label: 'Deletion Requests' },
   { value: 'reported', label: 'Reported' },
+  { value: 'duplicates', label: 'Possible Duplicates' },
 ];
 const PAGE = 50;
 
@@ -37,8 +40,26 @@ export default function Users() {
   const [page, setPage] = useState(0);
   const honor = filter === 'ambassador' || filter === 'founder' ? filter : null;
   const ambassadors = !!honor;
+  const dupes = filter === 'duplicates';
   const { data, error, loading, reload } = admin.useAdminData(
-    () => (ambassadors ? Promise.resolve(null) : admin.users(q, filter as admin.UserFilter, page, PAGE)), [q, filter, page]);
+    () => (ambassadors || dupes ? Promise.resolve(null) : admin.users(q, filter as admin.UserFilter, page, PAGE)), [q, filter, page]);
+  const dupeData = admin.useAdminData(() => (dupes ? admin.duplicateAccounts() : Promise.resolve(null)), [dupes]);
+  const dupeRows = (dupeData.data ?? [])
+    .flatMap((g, gi) => g.accounts.map((a, ai) => ({ ...a, group: gi, first: ai === 0 })))
+    .filter((a) => !q.trim() || `${a.display_name ?? ''} ${a.email ?? ''}`.toLowerCase().includes(q.trim().toLowerCase()));
+  const dupeColumns: Column<(typeof dupeRows)[number]>[] = [
+    {
+      key: 'name', title: 'Rider', flex: 2.2, render: (u) => (
+        <View style={{ gap: 1, borderLeftWidth: 3, borderLeftColor: u.group % 2 ? AdminColors.dim : AdminColors.text, paddingLeft: 8 }}>
+          <Text style={{ fontFamily: font(700), fontSize: 15, color: AdminColors.text }} numberOfLines={1}>{u.display_name || 'No Name Yet'}</Text>
+          <Text style={{ fontFamily: font(500), fontSize: 13, color: AdminColors.dim }} numberOfLines={1}>{u.email ?? ''}</Text>
+        </View>
+      ),
+    },
+    { key: 'how', title: 'Signs In With', width: 190, render: (u) => signInLabel(u.providers, u.apple_relay) },
+    { key: 'joined', title: 'Registered', width: 120, render: (u) => fmtDate(u.created_at) },
+    { key: 'active', title: 'Last Active', width: 110, hideOnPhone: true, render: (u) => fmtAgo(u.last_active_at) },
+  ];
   const holders = admin.useAdminData(() => (ambassadors ? admin.badgeHolders(honor!) : Promise.resolve(null)), [honor]);
   const needle = q.trim().toLowerCase();
   const holderRows = (holders.data ?? []).filter((h) => !needle || `${h.display_name ?? ''} ${h.email ?? ''}`.toLowerCase().includes(needle));
@@ -86,7 +107,17 @@ export default function Users() {
           <SearchBox value={q} onChange={(v) => { setQ(v); setPage(0); }} placeholder="Search Name or Email" />
           <FilterChips options={FILTERS} value={filter} onChange={(f) => { setFilter(f); setPage(0); }} />
         </View>
-        {ambassadors ? (
+        {dupes ? (
+          <>
+            <Text style={{ fontFamily: font(500), fontSize: 14, color: AdminColors.dim }}>
+              Accounts that share a ride name. Open the one the rider doesn’t use and choose Merge Into on the account they keep.
+            </Text>
+            {dupeData.error ? <ErrorNote error={dupeData.error} onRetry={dupeData.reload} /> : null}
+            <DataTable columns={dupeColumns} rows={dupeRows} rowKey={(u) => u.id} loading={dupeData.loading}
+              onRowPress={(u) => router.push(`/admin/users/${u.id}`)}
+              empty={q ? 'No one matches that search.' : 'No riders share a name right now.'} />
+          </>
+        ) : ambassadors ? (
           <>
             {holders.error ? <ErrorNote error={holders.error} onRetry={holders.reload} /> : null}
             <DataTable columns={holderColumns} rows={holderRows} rowKey={(u) => u.user_id} loading={holders.loading}

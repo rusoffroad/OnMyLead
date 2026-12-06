@@ -1,6 +1,11 @@
 // French. The English line is the key (core/i18n.ts); a line missing here shows in English.
 // Keep every {placeholder}. core/__tests__/i18n.test.ts checks each language has every line.
 const dict: Record<string, string> = {
+  "This Is a New OnMyLead Account": "C’est un nouveau compte OnMyLead",
+  "We didn’t find an account for this {provider} sign-in, so we made a new one. If you already have an OnMyLead account, sign out and sign in the way you did before (for example with your email), so your rides and Pro stay in one place.": "Nous n’avons trouvé aucun compte pour cette connexion {provider}, nous en avons donc créé un nouveau. Si vous avez déjà un compte OnMyLead, déconnectez-vous et reconnectez-vous comme avant (par exemple avec votre e-mail), pour garder vos sorties et Pro au même endroit.",
+  "Keep This New Account": "Garder ce nouveau compte",
+  "Sign Out, I Have an Account": "Me déconnecter, j’ai un compte",
+  "Signed out. Sign in the way you did before.": "Déconnecté. Connectez-vous comme avant.",
   "Show Password": "Afficher le mot de passe",
   "Hide Password": "Masquer le mot de passe",
   "With no service, your phone passes alerts along for your group and sends EMERGENCY. Spots and messages over Bluetooth are Pro.": "Sans réseau, votre téléphone relaie les alertes pour votre groupe et envoie URGENCE. Positions et messages par Bluetooth sont Pro.",
