@@ -299,10 +299,11 @@ export default function NavMode() {
 
   // --- Following a trail ----------------------------------------------------------
   const [followed, setFollowed] = useState<Followed | null>(null);
-  // Follow Me (core/follow-camera): the map keeps the rider on screen as they move. The switch is
-  // shared with Ride Mode and remembered; dragging the map pauses it until Center on Me.
-  const followMe = useFollowMe();
-  const { cam, camEvent } = followMe;
+  // Follow Me (core/follow-camera): the map keeps the rider in the middle as they move, through
+  // pinches and turns. The switch is shared with Ride Mode and remembered; dragging the map pauses
+  // it until Center on Me, or until the rider leaves the map alone and rides on (5.0).
+  const followMe = useFollowMe(me);
+  const { cam, camEvent, touched } = followMe;
   const followTrack = useRef<LatLng[]>([]);
   const [followCovered, setFollowCovered] = useState(0);
   const hint = useRef<number | null>(null);
@@ -323,7 +324,7 @@ export default function NavMode() {
 
   // Opened on a place: the camera stays there instead of following the rider's dot.
   useEffect(() => {
-    if (placeAt) camEvent('pan');
+    if (placeAt) camEvent('look');
     // camEvent is stable (useFollowMe).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [placeAt]);
@@ -725,6 +726,7 @@ export default function NavMode() {
           meHeading={meHeading}
           meFixAt={meFixAt}
           onUserMove={() => camEvent('pan')}
+          onUserZoom={touched}
           waypoints={shownWaypoints}
           onPressWaypoint={openWaypoint}
           onLongPressMap={mode === 'measure' ? undefined : openNewWaypoint}
@@ -766,7 +768,7 @@ export default function NavMode() {
             near={searching}
             onPick={(p) => {
               // Looking at a place: stop following so the map stays on it.
-              camEvent('pan');
+              camEvent('look');
               setFound(p);
             }}
             onClose={() => setSearching(false)}
@@ -962,7 +964,7 @@ export default function NavMode() {
           const pts = d.waypoints.map((w) => ({ lat: w.lat, lng: w.lng }));
           if (pts.length) {
             // Show them: the map stops following the rider, like a drag does.
-            camEvent('pan');
+            camEvent('look');
             setTimeout(() => map.current?.fit(pts.length > 1 ? pts : [pts[0], { lat: pts[0].lat + 0.002, lng: pts[0].lng + 0.002 }]), 50);
           }
         }}

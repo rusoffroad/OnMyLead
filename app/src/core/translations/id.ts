@@ -3986,6 +3986,11 @@ const dict: Record<string, string> = {
   "Map, record, go offline": "Peta, rekam, offline",
   "Pick a day and a meeting point, then share a code. Lead on a route or Follow the Leader.": "Pilih hari dan titik kumpul, lalu bagikan kode. Pimpin lewat rute atau dengan Ikuti Pemimpin.",
   "A rally, poker run or show. Add an agenda and group rides to it.": "Rally, poker run, atau pameran. Tambahkan agenda dan riding grup.",
+  "Keep Me Centered": "Tetap di Tengah",
+  "Your dot stays in the middle of the map, even as you zoom": "Saat mengikuti Anda, titik Anda tetap di tengah peta, bahkan saat memperbesar atau memperkecil",
+  "Off. Your dot moves freely until it nears the edge": "Mati. Titik Anda bergerak bebas sampai mendekati tepi",
+  "Works when Keep Me Centered is off": "Berfungsi saat Tetap di Tengah dimatikan",
+  "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "Titik Anda tetap di tengah peta saat berkendara, bahkan saat memperbesar atau memperkecil.",
 };
 
 export default dict;

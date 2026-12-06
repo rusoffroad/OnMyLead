@@ -2,9 +2,11 @@
  * Follow Me: when a live map (Ride Mode, Navigate) keeps the rider's own dot in view by itself.
  *
  * Follow Me is a switch the rider sets (remembered on the phone, on by default). While it is on,
- * the map follows the rider everywhere. Dragging or pinching the map pauses it, so a rider can
- * look ahead or at the group without the map snapping back; Center on Me, the Follow Me button, or
- * starting to record or follow a trail turns it back on. While it is off, the map never moves by
+ * the map follows the rider everywhere, keeping the dot in the middle (Keep Me Centered, 5.0).
+ * Pinching, double-tapping or turning the map changes the zoom or the turn and keeps following.
+ * Only dragging the map pauses it, so a rider can look ahead or at the group; Center on Me, the
+ * Follow Me button, starting to record or follow a trail, or (5.0) leaving the map alone for
+ * FOLLOW_RESUME_MS while still riding turns it back on. While it is off, the map never moves by
  * itself and Center on Me centers once.
  *
  * Without a Follow Me setting (older callers) Navigate's first rules apply: follow while recording,
@@ -19,6 +21,11 @@ export type FollowCam = {
   paused: boolean;
   /** Center on Me was tapped: follow even with nothing being recorded or followed. */
   forced: boolean;
+  /**
+   * The pause came from the rider's own drag (not from the app showing a place, a search pick or
+   * imported waypoints), so it may pick back up by itself (followAutoResume).
+   */
+  byHand?: boolean;
 };
 
 export const FOLLOW_CAM_START: FollowCam = { paused: false, forced: false };
@@ -26,19 +33,64 @@ export const FOLLOW_CAM_START: FollowCam = { paused: false, forced: false };
 export type FollowCamEvent =
   | 'record' // started (or resumed) recording
   | 'follow' // started following a trail
-  | 'pan' // the rider dragged or pinched the map
+  | 'pan' // the rider dragged the map by hand
+  | 'look' // the app moved the map to show something (a place, a search pick, imported waypoints)
+  | 'resume' // the map was left alone long enough while riding (followAutoResume)
   | 'center'; // Center on Me
 
 export function followCamReducer(s: FollowCam, e: FollowCamEvent): FollowCam {
   switch (e) {
     case 'record':
     case 'follow':
-      return s.paused ? { ...s, paused: false } : s;
+      return s.paused ? { ...s, paused: false, byHand: false } : s;
     case 'pan':
-      return s.paused && !s.forced ? s : { paused: true, forced: false };
+      return s.paused && !s.forced && s.byHand ? s : { paused: true, forced: false, byHand: true };
+    case 'look':
+      return s.paused && !s.forced && !s.byHand ? s : { paused: true, forced: false, byHand: false };
+    case 'resume':
+      return s.paused && s.byHand ? { ...s, paused: false, byHand: false } : s;
     case 'center':
-      return !s.paused && s.forced ? s : { paused: false, forced: true };
+      return !s.paused && s.forced ? s : { paused: false, forced: true, byHand: false };
   }
+}
+
+/**
+ * Picking Follow Me back up by itself (5.0): riders bump or drag the map on a bouncing mount and
+ * then had to find Center on Me. A pause from the rider's own drag ends once the map has been left
+ * alone this long and the rider has ridden on FOLLOW_RESUME_MOVED_M since, so a rider who is
+ * stopped and looking around keeps their view.
+ */
+export const FOLLOW_RESUME_MS = 15_000;
+export const FOLLOW_RESUME_MOVED_M = 50;
+
+export function followAutoResume(s: FollowCam, ctx: { followMe: boolean; untouchedMs: number; movedM: number }): boolean {
+  return ctx.followMe && s.paused && !!s.byHand && ctx.untouchedMs >= FOLLOW_RESUME_MS && ctx.movedM >= FOLLOW_RESUME_MOVED_M;
+}
+
+/** A map camera, as far as telling a drag from a zoom needs. */
+export type GestureCam = { center: LatLng; zoom: number; heading: number; pitch: number };
+
+/** A zoom changed by less than this (Mapbox zoom levels) didn't change. */
+const GESTURE_ZOOM_EPS = 0.05;
+/** A turn or tilt of more than this (degrees) is a turn or tilt, not a drag. */
+const GESTURE_TURN_EPS = 3;
+/** A touch has ended once the camera has rested this long (ms), the glide after a flick included. */
+export const GESTURE_END_MS = 400;
+/** The middle has to move this far (points) for a gesture to count as a drag. */
+export const GESTURE_DRAG_PT = 10;
+
+/**
+ * What a finished touch on the map was (5.0): a `drag` moved the map sideways at the same zoom and
+ * turn, so the rider wants to look somewhere else (Follow Me pauses); a `zoom` pinched,
+ * double-tapped, turned or tilted it (Follow Me keeps going at the new zoom, the dot back in the
+ * middle); `none` didn't really move it. Decided from where the camera started and ended, so it
+ * works the same on every phone and the website, however the map reports its touches.
+ */
+export function gestureKind(from: GestureCam, to: GestureCam, metersPerPoint: number): 'drag' | 'zoom' | 'none' {
+  if (Math.abs(to.zoom - from.zoom) >= GESTURE_ZOOM_EPS) return 'zoom';
+  const turn = Math.abs(((to.heading - from.heading + 540) % 360) - 180);
+  if (turn > GESTURE_TURN_EPS || Math.abs(to.pitch - from.pitch) > GESTURE_TURN_EPS) return 'zoom';
+  return distanceM(from.center, to.center) / Math.max(1e-6, metersPerPoint) >= GESTURE_DRAG_PT ? 'drag' : 'none';
 }
 
 /** A followed trail counts as near within this distance (on it, or to its start). */
@@ -115,6 +167,15 @@ type Box = { left: number; top: number; right: number; bottom: number };
 /** Remembered for one stretch of following: the one zoom out used, and whether the map now keeps the dot centered. */
 export type FollowFrame = { zoomedOut: boolean; locked: boolean };
 export const FOLLOW_FRAME_START: FollowFrame = { zoomedOut: false, locked: false };
+
+/**
+ * How a stretch of following starts. Keep Me Centered (on by default, 5.0) keeps the dot in the
+ * middle from the first fix: riders said the map "doesn't follow" while the dot drifted toward the
+ * edge before the map moved. Off, the 2.1 edge rule above applies.
+ */
+export function followFrameStart(keepCentered: boolean): FollowFrame {
+  return keepCentered ? { zoomedOut: false, locked: true } : FOLLOW_FRAME_START;
+}
 
 export type FollowMove =
   | { kind: 'stay' }

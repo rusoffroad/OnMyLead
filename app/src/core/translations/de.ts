@@ -3986,6 +3986,11 @@ const dict: Record<string, string> = {
   "Map, record, go offline": "Karte, aufzeichnen, offline",
   "Pick a day and a meeting point, then share a code. Lead on a route or Follow the Leader.": "Wähle einen Tag und einen Treffpunkt und teile einen Code. Führe auf einer Route oder mit Folge dem Leader.",
   "A rally, poker run or show. Add an agenda and group rides to it.": "Ein Treffen, ein Poker Run oder eine Show. Füge ein Programm und Gruppentouren hinzu.",
+  "Keep Me Centered": "Mich zentriert halten",
+  "Your dot stays in the middle of the map, even as you zoom": "Während die Karte dir folgt, bleibt dein Punkt in der Mitte, auch beim Zoomen",
+  "Off. Your dot moves freely until it nears the edge": "Aus. Dein Punkt bewegt sich frei, bis er den Rand erreicht",
+  "Works when Keep Me Centered is off": "Funktioniert, wenn Mich zentriert halten aus ist",
+  "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "Dein Punkt bleibt beim Fahren in der Mitte der Karte, auch wenn du hinein- oder herauszoomst.",
 };
 
 export default dict;

@@ -1191,9 +1191,10 @@ export default function RideMode() {
   const openMapInset = tablet
     ? { top: insets.top + EDGE, right: panelW + 2 * EDGE, bottom: panelBottom, left: sidebar.open ? sideW + 2 * EDGE : 0 }
     : { top: shownBannersBottom, right: 0, bottom: panelBottom + panelH, left: 0 };
-  // Follow Me (core/follow-camera): the map keeps this rider's dot in the open map as they ride.
-  // Dragging the map pauses it; Center on Me or the Follow Me button picks it back up.
-  const follow = useFollowMe();
+  // Follow Me (core/follow-camera): the map keeps this rider's dot in the middle of the open map as
+  // they ride, through pinches and turns. Dragging the map pauses it; Center on Me, the Follow Me
+  // button, or leaving the map alone while riding on (5.0) picks it back up.
+  const follow = useFollowMe(myFix);
   const following = followCamActive(follow.cam, { recording: false, following: false, nearTrail: false, followMe: follow.on });
   const followStatus = followMeStatus(follow.on, follow.cam);
   function tapFollowMe() {
@@ -1534,6 +1535,7 @@ export default function RideMode() {
             setMapMoved(true);
             follow.camEvent('pan');
           }}
+          onUserZoom={follow.touched}
           follow={following ? { inset: openMapInset } : null}
           myFix={myFix}
           locationEveryMs={batteryMode === 'best' ? 1000 : BATTERY_PLANS[batteryMode].fixEveryMs}
