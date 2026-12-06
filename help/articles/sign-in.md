@@ -4,7 +4,7 @@ summary: Sign in with Apple, Google or Facebook, an email and password, or an em
 category: account
 order: 10
 release: "1.0"
-updated: 2026-11-29
+updated: 2026-12-06
 sources:
   - app/src/core/app-settings.ts
   - app/src/app/sign-in.tsx
@@ -20,8 +20,9 @@ sources:
   - app/src/core/google-oauth.ts
   - app/src/app/(tabs)/profile.tsx
   - app/src/components/ui.tsx
+  - app/src/core/duplicate-accounts.ts
 related: [getting-started, ride-name-and-profile, delete-account, troubleshooting]
-keywords: [log in, login, sign up, register, password, show password, hide password, forgot password, reset, magic link, email link, apple, google, facebook, sign out, log out, tablet]
+keywords: [two accounts, duplicate account, hide my email, new account, log in, login, sign up, register, password, show password, hide password, forgot password, reset, magic link, email link, apple, google, facebook, sign out, log out, tablet]
 ---
 
 You need an account to create rides, keep a Garage and save riding groups. You can sign in with a social account, with your email and a password, or with a link we email you.
@@ -52,6 +53,19 @@ Depending on what's turned on, you'll see **Continue with Apple**, **Continue wi
 3. You're signed in and taken back to OnMyLead. If you were new, your account is created.
 
 With Apple, the name on your Apple Account is used as your ride name the first time you sign in, if Apple shares it. You can change it any time. See [Your Ride Name and Profile](/help/ride-name-and-profile).
+
+:::tip
+Sign in the same way every time. OnMyLead finds your account by the email your Apple, Google or Facebook account shares. If you chose **Hide My Email** with Apple, or your social account uses a different email than the one you signed up with, signing in that way makes a second, empty account. Your rides and Pro stay on the first one.
+:::
+
+:::release 4.2
+If you tap **Sign In** and Apple, Google or Facebook makes a new account instead of finding yours, you see **This Is a New OnMyLead Account**:
+
+- Tap **Sign Out, I Have an Account**, then sign in the way you did before (for example with your email and password).
+- Tap **Keep This New Account** if you really are new to OnMyLead.
+:::
+
+Already have two accounts? [Contact Us](/help/contact-support) and pick **Account and Sign-In**. We can move your Apple, Google or Facebook sign-in, Pro and badges onto the account you keep, so signing in either way opens it.
 
 :::note
 On the website and on Android, **Continue with Apple** uses Apple's web sign-in: the page goes to Apple and comes straight back. It's only there when it's been switched on; if you don't see it, use Apple in the iPhone app or sign in another way. The Android app needs version 2.1 or later for it.

@@ -1,6 +1,11 @@
 // Korean. The English line is the key (core/i18n.ts); a line missing here shows in English.
 // Keep every {placeholder}. core/__tests__/i18n.test.ts checks each language has every line.
 const dict: Record<string, string> = {
+  "This Is a New OnMyLead Account": "새 OnMyLead 계정입니다",
+  "We didn’t find an account for this {provider} sign-in, so we made a new one. If you already have an OnMyLead account, sign out and sign in the way you did before (for example with your email), so your rides and Pro stay in one place.": "이 {provider} 로그인에 해당하는 계정을 찾지 못해 새 계정을 만들었습니다. 이미 OnMyLead 계정이 있다면 로그아웃한 뒤 이전과 같은 방법(예: 이메일)으로 로그인하세요. 라이드와 Pro가 한곳에 유지됩니다.",
+  "Keep This New Account": "이 새 계정 유지",
+  "Sign Out, I Have an Account": "로그아웃, 계정이 있어요",
+  "Signed out. Sign in the way you did before.": "로그아웃했습니다. 이전과 같은 방법으로 로그인하세요.",
   "Show Password": "비밀번호 표시",
   "Hide Password": "비밀번호 숨기기",
   "With no service, your phone passes alerts along for your group and sends EMERGENCY. Spots and messages over Bluetooth are Pro.": "신호가 없으면 휴대폰이 그룹의 알림을 전달하고 긴급 상황을 보내요. 블루투스 위치와 메시지는 Pro예요.",
