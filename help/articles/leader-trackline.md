@@ -15,7 +15,7 @@ sources:
   - app/src/components/group-mapbox-map.tsx
   - app/src/components/group-map.tsx
   - supabase/migrations/20261104210000_leader_trackline.sql
-  - supabase/migrations/20261206120000_leader_trackline_mode.sql
+  - supabase/migrations/20261206600000_leader_trackline_mode.sql
   - app/src/app/ride/[id]/live.tsx
 related: [ride-mode, leader-sweep-and-tail-gunner, map-layers, privacy]
 keywords: [trackline, track line, trail line, breadcrumb, leader line, leader path, where did the leader go, follow the leader, blue line, faded line, dashed line, double back, crossing, disappearing, permanent, clear the line, last rider, old line]

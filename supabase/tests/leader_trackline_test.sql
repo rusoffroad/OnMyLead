@@ -85,7 +85,7 @@ set role authenticated;
 select expect_refused($$select set_leader_trackline('0d9d9d9d-0d9d-0d9d-0d9d-0d9d9d9d9d9d', null)$$, 'a null trackline choice was taken');
 reset role;
 
--- T6 (20261206120000). A ride starts with the line clearing behind the group.
+-- T6 (20261206600000). A ride starts with the line clearing behind the group.
 do $$ begin
   if (select leader_trackline_mode from rides where id = '0d9d9d9d-0d9d-0d9d-0d9d-0d9d9d9d9d9d') <> 'clear' then
     raise exception 'FAIL: a ride should start with the trackline clearing behind the group';
