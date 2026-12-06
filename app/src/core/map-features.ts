@@ -279,11 +279,23 @@ const CLOSE = 13;
 const trailNameLayout = { 'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-size': 12, 'text-font': ['DIN Pro Bold', 'Arial Unicode MS Bold'], 'text-max-angle': 30, 'symbol-spacing': 320 };
 const trailNamePaint = { 'text-color': '#FFFFFF', 'text-halo-color': 'rgba(10,22,38,0.92)', 'text-halo-width': 1.6 };
 
-export function osmFeatureLayers(): OsmLayer[] {
-  const hw = FEATURE_BY_ID.highways.ink;
-  const rd = FEATURE_BY_ID.roads.ink;
-  const dirt = FEATURE_BY_ID.dirtRoads.ink;
-  const trail = FEATURE_BY_ID.offroad.ink;
+/**
+ * CarPlay is frozen (Chris): the car map keeps the pre-5.0 look for these lines (blue roads, white
+ * dirt roads, amber trail dashes) until Chris says it should change too.
+ */
+const CAR_INK: Partial<Record<MapFeatureId, FeatureInk>> = {
+  highways: { color: '#3B8CFF', width: 4.5, casing: true },
+  roads: { color: '#8FC3FF', width: 3, casing: true },
+  dirtRoads: { color: '#F6F8FB', width: 2.6, casing: true },
+  offroad: { color: '#FFC43D', width: 3.2, dash: [9, 5], casing: true },
+};
+
+export function osmFeatureLayers({ car = false }: { car?: boolean } = {}): OsmLayer[] {
+  const inkOf = (id: MapFeatureId) => (car && CAR_INK[id]) || FEATURE_BY_ID[id].ink;
+  const hw = inkOf('highways');
+  const rd = inkOf('roads');
+  const dirt = inkOf('dirtRoads');
+  const trail = inkOf('offroad');
   const hike = FEATURE_BY_ID.hiking.ink;
   const closed = FEATURE_BY_ID.closed.ink;
   const paved = ['all', cls('primary', 'secondary', 'tertiary', 'minor'), notUnpaved];
@@ -298,7 +310,7 @@ export function osmFeatureLayers(): OsmLayer[] {
     { id: 'oml-osm-highway-case', feature: 'highways', type: 'line', sourceLayer: 'transportation', filter: cls('motorway', 'trunk'), minzoom: 5, layout: lineLayout, paint: { 'line-color': CASING, 'line-width': widthByZoom(hw.width + 3.5) } },
     { id: 'oml-osm-highway', feature: 'highways', type: 'line', sourceLayer: 'transportation', filter: cls('motorway', 'trunk'), minzoom: 5, layout: lineLayout, paint: { 'line-color': hw.color, 'line-width': widthByZoom(hw.width) } },
     { id: 'oml-osm-case', feature: 'offroad', type: 'line', sourceLayer: 'transportation', filter: ['all', cls('track'), openAccess], minzoom: CLOSE, layout: lineLayout, paint: { 'line-color': CASING, 'line-width': trail.width + 3.3 } },
-    { id: 'oml-osm-open', feature: 'offroad', type: 'line', sourceLayer: 'transportation', filter: ['all', cls('track'), openAccess], minzoom: CLOSE, layout: lineLayout, paint: { 'line-color': trail.color, 'line-width': trail.width } },
+    { id: 'oml-osm-open', feature: 'offroad', type: 'line', sourceLayer: 'transportation', filter: ['all', cls('track'), openAccess], minzoom: CLOSE, layout: trail.dash ? dashLayout : lineLayout, paint: { 'line-color': trail.color, 'line-width': trail.width, ...(trail.dash ? { 'line-dasharray': dashFor(trail) } : {}) } },
     { id: 'oml-osm-closed-case', feature: 'closed', type: 'line', sourceLayer: 'transportation', filter: ['all', cls('track'), closedAccess], minzoom: CLOSE, layout: lineLayout, paint: { 'line-color': CASING, 'line-width': closed.width + 3.3 } },
     { id: 'oml-osm-closed', feature: 'closed', type: 'line', sourceLayer: 'transportation', filter: ['all', cls('track'), closedAccess], minzoom: CLOSE, layout: dashLayout, paint: { 'line-color': closed.color, 'line-width': closed.width, 'line-dasharray': dashFor(closed) } },
     // Trail names follow their own switch: track names with Off-Road, path names with Hiking.
@@ -313,7 +325,7 @@ export function osmFeatureLayers(): OsmLayer[] {
     {
       id: 'oml-osm-road-names', feature: 'roads', type: 'symbol', sourceLayer: 'transportation_name', filter: cls('motorway', 'trunk', 'primary', 'secondary', 'tertiary'), minzoom: 11,
       layout: { 'symbol-placement': 'line', 'text-field': ['coalesce', ['get', 'ref'], ['get', 'name']], 'text-size': 11, 'text-font': ['DIN Pro Medium', 'Arial Unicode MS Regular'], 'text-max-angle': 30, 'symbol-spacing': 420 },
-      paint: { 'text-color': '#FFFFFF', 'text-halo-color': 'rgba(10,22,38,0.92)', 'text-halo-width': 1.4 },
+      paint: { 'text-color': car ? '#DCEBFF' : '#FFFFFF', 'text-halo-color': 'rgba(10,22,38,0.92)', 'text-halo-width': 1.4 },
     },
   ];
 }

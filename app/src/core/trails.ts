@@ -231,8 +231,39 @@ export function pickLayers(layers: DynamicLayer[], only?: readonly string[]): Om
  * `only` limits it to the Map Features that are on (core/map-features); without it every layer
  * is drawn, which is also what downloads for riding with no signal save.
  */
-export function trailTileTemplate(source: { service: string; dynamicLayers: DynamicLayer[] }, only?: readonly string[]): string {
-  return exportTemplate(source.service, pickLayers(source.dynamicLayers, only));
+export function trailTileTemplate(source: { service: string; dynamicLayers: DynamicLayer[] }, only?: readonly string[], car = false): string {
+  const layers = pickLayers(source.dynamicLayers, only);
+  return exportTemplate(source.service, car ? carLook(layers) : layers);
+}
+
+/**
+ * CarPlay is frozen (Chris): the car map keeps the look it had before the 5.0 redesign, dashed
+ * amber trails (#FFC43D) and white dirt roads, until Chris says it should change too. Only the
+ * trail and dirt road lines differ; everything else is the same request.
+ */
+const CAR_INK = { trail: [255, 196, 61, 255], road: [246, 248, 251, 255] };
+const CAR_TRAIL_W = 2.6;
+/** The navy under-lines (cased): full casing and the hiking trails' thin one. */
+const isCasing = (c: number[]) => c[0] === 10 && c[1] === 22 && c[2] === 38;
+const sameColor = (a: number[], b: number[]) => a.length === b.length && a.every((v, i) => v === b[i]);
+export function carLook<T extends Omit<DynamicLayer, 'feature'>>(layers: T[]): T[] {
+  const trailIds = new Set<number>();
+  for (const l of layers) {
+    const r = l.drawingInfo.renderer;
+    // Every trail-width line (off-road and width-limited): 5.0 made them a little wider.
+    if (r.type === 'simple' && r.symbol.type === 'esriSLS' && r.symbol.width === TRAIL_W && !isCasing(r.symbol.color)) trailIds.add(l.id);
+  }
+  return layers.map((l) => {
+    const r = l.drawingInfo.renderer;
+    if (r.type !== 'simple' || r.symbol.type !== 'esriSLS') return l;
+    let symbol: Renderer['symbol'] = r.symbol;
+    if (trailIds.has(l.id) && sameColor(symbol.color, INK.trail)) symbol = { ...symbol, color: CAR_INK.trail, width: CAR_TRAIL_W, style: 'esriSLSDash' };
+    else if (trailIds.has(l.id)) symbol = { ...symbol, width: CAR_TRAIL_W };
+    else if (trailIds.has(l.id - 1)) symbol = { ...symbol, width: CAR_TRAIL_W + 2.6 };
+    else if (sameColor(symbol.color, INK.road)) symbol = { ...symbol, color: CAR_INK.road };
+    else return l;
+    return { ...l, drawingInfo: { ...l.drawingInfo, renderer: { ...r, symbol } } };
+  });
 }
 
 export function exportTemplate(service: string, layers: Omit<DynamicLayer, 'feature'>[]): string {
