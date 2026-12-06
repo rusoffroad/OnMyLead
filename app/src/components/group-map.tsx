@@ -3,7 +3,8 @@ import { StyleSheet } from 'react-native';
 import MapView, { Marker, type Region } from 'react-native-maps';
 
 import { Colors, RideColors } from '@/constants/theme';
-import { FOLLOW_FRAME_START, followCamShouldMove, type FollowFrame } from '@/core/follow-camera';
+import { followFrameStart, followCamShouldMove, type FollowFrame } from '@/core/follow-camera';
+import { keepCenteredOn } from '@/hooks/use-keep-centered';
 import { followCamDurationMs } from '@/core/glide';
 import type { LatLng } from '@/core/geo';
 import type { TracklinePieces } from '@/core/leader-trackline';
@@ -90,6 +91,8 @@ function FlatGroupMap({
   onReady?: () => void;
   /** The rider dragged, pinched or turned the map themselves. */
   onUserMove?: () => void;
+  /** The rider pinched, double-tapped or turned the map (the Mapbox maps; Follow Me keeps going, 5.0). */
+  onUserZoom?: () => void;
   /**
    * Follow Me: while set, the map keeps the rider's own dot in the open map (between the panels
    * given by `inset`) as they move. Null or missing: the map stays where it is.
@@ -167,7 +170,7 @@ function FlatGroupMap({
     followRef.current = follow;
   }, [follow]);
   const followed = useRef<LatLng | null>(null);
-  const frame = useRef<FollowFrame>(FOLLOW_FRAME_START);
+  const frame = useRef<FollowFrame>(followFrameStart(keepCenteredOn()));
   const everyMs = useRef(locationEveryMs);
   useEffect(() => {
     everyMs.current = locationEveryMs;
@@ -193,7 +196,7 @@ function FlatGroupMap({
   // Follow Me just came on (or back on): go to the rider at once rather than at their next step.
   const followOn = !!follow;
   useEffect(() => {
-    frame.current = FOLLOW_FRAME_START;
+    frame.current = followFrameStart(keepCenteredOn());
     if (!followOn) {
       followed.current = null;
       return;
@@ -208,7 +211,7 @@ function FlatGroupMap({
   useImperativeHandle(ref, () => ({
     centerOn: (p, inset, opts) => {
       // Center on Me allows the one zoom out again.
-      frame.current = FOLLOW_FRAME_START;
+      frame.current = followFrameStart(keepCenteredOn());
       return centerMap(p, inset, opts);
     },
   }), [centerMap]);

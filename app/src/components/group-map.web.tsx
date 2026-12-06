@@ -48,6 +48,8 @@ function SketchGroupMap({
   fallback?: LatLng | null;
   onReady?: () => void;
   onUserMove?: () => void;
+  /** The rider pinched, double-tapped or turned the map (the Mapbox maps; Follow Me keeps going, 5.0). */
+  onUserZoom?: () => void;
   /** Follow Me needs the phone's live map; the web draws the route instead. */
   follow?: { inset: { top: number; right: number; bottom: number; left: number } } | null;
   locationEveryMs?: number;

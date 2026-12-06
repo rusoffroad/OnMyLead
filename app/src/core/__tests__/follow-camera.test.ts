@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   FOLLOW_CAM_START, FOLLOW_ME_LABEL, FOLLOW_NEAR_M, followCamActive, followCamReducer, followCamShouldMove, followMeStatus, followMeTap,
-  nearFollowedTrail, type FollowCamEvent, FOLLOW_FRAME_START, FOLLOW_MIN_ZOOM, followBox, followFrameAfter, followMove, insideFollowBox, leadInset,
+  nearFollowedTrail, type FollowCamEvent, FOLLOW_FRAME_START, followFrameStart, gestureKind, type GestureCam, followAutoResume, FOLLOW_RESUME_MS, FOLLOW_RESUME_MOVED_M, FOLLOW_MIN_ZOOM, followBox, followFrameAfter, followMove, insideFollowBox, leadInset,
 } from '../follow-camera';
 
 const run = (...events: FollowCamEvent[]) => events.reduce(followCamReducer, FOLLOW_CAM_START);
@@ -163,5 +163,65 @@ describe('keeping the dot on screen: zoom out once, then center and follow', () 
     const b = followBox({ width: 100, height: 100 }, { top: 40, right: 40, bottom: 40, left: 40 });
     expect(b.left).toBeLessThanOrEqual(b.right);
     expect(b.top).toBeLessThanOrEqual(b.bottom);
+  });
+});
+
+describe('4.2: the map keeps following the rider', () => {
+  const at = { lat: 35, lng: -97 };
+  const cam = (o: Partial<GestureCam> = {}): GestureCam => ({ center: at, zoom: 15, heading: 0, pitch: 0, ...o });
+  // About 3 m per point at zoom 15 here.
+  const mpp = 3;
+
+  it('Keep Me Centered starts centered: the dot never drifts to the edge first', () => {
+    const frame = followFrameStart(true);
+    const size = { width: 400, height: 800 };
+    const inset = { top: 0, right: 0, bottom: 0, left: 0 };
+    // Right in the middle, and right by the edge: both keep the dot centered, no zoom out.
+    expect(followMove(frame, { pt: { x: 200, y: 400 }, size, inset, zoom: 15, screenHeadingDeg: null }).kind).toBe('pan');
+    expect(followMove(frame, { pt: { x: 395, y: 400 }, size, inset, zoom: 15, screenHeadingDeg: null }).kind).toBe('pan');
+    expect(followMove(frame, { pt: null, size, inset, zoom: 15, screenHeadingDeg: null })).toEqual({ kind: 'pan', inset });
+  });
+
+  it('with Keep Me Centered off, the 2.1 edge rule is unchanged', () => {
+    expect(followFrameStart(false)).toEqual(FOLLOW_FRAME_START);
+  });
+
+  it('tells a pinch from a drag by where the camera ended', () => {
+    // Pinch: the zoom changed (the middle moves too, toward the fingers).
+    expect(gestureKind(cam(), cam({ zoom: 16.2, center: { lat: 35.001, lng: -97 } }), mpp)).toBe('zoom');
+    expect(gestureKind(cam(), cam({ zoom: 14 }), mpp)).toBe('zoom');
+    // Two-finger turn or tilt at the same zoom.
+    expect(gestureKind(cam(), cam({ heading: 20 }), mpp)).toBe('zoom');
+    expect(gestureKind(cam({ heading: 359 }), cam({ heading: 1 }), mpp)).toBe('none');
+    expect(gestureKind(cam(), cam({ pitch: 30 }), mpp)).toBe('zoom');
+    // Drag: same zoom and turn, the middle moved.
+    expect(gestureKind(cam(), cam({ center: { lat: 35.002, lng: -97 } }), mpp)).toBe('drag');
+    // A wobble of a few points is nothing.
+    expect(gestureKind(cam(), cam({ center: { lat: 35.0001, lng: -97 } }), mpp)).toBe('none');
+  });
+
+  it('only a drag by hand pauses for an automatic resume; showing a place does not', () => {
+    expect(run('pan')).toMatchObject({ paused: true, byHand: true });
+    expect(run('look')).toMatchObject({ paused: true, byHand: false });
+    expect(run('pan', 'resume').paused).toBe(false);
+    expect(run('look', 'resume').paused).toBe(true);
+    expect(run('center', 'pan', 'center')).toMatchObject({ paused: false, byHand: false });
+    const p = run('look');
+    expect(followCamReducer(p, 'look')).toBe(p);
+    const f = run('center');
+    expect(followCamReducer(f, 'resume')).toBe(f);
+  });
+
+  it('picks back up once the map is left alone and the rider rides on', () => {
+    const paused = run('pan');
+    const ok = { followMe: true, untouchedMs: FOLLOW_RESUME_MS, movedM: FOLLOW_RESUME_MOVED_M };
+    expect(followAutoResume(paused, ok)).toBe(true);
+    // Still touching the map, or stopped and looking around: stays where the rider put it.
+    expect(followAutoResume(paused, { ...ok, untouchedMs: FOLLOW_RESUME_MS - 1 })).toBe(false);
+    expect(followAutoResume(paused, { ...ok, movedM: 10 })).toBe(false);
+    // Follow Me switched off, a place being shown, or not paused at all.
+    expect(followAutoResume(paused, { ...ok, followMe: false })).toBe(false);
+    expect(followAutoResume(run('look'), ok)).toBe(false);
+    expect(followAutoResume(FOLLOW_CAM_START, ok)).toBe(false);
   });
 });

@@ -3,7 +3,8 @@ import { useEffect, useImperativeHandle, useMemo, useRef, type Ref } from 'react
 import { StyleSheet, View } from 'react-native';
 
 import { Colors } from '@/constants/theme';
-import { FOLLOW_FRAME_START, followCamShouldMove, followFrameAfter, followMove, type FollowFrame } from '@/core/follow-camera';
+import { followFrameStart, followCamShouldMove, followFrameAfter, followMove, type FollowFrame } from '@/core/follow-camera';
+import { keepCenteredOn } from '@/hooks/use-keep-centered';
 import { parkPieces } from '@/core/park-trails';
 import type { LatLng } from '@/core/geo';
 import { OBSTACLE_INK, type Obstacle } from '@/core/obstacles';
@@ -61,6 +62,8 @@ function FlatNavMap({
   followMe?: LatLng | null;
   /** The rider dragged the map by hand. */
   onUserMove?: () => void;
+  /** The rider pinched, double-tapped or turned the map (the Mapbox maps; Follow Me keeps going, 5.0). */
+  onUserZoom?: () => void;
   /** Which way the rider is moving (core/heading riderHeading), for the arrow on their dot. */
   meHeading?: number | null;
   /** The rider's newest fix's own time (ms), so a repeated fix is ignored. */
@@ -85,7 +88,7 @@ function FlatNavMap({
   // The rider dragged the map before their location was known: don't pull it back to them.
   const userMoved = useRef(false);
   const followed = useRef<LatLng | null>(null);
-  const followFrame = useRef<FollowFrame>(FOLLOW_FRAME_START);
+  const followFrame = useRef<FollowFrame>(followFrameStart(keepCenteredOn()));
   const meDot = useRef<L.Marker | null>(null);
   const cb = useRef({ measuring, onMeasure, identifyAt: trail.identifyAt, onRegion: trail.onRegion, onCenter, onUserMove, onObstacle, onPressWaypoint, onLongPressMap });
   useEffect(() => {
@@ -98,7 +101,7 @@ function FlatNavMap({
   useImperativeHandle(ref, () => ({
     centerOn(p) {
       followed.current = p;
-      followFrame.current = FOLLOW_FRAME_START;
+      followFrame.current = followFrameStart(keepCenteredOn());
       map.current?.setView(ll(p), Math.max(map.current.getZoom(), 14), { animate: true });
     },
     fit(points) {
@@ -182,7 +185,7 @@ function FlatNavMap({
     const m = map.current;
     if (!followMe) {
       followed.current = null;
-      followFrame.current = FOLLOW_FRAME_START;
+      followFrame.current = followFrameStart(keepCenteredOn());
       return;
     }
     if (!m || !followCamShouldMove(followed.current, followMe)) return;

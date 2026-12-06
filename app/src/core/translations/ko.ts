@@ -3986,6 +3986,11 @@ const dict: Record<string, string> = {
   "Map, record, go offline": "지도, 기록, 오프라인",
   "Pick a day and a meeting point, then share a code. Lead on a route or Follow the Leader.": "날짜와 모임 장소를 고르고 코드를 공유하세요. 경로로 이끌거나 리더 따라가기로 달리세요.",
   "A rally, poker run or show. Add an agenda and group rides to it.": "랠리, 포커런, 쇼. 일정과 그룹 라이드를 추가하세요.",
+  "Keep Me Centered": "나를 가운데에",
+  "Your dot stays in the middle of the map, even as you zoom": "따라가는 동안 확대/축소해도 내 점이 지도 가운데에 있습니다",
+  "Off. Your dot moves freely until it nears the edge": "끔. 내 점이 가장자리에 가까워질 때까지 자유롭게 움직입니다",
+  "Works when Keep Me Centered is off": "나를 가운데에가 꺼져 있을 때 작동합니다",
+  "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "주행 중 확대하거나 축소해도 내 점이 지도 가운데에 있습니다.",
 };
 
 export default dict;

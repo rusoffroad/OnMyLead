@@ -3,7 +3,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import MapView, { Marker, Polyline, type Region } from 'react-native-maps';
 
 import { Colors, font, MapLabelText, themedStyles } from '@/constants/theme';
-import { FOLLOW_FRAME_START, followCamShouldMove, type FollowFrame } from '@/core/follow-camera';
+import { followFrameStart, followCamShouldMove, type FollowFrame } from '@/core/follow-camera';
+import { keepCenteredOn } from '@/hooks/use-keep-centered';
 import { followCamDurationMs } from '@/core/glide';
 import type { LatLng } from '@/core/geo';
 import { OBSTACLE_INK, type Obstacle } from '@/core/obstacles';
@@ -78,6 +79,8 @@ function FlatNavMap({
   followMe?: LatLng | null;
   /** The rider dragged, pinched or turned the map by hand. */
   onUserMove?: () => void;
+  /** The rider pinched, double-tapped or turned the map (the Mapbox maps; Follow Me keeps going, 5.0). */
+  onUserZoom?: () => void;
   /** The website draws the rider's arrow from this; the phones read their own map dot. */
   meHeading?: number | null;
   /** The website: the rider's newest fix's own time (ms), so a repeated fix is ignored. */
@@ -99,7 +102,7 @@ function FlatNavMap({
   const width = useRef(390);
   const size = useRef({ width: 390, height: 800 });
   const followed = useRef<LatLng | null>(null);
-  const frame = useRef<FollowFrame>(FOLLOW_FRAME_START);
+  const frame = useRef<FollowFrame>(followFrameStart(keepCenteredOn()));
   const opening = useRef<OpeningCamera>({ ...OPENING_START });
   const openingTarget = useRef<LatLng | null>(null);
   // The arrow on the rider's own dot (the phone draws the dot itself, never with a direction).
@@ -113,7 +116,7 @@ function FlatNavMap({
       opening.current.done = true;
       // The follow-me camera takes over from this spot once the rider moves, and may zoom out once again.
       followed.current = p;
-      frame.current = FOLLOW_FRAME_START;
+      frame.current = followFrameStart(keepCenteredOn());
       const d = region.current ? Math.min(region.current.latitudeDelta, 0.05) : 0.03;
       map.current?.animateToRegion({ latitude: p.lat, longitude: p.lng, latitudeDelta: d, longitudeDelta: d }, 450);
     },
@@ -154,7 +157,7 @@ function FlatNavMap({
   useEffect(() => {
     if (!followMe) {
       followed.current = null;
-      frame.current = FOLLOW_FRAME_START;
+      frame.current = followFrameStart(keepCenteredOn());
       return;
     }
     // Until the opening move lands, it does the centering: the follow camera keeps the zoom, which

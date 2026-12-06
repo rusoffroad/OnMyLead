@@ -54,7 +54,15 @@ export type MapboxMapHandle = {
   zoomTo: (zoom: number, duration?: number) => void;
   /** Road, track and trail lines drawn within `radiusPt` points of a spot (Zoom In at Intersections). */
   roadsNear: (p: LatLng, radiusPt: number) => Promise<LatLng[][]>;
+  /** A finger (or the mouse) is moving the map right now: Follow Me waits for it to finish. */
+  gesturing?: () => boolean;
 };
+
+/**
+ * A finished touch on the map (core/follow-camera gestureKind): `drag` moved it sideways, `zoom`
+ * pinched, double-tapped, turned or tilted it.
+ */
+export type MapGesture = 'drag' | 'zoom';
 
 // Older names, kept for the files written when only 3D Terrain was drawn by Mapbox.
 export type TerrainLine = MapLine;
