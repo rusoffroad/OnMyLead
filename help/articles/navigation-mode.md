@@ -340,7 +340,12 @@ Group rides that already used the trail as their route keep their route.
 
 ## Rider Trails on the Map
 
+:::until 5.0
 Trails other riders shared are called rider trails. They're drawn as **mint dotted lines**, so they stand out from the agency and OpenStreetMap trails. They show in Navigate (Map Mode from 2.0) and on the other maps with trail lines once you zoom in, when you're signed in.
+:::
+:::release 5.0
+Trails other riders shared are called rider trails. They're drawn as **blue dashed lines with a white edge**, so they stand out from the agency and OpenStreetMap trails. They show in Navigate (Map Mode from 2.0) and on the other maps with trail lines once you zoom in, when you're signed in.
+:::
 
 Tap one to see its card. It says **User Submitted Trail**, who mapped it, the difficulty, distance, its **Quality** and **Line Accuracy** stars, and buttons to rate it, navigate it or see the details. The details page adds the vehicles, notes, photos and **Save to My Trails**.
 

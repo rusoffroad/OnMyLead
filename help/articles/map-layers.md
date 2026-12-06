@@ -162,18 +162,37 @@ In Motorcycle, Road Trip and Snowmobile, your activity's own features are at the
 
 ### Roads
 
+:::until 5.0
 - **Highways and Freeways**: interstates, freeways and major highways, a heavy solid blue line. They show from far out.
 - **Paved Public Roads**: state, county and town roads, a lighter blue line, with route numbers or names when zoomed in.
 - **Dirt Roads**: Forest Service, BLM and county dirt roads, a solid white line.
+:::
+:::release 5.0
+- **Highways and Freeways**: interstates, freeways and major highways, a solid white line, a little heavier than other roads. They show from far out.
+- **Paved Public Roads**: state, county and town roads, a thin pale grey line, with route numbers or names when zoomed in.
+- **Dirt Roads**: Forest Service, BLM and county dirt roads, a thin pale sand line.
+
+Roads are thin and pale so the trails stand out.
+:::
 - **Street-Legal Only**: Forest Service roads open only to plated, highway-legal vehicles, a solid lavender line. Take an unplated UTV or dirt bike somewhere else.
 
 ### Trails
 
+:::until 5.0
 - **Off-Road Trails**: motorized trails and dirt tracks, bold amber dashes, with names.
+:::
+:::release 5.0
+- **Off-Road Trails**: motorized trails and dirt tracks, a bold solid amber line with a dark edge, with names along the line.
+:::
 - **Width-Limited Trails**: Forest Service trails open only to vehicles 50 inches wide or less, or only to dirt bikes, shorter orange dashes.
 - **Hiking Trails**: foot and horse trails with no motor vehicles, a thinner pink dash-dot line with a light outline, so it never looks like a trail you can drive. They come from Forest Service trails closed to motor vehicles, BLM non-motorized trails and OpenStreetMap paths.
 - **Closures**: red dashes. See [Closed Trails and Roads](#closed-trails-and-roads).
+:::until 5.0
 - **Rider Trails**: mint dots. See [Rider Trails](#rider-trails).
+:::
+:::release 5.0
+- **Rider Trails**: blue dashes with a white edge. See [Rider Trails](#rider-trails).
+:::
 - **Park Trails**: the trails of offroad parks in the park's own level colors (green, blue, white, red). Free for everyone. See [Park Trails](#park-trails).
 
 Roads, trails and closures are all on unless you turn them off. Highways, paved roads and hiking paths from OpenStreetMap are drawn on Mapbox maps (every map from 2.1); on the rare map that falls back to Apple, Google or the website's basic map, the base map shows roads in its own colors.
@@ -207,8 +226,14 @@ Turn **Public Trails and Roads** on to draw trail and road lines on the map. It'
 :::
 
 :::release 1.0.1
+:::until 5.0
 - **Trail**: a bold dashed amber line.
 - **Road**: a solid white line.
+:::
+:::release 5.0
+- **Trail**: a bold solid amber line.
+- **Road**: a thin pale sand line.
+:::
 - **Closed**: red dashes on a dark outline. See [Closed Trails and Roads](#closed-trails-and-roads).
 
 Every line has a dark outline, so it stands out on forest, desert and snow.
@@ -228,7 +253,12 @@ The lines come from:
 - **Bureau of Land Management**: BLM routes.
 
 :::release 2.1
+:::until 5.0
 BLM moved its route map to a new address in 2026, which kept BLM lines from showing for a while. From 2.1 they show again: motorized roads in white, motorized trails as amber dashes, and trails closed to motor vehicles as pink hiking trails.
+:::
+:::release 5.0
+BLM moved its route map to a new address in 2026, which kept BLM lines from showing for a while. From 2.1 they show again: motorized roads as pale sand lines, motorized trails as solid amber lines, and trails closed to motor vehicles as pink hiking trails.
+:::
 
 Trail lines also show up faster when you zoom in. The Forest Service and BLM draw their lines on request, so the map now asks them for far fewer, bigger pieces at a time, and close in, Mapbox draws OpenStreetMap tracks and their names itself as you pinch, instead of waiting for the map to finish loading.
 :::
@@ -250,7 +280,12 @@ Trail lines show from pretty far out. Forest Service and BLM lines appear when t
 :::release 1.0.3
 ## Rider Trails
 
+:::until 5.0
 Trails other riders mapped and shared in [Navigate](/help/navigation-mode) are drawn as **mint dotted lines**, so you can tell them apart from agency and OpenStreetMap trails. They show once you zoom in to about a county's width, when you're signed in. Tap one to see its card: it says **User Submitted Trail**, who mapped it, its difficulty, its **Quality** and **Line Accuracy** stars, and has **Rate Trail**, **Navigate** and **Details**.
+:::
+:::release 5.0
+Trails other riders mapped and shared in [Navigate](/help/navigation-mode) are drawn as **blue dashed lines with a white edge**, so you can tell them apart from agency and OpenStreetMap trails, which are solid amber. They show once you zoom in to about a county's width, when you're signed in. Tap one to see its card: it says **User Submitted Trail**, who mapped it, its difficulty, its **Quality** and **Line Accuracy** stars, and has **Rate Trail**, **Navigate** and **Details**.
+:::
 
 :::until 3.0
 Turn **Rider Trails** off in the panel (in **Map Features** from 2.1) to hide them. The same choice is on the **You** tab as **Rider Trails on Maps**. They're on unless you turn them off.

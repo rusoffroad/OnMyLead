@@ -25,7 +25,12 @@ OnMyLead draws the trails of offroad parks on every map: Ride Mode, Map Mode, th
 
 ## See a Park's Trails
 
+:::until 5.0
 1. Open any map and zoom in to about a county's width. Park trails draw as **solid lines with a dark edge**, so they don't look like the dashed amber agency trails or the mint dotted rider trails.
+:::
+:::release 5.0
+1. Open any map and zoom in to about a county's width. Park trails draw as **solid lines with a dark edge** in the park's own level colors; agency trails are solid amber and rider trails blue dashes with a white edge.
+:::
 2. From farther out, each park's **name** sits on the map with how many trails and miles are mapped (trails only, not the park's roads), so you can see where the parks are while you pan across the state.
 3. Zoom in closer and the trail **names** appear along the lines.
 
