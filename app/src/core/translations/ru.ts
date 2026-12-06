@@ -3991,6 +3991,22 @@ const dict: Record<string, string> = {
   "Off. Your dot moves freely until it nears the edge": "Выкл. Точка свободно движется, пока не приблизится к краю",
   "Works when Keep Me Centered is off": "Работает, когда «Держать меня в центре» выключено",
   "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "Ваша точка остаётся в центре карты во время поездки, даже при приближении или отдалении.",
+  "Couldn’t Join the Ride": "Не удалось присоединиться к поездке",
+  "Join {name}": "Присоединиться к {name}",
+  "{kicker}: {name}, {when}. Opens the ride": "{kicker}: {name}, {when}. Открывает поездку",
+  "No thanks to {name}": "Нет, спасибо: {name}",
+  "They scan the QR code with their camera, or open OnMyLead, tap Join a Ride and type the code.": "Они сканируют QR-код камерой или открывают OnMyLead, нажимают «Присоединиться к поездке» и вводят код.",
+  "Only people you invite can find it. Share the invite, or pick riders you know below.": "Найти её могут только те, кого вы пригласите. Поделитесь приглашением или выберите ниже знакомых райдеров.",
+  "Invite Riders You Know": "Пригласить знакомых райдеров",
+  "Your friends and the riders you’ve ridden with show here. Until then, send the link or the code.": "Здесь появятся ваши друзья и райдеры, с которыми вы ездили. А пока отправьте ссылку или код.",
+  "You’re Invited by {name}": "Вас пригласил(а) {name}",
+  "+1 More Invite": "+1 приглашение",
+  "+{n} More Invites": "+{n} приглашений",
+  "They’re already invited or on the ride.": "Они уже приглашены или в поездке.",
+  "Invited 1 rider. They get a notification and a You’re Invited banner in the app.": "Приглашён 1 райдер. Он получит уведомление и баннер «Вас пригласили» в приложении.",
+  "Invited {n} riders. They get a notification and a You’re Invited banner in the app.": "Приглашено райдеров: {n}. Они получат уведомление и баннер «Вас пригласили» в приложении.",
+  "Send Invite": "Отправить приглашение",
+  "Send {n} Invites": "Отправить приглашения: {n}",
 };
 
 export default dict;

@@ -3991,6 +3991,22 @@ const dict: Record<string, string> = {
   "Off. Your dot moves freely until it nears the edge": "Desactivado. Tu punto se mueve libremente hasta acercarse al borde",
   "Works when Keep Me Centered is off": "Funciona cuando Mantenerme centrado está desactivado",
   "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "Tu punto se queda en el centro del mapa mientras conduces, incluso al acercar o alejar.",
+  "Couldn’t Join the Ride": "No se pudo unir a la ruta",
+  "Join {name}": "Unirse a {name}",
+  "{kicker}: {name}, {when}. Opens the ride": "{kicker}: {name}, {when}. Abre la ruta",
+  "No thanks to {name}": "No, gracias a {name}",
+  "They scan the QR code with their camera, or open OnMyLead, tap Join a Ride and type the code.": "Escanean el código QR con la cámara, o abren OnMyLead, tocan Unirse a una ruta y escriben el código.",
+  "Only people you invite can find it. Share the invite, or pick riders you know below.": "Solo las personas que invites pueden encontrarla. Comparte la invitación o elige abajo a pilotos que conoces.",
+  "Invite Riders You Know": "Invitar a pilotos que conoces",
+  "Your friends and the riders you’ve ridden with show here. Until then, send the link or the code.": "Aquí aparecen tus amigos y los pilotos con los que has rodado. Mientras tanto, envía el enlace o el código.",
+  "You’re Invited by {name}": "Te invitó {name}",
+  "+1 More Invite": "+1 invitación más",
+  "+{n} More Invites": "+{n} invitaciones más",
+  "They’re already invited or on the ride.": "Ya están invitados o en la ruta.",
+  "Invited 1 rider. They get a notification and a You’re Invited banner in the app.": "Invitaste a 1 piloto. Recibe una notificación y un aviso de Estás invitado en la app.",
+  "Invited {n} riders. They get a notification and a You’re Invited banner in the app.": "Invitaste a {n} pilotos. Reciben una notificación y un aviso de Estás invitado en la app.",
+  "Send Invite": "Enviar invitación",
+  "Send {n} Invites": "Enviar {n} invitaciones",
 };
 
 export default dict;

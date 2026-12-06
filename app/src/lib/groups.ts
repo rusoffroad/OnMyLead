@@ -218,6 +218,17 @@ export async function inviteGroupToRide(rideId: string, groupId: string): Promis
   return count;
 }
 
+/**
+ * Invite riders you know (friends, group mates, riders you've ridden with) to a ride you organize,
+ * one by one (2026-12-06). Returns how many were newly invited; each gets a push and the in-app
+ * You're Invited banner. Migration 20261207200000_ride_invites.sql.
+ */
+export async function inviteRidersToRide(rideId: string, riderIds: string[]): Promise<number> {
+  const count = unwrap<number>(await supabase.rpc('invite_riders_to_ride', { p_ride: rideId, p_riders: riderIds }));
+  track('ride_riders_invited', { invited: count, picked: riderIds.length });
+  return count;
+}
+
 /** Invites everyone in a group to an event (its hosts only). Returns how many were invited. */
 export async function inviteGroupToEvent(eventId: string, groupId: string): Promise<number> {
   const { data, error } = await supabase.rpc('invite_group_to_event', { p_event: eventId, p_group: groupId });

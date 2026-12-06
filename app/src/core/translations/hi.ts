@@ -3991,6 +3991,22 @@ const dict: Record<string, string> = {
   "Off. Your dot moves freely until it nears the edge": "बंद। आपका डॉट किनारे के पास पहुँचने तक खुलकर चलता है",
   "Works when Keep Me Centered is off": "तब काम करता है जब मुझे बीच में रखें बंद हो",
   "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "राइड करते समय आपका डॉट मैप के बीच में रहता है, ज़ूम इन या आउट करने पर भी।",
+  "Couldn’t Join the Ride": "राइड में शामिल नहीं हो सके",
+  "Join {name}": "{name} में शामिल हों",
+  "{kicker}: {name}, {when}. Opens the ride": "{kicker}: {name}, {when}. राइड खोलता है",
+  "No thanks to {name}": "{name} के लिए नहीं, धन्यवाद",
+  "They scan the QR code with their camera, or open OnMyLead, tap Join a Ride and type the code.": "वे कैमरे से QR कोड स्कैन करें, या OnMyLead खोलकर राइड में शामिल हों पर टैप करें और कोड लिखें।",
+  "Only people you invite can find it. Share the invite, or pick riders you know below.": "इसे सिर्फ़ वही लोग ढूंढ सकते हैं जिन्हें आप बुलाएं। न्योता शेयर करें या नीचे अपने जान-पहचान के राइडर चुनें।",
+  "Invite Riders You Know": "जान-पहचान के राइडर बुलाएं",
+  "Your friends and the riders you’ve ridden with show here. Until then, send the link or the code.": "आपके दोस्त और जिनके साथ आपने राइड की है, वे यहां दिखेंगे। तब तक लिंक या कोड भेजें।",
+  "You’re Invited by {name}": "{name} ने आपको बुलाया",
+  "+1 More Invite": "+1 और न्योता",
+  "+{n} More Invites": "+{n} और न्योते",
+  "They’re already invited or on the ride.": "वे पहले से बुलाए गए हैं या राइड पर हैं।",
+  "Invited 1 rider. They get a notification and a You’re Invited banner in the app.": "1 राइडर को बुलाया। उन्हें सूचना और ऐप में आपको बुलाया गया है बैनर मिलेगा।",
+  "Invited {n} riders. They get a notification and a You’re Invited banner in the app.": "{n} राइडर्स को बुलाया। उन्हें सूचना और ऐप में आपको बुलाया गया है बैनर मिलेगा।",
+  "Send Invite": "न्योता भेजें",
+  "Send {n} Invites": "{n} न्योते भेजें",
 };
 
 export default dict;

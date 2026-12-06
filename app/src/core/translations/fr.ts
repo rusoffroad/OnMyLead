@@ -3991,6 +3991,22 @@ const dict: Record<string, string> = {
   "Off. Your dot moves freely until it nears the edge": "Désactivé. Votre point se déplace librement jusqu’à approcher du bord",
   "Works when Keep Me Centered is off": "Fonctionne quand Me garder au centre est désactivé",
   "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "Votre point reste au milieu de la carte pendant que vous roulez, même en zoomant ou dézoomant.",
+  "Couldn’t Join the Ride": "Impossible de rejoindre la sortie",
+  "Join {name}": "Rejoindre {name}",
+  "{kicker}: {name}, {when}. Opens the ride": "{kicker} : {name}, {when}. Ouvre la sortie",
+  "No thanks to {name}": "Non merci pour {name}",
+  "They scan the QR code with their camera, or open OnMyLead, tap Join a Ride and type the code.": "Ils scannent le code QR avec leur appareil photo, ou ouvrent OnMyLead, touchent Rejoindre une sortie et tapent le code.",
+  "Only people you invite can find it. Share the invite, or pick riders you know below.": "Seules les personnes que vous invitez peuvent la trouver. Partagez l’invitation ou choisissez ci-dessous des pilotes que vous connaissez.",
+  "Invite Riders You Know": "Inviter des pilotes que vous connaissez",
+  "Your friends and the riders you’ve ridden with show here. Until then, send the link or the code.": "Vos amis et les pilotes avec qui vous avez roulé apparaissent ici. En attendant, envoyez le lien ou le code.",
+  "You’re Invited by {name}": "Invité par {name}",
+  "+1 More Invite": "+1 autre invitation",
+  "+{n} More Invites": "+{n} autres invitations",
+  "They’re already invited or on the ride.": "Ils sont déjà invités ou inscrits à la sortie.",
+  "Invited 1 rider. They get a notification and a You’re Invited banner in the app.": "1 pilote invité. Il reçoit une notification et une bannière Vous êtes invité dans l’app.",
+  "Invited {n} riders. They get a notification and a You’re Invited banner in the app.": "{n} pilotes invités. Ils reçoivent une notification et une bannière Vous êtes invité dans l’app.",
+  "Send Invite": "Envoyer l’invitation",
+  "Send {n} Invites": "Envoyer {n} invitations",
 };
 
 export default dict;

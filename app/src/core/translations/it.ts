@@ -3991,6 +3991,22 @@ const dict: Record<string, string> = {
   "Off. Your dot moves freely until it nears the edge": "Disattivato. Il tuo punto si muove liberamente finché non si avvicina al bordo",
   "Works when Keep Me Centered is off": "Funziona quando Tienimi al Centro è disattivato",
   "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "Il tuo punto resta al centro della mappa mentre guidi, anche quando ingrandisci o riduci.",
+  "Couldn’t Join the Ride": "Impossibile unirsi all’uscita",
+  "Join {name}": "Unisciti a {name}",
+  "{kicker}: {name}, {when}. Opens the ride": "{kicker}: {name}, {when}. Apre l’uscita",
+  "No thanks to {name}": "No grazie a {name}",
+  "They scan the QR code with their camera, or open OnMyLead, tap Join a Ride and type the code.": "Scansionano il codice QR con la fotocamera, oppure aprono OnMyLead, toccano Unisciti a un’uscita e digitano il codice.",
+  "Only people you invite can find it. Share the invite, or pick riders you know below.": "Solo le persone che inviti possono trovarla. Condividi l’invito o scegli qui sotto i rider che conosci.",
+  "Invite Riders You Know": "Invita rider che conosci",
+  "Your friends and the riders you’ve ridden with show here. Until then, send the link or the code.": "Qui compaiono i tuoi amici e i rider con cui hai guidato. Nel frattempo, invia il link o il codice.",
+  "You’re Invited by {name}": "Invitato da {name}",
+  "+1 More Invite": "+1 altro invito",
+  "+{n} More Invites": "+{n} altri inviti",
+  "They’re already invited or on the ride.": "Sono già invitati o nell’uscita.",
+  "Invited 1 rider. They get a notification and a You’re Invited banner in the app.": "1 rider invitato. Riceve una notifica e un banner Sei invitato nell’app.",
+  "Invited {n} riders. They get a notification and a You’re Invited banner in the app.": "{n} rider invitati. Ricevono una notifica e un banner Sei invitato nell’app.",
+  "Send Invite": "Invia invito",
+  "Send {n} Invites": "Invia {n} inviti",
 };
 
 export default dict;

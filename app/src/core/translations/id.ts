@@ -3991,6 +3991,22 @@ const dict: Record<string, string> = {
   "Off. Your dot moves freely until it nears the edge": "Mati. Titik Anda bergerak bebas sampai mendekati tepi",
   "Works when Keep Me Centered is off": "Berfungsi saat Tetap di Tengah dimatikan",
   "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "Titik Anda tetap di tengah peta saat berkendara, bahkan saat memperbesar atau memperkecil.",
+  "Couldn’t Join the Ride": "Tidak bisa bergabung ke perjalanan",
+  "Join {name}": "Gabung {name}",
+  "{kicker}: {name}, {when}. Opens the ride": "{kicker}: {name}, {when}. Membuka perjalanan",
+  "No thanks to {name}": "Tidak, terima kasih untuk {name}",
+  "They scan the QR code with their camera, or open OnMyLead, tap Join a Ride and type the code.": "Mereka memindai kode QR dengan kamera, atau membuka OnMyLead, ketuk Gabung Perjalanan, lalu ketik kodenya.",
+  "Only people you invite can find it. Share the invite, or pick riders you know below.": "Hanya orang yang kamu undang yang bisa menemukannya. Bagikan undangan, atau pilih pengendara yang kamu kenal di bawah.",
+  "Invite Riders You Know": "Undang Pengendara yang Kamu Kenal",
+  "Your friends and the riders you’ve ridden with show here. Until then, send the link or the code.": "Teman dan pengendara yang pernah berkendara bersamamu muncul di sini. Sementara itu, kirim tautan atau kodenya.",
+  "You’re Invited by {name}": "Diundang oleh {name}",
+  "+1 More Invite": "+1 undangan lagi",
+  "+{n} More Invites": "+{n} undangan lagi",
+  "They’re already invited or on the ride.": "Mereka sudah diundang atau ada di perjalanan.",
+  "Invited 1 rider. They get a notification and a You’re Invited banner in the app.": "1 pengendara diundang. Mereka mendapat notifikasi dan spanduk Kamu Diundang di aplikasi.",
+  "Invited {n} riders. They get a notification and a You’re Invited banner in the app.": "{n} pengendara diundang. Mereka mendapat notifikasi dan spanduk Kamu Diundang di aplikasi.",
+  "Send Invite": "Kirim Undangan",
+  "Send {n} Invites": "Kirim {n} Undangan",
 };
 
 export default dict;

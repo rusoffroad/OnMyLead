@@ -3991,6 +3991,22 @@ const dict: Record<string, string> = {
   "Off. Your dot moves freely until it nears the edge": "オフ。点は端に近づくまで自由に動きます",
   "Works when Keep Me Centered is off": "自分を中央に表示がオフのときに使えます",
   "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "走行中、ズームイン・ズームアウトしても自分の点が地図の中央に表示されます。",
+  "Couldn’t Join the Ride": "ライドに参加できませんでした",
+  "Join {name}": "{name} に参加",
+  "{kicker}: {name}, {when}. Opens the ride": "{kicker}：{name}、{when}。ライドを開きます",
+  "No thanks to {name}": "{name} を辞退",
+  "They scan the QR code with their camera, or open OnMyLead, tap Join a Ride and type the code.": "カメラで QR コードを読み取るか、OnMyLead を開いて「ライドに参加」をタップしてコードを入力します。",
+  "Only people you invite can find it. Share the invite, or pick riders you know below.": "見つけられるのは招待した人だけです。招待を共有するか、下で知り合いのライダーを選んでください。",
+  "Invite Riders You Know": "知り合いのライダーを招待",
+  "Your friends and the riders you’ve ridden with show here. Until then, send the link or the code.": "友達と一緒に走ったライダーがここに表示されます。それまではリンクかコードを送ってください。",
+  "You’re Invited by {name}": "{name} さんから招待",
+  "+1 More Invite": "ほかに 1 件の招待",
+  "+{n} More Invites": "ほかに {n} 件の招待",
+  "They’re already invited or on the ride.": "すでに招待済みか、ライドに参加しています。",
+  "Invited 1 rider. They get a notification and a You’re Invited banner in the app.": "1 人のライダーを招待しました。通知とアプリ内の「招待されています」バナーが届きます。",
+  "Invited {n} riders. They get a notification and a You’re Invited banner in the app.": "{n} 人のライダーを招待しました。通知とアプリ内の「招待されています」バナーが届きます。",
+  "Send Invite": "招待を送信",
+  "Send {n} Invites": "{n} 件の招待を送信",
 };
 
 export default dict;

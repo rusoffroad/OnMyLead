@@ -66,6 +66,8 @@ On **Rides**, with the tablet sideways, **Join a Ride**, **Create a Ride**, **Fi
 
 :::release 5.0
 While you're on a live ride (or one that meets within 2 hours), a **Your Ride** tile sits at the bottom of the rail with the ride's name. Tap it to go back into Ride Mode (or the ride page before the ride starts). Upright, it's a bar on top of the tab bar, like on a phone. See [Back to Your Ride](/help/home-screen#back-to-your-ride).
+
+When someone invites you to a ride (and you're not on a live ride), a **You're Invited** tile sits there instead, with **Join**. See [Join a Ride](/help/join-a-ride).
 :::
 
 ## Ride Mode on a Tablet
