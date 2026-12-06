@@ -52,6 +52,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { deleteRide, discoverPublicRides, getMembers, leaveRide, myRideName, myRides, publicRidesNear } from '@/lib/api';
 import { setActivity, useActivity, wearActivity } from '@/lib/activity';
 import { useAppSettings } from '@/lib/app-settings';
+import { rememberMyRides } from '@/lib/current-ride';
 import { appVersionLabel } from '@/lib/app-update';
 import { fetchMyBadges } from '@/lib/badges';
 import { confirmAsync, showNotice } from '@/lib/confirm';
@@ -215,7 +216,12 @@ export default function HomeScreen() {
       if (!isBackendConfigured) return;
       if (findOn && radius != null) loadNearby(radius).then(setNearby).catch((e) => setError(e.message));
       if (!session) return;
-      myRides().then(setMine).catch((e) => setError(e.message));
+      myRides()
+        .then((rows) => {
+          setMine(rows);
+          rememberMyRides(rows);
+        })
+        .catch((e) => setError(e.message));
       myRideName().then(setRideName).catch(() => setRideName(null));
       myGroups().then(setGroups).catch(() => setGroups([]));
       myGroupChats().then(setChats).catch(() => setChats([]));
@@ -271,7 +277,12 @@ export default function HomeScreen() {
     }
     setMine((all) => all.filter((x) => x.ride_id !== m.ride_id));
     syncRideReminders(currentNotificationSettings().reminder_minutes);
-    myRides().then(setMine).catch(() => {});
+    myRides()
+      .then((rows) => {
+        setMine(rows);
+        rememberMyRides(rows);
+      })
+      .catch(() => {});
     return true;
   };
   const swipeRow = (m: Mine, row: ReactElement) => (

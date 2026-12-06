@@ -4,7 +4,7 @@ summary: What every OnMyLead account gets for free, what OnMyLead Pro adds, and 
 category: pro
 order: 10
 release: "1.0"
-updated: 2026-11-28
+updated: 2026-12-06
 sources:
   - supabase/migrations/20261122000000_pro_plan_4.sql
   - app/src/components/pro-feature-gate.tsx

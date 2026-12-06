@@ -65,6 +65,10 @@ Rides show on the map and in a list under it, nearest first, with how far away e
 From 3.0 the tab is titled **Rides Near You**, and each ride in the list is a card with a satellite picture of its meeting spot, the day (or a red **Live** tag while it's riding), how far away it is, the time, and tags for difficulty, trail miles and vehicle types. Tap a card to open the ride.
 :::
 
+:::release 4.2
+A ride drops off the list 6 hours after its meeting time, unless it's live: a live ride stays until it ends, so a ride that runs over several days can still be found.
+:::
+
 :::release 2.0
 ### Public Rides Near You on Home
 
