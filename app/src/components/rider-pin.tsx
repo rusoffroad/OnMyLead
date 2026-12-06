@@ -2,10 +2,11 @@ import { Text, View } from 'react-native';
 
 import { colorBlindOn, Colors, font, MapLabelText, RideColors, themedStyles } from '@/constants/theme';
 import { statusSymbol } from '@/core/appearance';
+import { RIDER_MAP_DOT } from '@/core/dot-size';
 import { screenAngle } from '@/core/heading';
 import type { MapRider } from './group-map-types';
 import { MarkerBody } from './marker-body';
-import { RIDER_DOT, RiderDot } from './rider-dot';
+import { RiderDot } from './rider-dot';
 import { puckInk, RiderPuck } from './rider-puck';
 import { BreakdownBadge } from './rider-status-badge';
 import { t } from '@/lib/i18n';
@@ -23,7 +24,7 @@ const PIN_H = 60;
 export function RiderPin({ rider: r, mapHeading }: { rider: MapRider; /** How far the map is turned from north, so the arrow stays true. */ mapHeading?: number | null }) {
   const leader = r.role === 'leader';
   const sweep = r.role === 'sweep';
-  const size = leader ? RIDER_DOT.leader : sweep ? RIDER_DOT.sweep : RIDER_DOT.rider;
+  const size = leader ? RIDER_MAP_DOT.leader : sweep ? RIDER_MAP_DOT.sweep : RIDER_MAP_DOT.rider;
   const trouble = r.status === 'red' || r.status === 'yellow';
   const ring = size + 12;
   const f = r.freshness;
