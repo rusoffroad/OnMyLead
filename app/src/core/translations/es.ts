@@ -3972,6 +3972,11 @@ const dict: Record<string, string> = {
   "Clears behind the last rider, so old passes don’t confuse anyone.": "Se borra detrás del último piloto, para que las pasadas antiguas no confundan a nadie.",
   "Disappearing": "Se borra",
   "Permanent": "Permanente",
+  "Keep Me Centered": "Mantenerme centrado",
+  "While following you, your dot stays in the middle of the map, even as you zoom": "Mientras te sigue, tu punto se queda en el centro del mapa, incluso al hacer zoom",
+  "Off. Your dot moves freely until it nears the edge": "Desactivado. Tu punto se mueve libremente hasta acercarse al borde",
+  "Works when Keep Me Centered is off": "Funciona cuando Mantenerme centrado está desactivado",
+  "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "Tu punto se queda en el centro del mapa mientras conduces, incluso al acercar o alejar.",
 };
 
 export default dict;

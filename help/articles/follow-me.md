@@ -22,11 +22,17 @@ sources:
   - app/src/hooks/use-intersection-zoom.ts
   - app/src/components/use-follow-camera.ts
   - app/src/components/fallback-follow.ts
+  - app/src/hooks/use-keep-centered.ts
+  - app/src/components/mapbox-map.tsx
+  - app/src/components/mapbox-map.web.tsx
+  - app/src/components/group-mapbox-map.tsx
+  - app/src/components/nav-mapbox-map.tsx
+  - app/src/components/trail-map-overlay.tsx
   - app/src/components/own-puck.tsx
   - app/src/components/rider-puck.tsx
   - app/src/lib/compass.ts
 related: [ride-mode, navigation-mode, full-map, use-onmylead-on-a-tablet]
-keywords: [zoom in at intersections, intersection zoom, junction, auto zoom, zoom out, keep dot on screen, compass, follow me, follow, map follows me, keep me centered, auto center, recenter, map moves with me, tracking mode, my arrow, heading, direction arrow, which way am i going, my dot, blue dot]
+keywords: [map not following, map stops following, pinch zoom, dot in the middle, zoom in at intersections, intersection zoom, junction, auto zoom, zoom out, keep dot on screen, compass, follow me, follow, map follows me, keep me centered, auto center, recenter, map moves with me, tracking mode, my arrow, heading, direction arrow, which way am i going, my dot, blue dot]
 ---
 
 With **Follow Me** on, the map in [Ride Mode](/help/ride-mode) and [Navigate](/help/navigation-mode) moves with you as you ride, so your dot stays in view and you never have to drag the map to find yourself.
@@ -42,9 +48,22 @@ While you're moving faster than a walk (about 4 mph), a small white arrow on the
 :::release 2.1
 ## How the Map Keeps Up With You
 
+:::until 5.0
 Your dot moves freely through the middle of the map. The first time it gets within about a tenth of the screen of an edge of the open part of the map (clear of the panels), the map zooms out one step. The next time your dot reaches an edge, the map centers on your dot and from then on moves with you, keeping your dot in the middle so it's always on screen. The map never turns.
 
 Tapping **Center on Me**, or picking Follow Me back up after a pause, starts fresh: the map may zoom out one step again the next time you near an edge.
+:::
+:::release 5.0
+With **Keep Me Centered** on (it's on unless you turn it off), the map keeps your dot in the middle of the open part of the map (clear of the panels) from your first move, and moves with you as you ride. The map never turns by itself.
+
+**Zoom whenever you like.** Pinch, double-tap or turn the map with two fingers and Follow Me keeps going: once you let go, your dot slides back to the middle at your new zoom.
+
+**Dragging the map** with one finger pauses Follow Me so you can look around. It picks back up by itself once you've left the map alone for about 15 seconds and ridden on about 50 m (160 ft), so a bump on the mount never leaves the map behind. If you're stopped, the map stays where you put it until you ride on or tap **Center on Me**. Searching for a place or showing imported waypoints in Map Mode holds the map there until you tap **Center on Me** or the **Follow Me** button.
+
+Turn **Keep Me Centered** off and your dot moves freely through the middle of the map instead: the first time it gets within about a tenth of the screen of an edge, the map zooms out one step (with **Zoom Out at the Edge** on), and the next time it centers on your dot and moves with you.
+
+On onmylead.com's Map Mode, scrolling to zoom also keeps following, and only dragging pauses it. Without the Mapbox map (rare: the basic map shows only if Mapbox can't load), pinching still pauses Follow Me until it picks back up by itself or you tap **Center on Me**.
+:::
 
 ## Zoom In at Intersections
 
@@ -78,7 +97,7 @@ Your own dot has an arrow built into it and a soft beam ahead of it (Red, White 
 | What you see | What it means |
 |---|---|
 | Blue **Following** | The map is moving with you. Tap it to turn Follow Me off. |
-| Blue outline, **Paused** | You dragged or pinched the map, so it stopped following to let you look around. Tap it, or **Center on Me**, to follow you again. |
+| Blue outline, **Paused** | You moved the map by hand, so it stopped following to let you look around. Tap it, or **Center on Me**, to follow you again. |
 | Plain **Follow Me** | Follow Me is off. The map stays where you put it. Tap it to turn Follow Me on. |
 
 :::until 3.0
@@ -95,6 +114,10 @@ From 2.1 these switches are also under **Following** in **Map Settings** (the ro
 :::release 3.0
 From 2.1 these switches are also under **Following** in **Map Settings** (the round **Map Settings** button on Ride Mode's and Map Mode's map): **Follow Me**, **Zoom Out at the Edge** and **Zoom In at Intersections**. Turn **Zoom Out at the Edge** off and the map centers on your dot and moves with you the first time you near an edge, without zooming out first; it's also on **You** (your picture at the top of Home) under **On the Trail**. The zoom switches work while Follow Me is on.
 :::
+:::
+
+:::release 5.0
+From 5.0, **Keep Me Centered** sits under **Following** in **Map Settings** too, just above **Zoom Out at the Edge**, and on **You** under **On the Trail**. **Zoom Out at the Edge** only applies while **Keep Me Centered** is off, so it shows dimmed while Keep Me Centered is on. Your choice follows your account to your other devices.
 :::
 
 With Follow Me off, **Center on Me** still centers the map on you once, and Navigate doesn't move the map by itself, even while you record or follow a trail.

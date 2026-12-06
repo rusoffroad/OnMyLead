@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, type RefObject } from 'react';
 
-import { FOLLOW_FRAME_START, followFrameAfter, followMove, leadInset } from '@/core/follow-camera';
+import { followFrameAfter, followFrameStart, followMove, leadInset } from '@/core/follow-camera';
 import type { LatLng } from '@/core/geo';
 import { riderHeading, screenAngle } from '@/core/heading';
 import {
@@ -10,6 +10,7 @@ import type { Inset } from '@/core/map-center';
 import { metersPerPointAt } from '@/core/terrain';
 import { useEdgeZoomPref } from '@/hooks/use-edge-zoom';
 import { useIntersectionZoomPref } from '@/hooks/use-intersection-zoom';
+import { useKeepCenteredPref } from '@/hooks/use-keep-centered';
 import type { MapboxMapHandle } from './mapbox-map-types';
 
 /** The rider's newest fix as the follow camera needs it. */
@@ -35,23 +36,28 @@ function within<T>(p: Promise<T> | undefined, ms: number, fallback: T): Promise<
 const ZOOM_OUT_MS = 700;
 
 /**
- * The follow camera for a live Mapbox map (Ride Mode, Map Mode): keeps the rider's dot on screen by
- * zooming out once and then moving the map (core/follow-camera followMove), and zooms in at
- * intersections when the rider's switch is on (core/intersections).
+ * The follow camera for a live Mapbox map (Ride Mode, Map Mode): keeps the rider's dot in the middle
+ * (Keep Me Centered, on by default) or, with that off, on screen by zooming out once and then moving
+ * the map (core/follow-camera followMove), and zooms in at intersections when the rider's switch is
+ * on (core/intersections).
  *
- * `start` when following begins (it centers on the rider and allows the one zoom out again), `step`
- * with each new fix while following, `stop` when it ends (the map stays where it is).
+ * `start` when following begins (it centers on the rider and allows the one zoom out again; also
+ * after the rider pinches the map, to put the dot back in the middle at the new zoom), `step` with
+ * each new fix while following, `stop` when it ends (the map stays where it is).
  */
 export function useFollowCamera(map: RefObject<MapboxMapHandle | null>) {
   const [junctionsOn] = useIntersectionZoomPref();
   const on = useRef(junctionsOn);
   const [edgeOn] = useEdgeZoomPref();
   const edge = useRef(edgeOn);
+  const [centeredOn] = useKeepCenteredPref();
+  const centered = useRef(centeredOn);
   useEffect(() => {
     on.current = junctionsOn;
     edge.current = edgeOn;
-  }, [junctionsOn, edgeOn]);
-  const frame = useRef(FOLLOW_FRAME_START);
+    centered.current = centeredOn;
+  }, [junctionsOn, edgeOn, centeredOn]);
+  const frame = useRef(followFrameStart(centeredOn));
   const junction = useRef(JUNCTION_ZOOM_START);
   const busy = useRef(false);
   const busySince = useRef(0);
@@ -63,7 +69,7 @@ export function useFollowCamera(map: RefObject<MapboxMapHandle | null>) {
     // A step still waiting on the map mustn't move the camera after this.
     stepGen.current++;
     busy.current = false;
-    frame.current = FOLLOW_FRAME_START;
+    frame.current = followFrameStart(centered.current);
     junction.current = JUNCTION_ZOOM_START;
     lookedAt.current = 0;
     map.current?.centerOn(p, inset, animated ? undefined : { animated: false });
@@ -73,7 +79,7 @@ export function useFollowCamera(map: RefObject<MapboxMapHandle | null>) {
     // A step still waiting on the map (up to about a second) mustn't move the camera once paused.
     stepGen.current++;
     busy.current = false;
-    frame.current = FOLLOW_FRAME_START;
+    frame.current = followFrameStart(centered.current);
     junction.current = JUNCTION_ZOOM_START;
   }, []);
 
@@ -83,6 +89,8 @@ export function useFollowCamera(map: RefObject<MapboxMapHandle | null>) {
     // A step still running skips this fix, unless it has hung (a map call that never answered):
     // then the camera must not stay frozen, so this fix goes ahead.
     if (!m || (busy.current && Date.now() - busySince.current < STEP_STUCK_MS)) return false;
+    // A finger is on the map (a pinch or a drag): the camera waits rather than fight it.
+    if (m.gesturing?.()) return false;
     busy.current = true;
     busySince.current = Date.now();
     const gen = ++stepGen.current;

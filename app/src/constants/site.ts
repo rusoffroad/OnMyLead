@@ -95,6 +95,11 @@ export const SHOWCASE_LEADER_TRACKLINE: boolean = true;
  * stays for the ride (Permanent). Off until the app version with it (4.2) is live in the stores.
  */
 export const SHOWCASE_TRACKLINE_CLEARS: boolean = false;
+/**
+ * The Follow Me line says the map keeps your dot centered even as you zoom, and picks back up by
+ * itself after a drag (Keep Me Centered, F161). Off until the app version with it (5.0) is live in the stores.
+ */
+export const SHOWCASE_KEEP_CENTERED: boolean = false;
 /** The group spread ruler line in the showcase (leader-to-last-rider distance under the leader line). Off until 2.1 is live in the stores. */
 export const SHOWCASE_SPREAD_RULER: boolean = true;
 /** The Park Trails line in the showcase. Off until the app version with park trails (2.1) is live in the stores. */

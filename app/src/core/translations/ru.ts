@@ -3972,6 +3972,11 @@ const dict: Record<string, string> = {
   "Clears behind the last rider, so old passes don’t confuse anyone.": "Исчезает за последним участником, чтобы старые проезды никого не путали.",
   "Disappearing": "Исчезающий",
   "Permanent": "Постоянный",
+  "Keep Me Centered": "Держать меня в центре",
+  "While following you, your dot stays in the middle of the map, even as you zoom": "Пока карта следует за вами, ваша точка остаётся в центре, даже при масштабировании",
+  "Off. Your dot moves freely until it nears the edge": "Выкл. Точка свободно движется, пока не приблизится к краю",
+  "Works when Keep Me Centered is off": "Работает, когда «Держать меня в центре» выключено",
+  "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "Ваша точка остаётся в центре карты во время поездки, даже при приближении или отдалении.",
 };
 
 export default dict;

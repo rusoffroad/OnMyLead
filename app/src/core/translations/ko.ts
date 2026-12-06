@@ -3972,6 +3972,11 @@ const dict: Record<string, string> = {
   "Clears behind the last rider, so old passes don’t confuse anyone.": "마지막 라이더 뒤에서 사라지므로 예전 경로로 헷갈리지 않습니다.",
   "Disappearing": "사라짐",
   "Permanent": "유지",
+  "Keep Me Centered": "나를 가운데에",
+  "While following you, your dot stays in the middle of the map, even as you zoom": "따라가는 동안 확대/축소해도 내 점이 지도 가운데에 있습니다",
+  "Off. Your dot moves freely until it nears the edge": "끔. 내 점이 가장자리에 가까워질 때까지 자유롭게 움직입니다",
+  "Works when Keep Me Centered is off": "나를 가운데에가 꺼져 있을 때 작동합니다",
+  "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "주행 중 확대하거나 축소해도 내 점이 지도 가운데에 있습니다.",
 };
 
 export default dict;

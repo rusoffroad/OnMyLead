@@ -3972,6 +3972,11 @@ const dict: Record<string, string> = {
   "Clears behind the last rider, so old passes don’t confuse anyone.": "Hilang di belakang pengendara terakhir, agar jejak lama tidak membingungkan siapa pun.",
   "Disappearing": "Menghilang",
   "Permanent": "Permanen",
+  "Keep Me Centered": "Tetap di Tengah",
+  "While following you, your dot stays in the middle of the map, even as you zoom": "Saat mengikuti Anda, titik Anda tetap di tengah peta, bahkan saat memperbesar atau memperkecil",
+  "Off. Your dot moves freely until it nears the edge": "Mati. Titik Anda bergerak bebas sampai mendekati tepi",
+  "Works when Keep Me Centered is off": "Berfungsi saat Tetap di Tengah dimatikan",
+  "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "Titik Anda tetap di tengah peta saat berkendara, bahkan saat memperbesar atau memperkecil.",
 };
 
 export default dict;

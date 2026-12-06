@@ -3,11 +3,12 @@
     "version": "4.2",
     "title": "Fixes From the First Big Group Ride",
     "intro": "OnMyLead 4.2 fixes what riders ran into on the first big group ride.",
-    "whatsNew": "What's new in 4.2:\n\n\u2022 The leader's trackline now clears once the last rider in line has passed, so doubling back never shows an old line. The leader can keep it for the whole ride in Map Settings.",
+    "whatsNew": "What's new in 4.2:\n\n\u2022 The leader's trackline now clears once the last rider in line has passed, so doubling back never shows an old line. The leader can keep it for the whole ride in Map Settings.\n\u2022 The map keeps following you, with your dot centered even when you zoom.",
     "apple": null,
     "google": null,
     "notes": [
-      {"kind": "improved", "text": "The Leader Trackline clears once the last rider in line has passed it, so coming back over ground the ride already covered shows no old line. In Map Settings the leader picks Disappearing (the default) or Permanent for the ride."}
+      {"kind": "improved", "text": "The Leader Trackline clears once the last rider in line has passed it, so coming back over ground the ride already covered shows no old line. In Map Settings the leader picks Disappearing (the default) or Permanent for the ride."},
+      {"kind": "improved", "text": "The map keeps following you: your dot stays in the middle as you ride, even when you pinch to zoom in or out. Dragging the map still lets you look around, and it picks back up by itself once you leave it alone and ride on. Prefer the old way? Turn off Keep Me Centered in Map Settings."}
     ]
   },
   {

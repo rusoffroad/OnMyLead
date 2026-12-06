@@ -25,7 +25,8 @@ import {
   twistyPieces, webRasterPaint,
 } from '@/core/activity-layers';
 import { MAPBOX_TOKEN } from '@/lib/terrain';
-import type { MapFill, MapIdle, MapLine, MapboxMapHandle, MapboxOwnFix } from './mapbox-map-types';
+import type { MapFill, MapGesture, MapIdle, MapLine, MapboxMapHandle, MapboxOwnFix } from './mapbox-map-types';
+import { GESTURE_END_MS, gestureKind, type GestureCam } from '@/core/follow-camera';
 import { OwnPuck, useOwnPuckStore } from './own-puck';
 
 export type { MapFill, MapIdle, MapLine, MapboxMapHandle, MapboxOwnFix } from './mapbox-map-types';
@@ -240,7 +241,7 @@ function syncRadar(m: MapboxMap_, radar: RadarLayer | null) {
  * touch screen) turns and tilts, and the further it tilts the more the terrain is raised.
  */
 export function MapboxMap({
-  trail, look, tilt, rotate = true, compass = true, scaleBar = false, interactive = true, initial, lines, fills, onPress, onLongPress, onUserMove, onReady, onCamera,
+  trail, look, tilt, rotate = true, compass = true, scaleBar = false, interactive = true, initial, lines, fills, onPress, onLongPress, onUserMove, onUserGesture, onReady, onCamera,
   onOwnFix, onIdle, children, ref,
 }: {
   trail: TrailMap;
@@ -257,6 +258,8 @@ export function MapboxMap({
   onPress?: (p: LatLng) => void;
   onLongPress?: (p: LatLng) => void;
   onUserMove?: () => void;
+  /** The rider's drag or zoom has finished (Follow Me pauses only for a drag, 5.0). */
+  onUserGesture?: (g: MapGesture) => void;
   onReady?: () => void;
   onCamera?: (c: { heading: number }) => void;
   onOwnFix?: (f: MapboxOwnFix) => void;
@@ -273,10 +276,16 @@ export function MapboxMap({
   const [styled, setStyled] = useState(0);
   const lookRef = useRef(shown);
   const own = useOwnPuckStore();
-  const cb = useRef({ onPress, onLongPress, onUserMove, onReady, onCamera, onOwnFix, onIdle, trail });
+  const cb = useRef({ onPress, onLongPress, onUserMove, onUserGesture, onReady, onCamera, onOwnFix, onIdle, trail });
   useEffect(() => {
-    cb.current = { onPress, onLongPress, onUserMove, onReady, onCamera, onOwnFix, onIdle, trail };
+    cb.current = { onPress, onLongPress, onUserMove, onUserGesture, onReady, onCamera, onOwnFix, onIdle, trail };
   });
+  // The rider's drag, scroll or pinch in progress (core/follow-camera gestureKind), and its end timer.
+  const gesture = useRef<{ from: GestureCam; to: GestureCam } | null>(null);
+  const gestureEnd = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (gestureEnd.current) clearTimeout(gestureEnd.current);
+  }, []);
 
   useEffect(() => {
     let gone = false;
@@ -318,6 +327,37 @@ export function MapboxMap({
       m.on('zoomstart', userMove);
       m.on('rotatestart', userMove);
       m.on('pitchstart', userMove);
+      // Tell a drag from a zoom once the rider lets go (and any glide after it has rested).
+      const camNow = (): GestureCam => {
+        const c = m.getCenter();
+        return { center: { lat: c.lat, lng: c.lng }, zoom: m.getZoom(), heading: m.getBearing(), pitch: m.getPitch() };
+      };
+      const touchStart = (e: { originalEvent?: unknown }) => {
+        if (!e.originalEvent) return;
+        if (gestureEnd.current) clearTimeout(gestureEnd.current);
+        gestureEnd.current = null;
+        if (!gesture.current) {
+          const c = camNow();
+          gesture.current = { from: c, to: c };
+        }
+      };
+      const touchEnd = () => {
+        if (!gesture.current) return;
+        if (gestureEnd.current) clearTimeout(gestureEnd.current);
+        gestureEnd.current = setTimeout(() => {
+          gestureEnd.current = null;
+          const g = gesture.current;
+          gesture.current = null;
+          if (!g) return;
+          const kind = gestureKind(g.from, g.to, metersPerPointAt(g.to.center.lat, g.to.zoom));
+          if (kind !== 'none') cb.current.onUserGesture?.(kind);
+        }, GESTURE_END_MS);
+      };
+      for (const ev of ['dragstart', 'zoomstart', 'rotatestart', 'pitchstart']) m.on(ev, touchStart);
+      m.on('move', () => {
+        if (gesture.current) gesture.current.to = camNow();
+      });
+      for (const ev of ['dragend', 'zoomend', 'rotateend', 'pitchend', 'moveend']) m.on(ev, touchEnd);
       // Tilting further raises the terrain (only while 3D Terrain is on the map).
       let exaggeration = 0;
       m.on('pitch', () => {
@@ -447,6 +487,7 @@ export function MapboxMap({
         return [];
       }
     },
+    gesturing: () => gesture.current != null,
   }), [map]);
 
   // Trail layers follow the rider's choices, like the flat maps.

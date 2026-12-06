@@ -13,6 +13,8 @@ import type { TracklinePieces } from '@/core/leader-trackline';
 import type { GroupMapHandle, MapRider } from './group-map-types';
 import { tracklineMapLines } from './leader-trackline-ink';
 import { useFollowCamera, type FollowFix } from './use-follow-camera';
+import type { MapGesture } from './mapbox-map-types';
+import { useKeepCenteredPref } from '@/hooks/use-keep-centered';
 import { useGlide } from './use-glide';
 import { RiderPin } from './rider-pin';
 import { MapboxMap, MapboxMarker, type MapLine, type MapboxMapHandle, type MapboxOwnFix } from './mapbox-map';
@@ -31,7 +33,7 @@ const NATIVE_QUIET_MS = 4000;
  */
 export function GroupMapboxMap({
   riders, regroup, route, trackline, meId, onPressRider, trail, waypoints, onPressWaypoint, onLongPressMap, edgePadding, fallback,
-  onReady, onUserMove, follow, locationEveryMs = 1000, myFix, ref,
+  onReady, onUserMove, onUserZoom, follow, locationEveryMs = 1000, myFix, ref,
 }: {
   riders: MapRider[];
   meId?: string;
@@ -47,6 +49,8 @@ export function GroupMapboxMap({
   fallback?: LatLng | null;
   onReady?: () => void;
   onUserMove?: () => void;
+  /** The rider pinched, double-tapped or turned the map (the Mapbox maps; Follow Me keeps going, 5.0). */
+  onUserZoom?: () => void;
   follow?: { inset: Inset } | null;
   locationEveryMs?: number;
   myFix?: FollowFix | null;
@@ -72,10 +76,10 @@ export function GroupMapboxMap({
     everyMs.current = locationEveryMs;
   }, [follow, locationEveryMs]);
 
+  // Any touch that moves the map keeps the opening frame from coming back.
   const userMoved = useCallback(() => {
     fitted.current = 'route';
-    onUserMove?.();
-  }, [onUserMove]);
+  }, []);
 
   const cam = useFollowCamera(map);
   useImperativeHandle(ref, () => ({
@@ -129,6 +133,19 @@ export function GroupMapboxMap({
     }
   }, [followOn, cam]);
 
+  // A drag pauses Follow Me (the screen decides); a pinch, double tap or turn keeps following, and
+  // with Keep Me Centered puts the dot straight back in the middle at the new zoom (5.0).
+  const [keepCentered] = useKeepCenteredPref();
+  const userGesture = useCallback((g: MapGesture) => {
+    if (g === 'drag') return onUserMove?.();
+    onUserZoom?.();
+    const f = lastFix.current;
+    const fl = followRef.current;
+    if (!keepCentered || !f || !fl) return;
+    followed.current = f;
+    cam.start(f, fl.inset);
+  }, [onUserMove, onUserZoom, keepCentered, cam]);
+
   // Frame the group (and the route) once, as the flat map does; then the rider's moves win.
   useEffect(() => {
     if (!ready) return;
@@ -166,6 +183,7 @@ export function GroupMapboxMap({
       lines={lines}
       onLongPress={onLongPressMap}
       onUserMove={userMoved}
+      onUserGesture={userGesture}
       onReady={() => {
         setReady(true);
         onReady?.();
