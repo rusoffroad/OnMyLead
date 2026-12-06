@@ -66,7 +66,7 @@ Ending the ride stops everyone's location sharing for this ride. Riders then see
 Remember to tap **End Ride for Everyone** when you're done, so location sharing for the ride stops. If a live ride is left open, OnMyLead ends it by itself once it has had no activity (no tracks, chat, status taps or regroup points) for 3 days after its date. Its ride summary uses the time of its last activity.
 :::
 
-:::release 4.2
+:::release 5.0
 ## Remove a Rider
 
 Someone joined and then went home without tapping **Leave Ride**? They still show on the roster and on the map at their last spot until you take them off.

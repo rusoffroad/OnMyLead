@@ -68,7 +68,7 @@ Ride Mode opens once the organizer starts the ride.
 - **Organizers:** on the ride page, tap **Start Ride Mode**. The ride goes live for everyone and Ride Mode opens.
 - **Riders:** once the ride is live, open the ride page and tap **Enter Ride Mode**. Riders on the ride also get a notification when the ride starts.
 
-:::release 4.2
+:::release 5.0
 Left Ride Mode to check something else? Tap the red **Your Ride** bar on top of the tab bar (on a tablet sideways, the **Your Ride** tile at the bottom of the left rail) to go straight back in, from any tab, for as long as the ride is live. See [Back to Your Ride](/help/home-screen#back-to-your-ride).
 :::
 
@@ -131,11 +131,11 @@ Riders glide smoothly to each new position instead of jumping, and with [Follow 
 :::
 
 :::release 2.1
-:::until 4.2
+:::until 5.0
 A blue line follows behind the leader, showing exactly where they rode. When the leader crosses back over it or doubles back, the older pass fades so the fresh line stands out. The leader can turn it off. See [Follow the Leader's Trackline](/help/leader-trackline).
 :::
 
-:::release 4.2
+:::release 5.0
 A blue line follows behind the leader, showing exactly where they rode. It clears once the last rider in line has passed, so coming back over ground the ride already covered shows no old line. The leader can keep the whole line for the ride instead, or turn it off. See [Follow the Leader's Trackline](/help/leader-trackline).
 :::
 :::
@@ -258,7 +258,7 @@ A rider whose phone shares only a rough spot shows **Approximate Location**. The
 
 Tap **Navigate** next to a live rider, or **Go to Last Seen** for a rider whose spot is old, to get directions to them in your maps app.
 
-:::release 4.2
+:::release 5.0
 If you're the organizer, a co-organizer or the leader, a red **✕** beside a rider takes them off the ride, for someone who went home without tapping **Leave Ride**. Tap it, then **Remove**. See [Organizer Controls](/help/organizer-controls#remove-a-rider). If the leader takes you off a ride, Ride Mode says **You're Off This Ride** and goes back to Home; you can join again from the ride page.
 :::
 
