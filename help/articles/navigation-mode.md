@@ -6,6 +6,7 @@ order: 15
 release: "1.0.3"
 updated: 2026-12-06
 sources:
+  - app/src/components/home/start-tiles.tsx
   - app/src/core/leg-router.ts
   - app/src/core/mode-exit.ts
   - app/src/components/exit-mode.tsx
@@ -82,6 +83,10 @@ On a Free account, the top of Map Mode shows your time left, like **Free Map Mod
 
 :::release 3.0
 From 3.0, Map Mode is the first card on Home, labelled **Ride Solo**: tap **Open Map Mode**. The blue round key in the middle of the tab bar opens it from anywhere. **Map a Custom Trail** and the **Track Line** switch are inside Map Mode.
+
+:::release 5.0
+From 5.0 the Map Mode card on Home is the **Ride Solo** tile under **Join a Ride**: tap it to open Map Mode. The blue round key in the middle of the tab bar still opens it from anywhere.
+:::
 :::
 
 

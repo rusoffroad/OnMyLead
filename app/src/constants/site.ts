@@ -135,6 +135,11 @@ export const SHOWCASE_END_RIDE_IN_MODE: boolean = true;
  */
 export const SHOWCASE_BACK_TO_RIDE: boolean = false;
 /**
+ * The 5.0 redesign (Chris 2026-12-06, "Open the app. Start riding."): Home leads with Join, Ride
+ * Solo and Create, and the tabs are Home, Rides, Map Mode, Social and You. Off until 5.0 is live.
+ */
+export const SHOWCASE_REDESIGN_5: boolean = false;
+/**
  * True once 3.3 is in the stores: every rider starts out friends with OnMyLead's founder, whose
  * name carries an OnMyLead Founder tag. Until then the showcase's Friends line doesn't mention it.
  */

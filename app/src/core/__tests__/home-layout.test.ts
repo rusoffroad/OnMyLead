@@ -7,8 +7,8 @@ import {
 import { SYNCED_SETTINGS } from '../synced-settings';
 
 describe('Customize Home', () => {
-  it('shows Out Riding Now, Up Next, Your Group and Feed by default, in that order', () => {
-    expect(shownSections(DEFAULT_HOME_LAYOUT)).toEqual(['out', 'next', 'group', 'feed']);
+  it('shows only Up Next and Rides Near You by default (redesign, Chris 2026-12-06)', () => {
+    expect(shownSections(DEFAULT_HOME_LAYOUT)).toEqual(['next', 'public']);
     expect(DEFAULT_HOME_LAYOUT.order).toHaveLength(HOME_SECTIONS.length);
   });
 
@@ -22,30 +22,37 @@ describe('Customize Home', () => {
 
   it('drops unknown sections and adds new ones at their default place', () => {
     const l = parseHomeLayout({ order: ['feed', 'weather', 'out', 'feed'], hidden: ['out', 'bogus'] });
-    expect(l.order[0]).toBe('feed');
+    expect(l.order.indexOf('feed')).toBeLessThan(l.order.indexOf('out'));
     expect(l.order).toHaveLength(HOME_SECTIONS.length);
     expect(new Set(l.order).size).toBe(l.order.length);
     expect(l.hidden).toContain('out');
     expect(l.hidden).toContain('past');
+    expect(l.hidden).toContain('places');
     expect(l.hidden).not.toContain('next');
   });
 
   it('moves, places and switches sections', () => {
-    expect(moveSection(DEFAULT_HOME_LAYOUT, 'out', -1)).toBe(DEFAULT_HOME_LAYOUT);
-    expect(moveSection(DEFAULT_HOME_LAYOUT, 'out', 1).order.slice(0, 2)).toEqual(['next', 'out']);
+    expect(moveSection(DEFAULT_HOME_LAYOUT, 'next', -1)).toBe(DEFAULT_HOME_LAYOUT);
+    expect(moveSection(DEFAULT_HOME_LAYOUT, 'next', 1).order.slice(0, 2)).toEqual(['public', 'next']);
     expect(placeSection(DEFAULT_HOME_LAYOUT, 'past', 0).order[0]).toBe('past');
-    expect(shownSections(toggleSection(DEFAULT_HOME_LAYOUT, 'group', false))).toEqual(['out', 'next', 'feed']);
+    expect(shownSections(toggleSection(DEFAULT_HOME_LAYOUT, 'group', true))).toEqual(['next', 'public', 'group']);
+    expect(shownSections(toggleSection(DEFAULT_HOME_LAYOUT, 'public', false))).toEqual(['next']);
     expect(isDefaultLayout(DEFAULT_HOME_LAYOUT)).toBe(true);
     expect(isDefaultLayout(toggleSection(DEFAULT_HOME_LAYOUT, 'past', true))).toBe(false);
   });
 
-  it('keeps Badges (top) and Your Toolkit (bottom) out of the sections, even from an old saved layout', () => {
+  it('keeps Badges out of the sections, even from an old saved layout', () => {
     expect(HOME_SECTIONS.map((s) => s.id)).not.toContain('badges');
-    expect(HOME_SECTIONS.map((s) => s.id)).not.toContain('toolkit');
-    const l = parseHomeLayout({ order: ['badges', 'feed', 'toolkit', 'out'], hidden: [] });
+    const l = parseHomeLayout({ order: ['badges', 'feed', 'out'], hidden: [] });
     expect(l.order).not.toContain('badges');
-    expect(l.order).not.toContain('toolkit');
     expect(l.order.indexOf('feed')).toBeLessThan(l.order.indexOf('out'));
+  });
+
+  it('keeps a rider’s own saved layout, adding the new sections switched off', () => {
+    // A 3.0-era layout: Out Riding Now, Up Next, Your Group and Feed shown, the rest hidden.
+    const l = parseHomeLayout({ order: ['out', 'next', 'group', 'feed', 'public', 'past'], hidden: ['public', 'past'] });
+    expect(shownSections(l)).toEqual(['out', 'next', 'group', 'feed']);
+    expect(l.hidden).toEqual(expect.arrayContaining(['places', 'toolkit']));
   });
 
   it('follows the account across devices', () => {

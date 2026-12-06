@@ -4,8 +4,10 @@ summary: Find rallies, poker runs and ride weekends, see the agenda and join the
 category: joining
 order: 60
 release: "2.0"
-updated: 2026-11-29
+updated: 2026-12-06
 sources:
+  - app/src/components/home/start-tiles.tsx
+  - app/src/app/(tabs)/find.tsx
   - app/src/core/activities.ts
   - app/src/app/(tabs)/events-tab.tsx
   - app/src/components/meet-point-mapbox-map.tsx
@@ -69,6 +71,10 @@ The **+** (or **Create**) button at the top right creates an event while you're 
 
 :::release 3.0
 From 3.0, tap **Events** in the tab bar, or the **Events** tile on Home next to **Start a Ride** (**Create a Ride** from 4.0).
+
+:::release 5.0
+From 5.0, events are in the **Rides** tab: tap **Rides**, then **Events** at the top. **Events** and **Yours** work the same as before; public group rides are under **Group Rides** in the same tab. To create an event, tap **Create** (top right of **Rides**, or the **Create** tile on Home) and pick **Event**. Old links to the Events tab open **Rides** on **Events**. The Events page you open from Home's **Up Next** card is unchanged.
+:::
 :::
 
 :::release 3.0

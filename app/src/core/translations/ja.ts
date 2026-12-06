@@ -3977,6 +3977,15 @@ const dict: Record<string, string> = {
   "Clears behind the last rider, so old passes don’t confuse anyone.": "最後のライダーの後ろで消えるので、古い通過跡で迷いません。",
   "Disappearing": "消える",
   "Permanent": "残す",
+  "Create a group ride or an event": "グループライドかイベントを作成",
+  "Places": "場所",
+  "{name} is live. Back to Your Ride": "{name} は走行中です。ライドに戻る",
+  "Back to Your Ride": "ライドに戻る",
+  "Open the Rides tab: every ride, event and place near you": "ライドタブを開く：近くのすべてのライド、イベント、場所",
+  "Group ride or event": "グループライドかイベント",
+  "Map, record, go offline": "地図・記録・オフライン",
+  "Pick a day and a meeting point, then share a code. Lead on a route or Follow the Leader.": "日にちと集合場所を選んでコードを共有。ルートで先導するか、リーダーについて行くで。",
+  "A rally, poker run or show. Add an agenda and group rides to it.": "ラリー、ポーカーラン、ショーなど。予定表とグループライドを追加できます。",
 };
 
 export default dict;
