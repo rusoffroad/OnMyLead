@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { friendlyRoleError, handOffPrompt, rosterActions, tailGunnerId } from '../roles';
+import { canRemoveRider, friendlyRoleError, handOffPrompt, removePrompt, rosterActions, tailGunnerId } from '../roles';
 
 const m = (user_id: string, role: string, status = 'joined') => ({ user_id, role, status });
 const roster = [m('o', 'organizer'), m('co', 'co_organizer'), m('a', 'rider'), m('b', 'rider'), m('w', 'rider', 'waitlisted')];
@@ -59,5 +59,46 @@ describe('friendlyRoleError', () => {
     expect(friendlyRoleError('they need to have joined the ride first')).toBe('They need to join the ride first.');
     expect(friendlyRoleError('the leader and organizers can\'t also be tail gunner')).toContain('pick another rider');
     expect(friendlyRoleError('network down')).toBe('network down');
+  });
+});
+
+describe('canRemoveRider', () => {
+  const r = [m('o', 'organizer'), m('co', 'co_organizer'), m('l', 'leader'), m('a', 'rider'), m('t', 'sweep'), m('w', 'rider', 'waitlisted'), m('gone', 'rider', 'cancelled')];
+
+  it('lets the organizer remove anyone but themselves', () => {
+    for (const x of ['co', 'l', 'a', 't', 'w']) expect(canRemoveRider(r, 'o', 'o', x)).toBe(true);
+    expect(canRemoveRider(r, 'o', 'o', 'o')).toBe(false);
+  });
+
+  it('lets a co-organizer or the Leader remove riders and the tail gunner only', () => {
+    for (const me of ['co', 'l']) {
+      expect(canRemoveRider(r, 'o', me, 'a')).toBe(true);
+      expect(canRemoveRider(r, 'o', me, 't')).toBe(true);
+      expect(canRemoveRider(r, 'o', me, 'o')).toBe(false);
+    }
+    expect(canRemoveRider(r, 'o', 'l', 'co')).toBe(false);
+    expect(canRemoveRider(r, 'o', 'co', 'l')).toBe(false);
+  });
+
+  it('gives plain riders, people off the ride and finished rides nothing', () => {
+    expect(canRemoveRider(r, 'o', 'a', 't')).toBe(false);
+    expect(canRemoveRider(r, 'o', 'o', 'gone')).toBe(false);
+    expect(canRemoveRider(r, 'o', 'o', 'a', true)).toBe(false);
+    expect(canRemoveRider(r, 'o', null, 'a')).toBe(false);
+  });
+});
+
+describe('removePrompt', () => {
+  it('names the rider and says they can come back', () => {
+    const p = removePrompt('Gus');
+    expect(p.title).toBe('Remove Gus from the ride?');
+    expect(p.message).toContain('can join again');
+    expect(p.confirm).toBe('Remove');
+  });
+
+  it('explains the database refusals', () => {
+    expect(friendlyRoleError('only the organizer or leader can remove riders')).toBe('Only the organizer or leader can remove riders.');
+    expect(friendlyRoleError('the organizer can\'t be removed')).toBe('The organizer can’t be removed.');
+    expect(friendlyRoleError('Could not find the function public.remove_ride_member(p_ride, p_user) in the schema cache')).toContain('switched on yet');
   });
 });
