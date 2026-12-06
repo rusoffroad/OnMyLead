@@ -1133,7 +1133,7 @@ const dict: Record<string, string> = {
   "The Tilt tile over the map.": "地図上の傾斜タイル。",
   "Every vehicle tips at a different angle. These are reminders, not a promise you won’t roll. On a motorcycle, turn Warn Me off: leaning into turns is normal.": "車両ごとに転倒する角度は異なります。これは目安であり、転倒しないことを保証するものではありません。バイクではカーブで傾くのが普通なので、「警告する」をオフにしてください。",
   "Crash Alert": "クラッシュアラート",
-  "In Ride Mode, a hard hit or a rollover followed by a stop starts a 30 second countdown. If you don’t tap I’m OK, your group gets an EMERGENCY alert with your location. A dropped phone doesn’t set it off.": "ライドモードでは、強い衝撃や転倒の後に停止すると30秒のカウントダウンが始まります。「大丈夫」をタップしないと、グループにあなたの位置付きの緊急アラートが送られます。スマホを落としただけでは作動しません。",
+  "In Ride Mode, a hard hit or a rollover followed by a stop starts a 60 second countdown. If you don’t tap I’m OK, your group gets an EMERGENCY alert with your location. A dropped phone doesn’t set it off.": "ライドモードでは、強い衝撃や転倒の後に停止すると60秒のカウントダウンが始まります。「大丈夫」をタップしないと、グループにあなたの位置付きの緊急アラートが送られます。スマホを落としただけでは作動しません。",
   "Sensitivity": "感度",
   "Crash Alert tells your group only. It doesn’t call 911 or emergency services. It works while Ride Mode is open, and with no signal the alert sends as soon as your phone reconnects.": "クラッシュアラートはグループにのみ知らせます。911 や緊急サービスには通報しません。ライドモードを開いている間に動作し、圏外の場合はスマホが再接続した時点で送信されます。",
   "Crash Alert {v}": "クラッシュアラート{v}",

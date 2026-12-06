@@ -83,16 +83,29 @@ On a motorcycle, turn **Warn Me** off, since leaning into turns is normal. To hi
 
 Crash Alert is on unless you turn it off. To turn it on or off, open the Tilt screen and tap the **Crash Alert On** / **Crash Alert Off** switch at the top. The switch follows your account to your other devices. While Ride Mode is open, it watches for a hard hit or (once you've zeroed the tilt meter) a rollover while you're riding, followed by your vehicle stopping. When it sees one:
 
-1. A full-screen countdown starts at 30 seconds, with vibration and a spoken warning.
+1. A full-screen countdown starts, with vibration and a spoken warning.
 2. Tap **I'm OK** to cancel. Nothing is sent.
 3. If nobody taps **I'm OK**, your group gets the same **EMERGENCY** alert as the Emergency button, with your location, plus a chat message saying your phone detected a possible crash. Tap **Alert My Group Now** to send it straight away.
 4. To cancel and stop Crash Alert for now, tap **I'm OK, Turn Off Crash Alert** under the buttons. Turn it back on from the top of the Tilt screen.
 
-:::release 2.1
-If a sheet such as **Map Settings** is open when the countdown starts, it steps aside so the countdown can fill the screen, and comes back once the countdown has gone. The 30 seconds start once the countdown is on screen (it waits at most 2 seconds for the sheet).
+:::until 4.1.1
+The countdown starts at 30 seconds.
 :::
 
-Choose how easily it goes off under **Sensitivity** on the Tilt screen: **Low** (only very hard hits and full rollovers, fewer false alarms on rough trails), **Normal** (recommended) or **High** (also smaller hits and steep tips). A hard bump you keep riding through doesn't count, and neither does knocking the phone while parked. Dropping your phone doesn't count either: Crash Alert notices the moment of falling and ignores the landing, and a dropped phone lying at an angle doesn't count as a rollover until it's back in its mount. If something still sets it off by mistake, tap **I'm OK**.
+:::release 4.1.1
+The countdown starts at 60 seconds, so there's time to notice it on a loud, rough trail.
+:::
+
+:::release 2.1
+If a sheet such as **Map Settings** is open when the countdown starts, it steps aside so the countdown can fill the screen, and comes back once the countdown has gone. The countdown's clock starts once it is on screen (it waits at most 2 seconds for the sheet).
+:::
+
+Choose how easily it goes off under **Sensitivity** on the Tilt screen: **Low** (only very hard hits and full rollovers, fewer false alarms on rough trails), **Normal** (recommended) or **High** (also smaller hits and steep tips). A hard bump you keep riding through doesn't count, and neither does knocking the phone while parked.
+
+:::release 4.1.1
+Crash Alert is much harder to set off by accident than it used to be. A hit only counts when you were going faster than about 10 mph, when it lasts longer than a single jolt (a phone rattling in its mount over a rock doesn't count), and when your vehicle then stops within a few seconds and stays stopped for 10 seconds. Stopping to look and riding on doesn't count. If an alert is still waiting for signal and you ride on for about 30 seconds, it's taken back, so your group never gets it late.
+:::
+ Dropping your phone doesn't count either: Crash Alert notices the moment of falling and ignores the landing, and a dropped phone lying at an angle doesn't count as a rollover until it's back in its mount. If something still sets it off by mistake, tap **I'm OK**.
 
 :::warning
 Crash Alert tells your group only. It doesn't call 911 or emergency services. It only works while Ride Mode is open and you've joined the ride. With no service the alert waits on your phone and sends as soon as it reconnects, and riders need service to receive it. See [Emergencies and Staying Safe](/help/emergency-and-safety).

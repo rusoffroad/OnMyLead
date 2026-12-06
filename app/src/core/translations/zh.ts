@@ -1133,7 +1133,7 @@ const dict: Record<string, string> = {
   "The Tilt tile over the map.": "地图上方的倾斜卡片。",
   "Every vehicle tips at a different angle. These are reminders, not a promise you won’t roll. On a motorcycle, turn Warn Me off: leaning into turns is normal.": "每辆车的翻车角度都不同。这些只是提醒，不保证你不会翻车。骑摩托车时请关闭提醒我：过弯倾斜是正常的。",
   "Crash Alert": "事故警报",
-  "In Ride Mode, a hard hit or a rollover followed by a stop starts a 30 second countdown. If you don’t tap I’m OK, your group gets an EMERGENCY alert with your location. A dropped phone doesn’t set it off.": "在骑行模式中，剧烈撞击或翻车后停止会启动 30 秒倒计时。如果你没有点我没事，群组会收到带你位置的紧急求救警报。手机掉落不会触发。",
+  "In Ride Mode, a hard hit or a rollover followed by a stop starts a 60 second countdown. If you don’t tap I’m OK, your group gets an EMERGENCY alert with your location. A dropped phone doesn’t set it off.": "在骑行模式中，剧烈撞击或翻车后停止会启动 60 秒倒计时。如果你没有点我没事，群组会收到带你位置的紧急求救警报。手机掉落不会触发。",
   "Sensitivity": "灵敏度",
   "Crash Alert tells your group only. It doesn’t call 911 or emergency services. It works while Ride Mode is open, and with no signal the alert sends as soon as your phone reconnects.": "事故警报只通知你的群组。它不会拨打 911 或联系紧急服务。它在骑行模式打开时工作，无信号时，警报会在手机重新连接后立即发送。",
   "Crash Alert {v}": "事故警报{v}",
