@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { Colors, font, RideColors, themedStyles } from '@/constants/theme';
+import { RIDER_LINE_DOT, RIDER_LINE_TRACK_H } from '@/core/dot-size';
 import type { FreerideSummary } from '@/core/freeride';
 import type { RangeCheck } from '@/core/fuel';
 import { initialOf } from '@/core/profile';
@@ -11,8 +12,8 @@ import { convoyLayout, describeRank, rankRiders, spreadRuler, type SpreadRuler }
 import { t as tr } from '@/lib/i18n';
 const RANGE_COLOR: Record<RangeCheck, string> = { get ok() { return RideColors.green; }, get tight() { return RideColors.yellow; }, get over() { return RideColors.red; } };
 
-/** Dot sizes on the line, before a big group shrinks them to fit. */
-const SIZE = { me: 30, leader: 28, sweep: 24, rider: 22 } as const;
+/** Dot sizes on the line, before a big group shrinks them to fit (core/dot-size). */
+const SIZE = RIDER_LINE_DOT;
 /** How long a tapped rider's name stays up. */
 const LABEL_MS = 4000;
 const LABEL_W = 190;
@@ -116,7 +117,7 @@ export function RouteStrip({
                 },
               ]}>
               {size >= 18 ? (
-                <Text style={[styles.letter, { fontSize: mine ? 10 : size >= 24 ? 11 : 9, color: filled ? '#fff' : color }]} numberOfLines={1}>
+                <Text style={[styles.letter, { fontSize: mine ? 12 : size >= 28 ? 13 : size >= 24 ? 11 : 9, color: filled ? '#fff' : color }]} numberOfLines={1}>
                   {letter}
                 </Text>
               ) : null}
@@ -199,7 +200,7 @@ function Ruler({ ruler, stale }: { ruler: SpreadRuler; stale: boolean }) {
 
 const styles = themedStyles(() => ({
   wrap: { gap: 8, paddingHorizontal: 4, paddingBottom: 4 },
-  track: { height: 34, justifyContent: 'center', marginHorizontal: 10 },
+  track: { height: RIDER_LINE_TRACK_H, justifyContent: 'center', marginHorizontal: 10 },
   // Sits close under the track (the wrap's gap is 8): caps at 0, line at 5, ticks hang from it.
   ruler: { height: 16, marginTop: -6, marginHorizontal: 10 },
   rulerCap: { position: 'absolute', top: 0, width: 1.5, height: 11, borderRadius: 1, backgroundColor: Colors.textSecondary, opacity: 0.8 },
@@ -214,7 +215,7 @@ const styles = themedStyles(() => ({
   dot: { position: 'absolute', top: '50%', borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   letter: { color: '#fff', fontFamily: font(800), fontSize: 11 },
   label: {
-    position: 'absolute', bottom: 34, width: LABEL_W, paddingHorizontal: 10, paddingVertical: 6, zIndex: 5,
+    position: 'absolute', bottom: RIDER_LINE_TRACK_H, width: LABEL_W, paddingHorizontal: 10, paddingVertical: 6, zIndex: 5,
     borderRadius: 10, backgroundColor: Colors.backgroundSelected, borderWidth: 1, borderColor: Colors.border,
   },
   labelText: { color: Colors.text, fontFamily: font(700), fontSize: 13, lineHeight: 17, textAlign: 'center' },
