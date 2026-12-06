@@ -17,6 +17,7 @@ import type { PollVote } from '@/core/polls';
 import type { JoinPolicy, MemberStatus } from '@/core/joining';
 import type { AreaId, VehicleKind } from '@/core/garage';
 import { cleanRideName } from '@/core/profile';
+import { joinCode } from '@/core/share-code';
 import { fromStored, toStored, type RideRoute } from '@/core/route';
 import { isEmptyPatch, type RidePatch } from '@/core/ride-edit';
 import { bytesToHex, FAMILY_LINK_TOKEN_BYTES, startShare, type ShareScope } from '@/core/sharing';
@@ -149,10 +150,11 @@ export async function editRide(rideId: string, patch: RidePatch): Promise<void> 
 export async function getRide(idOrCode: string): Promise<Ride | null> {
   const isUuid = /^[0-9a-f-]{36}$/i.test(idOrCode);
   const q = supabase.from('rides').select('*');
-  const res = isUuid ? await q.eq('id', idOrCode).maybeSingle() : await q.eq('invite_code', idOrCode.trim().toUpperCase()).maybeSingle();
+  const res = isUuid ? await q.eq('id', idOrCode).maybeSingle() : await q.eq('invite_code', joinCode(idOrCode)).maybeSingle();
   const ride = unwrap<Ride | null>(res);
   if (ride || isUuid) return ride;
   // Private rides are hidden from everyone but their riders; the invite code opens a preview.
+  // The preview also matches a code typed loosely (redfoxtrail, 7F3A 9C2I) and returns the real one.
   const preview = await supabase.rpc('ride_preview', { p_code: idOrCode });
   if (preview.error) return null; // preview function not deployed yet
   return ((preview.data as Ride[] | null) ?? [])[0] ?? null;
