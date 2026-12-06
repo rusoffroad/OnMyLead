@@ -21,6 +21,9 @@ them i dont want to have to do anything", so merging into `main` is the producti
      check only when its own `// Deploy:` line in `index.ts` says `--no-verify-jwt` (the webhooks:
      notify-ride-message, ad-conversions, appstore-notifications, play-notifications, contact-form).
      A unit test makes every function have that line.
+   - **Sign-in emails:** when `supabase/templates` changed, `supabase/templates/apply.sh` sends the
+     sender (`SENDER` in build.mjs) and the live templates (`LIVE`) to Supabase Auth through the
+     Management API, then reads them back. SMTP host, user and password are never touched.
    - **Website:** moves `web-live` to the new build. The server checks `web-live` every minute
      (`deploy/auto-update.sh`, from cron) and runs `deploy/deploy.sh` when it moves. The run waits
      until onmylead.com serves the new build (`/help/status.json`).
