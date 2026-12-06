@@ -75,5 +75,6 @@ psql -q -v ON_ERROR_STOP=1 -d "$db" -f "$here/auth_stub.sql" "${@}" \
   -f "$here/pro_signup_alerts_test.sql" \
   -f "$here/web_events_test.sql" \
   -f "$here/auto_close_rides_test.sql" \
+  -f "$here/remove_rider_test.sql" \
   -f "$here/append_ride_track_test.sql"
 bash "$here/concurrency_test.sh" "$db"

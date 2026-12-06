@@ -23,7 +23,9 @@
 // ({"type":"feed_like"} / {"type":"feed_comment"}) come from push_batch_feed (migration
 // 20261102900000_social_hub.sql), which skips riders who blocked the other rider. A shared waypoint
 // added on a live ride ({"type":"waypoint"}) comes from push_batch_waypoint (migration
-// 20261104150000_waypoint_alerts.sql).
+// 20261104150000_waypoint_alerts.sql). "You're off <ride>" for a rider the leader took off a ride
+// ({"type":"ride_removed"}) comes from push_batch_ride_removed (migration
+// 20261206700000_remove_ride_member.sql).
 // Chat pushes skip riders who blocked the sender (blockersOf, migration
 // 20261020000000_blocked_riders.sql); status taps such as Need Help and EMERGENCY never do.
 //
@@ -61,6 +63,7 @@ const DM_EVENTS = new Set(['direct_message']);
 const FRIEND_EVENTS = new Set(['friend_request', 'friend_accept']);
 const FEED_EVENTS = new Set(['feed_like', 'feed_comment']);
 const WAYPOINT_EVENTS = new Set(['waypoint']);
+const RIDE_REMOVED_EVENTS = new Set(['ride_removed']);
 
 const env = (k: string) => Deno.env.get(k) ?? '';
 const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } });
@@ -94,7 +97,9 @@ Deno.serve(async (req) => {
 
 // deno-lint-ignore no-explicit-any
 async function sendPushes(event: any): Promise<{ sent: number; removed?: number; note?: string } | { error: string }> {
-  const batch = EVENT_NEAR_EVENTS.has(event.type)
+  const batch = RIDE_REMOVED_EVENTS.has(event.type)
+    ? 'push_batch_ride_removed'
+    : EVENT_NEAR_EVENTS.has(event.type)
     ? 'push_batch_events_near'
     : ACCOUNT_EVENTS.has(event.type)
     ? 'push_batch_account'
