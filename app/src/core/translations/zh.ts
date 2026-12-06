@@ -1,6 +1,11 @@
 // Chinese (Simplified). The English line is the key (core/i18n.ts); a line missing here shows in English.
 // Keep every {placeholder}. core/__tests__/i18n.test.ts checks each language has every line.
 const dict: Record<string, string> = {
+  "This Is a New OnMyLead Account": "这是一个新的 OnMyLead 账户",
+  "We didn’t find an account for this {provider} sign-in, so we made a new one. If you already have an OnMyLead account, sign out and sign in the way you did before (for example with your email), so your rides and Pro stay in one place.": "我们没有找到与此 {provider} 登录对应的账户，因此创建了一个新账户。如果你已有 OnMyLead 账户，请退出并用之前的方式登录（例如使用你的邮箱），这样你的骑行和 Pro 会保留在同一个账户中。",
+  "Keep This New Account": "保留这个新账户",
+  "Sign Out, I Have an Account": "退出，我已有账户",
+  "Signed out. Sign in the way you did before.": "已退出。请用之前的方式登录。",
   "Show Password": "显示密码",
   "Hide Password": "隐藏密码",
   "With no service, your phone passes alerts along for your group and sends EMERGENCY. Spots and messages over Bluetooth are Pro.": "没有信号时，你的手机会为车队转发警报并发送紧急求助。通过蓝牙共享位置和消息属于 Pro。",

@@ -1,6 +1,11 @@
 // Japanese. The English line is the key (core/i18n.ts); a line missing here shows in English.
 // Keep every {placeholder}. core/__tests__/i18n.test.ts checks each language has every line.
 const dict: Record<string, string> = {
+  "This Is a New OnMyLead Account": "これは新しい OnMyLead アカウントです",
+  "We didn’t find an account for this {provider} sign-in, so we made a new one. If you already have an OnMyLead account, sign out and sign in the way you did before (for example with your email), so your rides and Pro stay in one place.": "この {provider} のサインインに対応するアカウントが見つからなかったため、新しいアカウントを作成しました。すでに OnMyLead アカウントをお持ちの場合は、サインアウトして以前と同じ方法（メールなど）でサインインしてください。ライドと Pro を一つにまとめられます。",
+  "Keep This New Account": "この新しいアカウントを使う",
+  "Sign Out, I Have an Account": "サインアウト（アカウントあり）",
+  "Signed out. Sign in the way you did before.": "サインアウトしました。以前と同じ方法でサインインしてください。",
   "Show Password": "パスワードを表示",
   "Hide Password": "パスワードを隠す",
   "With no service, your phone passes alerts along for your group and sends EMERGENCY. Spots and messages over Bluetooth are Pro.": "圏外のとき、スマートフォンがグループのアラートを中継し、緊急通報を送ります。Bluetooth での位置とメッセージは Pro です。",
