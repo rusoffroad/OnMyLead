@@ -3959,6 +3959,13 @@ const dict: Record<string, string> = {
   "Only the organizer can remove a co-organizer or leader.": "共同主催者やリーダーを外せるのは主催者だけです。",
   "The organizer can’t be removed.": "主催者は外せません。",
   "They’re already off the ride.": "すでにライドから外れています。",
+  "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "軌跡をすべて残す機能はまだ使えません。次のサーバー更新で使えるようになります。",
+  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "あなたが先導した道を全員の地図に表示します。列の最後のライダーが通過すると消えます。",
+  "Trackline Behind the Group": "グループ後方の軌跡",
+  "The whole line stays on the map for the ride.": "軌跡はライド中ずっと地図に残ります。",
+  "Clears behind the last rider, so old passes don’t confuse anyone.": "最後のライダーの後ろで消えるので、古い通過跡で迷いません。",
+  "Disappearing": "消える",
+  "Permanent": "残す",
 };
 
 export default dict;

@@ -3959,6 +3959,13 @@ const dict: Record<string, string> = {
   "Only the organizer can remove a co-organizer or leader.": "Hanya penyelenggara yang bisa mengeluarkan co-organizer atau leader.",
   "The organizer can’t be removed.": "Penyelenggara tidak bisa dikeluarkan.",
   "They’re already off the ride.": "Dia sudah tidak ikut ride ini.",
+  "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "Menyimpan seluruh jejak belum tersedia. Akan berfungsi dengan pembaruan server berikutnya.",
+  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "Menunjukkan jalur yang Anda pimpin di peta setiap pengendara. Hilang setelah pengendara terakhir lewat.",
+  "Trackline Behind the Group": "Jejak di Belakang Grup",
+  "The whole line stays on the map for the ride.": "Seluruh jejak tetap di peta selama perjalanan.",
+  "Clears behind the last rider, so old passes don’t confuse anyone.": "Hilang di belakang pengendara terakhir, agar jejak lama tidak membingungkan siapa pun.",
+  "Disappearing": "Menghilang",
+  "Permanent": "Permanen",
 };
 
 export default dict;

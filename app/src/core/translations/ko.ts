@@ -3959,6 +3959,13 @@ const dict: Record<string, string> = {
   "Only the organizer can remove a co-organizer or leader.": "공동 주최자나 리더는 주최자만 뺄 수 있습니다.",
   "The organizer can’t be removed.": "주최자는 뺄 수 없습니다.",
   "They’re already off the ride.": "이미 라이드에서 빠졌습니다.",
+  "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "전체 트랙라인 유지는 아직 사용할 수 없습니다. 다음 서버 업데이트부터 작동합니다.",
+  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "모든 라이더의 지도에 당신이 이끈 길을 보여 줍니다. 마지막 라이더가 지나가면 사라집니다.",
+  "Trackline Behind the Group": "그룹 뒤 트랙라인",
+  "The whole line stays on the map for the ride.": "전체 라인이 라이딩 내내 지도에 남습니다.",
+  "Clears behind the last rider, so old passes don’t confuse anyone.": "마지막 라이더 뒤에서 사라지므로 예전 경로로 헷갈리지 않습니다.",
+  "Disappearing": "사라짐",
+  "Permanent": "유지",
 };
 
 export default dict;

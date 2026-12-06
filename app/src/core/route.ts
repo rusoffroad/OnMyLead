@@ -55,7 +55,7 @@ function toXY(p: LatLng, ref: LatLng) {
 }
 
 /** Distance from p to segment ab in meters, and how far along ab (0..1) the closest point is. */
-function toSegment(p: LatLng, a: LatLng, b: LatLng) {
+export function toSegment(p: LatLng, a: LatLng, b: LatLng) {
   const A = toXY(a, p);
   const B = toXY(b, p);
   const dx = B.x - A.x;

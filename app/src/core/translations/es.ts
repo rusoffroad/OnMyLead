@@ -3959,6 +3959,13 @@ const dict: Record<string, string> = {
   "Only the organizer can remove a co-organizer or leader.": "Solo el organizador puede quitar a un coorganizador o a un líder.",
   "The organizer can’t be removed.": "No se puede quitar al organizador.",
   "They’re already off the ride.": "Ya no está en la ruta.",
+  "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "Mantener toda la línea del líder aún no está disponible. Funcionará con la próxima actualización del servidor.",
+  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "Muestra por dónde has guiado en el mapa de cada piloto. Se borra cuando el último del grupo ha pasado.",
+  "Trackline Behind the Group": "Línea detrás del grupo",
+  "The whole line stays on the map for the ride.": "Toda la línea se queda en el mapa durante la ruta.",
+  "Clears behind the last rider, so old passes don’t confuse anyone.": "Se borra detrás del último piloto, para que las pasadas antiguas no confundan a nadie.",
+  "Disappearing": "Se borra",
+  "Permanent": "Permanente",
 };
 
 export default dict;

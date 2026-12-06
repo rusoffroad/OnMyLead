@@ -69,7 +69,7 @@ import { rideVehicle, vehicleRange, vehicleTitle } from '@/core/garage';
 import { chatMessageText, latestAnnouncement, QUICK_REPLIES, rideLeaderIds, spokenAnnouncement, type QuickReply } from '@/core/chat';
 import { FreerideTracker, summarizeFreeride, withPlaced } from '@/core/freeride';
 import { LineSmoother, spotNow as lineSpotNow } from '@/core/convoy-sync';
-import { tracklineError, tracklineOn } from '@/core/leader-trackline';
+import { TrailTail, tracklineError, tracklineMode, tracklineOn, type TracklineMode } from '@/core/leader-trackline';
 import { RouteTracker, summarizeMe, type RideRoute } from '@/core/route';
 import { formatRemaining, formatRemainingShort, RIDE_SHARE_OPTIONS_MIN } from '@/core/sharing';
 import { canShareWaypoints, WAYPOINTS_NOT_SWITCHED_ON } from '@/core/waypoints';
@@ -90,7 +90,7 @@ import { useTilt } from '@/hooks/use-tilt';
 import { useTrailMap } from '@/hooks/use-trail-map';
 import {
   activeRegroup, dropRegroup, getMembers, getPositions, getPrivateDetails, getRide, getRideRoute, myActiveShares, myVehicles,
-  removeRider, setLeaderTrackline, setRideStatus, startLocationShare, stopLocationShare, type ActiveShare, type VehicleWithCost,
+  removeRider, setLeaderTrackline, setLeaderTracklineMode, setRideStatus, startLocationShare, stopLocationShare, type ActiveShare, type VehicleWithCost,
 } from '@/lib/api';
 import { useBatteryMode } from '@/lib/battery';
 import { clearCarPlay, onCarPlayAction, showRideOnCarPlay } from '@/lib/carplay';
@@ -864,7 +864,23 @@ export default function RideMode() {
   if (trailLeaderId && trailLeaderId !== trailLeader) setTrailLeader(trailLeaderId);
   const trailLeaderAt = trailLeaderId ? spotOf(trailLeaderId) : null;
   const leaderTrail = useLeaderTrail(id, trailLeaderId, trailLeaderAt, keepsTrail);
-  const trackline = useLeaderTrackline(leaderTrail?.points, showTrackline);
+  // By default the line clears once the last rider in line has passed it, so coming back over
+  // ground the ride already covered shows no old line; the leader can keep it all for the ride.
+  const keepTrackline = tracklineMode(ride) === 'keep';
+  const [trailTail] = useState(() => new TrailTail());
+  // Worked out again when a spot or the trail changes, not on every tick of the screen's clock (a
+  // rider whose spot has gone stale is judged against the newest spot anyone sent).
+  const tracklineCut = useMemo(() => {
+    if (!showTrackline || keepTrackline || !leaderTrail) return 0;
+    const newest = Object.values(positions).reduce((t, p) => Math.max(t, Date.parse(p.recorded_at) || 0), myFix?.at ?? 0);
+    const riders = joined.map((m) => {
+      if (m.user_id === me && myFix) return { id: m.user_id, at: { lat: myFix.lat, lng: myFix.lng }, atMs: myFix.at ?? newest };
+      const p = positions[m.user_id];
+      return { id: m.user_id, at: p ? { lat: p.lat, lng: p.lng } : null, atMs: p ? Date.parse(p.recorded_at) : null };
+    });
+    return trailTail.cut(leaderTrail, riders, newest);
+  }, [showTrackline, keepTrackline, leaderTrail, joined, me, myFix, positions, trailTail]);
+  const trackline = useLeaderTrackline(leaderTrail?.points, showTrackline, tracklineCut);
   const [tracklineBusy, setTracklineBusy] = useState(false);
   const switchTrackline = useCallback(async (on: boolean) => {
     if (!ride) return;
@@ -875,6 +891,20 @@ export default function RideMode() {
       await setLeaderTrackline(ride.id, on);
     } catch (e) {
       setRide((r) => (r ? { ...r, leader_trackline: !on } : r));
+      Alert.alert(t('Couldn’t Change the Trackline'), tracklineError(e instanceof Error ? e.message : String(e)));
+    } finally {
+      setTracklineBusy(false);
+    }
+  }, [ride]);
+  const switchTracklineMode = useCallback(async (mode: TracklineMode) => {
+    if (!ride) return;
+    const was = tracklineMode(ride);
+    setTracklineBusy(true);
+    setRide((r) => (r ? { ...r, leader_trackline_mode: mode } : r));
+    try {
+      await setLeaderTracklineMode(ride.id, mode);
+    } catch (e) {
+      setRide((r) => (r ? { ...r, leader_trackline_mode: was } : r));
       Alert.alert(t('Couldn’t Change the Trackline'), tracklineError(e instanceof Error ? e.message : String(e)));
     } finally {
       setTracklineBusy(false);
@@ -1488,7 +1518,7 @@ export default function RideMode() {
         cardWidth={tablet ? Math.min(360, layout.width - sideW - 3 * EDGE) : undefined}
         route={route.route?.points}
         ride={ride}
-        trackline={canShareWp ? { on: showTrackline, busy: tracklineBusy, onChange: switchTrackline } : undefined}
+        trackline={canShareWp ? { on: showTrackline, busy: tracklineBusy, onChange: switchTrackline, mode: tracklineMode(ride), onMode: switchTracklineMode } : undefined}
       />
 
       {fullMap ? null : (

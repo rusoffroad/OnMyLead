@@ -3959,6 +3959,13 @@ const dict: Record<string, string> = {
   "Only the organizer can remove a co-organizer or leader.": "只有组织者可以移除协办者或领队。",
   "The organizer can’t be removed.": "不能移除组织者。",
   "They’re already off the ride.": "对方已经不在这次骑行中。",
+  "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "保留完整轨迹线暂不可用。下次服务器更新后即可使用。",
+  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "在每位骑手的地图上显示你带过的路线。队伍最后一名骑手经过后即消失。",
+  "Trackline Behind the Group": "队伍后方的轨迹线",
+  "The whole line stays on the map for the ride.": "整条线在本次骑行中一直留在地图上。",
+  "Clears behind the last rider, so old passes don’t confuse anyone.": "在最后一名骑手身后消失，旧的路线不会让人困惑。",
+  "Disappearing": "消失",
+  "Permanent": "保留",
 };
 
 export default dict;
