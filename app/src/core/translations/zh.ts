@@ -3951,6 +3951,13 @@ const dict: Record<string, string> = {
   "Meets in {h} h": "{h} 小时后集合",
   "Back to your ride, {name}. It’s live. Opens Ride Mode": "返回你的骑行 {name}。正在进行中。打开骑行模式",
   "Back to your ride, {name}. {when}. Opens the ride": "返回你的骑行 {name}。{when}。打开骑行",
+  "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "保留完整轨迹线暂不可用。下次服务器更新后即可使用。",
+  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "在每位骑手的地图上显示你带过的路线。队伍最后一名骑手经过后即消失。",
+  "Trackline Behind the Group": "队伍后方的轨迹线",
+  "The whole line stays on the map for the ride.": "整条线在本次骑行中一直留在地图上。",
+  "Clears behind the last rider, so old passes don’t confuse anyone.": "在最后一名骑手身后消失，旧的路线不会让人困惑。",
+  "Disappearing": "消失",
+  "Permanent": "保留",
 };
 
 export default dict;

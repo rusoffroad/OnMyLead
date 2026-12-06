@@ -3951,6 +3951,13 @@ const dict: Record<string, string> = {
   "Meets in {h} h": "Ritrovo tra {h} h",
   "Back to your ride, {name}. It’s live. Opens Ride Mode": "Torna al tuo giro, {name}. È in corso. Apre la Modalità Giro",
   "Back to your ride, {name}. {when}. Opens the ride": "Torna al tuo giro, {name}. {when}. Apre il giro",
+  "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "Mantenere tutta la traccia non è ancora disponibile. Funzionerà con il prossimo aggiornamento del server.",
+  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "Mostra dove hai guidato sulla mappa di ogni pilota. Si cancella quando l’ultimo della fila è passato.",
+  "Trackline Behind the Group": "Traccia dietro il gruppo",
+  "The whole line stays on the map for the ride.": "Tutta la traccia resta sulla mappa per l’uscita.",
+  "Clears behind the last rider, so old passes don’t confuse anyone.": "Si cancella dietro l’ultimo pilota, così i vecchi passaggi non confondono nessuno.",
+  "Disappearing": "A scomparsa",
+  "Permanent": "Permanente",
 };
 
 export default dict;

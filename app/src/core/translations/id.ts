@@ -3951,6 +3951,13 @@ const dict: Record<string, string> = {
   "Meets in {h} h": "Kumpul dalam {h} j",
   "Back to your ride, {name}. It’s live. Opens Ride Mode": "Kembali ke perjalananmu, {name}. Sedang berlangsung. Membuka Mode Perjalanan",
   "Back to your ride, {name}. {when}. Opens the ride": "Kembali ke perjalananmu, {name}. {when}. Membuka perjalanan",
+  "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "Menyimpan seluruh jejak belum tersedia. Akan berfungsi dengan pembaruan server berikutnya.",
+  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "Menunjukkan jalur yang Anda pimpin di peta setiap pengendara. Hilang setelah pengendara terakhir lewat.",
+  "Trackline Behind the Group": "Jejak di Belakang Grup",
+  "The whole line stays on the map for the ride.": "Seluruh jejak tetap di peta selama perjalanan.",
+  "Clears behind the last rider, so old passes don’t confuse anyone.": "Hilang di belakang pengendara terakhir, agar jejak lama tidak membingungkan siapa pun.",
+  "Disappearing": "Menghilang",
+  "Permanent": "Permanen",
 };
 
 export default dict;
