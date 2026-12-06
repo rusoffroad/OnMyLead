@@ -4,8 +4,11 @@ summary: What's on your home screen. Map Mode, joining and starting rides, event
 category: getting-started
 order: 15
 release: "2.0"
-updated: 2026-11-19
+updated: 2026-12-06
 sources:
+  - app/src/lib/current-ride.ts
+  - app/src/core/current-ride.ts
+  - app/src/components/your-ride-bar.tsx
   - app/src/core/activities.ts
   - app/src/components/found-us-card.tsx
   - app/src/lib/found-us.ts
@@ -27,7 +30,7 @@ sources:
   - app/src/components/tab-bar.tsx
   - supabase/migrations/20261102300000_home_feed.sql
 related: [scout, join-a-ride, create-a-ride, find-a-ride, navigation-mode, riding-groups, friends, follow-leaders, badges-and-ranks, use-onmylead-on-a-tablet]
-keywords: [places to ride, create a ride, one screen, home, starlink card, starlink on home, customize home, reorder home, hide sections, out riding now, up next, ride solo, home screen, rides tab, main screen, feed, activity, customize feed, who sees my activity, toolkit, public rides near me, distance, radius, 500 miles, rides left, unlimited, your group]
+keywords: [back to my ride, get back to my ride, your ride bar, return to ride mode, places to ride, create a ride, one screen, home, starlink card, starlink on home, customize home, reorder home, hide sections, out riding now, up next, ride solo, home screen, rides tab, main screen, feed, activity, customize feed, who sees my activity, toolkit, public rides near me, distance, radius, 500 miles, rides left, unlimited, your group]
 ---
 
 :::release 3.0
@@ -125,6 +128,16 @@ Upcoming public rides, nearest first, as cards you swipe sideways. Tap the dista
 ## The Tab Bar
 
 **Home**, **Rides** (public rides on the map), the blue **Map Mode** key, **Events** and **Social**. Your riding groups are in **Social** (tap **Riding Groups**) and on Home under **Your Group**.
+
+:::release 4.2
+## Back to Your Ride
+
+While you're on a live ride, a **Your Ride** bar sits right on top of the tab bar on every tab: **Live Now**, the ride's name and a red **Ride Mode** button. Tap it to go straight back into Ride Mode, wherever you are in the app. It's there for any ride you've joined, whether you organize it, lead it or ride along, and it stays for the whole ride, even one that runs over several days.
+
+Before the ride starts, the bar shows up 2 hours before the meeting time, in blue, with **Meets in 25 Min** (or **Meeting Now**) and **Open Ride**, which opens the ride page for directions, chat and, for organizers, **Start Ride Mode**. If the ride never starts, the bar goes away 12 hours after the meeting time.
+
+The bar goes away when the ride ends, or when you leave the ride. Ride requests, waitlists and invitations don't show it, only rides you've joined. On a tablet sideways (and on a big window on onmylead.com) it's a **Your Ride** tile at the bottom of the rail down the left edge.
+:::
 
 ## Your App Version
 

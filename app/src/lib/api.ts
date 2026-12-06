@@ -246,7 +246,9 @@ export async function discoverPublicRides(bounds?: Bounds, limit = 100, activity
     .select('*')
     .eq('visibility', 'public')
     .in('status', ['scheduled', 'live'])
-    .gte('meet_at', new Date(Date.now() - 6 * 3600_000).toISOString());
+    // Rides that met more than 6 hours ago drop off, except live ones: a multi-day ride (Hidden
+    // Falls, Dec 2026) stays findable until it ends (rides idle 3 days close on their own).
+    .or(`status.eq.live,meet_at.gte."${new Date(Date.now() - 6 * 3600_000).toISOString()}"`);
   if (bounds) {
     q = q
       .gte('meet_area_lat', bounds.minLat)

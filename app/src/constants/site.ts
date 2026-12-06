@@ -125,6 +125,11 @@ export const SHOWCASE_EASY_LEAVE: boolean = true;
  */
 export const SHOWCASE_END_RIDE_IN_MODE: boolean = true;
 /**
+ * Back to Your Ride (Chris after the Hidden Falls ride, 2026-12-06): the Your Ride bar on top of the
+ * tab bar. Off until the app version with it is live in the stores.
+ */
+export const SHOWCASE_BACK_TO_RIDE: boolean = false;
+/**
  * True once 3.3 is in the stores: every rider starts out friends with OnMyLead's founder, whose
  * name carries an OnMyLead Founder tag. Until then the showcase's Friends line doesn't mention it.
  */

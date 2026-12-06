@@ -3945,6 +3945,12 @@ const dict: Record<string, string> = {
   "Events Near You notifications are not switched on yet. They start working with the next server update.": "Mitteilungen für Events in deiner Nähe sind noch nicht eingeschaltet. Sie funktionieren mit dem nächsten Server-Update.",
   "Farther Away": "Weiter entfernt",
   "Nothing within {v} miles yet, so these are farther away.": "Noch nichts im Umkreis von {v} Meilen, deshalb sind diese weiter entfernt.",
+  "Meeting Now": "Treffen jetzt",
+  "Meets in {n} Min": "Treffen in {n} Min.",
+  "Meets in {h} h {m} Min": "Treffen in {h} Std. {m} Min.",
+  "Meets in {h} h": "Treffen in {h} Std.",
+  "Back to your ride, {name}. It’s live. Opens Ride Mode": "Zurück zu deiner Tour, {name}. Sie ist live. Öffnet den Tourmodus",
+  "Back to your ride, {name}. {when}. Opens the ride": "Zurück zu deiner Tour, {name}. {when}. Öffnet die Tour",
 };
 
 export default dict;
