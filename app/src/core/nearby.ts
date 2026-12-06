@@ -947,12 +947,14 @@ export function uploadRow(i: NearbyItem) {
 export type NearbyPower = 'normal' | 'low';
 
 /**
- * How hard the radio should work right now. With service and nobody in range over Bluetooth there
- * is little to do, and on Max Battery Saver the rider asked for less: slow down. With no service,
- * or with riders in range, Bluetooth is what keeps the group together, so keep it quick.
+ * How hard the radio should work right now. With service the server already keeps the group
+ * together, so Bluetooth only backs it up: slow (riders in range or not; Dec 2026 battery pass,
+ * when a whole group in range kept every phone's radio at full speed for two days). EMERGENCY and
+ * other taps still go out at once on any power. With no service Bluetooth is what keeps the group
+ * together, so it works quickly, unless the rider chose Max Battery Saver.
  */
 export function nearbyPower(s: { online: boolean; peers: number; batterySaver: boolean }): NearbyPower {
-  if (!s.online || s.peers > 0) return s.batterySaver ? 'low' : 'normal';
+  if (!s.online) return s.batterySaver ? 'low' : 'normal';
   return 'low';
 }
 

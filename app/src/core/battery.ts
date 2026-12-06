@@ -23,6 +23,12 @@ export type BatteryPlan = {
   detail: string;
   /** Send after moving this far... */
   sendEveryM: number;
+  /**
+   * ...but while moving, no sooner than this after the last send unless the rider is turning
+   * (core/freshness shouldSendFix). At highway speed 25 m comes every second, so without it a
+   * phone sent (and every other phone in the group received) about one update a second.
+   */
+  minSendSec: number;
   /** ...or once this long has passed, even parked. */
   heartbeatSec: number;
   /** GPS precision: 'high' uses the GPS chip throughout, 'balanced' accepts about 100 m. */
@@ -41,6 +47,7 @@ export const BATTERY_PLANS: Record<BatteryMode, BatteryPlan> = {
     short: 'Updates every 15 seconds',
     detail: 'Your dot updates about every 15 seconds or 25 m (80 ft). Best for following the leader and finding someone who stopped.',
     sendEveryM: 25,
+    minSendSec: 5,
     heartbeatSec: 15,
     accuracy: 'high',
     fixEveryMs: 5_000,
@@ -52,6 +59,7 @@ export const BATTERY_PLANS: Record<BatteryMode, BatteryPlan> = {
     short: 'Updates every 30 seconds',
     detail: 'Your dot updates about every 30 seconds or 75 m (250 ft). Uses noticeably less battery on long days.',
     sendEveryM: 75,
+    minSendSec: 10,
     heartbeatSec: 30,
     accuracy: 'high',
     fixEveryMs: 10_000,
@@ -63,6 +71,7 @@ export const BATTERY_PLANS: Record<BatteryMode, BatteryPlan> = {
     short: 'Updates every 45 seconds, less precise',
     detail: 'Your dot updates about every 45 seconds or 200 m (650 ft) and can be off by up to about 100 m (330 ft). For multi-day trips with no way to charge.',
     sendEveryM: 200,
+    minSendSec: 15,
     heartbeatSec: 45,
     accuracy: 'balanced',
     fixEveryMs: 15_000,

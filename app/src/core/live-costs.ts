@@ -4,9 +4,9 @@
  * 1. Ride Mode listens only to its own riders' positions. Listening to the whole positions table
  *    makes the server check every rider's update against every open map, which grows with the
  *    square of the number of people riding at once.
- * 2. The ride track goes up in batches. Each upload re-sends the whole track, so sending it on
- *    every fix moved the track hundreds of times per ride; the live dot (positions_latest) still
- *    goes up on every fix.
+ * 2. The ride track goes up in batches of new points only (append_ride_track; older builds
+ *    re-sent the whole track each time). The track is only read after the ride, so a batch every
+ *    five minutes is plenty; the live dot (positions_latest) goes up as the rider moves.
  */
 
 /** Supabase Realtime accepts at most this many values in an `in` filter. */
@@ -27,10 +27,14 @@ export function positionsFilter(userIds: Iterable<string>): { filter?: string } 
 /** A stable key for a set of riders, so the live subscription restarts only when the roster changes. */
 export const rosterKey = (userIds: Iterable<string>): string => [...new Set(userIds)].filter(Boolean).sort().join(',');
 
-/** How often queued track points go up during a ride. Stopping the share always sends the rest. */
-export const TRACK_FLUSH_EVERY_MS = 2 * 60_000;
+/**
+ * How often queued track points go up during a ride. Stopping the share always sends the rest.
+ * Five minutes (two before the Dec 2026 battery pass): each upload wakes the radio and rewrites
+ * the track row on the server, and nobody sees the track until the ride ends.
+ */
+export const TRACK_FLUSH_EVERY_MS = 5 * 60_000;
 /** Send sooner if this many points are waiting (a long time offline, then back in service). */
-export const TRACK_FLUSH_MAX_PENDING = 60;
+export const TRACK_FLUSH_MAX_PENDING = 150;
 
 /** Never sooner than this between uploads, however many points are waiting. */
 export const TRACK_FLUSH_MIN_GAP_MS = 15_000;
@@ -82,4 +86,27 @@ export function isTrackFlushStuck(startedAt: number | null, now: number): boolea
 /** The newest points, at most TRACK_QUEUE_MAX_POINTS. */
 export function capTrackQueue<T>(points: T[]): T[] {
   return points.length > TRACK_QUEUE_MAX_POINTS ? points.slice(points.length - TRACK_QUEUE_MAX_POINTS) : points;
+}
+
+/**
+ * Ride Mode applies live position updates at most this often, all that arrived in between at
+ * once. A group of riders at speed sent several a second, and each one redrew the whole screen
+ * and map; the dots glide between spots, so a second's wait doesn't show.
+ */
+export const LIVE_BATCH_MS = 1_000;
+
+/** Live updates count as flowing while one arrived this recently (under VIEWER_OFFLINE_SEC). */
+export const LIVE_FLOWING_SEC = 30;
+/** While they flow, Ride Mode's backup reload of the whole ride runs this rarely. */
+export const BACKUP_POLL_WHILE_LIVE_SEC = 60;
+
+/**
+ * Whether Ride Mode's backup reload (members, statuses, every rider's spot) should run on this
+ * tick. It runs on every tick (the Battery Saver refresh rate) when live updates have gone quiet,
+ * so a dropped connection is noticed as quickly as before; while they flow it is only a safety
+ * net, so once a minute is enough.
+ */
+export function shouldBackupPoll(now: number, lastLiveAt: number | null, lastPollAt: number | null): boolean {
+  if (lastLiveAt == null || now - lastLiveAt >= LIVE_FLOWING_SEC * 1000) return true;
+  return lastPollAt == null || now - lastPollAt >= BACKUP_POLL_WHILE_LIVE_SEC * 1000;
 }

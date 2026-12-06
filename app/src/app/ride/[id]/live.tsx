@@ -22,7 +22,7 @@ import { RideMessageSheet } from '@/components/ride-message-sheet';
 import { RouteStrip } from '@/components/route-strip';
 import { BroadcastCard } from '@/components/broadcast-card';
 import { CrashCountdown } from '@/components/crash-countdown';
-import { TiltTile } from '@/components/tilt-tile';
+import { LiveTiltTile } from '@/components/tilt-tile';
 import { SharePicker } from '@/components/share-picker';
 import { SheetRoot, SheetScroll, SwipeSheet } from '@/components/swipe-sheet';
 import { CompassSpot } from '@/components/compass-spot';
@@ -59,7 +59,7 @@ import { backPress, canEndRideHere, rideExitAsks } from '@/core/mode-exit';
 import { canRemoveRider, friendlyRoleError, removePrompt } from '@/core/roles';
 import { isVerticalSwipe } from '@/core/panel-swipe';
 import { heldHeading } from '@/core/heading';
-import { positionsFilter, rosterKey } from '@/core/live-costs';
+import { LIVE_BATCH_MS, positionsFilter, rosterKey, shouldBackupPoll } from '@/core/live-costs';
 import { applyPositionChange, RosterGate, type PositionChange } from '@/core/live-roster';
 import { RANGE_LABEL, checkRideRange } from '@/core/fuel';
 import { mapPanelWidth, sidebarWidth } from '@/core/layout';
@@ -86,7 +86,7 @@ import { useRememberedToggle } from '@/hooks/use-remembered-toggle';
 import { useRideChat } from '@/hooks/use-ride-chat';
 import { useSavedReplies } from '@/hooks/use-saved-replies';
 import { useRideWaypoints } from '@/hooks/use-ride-waypoints';
-import { useTilt } from '@/hooks/use-tilt';
+import { useTiltFeed } from '@/hooks/use-tilt';
 import { useTrailMap } from '@/hooks/use-trail-map';
 import {
   activeRegroup, dropRegroup, getMembers, getPositions, getPrivateDetails, getRide, getRideRoute, myActiveShares, myVehicles,
@@ -261,6 +261,9 @@ export default function RideMode() {
   // we have no service, so other riders' ages say nothing about their own signal.
   const [lastHeardAt, setLastHeardAt] = useState(() => Date.now());
   const heard = useCallback(() => setLastHeardAt(Date.now()), []);
+  // When the last live position update arrived, and when the backup reload last ran (core/live-costs).
+  const liveAt = useRef<number | null>(null);
+  const polledAt = useRef<number | null>(null);
   const [busy, setBusy] = useState(false);
   const announced = useRef(new Set<string>());
   const [route, setRoute] = useState<{ route: RideRoute | null; offline: boolean; loaded?: boolean }>({ route: null, offline: false });
@@ -481,7 +484,8 @@ export default function RideMode() {
   // Tilt meter tile and Crash Alert (phones and tablets; the website has no motion sensors).
   const tiltSettings = useTiltSettings();
   const tiltShown = Platform.OS !== 'web' && tiltSettings.show;
-  const tiltReading = useTilt(tiltSettings, tiltShown);
+  // The tile reads the live tilt itself (LiveTiltTile); the screen only keeps the feed and its warnings running.
+  useTiltFeed(tiltSettings, tiltShown);
   // Approximate Location (Android) or Precise off (iPhone, iPad) puts this rider miles from where they are.
   const precise = usePreciseLocation(me ? positions[me]?.accuracy_m : null);
   const { followEveryM, refreshSec } = BATTERY_PLANS[batteryMode];
@@ -556,8 +560,14 @@ export default function RideMode() {
         // The live connection came back after a drop: fetch what was missed right away.
         if (status === 'SUBSCRIBED') refresh();
       });
+    // The backup reload runs every tick while live updates are quiet, and once a minute while they
+    // flow (core/live-costs shouldBackupPoll), instead of reloading the whole ride every 15 s.
     const poll = setInterval(() => {
-      refresh();
+      const t = Date.now();
+      if (shouldBackupPoll(t, liveAt.current, polledAt.current)) {
+        polledAt.current = t;
+        refresh();
+      }
       if (!shareChecked.current) loadShare();
     }, refreshSec * 1000);
     const tick = setInterval(() => setNow(Date.now()), 5_000);
@@ -574,10 +584,23 @@ export default function RideMode() {
   useEffect(() => {
     const opts = positionsFilter(memberKey ? memberKey.split(',') : []);
     if (!opts) return;
+    // Updates are applied together at most once a second (core/live-costs LIVE_BATCH_MS), so a
+    // group at speed redraws the screen once a second rather than on every rider's every spot.
+    let pending: PositionChange<Position>[] = [];
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const applyPending = () => {
+      timer = null;
+      const batch = pending;
+      pending = [];
+      if (!batch.length) return;
+      heard();
+      setPositions((prev) => batch.reduce((acc, change) => applyPositionChange(acc, change), prev));
+    };
     const channel = newChannel(`ride-positions-${id}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'positions_latest', ...opts }, (payload) => {
-        heard();
-        setPositions((prev) => applyPositionChange(prev, payload as unknown as PositionChange<Position>));
+        liveAt.current = Date.now();
+        pending.push(payload as unknown as PositionChange<Position>);
+        timer ??= setTimeout(applyPending, LIVE_BATCH_MS);
         // Only reached without a filter (a ride over Realtime's limit): a position from someone not
         // on the list yet means they joined after it loaded, so reload it now.
         const userId = (payload.new as Partial<Position> | null)?.user_id;
@@ -585,6 +608,7 @@ export default function RideMode() {
       })
       .subscribe();
     return () => {
+      if (timer) clearTimeout(timer);
       supabase.removeChannel(channel);
     };
   }, [id, memberKey, heard, refresh]);
@@ -624,7 +648,7 @@ export default function RideMode() {
   useEffect(() => {
     setNearbySharing(id, !!activeShare);
   }, [id, activeShare, nearby.state]);
-  // With service and nobody in Bluetooth range the radio idles; Max Battery Saver slows it too.
+  // With service the radio idles (the server keeps the group together); Max Battery Saver slows it with no service too.
   const meOffline = viewerOfflineSince(lastHeardAt, now) != null;
   useEffect(() => {
     setNearbyConditions(id, { online: !meOffline, batterySaver: batteryMode === 'saver' });
@@ -1779,9 +1803,8 @@ export default function RideMode() {
       ) : null}
 
       {tiltFits ? (
-        <TiltTile
-          reading={tiltReading}
-          limits={tiltSettings.limits}
+        <LiveTiltTile
+          settings={tiltSettings}
           style={{ bottom: tiltBottom, left: tablet ? (sidebar.open ? sideW + EDGE : 0) + EDGE : CONTROL_SIDE }}
         />
       ) : null}

@@ -41,6 +41,8 @@ let lastEmit = 0;
 const readers = new Set<(r: TiltReading) => void>();
 const rawListeners = new Set<(s: MotionSample, tilt: Tilt | null, zeroed: boolean) => void>();
 let stopMotion: (() => void) | null = null;
+/** Screens keeping the feed (and its warnings) running without drawing the reading (useTiltFeed). */
+let feedHolders = 0;
 
 /** Screen updates at most 10 a second, so the map behind the tile stays smooth. */
 const EMIT_MS = 100;
@@ -70,7 +72,7 @@ function onMotion(s: MotionSample) {
 function retain(): () => void {
   if (!stopMotion) stopMotion = subscribeMotion(onMotion);
   return () => {
-    if (!readers.size && !rawListeners.size) {
+    if (!readers.size && !rawListeners.size && !feedHolders) {
       stopMotion?.();
       stopMotion = null;
       smoothed = null;
@@ -92,22 +94,48 @@ export function resetTiltMax() {
   readers.forEach((r) => r(shown));
 }
 
-/** The live reading; the sensors run while any screen uses it. */
-export function useTilt(settingsNow: TiltSettings, on = true): TiltReading {
+/**
+ * The live reading; the sensors run while any screen uses it. It changes up to 10 times a second,
+ * so call it in the component that draws it (LiveTiltTile), never in a whole screen: Ride Mode did,
+ * and redrew the whole screen and map 10 times a second all ride (Dec 2026 battery pass).
+ * `idleUntilZeroed`: skip updates while the meter isn't zeroed, for the tile, which then shows only
+ * its Calibrate button.
+ */
+export function useTilt(settingsNow: TiltSettings, on = true, idleUntilZeroed = false): TiltReading {
   const [r, setR] = useState(shown);
   useEffect(() => {
     applyTiltSettings(settingsNow);
   }, [settingsNow]);
   useEffect(() => {
     if (!on) return;
-    readers.add(setR);
+    const reader = idleUntilZeroed ? (next: TiltReading) => setR((prev) => (!prev.zeroed && !next.zeroed ? prev : next)) : setR;
+    readers.add(reader);
     const release = retain();
     return () => {
-      readers.delete(setR);
+      readers.delete(reader);
+      release();
+    };
+  }, [on, idleUntilZeroed]);
+  return r;
+}
+
+/**
+ * Keeps the feed running (tilt warnings, Max, Crash Alert's rollover check) for a screen that
+ * shows the reading only in a child, without redrawing the screen on every reading.
+ */
+export function useTiltFeed(settingsNow: TiltSettings, on: boolean): void {
+  useEffect(() => {
+    applyTiltSettings(settingsNow);
+  }, [settingsNow]);
+  useEffect(() => {
+    if (!on) return;
+    feedHolders++;
+    const release = retain();
+    return () => {
+      feedHolders--;
       release();
     };
   }, [on]);
-  return r;
 }
 
 /** Every motion sample plus the current tilt, for Crash Alert (which needs the fast hits). */

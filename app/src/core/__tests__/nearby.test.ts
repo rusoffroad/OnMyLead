@@ -303,7 +303,8 @@ describe('NearbyMesh', () => {
 
   it('picks the radio power from service, riders in range and Battery Saver', () => {
     expect(nearbyPower({ online: false, peers: 0, batterySaver: false })).toBe('normal');
-    expect(nearbyPower({ online: true, peers: 2, batterySaver: false })).toBe('normal');
+    expect(nearbyPower({ online: true, peers: 2, batterySaver: false })).toBe('low');
+    expect(nearbyPower({ online: false, peers: 2, batterySaver: false })).toBe('normal');
     expect(nearbyPower({ online: true, peers: 0, batterySaver: false })).toBe('low');
     expect(nearbyPower({ online: false, peers: 3, batterySaver: true })).toBe('low');
   });

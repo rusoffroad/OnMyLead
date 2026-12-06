@@ -32,7 +32,27 @@ describe('battery saver plans', () => {
       // Android takes a fix every fixEveryMs, so the heartbeat lands on a fix, not one fix late.
       expect((p.heartbeatSec * 1000) % p.fixEveryMs).toBe(0);
       expect(p.heartbeatSec + 10).toBeLessThan(LIVE_SEC);
+      // The moving gap never outlasts the heartbeat.
+      expect(p.minSendSec).toBeGreaterThan(0);
+      expect(p.minSendSec).toBeLessThan(p.heartbeatSec);
     }
+  });
+
+  it('the default sends at most every 5 seconds on a straight at speed', () => {
+    expect(BATTERY_PLANS[DEFAULT_BATTERY_MODE].minSendSec).toBe(5);
+    const t0 = 1_000_000;
+    const best = BATTERY_PLANS.best;
+    let last: { lat: number; lng: number; at: number; course: number } | null = null;
+    let sends = 0;
+    // One minute at 30 m/s, a fix a second, heading straight east.
+    for (let s = 0; s < 60; s++) {
+      const fix = { lat: 39.5, lng: -105 + (30 * s) / 85_000, at: t0 + s * 1000, course: 90 };
+      if (shouldSendFix(last, fix, flat, best.sendEveryM, best.heartbeatSec, best.minSendSec)) {
+        sends++;
+        last = fix;
+      }
+    }
+    expect(sends).toBe(12);
   });
 
   it('sends by each plan’s distance and heartbeat', () => {

@@ -10,6 +10,8 @@ sources:
   - app/src/core/battery.ts
   - app/src/lib/battery.ts
   - app/src/lib/location.ts
+  - app/src/core/freshness.ts
+  - app/src/core/live-costs.ts
 related: [location-sharing, ride-mode, troubleshooting]
 keywords: [battery, battery saver, battery life, power, gps, update rate, accuracy, low power, drain]
 ---
@@ -27,6 +29,17 @@ Sharing your location keeps the GPS on and sends your position to your group. Ba
 On every setting, a phone that is parked still checks in often enough that your group sees you as live, not as **No Signal**. Taps like **Need Help** and **EMERGENCY** always send right away.
 
 Battery Saver also slows Ride Mode's own work on your phone: your blue dot on the route moves in bigger steps, and the backup check for other riders runs less often. Other riders still appear the moment their phones send.
+
+:::release 4.2
+While you're moving, your phone also waits a few seconds between updates on straight stretches: at most one every 5 seconds on **Best Accuracy**, 10 on **Balanced** and 15 on **Max Battery Saver**. Through bends it still sends at every step above, so the leader's line keeps the shape of the trail. Other riders' dots glide between updates, and the rider line in Ride Mode moves riders forward at their speed in between, so the group still sees you where you are.
+
+Ride Mode itself also works less to keep your battery going on long days, on every setting:
+
+- Other riders' dots are updated together once a second instead of each time any phone sends.
+- While live updates keep coming in, the backup check that reloads the whole ride runs once a minute. If they stop, it goes back to the rate above right away.
+- Your ride track goes up in small pieces every 5 minutes instead of re-sending the whole track every 2 minutes. Ending or leaving the ride sends the rest.
+- With service, [Bluetooth Sharing](/help/bluetooth-sharing) idles even when other riders are in range.
+:::
 
 ## Change the Setting
 
