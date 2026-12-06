@@ -66,6 +66,37 @@ export function rosterActions(
   };
 }
 
+/**
+ * Whether `me` can take `target` off the ride (remove_ride_member in the database has the final
+ * say): for riders who went home without tapping Leave Ride and still show on the ride. The
+ * organizer can remove anyone but themselves; a co-organizer or a rider given the Leader role can
+ * remove riders and the tail gunner. Never the organizer, never yourself, never once it's over.
+ */
+export function canRemoveRider(
+  members: Member[],
+  organizerId: string | null | undefined,
+  me: string | null | undefined,
+  targetId: string,
+  rideOver = false,
+): boolean {
+  if (!me || rideOver || me === targetId || targetId === organizerId) return false;
+  const target = members.find((m) => m.user_id === targetId && ['joined', 'pending', 'waitlisted', 'invited'].includes(m.status));
+  if (!target) return false;
+  if (organizerId === me) return true;
+  const mine = members.find((m) => m.user_id === me && m.status === 'joined');
+  if (!mine || (mine.role !== 'co_organizer' && mine.role !== 'leader')) return false;
+  return target.role === 'rider' || target.role === 'sweep';
+}
+
+/** The confirmation before taking a rider off the ride. */
+export function removePrompt(name: string): { title: string; message: string; confirm: string } {
+  return {
+    title: tc('Remove {name} from the ride?', { name }),
+    message: tc('{name} comes off the ride and the map, and their location stops sharing with the group. They get a notification and can join again.', { name }),
+    confirm: 'Remove',
+  };
+}
+
 /** The confirmation for a hand-off, in the leader's words. */
 export function handOffPrompt(kind: Exclude<HandOff, null>, name: string): { title: string; message: string; confirm: string } {
   return kind === 'ride'
@@ -89,6 +120,13 @@ export function friendlyRoleError(message: string): string {
   if (/joined the ride first/i.test(message)) return tc('They need to join the ride first.');
   if (/ride is over/i.test(message)) return tc('This ride is over, so roles can’t change.');
   if (/only the leader/i.test(message)) return tc('Only the leader can do that.');
+  if (/remove_ride_member/.test(message) && /could not find|schema cache|does not exist/i.test(message)) {
+    return tc('Removing riders isn’t switched on yet.');
+  }
+  if (/only the organizer or leader can remove/i.test(message)) return tc('Only the organizer or leader can remove riders.');
+  if (/only the organizer can remove/i.test(message)) return tc('Only the organizer can remove a co-organizer or leader.');
+  if (/organizer can.t be removed/i.test(message)) return tc('The organizer can’t be removed.');
+  if (/isn.t on this ride/i.test(message)) return tc('They’re already off the ride.');
   if (/can.t also be tail gunner/i.test(message)) return tc('The leader and organizers ride up front, so pick another rider for tail gunner.');
   return message;
 }

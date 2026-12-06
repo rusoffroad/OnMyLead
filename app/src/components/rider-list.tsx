@@ -20,7 +20,7 @@ const ORDER = { live: 0, delayed: 1, lost: 2 } as const;
  * "No Signal". Opened from the group state in Ride Mode's top bar.
  */
 export function RiderList({
-  visible, riders, meId, offline, onClose, onNavigate, extra, footer,
+  visible, riders, meId, offline, onClose, onNavigate, extra, footer, canRemove, onRemove,
 }: {
   visible: boolean;
   riders: MapRider[];
@@ -33,6 +33,9 @@ export function RiderList({
   extra?: (riderId: string) => ReactNode;
   /** Shown under the riders, such as Ride Mode's Leave Ride button. */
   footer?: ReactNode;
+  /** The leader or organizer can take this rider off the ride (core/roles canRemoveRider). */
+  canRemove?: (riderId: string) => boolean;
+  onRemove?: (riderId: string) => void;
 }) {
   return (
     <SheetModal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
@@ -50,7 +53,7 @@ export function RiderList({
           <Text style={styles.offline}>{t('You have no service. Times are from the last update you got.')}</Text>
         ) : null}
         <SheetScroll contentContainerStyle={{ gap: Spacing.two, paddingBottom: Spacing.four }}>
-          <RiderRows riders={riders} meId={meId} onNavigate={onNavigate} extra={extra} />
+          <RiderRows riders={riders} meId={meId} onNavigate={onNavigate} extra={extra} canRemove={canRemove} onRemove={onRemove} />
           {footer ? <View style={{ marginTop: Spacing.three }}>{footer}</View> : null}
         </SheetScroll>
       </SwipeSheet>
@@ -65,13 +68,16 @@ export function RiderList({
  * `narrow` (the sidebar) turns the Navigate button into an arrow.
  */
 export function RiderRows({
-  riders, meId, onNavigate, extra, narrow = false,
+  riders, meId, onNavigate, extra, narrow = false, canRemove, onRemove,
 }: {
   riders: MapRider[];
   meId?: string;
   onNavigate: (lat: number, lng: number, title?: string) => void;
   extra?: (riderId: string) => ReactNode;
   narrow?: boolean;
+  /** Only the leader and organizers see the Remove button, and only on riders they can take off. */
+  canRemove?: (riderId: string) => boolean;
+  onRemove?: (riderId: string) => void;
 }) {
   // Leader first, then live riders, then last seen, then not sharing; you go last.
   const rank = (r: MapRider) =>
@@ -119,6 +125,16 @@ export function RiderRows({
                 )}
               </Pressable>
             ) : null}
+            {onRemove && canRemove?.(r.id) ? (
+              <Pressable
+                onPress={() => onRemove(r.id)}
+                accessibilityRole="button"
+                accessibilityLabel={t('Remove {name} from the ride', { name: r.name })}
+                hitSlop={6}
+                style={({ pressed }) => [styles.remove, { opacity: pressed ? 0.75 : 1 }]}>
+                <Icon name="close" size={18} color={RideColors.red} strokeWidth={2.4} />
+              </Pressable>
+            ) : null}
           </View>
         );
       })}
@@ -149,6 +165,7 @@ const styles = themedStyles(() => ({
   when: { fontFamily: font(600), fontSize: 14 },
   lostWhen: { fontFamily: font(800) },
   go: { minHeight: 40, paddingHorizontal: 12, borderRadius: 20, justifyContent: 'center', backgroundColor: Colors.backgroundSelected },
+  remove: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.backgroundSelected },
   goNarrow: { width: 40, paddingHorizontal: 0, alignItems: 'center' },
   goText: { color: Colors.text, fontFamily: font(700), fontSize: 14 },
 }));

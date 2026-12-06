@@ -73,6 +73,9 @@ export type RideMember = {
   vehicles: number;
   checked_in_at: string | null;
   left_at: string | null;
+  /** Who took this rider off the ride, when the leader or organizer removed them (2026-12). */
+  removed_by?: string | null;
+  removed_at?: string | null;
   profiles?: { display_name: string; photo_url: string | null } | null;
 };
 
