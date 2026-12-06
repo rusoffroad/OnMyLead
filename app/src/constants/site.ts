@@ -220,3 +220,10 @@ export const SHOWCASE_WEB_EVENTS: boolean = true;
  * stores; then flip on (help text is in :::release 5.0 blocks).
  */
 export const SHOWCASE_REMOVE_RIDER: boolean = false;
+
+/**
+ * Pass the Lead in Ride Mode (Chris 2026-12-06): the leader taps a rider's dot on the map or the
+ * rider line and taps Make Leader. Off until 5.0 is live in both stores; then flip on (help text
+ * is in :::release 5.0 blocks).
+ */
+export const SHOWCASE_PASS_LEAD: boolean = false;

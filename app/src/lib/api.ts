@@ -346,6 +346,15 @@ export async function handOffRide(rideId: string, toUserId: string) {
   track('ride_handed_off', { ride_id: rideId });
 }
 
+/**
+ * Pass just the lead to another joined rider (Ride Mode: tap their dot). The organizer stays the
+ * organizer; passing it to the organizer means they lead again. Leader-only chat follows the lead.
+ */
+export async function passRideLead(rideId: string, toUserId: string) {
+  unwrap(await supabase.rpc('pass_ride_lead', { p_ride: rideId, p_to: toUserId }));
+  track('ride_lead_passed', { ride_id: rideId });
+}
+
 /** The leader (or an organizer) turns the Leader Trackline on or off for everyone on the ride. */
 export async function setLeaderTrackline(rideId: string, on: boolean) {
   unwrap(await supabase.rpc('set_leader_trackline', { p_ride: rideId, p_on: on }));

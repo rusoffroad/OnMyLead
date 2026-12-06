@@ -4007,6 +4007,15 @@ const dict: Record<string, string> = {
   "Invited {n} riders. They get a notification and a You’re Invited banner in the app.": "{n} pengendara diundang. Mereka mendapat notifikasi dan spanduk Kamu Diundang di aplikasi.",
   "Send Invite": "Kirim Undangan",
   "Send {n} Invites": "Kirim {n} Undangan",
+  "You’re Leading Now": "Kamu Sekarang Leader",
+  "Your dot is blue and at the front of the rider line, and messages to the leader come to you.": "Titikmu biru dan berada di depan garis rider, dan pesan untuk leader masuk ke kamu.",
+  "Couldn’t Pass the Lead": "Gagal Menyerahkan Posisi Leader",
+  "Make {name} the Leader?": "Jadikan {name} Leader?",
+  "{name} leads again from here: their dot turns blue and moves to the front of the rider line, and messages to the leader go to them.": "{name} kembali memimpin mulai sekarang: titiknya jadi biru dan pindah ke depan garis rider, dan pesan untuk leader masuk ke dia.",
+  "{name} leads from here: their dot turns blue and moves to the front of the rider line, and messages to the leader go to them. The organizer stays the organizer.": "{name} memimpin mulai sekarang: titiknya jadi biru dan pindah ke depan garis rider, dan pesan untuk leader masuk ke dia. Penyelenggara tetap penyelenggara.",
+  "Passing the lead from Ride Mode isn’t switched on yet.": "Menyerahkan posisi leader dari Mode Riding belum diaktifkan.",
+  "They’re already leading.": "Mereka sudah memimpin.",
+  "Only the leader can pass the lead.": "Hanya leader yang bisa menyerahkan posisi leader.",
 };
 
 export default dict;

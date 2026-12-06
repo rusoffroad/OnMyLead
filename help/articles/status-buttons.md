@@ -4,7 +4,7 @@ summary: Tell the whole group what's happening with one tap, see who got it, and
 category: ride-mode
 order: 20
 release: "1.0"
-updated: 2026-12-06
+updated: 2026-12-07
 sources:
   - app/src/core/activities.ts
   - app/src/components/ride-controls.tsx

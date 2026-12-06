@@ -4007,6 +4007,15 @@ const dict: Record<string, string> = {
   "Invited {n} riders. They get a notification and a You’re Invited banner in the app.": "Приглашено райдеров: {n}. Они получат уведомление и баннер «Вас пригласили» в приложении.",
   "Send Invite": "Отправить приглашение",
   "Send {n} Invites": "Отправить приглашения: {n}",
+  "You’re Leading Now": "Теперь Ведёте Вы",
+  "Your dot is blue and at the front of the rider line, and messages to the leader come to you.": "Ваша точка синяя и впереди на линии райдеров, а сообщения ведущему приходят вам.",
+  "Couldn’t Pass the Lead": "Не удалось передать ведение",
+  "Make {name} the Leader?": "Назначить {name} ведущим?",
+  "{name} leads again from here: their dot turns blue and moves to the front of the rider line, and messages to the leader go to them.": "{name} снова ведёт группу: точка станет синей и переместится в начало линии райдеров, а сообщения ведущему будут приходить этому райдеру.",
+  "{name} leads from here: their dot turns blue and moves to the front of the rider line, and messages to the leader go to them. The organizer stays the organizer.": "{name} теперь ведёт группу: точка станет синей и переместится в начало линии райдеров, а сообщения ведущему будут приходить этому райдеру. Организатор остаётся организатором.",
+  "Passing the lead from Ride Mode isn’t switched on yet.": "Передача ведения из Режима поездки пока не включена.",
+  "They’re already leading.": "Уже ведёт группу.",
+  "Only the leader can pass the lead.": "Передать ведение может только ведущий.",
 };
 
 export default dict;
