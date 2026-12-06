@@ -80,7 +80,7 @@ Whoever is leading can hand the lead to another rider without leaving Ride Mode.
 1. Tap the rider's dot, either on the map or on the leader line at the bottom.
 2. Tap **Make Leader**. The confirm is there so a bump while riding can't hand off the lead.
 
-Their dot turns blue and moves to the front of the leader line, the Leader Trackline starts following them, and messages to the leader go to them. They get a **You're Leading Now** notice. Only the lead moves: the organizer stays the organizer, and whoever led before rides along as a rider. To give the lead back to the organizer, tap the organizer's dot and tap **Make Leader**.
+Their dot turns blue and moves to the front of the leader line, the Leader Trackline starts following them, and messages to the leader go to them. They get a **You're Leading Now** notice. Only the lead moves: the organizer stays the organizer, and whoever led before rides along as a rider. To give the lead back to the organizer, the leader taps the organizer's dot and taps **Make Leader**. The organizer can also take it back by tapping their own **You** dot on the leader line.
 
 Everyone else's taps work as before: tapping a dot on the leader line shows who it is and their place. It needs service, like the other role changes.
 :::

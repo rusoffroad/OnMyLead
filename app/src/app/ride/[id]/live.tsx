@@ -1513,7 +1513,8 @@ export default function RideMode() {
   // rider line and confirms in a sheet (components/pass-lead-sheet). The confirm stops a stray tap
   // while riding; for everyone else a tap does what it always did. Like a hand-off it needs service.
   const pressRider = (riderId: string) => {
-    if (riderId === me || !canPassLead(members, ride?.organizer_id, me, riderId, rideOver)) return;
+    // Your own dot only asks when you organize and someone else leads: it takes the lead back.
+    if (!canPassLead(members, ride?.organizer_id, me, riderId, rideOver)) return;
     setLeadTo(riderId);
   };
   const passLead = async () => {
