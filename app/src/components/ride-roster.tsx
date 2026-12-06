@@ -12,8 +12,8 @@ import { Card, ErrorText } from '@/components/ui';
 import { Colors, Radius, RideColors, Spacing, themedStyles } from '@/constants/theme';
 import { rideActionError } from '@/core/errors';
 import { rideLeaderIds } from '@/core/chat';
-import { friendlyRoleError, handOffPrompt, ROLE_LABEL, rosterActions, tailGunnerId } from '@/core/roles';
-import { handOffRide, setMemberRole, setTailGunner } from '@/lib/api';
+import { canRemoveRider, friendlyRoleError, handOffPrompt, removePrompt, ROLE_LABEL, rosterActions, tailGunnerId } from '@/core/roles';
+import { handOffRide, removeRider, setMemberRole, setTailGunner } from '@/lib/api';
 import { confirmAndBlock, unblockRider, useBlocks } from '@/lib/blocks';
 import { confirmAsync } from '@/lib/confirm';
 import { relationTo, requestResultLine } from '@/core/friends';
@@ -36,8 +36,8 @@ const ROLE_COLOR: Record<RideMember['role'], string> = {
 
 /**
  * Who's going, in riding order: the leader up front, the tail gunner at the rear. The leader taps
- * a rider to hand them the ride, make them leader, or put them at the back. Anyone can report or
- * block a rider.
+ * a rider to hand them the ride, make them leader, put them at the back, or take them off the ride
+ * (someone who went home without tapping Leave Ride). Anyone can report or block a rider.
  */
 export function RideRoster({
   ride, members, me, waitlisted, onChanged,
@@ -125,6 +125,11 @@ export function RideRoster({
     if (await confirmAsync(p.title, p.message, p.confirm)) run(`handoff-${m.user_id}`, () => handOffRide(ride.id, m.user_id));
   }
 
+  async function remove(m: RideMember) {
+    const p = removePrompt(nameOf(m.user_id));
+    if (await confirmAsync(p.title, p.message, p.confirm)) run(`remove-${m.user_id}`, () => removeRider(ride.id, m.user_id));
+  }
+
   return (
     <Card>
       <ThemedText type="heading">{t('Going ({length})', { length: joined.length })}</ThemedText>
@@ -133,8 +138,9 @@ export function RideRoster({
       <View>
         {ordered.map((m, i) => {
           const actions = rosterActions(members, ride.organizer_id, me, m.user_id, rideOver);
+          const removable = canRemoveRider(members, ride.organizer_id, me, m.user_id, rideOver);
           // Every other rider can be reported; organizers also get the role actions.
-          const can = !!actions.handOff || actions.leader || actions.tailGunner || (!!me && m.user_id !== me);
+          const can = !!actions.handOff || actions.leader || actions.tailGunner || removable || (!!me && m.user_id !== me);
           const isOpen = open === m.user_id && can;
           const leads = leaderIds.includes(m.user_id);
           const roleLine = [
@@ -211,6 +217,15 @@ export function RideRoster({
                       caption={m.role === 'sweep' ? t('Nobody rides at the rear.') : tailId ? t('Rides at the rear instead of {v}.', { v: nameOf(tailId) }) : t('Rides at the rear so nobody gets left behind.')}
                       busy={busy === `tail-${m.user_id}`}
                       onPress={() => run(`tail-${m.user_id}`, () => setTailGunner(ride.id, m.role === 'sweep' ? null : m.user_id))}
+                    />
+                  ) : null}
+                  {removable ? (
+                    <Action
+                      color={RideColors.red}
+                      title={t('Remove From Ride')}
+                      caption={t('Takes them off the ride and the map. They can join again.')}
+                      busy={busy === `remove-${m.user_id}`}
+                      onPress={() => remove(m)}
                     />
                   ) : null}
                   {me && m.user_id !== me && friends.loaded && !friends.off && !blocks.ids.has(m.user_id) ? (() => {

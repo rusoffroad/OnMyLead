@@ -111,6 +111,10 @@ Once you've joined a ride, the ride and its details stay on the left, and **Map*
 :::
 :::release 3.1
 **Leave Ride** is near the top of the left side of the ride page, beside **You're Going**, and in Ride Mode under **‹ Exit** and at the bottom of the **Riders** sidebar. See [Join a Ride](/help/join-a-ride).
+
+:::release 4.2
+The leader and organizers see a red **✕** beside each rider they can remove in the **Riders** sidebar. See [Organizer Controls](/help/organizer-controls#remove-a-rider).
+:::
 :::
 :::
 
