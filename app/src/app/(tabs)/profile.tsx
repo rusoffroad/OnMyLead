@@ -261,7 +261,7 @@ export default function You() {
           icon="locate"
           color={Colors.sky}
           title={t('Keep Me Centered')}
-          detail={keepCentered ? t('While following you, your dot stays in the middle of the map, even as you zoom') : t('Off. Your dot moves freely until it nears the edge')}
+          detail={keepCentered ? t('Your dot stays in the middle of the map, even as you zoom') : t('Off. Your dot moves freely until it nears the edge')}
           right={
             <Switch
               value={keepCentered}

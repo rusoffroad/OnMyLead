@@ -3973,7 +3973,7 @@ const dict: Record<string, string> = {
   "Disappearing": "मिटने वाली",
   "Permanent": "स्थायी",
   "Keep Me Centered": "मुझे बीच में रखें",
-  "While following you, your dot stays in the middle of the map, even as you zoom": "आपको फ़ॉलो करते समय, ज़ूम करने पर भी आपका डॉट मैप के बीच में रहता है",
+  "Your dot stays in the middle of the map, even as you zoom": "आपको फ़ॉलो करते समय, ज़ूम करने पर भी आपका डॉट मैप के बीच में रहता है",
   "Off. Your dot moves freely until it nears the edge": "बंद। आपका डॉट किनारे के पास पहुँचने तक खुलकर चलता है",
   "Works when Keep Me Centered is off": "तब काम करता है जब मुझे बीच में रखें बंद हो",
   "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "राइड करते समय आपका डॉट मैप के बीच में रहता है, ज़ूम इन या आउट करने पर भी।",

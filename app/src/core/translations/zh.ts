@@ -3973,7 +3973,7 @@ const dict: Record<string, string> = {
   "Disappearing": "消失",
   "Permanent": "保留",
   "Keep Me Centered": "保持我在中心",
-  "While following you, your dot stays in the middle of the map, even as you zoom": "跟随时，即使缩放，您的圆点也保持在地图中间",
+  "Your dot stays in the middle of the map, even as you zoom": "跟随时，即使缩放，您的圆点也保持在地图中间",
   "Off. Your dot moves freely until it nears the edge": "关闭。圆点自由移动，直到接近边缘",
   "Works when Keep Me Centered is off": "在“保持我在中心”关闭时生效",
   "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "骑行时，即使放大或缩小，您的圆点也保持在地图中间。",

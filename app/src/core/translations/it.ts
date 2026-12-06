@@ -3973,7 +3973,7 @@ const dict: Record<string, string> = {
   "Disappearing": "A scomparsa",
   "Permanent": "Permanente",
   "Keep Me Centered": "Tienimi al Centro",
-  "While following you, your dot stays in the middle of the map, even as you zoom": "Mentre ti segue, il tuo punto resta al centro della mappa, anche quando zoomi",
+  "Your dot stays in the middle of the map, even as you zoom": "Mentre ti segue, il tuo punto resta al centro della mappa, anche quando zoomi",
   "Off. Your dot moves freely until it nears the edge": "Disattivato. Il tuo punto si muove liberamente finché non si avvicina al bordo",
   "Works when Keep Me Centered is off": "Funziona quando Tienimi al Centro è disattivato",
   "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "Il tuo punto resta al centro della mappa mentre guidi, anche quando ingrandisci o riduci.",
