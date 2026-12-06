@@ -1,7 +1,6 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Svg, { Circle, Ellipse, Path } from 'react-native-svg';
 
 import { BottomSheet } from '@/components/bottom-sheet';
 import { Icon, type IconName } from '@/components/icon';
@@ -54,43 +53,19 @@ export function StartTiles({
         accessibilityRole="button"
         accessibilityLabel={`${t('Create')}. ${t('Create a group ride or an event')}`}
         onPress={onCreate}
-        style={({ pressed }) => [styles.tile, styles.create, compact && styles.tileCompact, { borderColor: withAlpha(ink, 0.85), transform: [{ scale: pressed ? 0.98 : 1 }] }]}>
-        <Gradient colors={[withAlpha(ink, 0.34), '#1A1320', '#0E1422']} angle="diagonal" />
-        <CreateArt ink={ink} />
-        <Gradient colors={[`${SHADE}0)`, `${SHADE}0.2)`, `${SHADE}0.85)`]} overlay />
-        <View style={[styles.badge, { backgroundColor: ink }]}>
-          <Icon name="plus" size={20} color="#fff" strokeWidth={2.6} />
+        style={({ pressed }) => [styles.tile, compact && styles.tileCompact, { borderTopColor: ink, borderTopWidth: 3, transform: [{ scale: pressed ? 0.98 : 1 }] }]}>
+        <View style={[styles.badge, { backgroundColor: withAlpha(ink, 0.16) }]}>
+          <Icon name="plus" size={20} color={ink} strokeWidth={2.4} />
         </View>
         <View>
           <View style={styles.titleRow}>
-            <Text style={[styles.title, styles.onMap]} numberOfLines={1}>{t('Create')}</Text>
+            <Text style={styles.title} numberOfLines={1}>{t('Create')}</Text>
             {quota?.proOnly ? <ProChip style={{ height: 18, alignSelf: 'center' }} /> : null}
           </View>
-          <Text style={[styles.detail, styles.onMapDetail]} numberOfLines={1}>{createDetail}</Text>
+          <Text style={styles.detail} numberOfLines={1}>{createDetail}</Text>
         </View>
       </Pressable>
     </View>
-  );
-}
-
-/**
- * The Create tile's picture (Chris 2026-12-06: the plain tile looked "boring and blank" beside Join
- * and Ride Solo): faint ground contours with a group's route in the tile's color, a meeting point
- * and three riders on it, so it reads as "plan a ride" at a glance, as Ride Solo's map does.
- */
-function CreateArt({ ink }: { ink: string }) {
-  return (
-    <Svg style={StyleSheet.absoluteFill} viewBox="0 0 180 132" preserveAspectRatio="xMidYMid slice" pointerEvents="none">
-      {[46, 34, 22].map((r) => (
-        <Ellipse key={r} cx={150} cy={26} rx={r * 1.6} ry={r} stroke="#FFFFFF" strokeOpacity={0.08} strokeWidth={1.2} fill="none" />
-      ))}
-      <Path d="M84 132 C96 104 118 98 128 76 S150 40 176 30" stroke="rgba(8,14,24,0.9)" strokeWidth={8} fill="none" strokeLinecap="round" />
-      <Path d="M84 132 C96 104 118 98 128 76 S150 40 176 30" stroke={ink} strokeWidth={4} fill="none" strokeLinecap="round" />
-      {[[112, 96], [130, 70], [148, 48]].map(([x, y]) => (
-        <Circle key={x} cx={x} cy={y} r={5} fill="#FFFFFF" stroke="rgba(8,14,24,0.9)" strokeWidth={2} />
-      ))}
-      <Circle cx={168} cy={33} r={8} fill={ink} stroke="#FFFFFF" strokeWidth={2.5} />
-    </Svg>
   );
 }
 
@@ -168,7 +143,6 @@ const styles = themedStyles(() => ({
   tile: { flex: 1, minHeight: 132, borderRadius: Radius.card, padding: 14, overflow: 'hidden', justifyContent: 'space-between', ...TileSurface },
   tileCompact: { minHeight: 120, padding: 12 },
   solo: { borderColor: withAlpha(MAP_BLUE, 0.85), backgroundColor: '#0B1626' },
-  create: { backgroundColor: '#0E1422' },
   badge: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   title: { color: Colors.text, fontFamily: font(700, 'display'), fontSize: 26, lineHeight: 28 },
