@@ -4,7 +4,7 @@ summary: Sign in with Apple, Google or Facebook, an email and password, or an em
 category: account
 order: 10
 release: "1.0"
-updated: 2026-11-29
+updated: 2026-12-06
 sources:
   - app/src/core/app-settings.ts
   - app/src/app/sign-in.tsx
@@ -18,6 +18,7 @@ sources:
   - app/src/lib/google-sign-in.web.ts
   - app/src/core/auth-link.ts
   - app/src/core/google-oauth.ts
+  - supabase/templates/build.mjs
   - app/src/app/(tabs)/profile.tsx
   - app/src/components/ui.tsx
 related: [getting-started, ride-name-and-profile, delete-account, troubleshooting]
@@ -123,6 +124,7 @@ This signs you out on this device only. If you're also signed in on another devi
 
 - **That email and password don't match**: check for typos, or use the reset link above.
 - **Please confirm your email first**: tap the link in the email we sent you, then sign in.
+- **Can't find our email**: it comes from **OnMyLead** (rides@onmylead.com) with the subject **Confirm Your Email for OnMyLead**, usually within a minute. Look in your Spam or Junk folder, and if it's there, mark it **Not Spam** so the next one lands in your inbox.
 - **There's already an account with that email**: switch to **Sign In** at the top.
 - **Too many emails sent just now**: wait a few minutes and try again.
 - **That Link Didn't Work**: the link expired or was already used. Tap **Back to Sign In** and ask for a new one.

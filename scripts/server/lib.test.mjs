@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { noVerifyJwt, parseNameStatus, planFunctions, planMigrations, summary, websiteChanged } from './lib.mjs';
+import { authEmailsChanged, noVerifyJwt, parseNameStatus, planFunctions, planMigrations, summary, websiteChanged } from './lib.mjs';
 
 const all = ['admin-api', 'notify-ride-message', 'play-verify'];
 
@@ -61,4 +61,11 @@ test('summary lists each part', () => {
   assert.match(s, /no new migrations/);
   assert.match(s, /`ad-conversions` \(no JWT check\)/);
   assert.match(s, /newest web build/);
+});
+
+test('sign-in emails go live only when supabase/templates changes', () => {
+  assert.equal(authEmailsChanged(parseNameStatus('M\tsupabase/templates/build.mjs')), true);
+  assert.equal(authEmailsChanged(parseNameStatus('M\tsupabase/functions/x/index.ts\nA\tsupabase/migrations/1_a.sql')), false);
+  assert.equal(authEmailsChanged(null), true);
+  assert.match(summary({ migrations: { push: false, added: [], edited: [] }, functions: [], website: false, first: false, authEmails: true }), /Sign-in emails:\*\* templates/);
 });
