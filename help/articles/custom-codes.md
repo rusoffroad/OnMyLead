@@ -4,9 +4,10 @@ summary: Give your ride, riding group or friend link a code that's easy to say, 
 category: joining
 order: 32
 release: "1.0.3"
-updated: 2026-11-28
+updated: 2026-12-06
 sources:
   - app/src/core/share-code.ts
+  - supabase/migrations/20261206970000_easy_ride_codes.sql
   - app/src/components/share-code-field.tsx
   - app/src/components/share-code-editor.tsx
   - app/src/components/invite-card.tsx
@@ -19,7 +20,7 @@ related: [invite-riders, create-a-ride, riding-groups, friends, join-a-ride, qr-
 keywords: [custom code, own code, invite code, ride code, group code, friend code, vanity code, change code, pick code, link]
 ---
 
-Every ride, riding group and friend link has a code: it's the end of the link (onmylead.com/r/MOAB-2026) and what riders type to open it. OnMyLead makes one for you, like 7F3A9C21. You can type your own instead, so it's easy to say out loud at the trailhead.
+Every ride, riding group and friend link has a code: it's the end of the link (onmylead.com/r/MOAB-2026) and what riders type to open it. OnMyLead makes one for you: three words for a ride, like RED-FOX-TRAIL, or letters and numbers for a riding group or friend link, like 7F3A9C21E5. You can type your own instead, so it says exactly what you want at the trailhead.
 
 :::release 2.0
 Choosing your own code is a Pro feature. See [Free and Pro](/help/free-vs-pro). On a Free account, every ride, group and friend link still gets its own code that works, and the code box shows a **Pro** tag.

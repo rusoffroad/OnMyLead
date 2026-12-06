@@ -53,7 +53,11 @@ export const BLOCKED_SHARE_CODE_WORDS = [
 const LEET: Record<string, string> = { '0': 'O', '1': 'I', '3': 'E', '4': 'A', '5': 'S', '7': 'T' };
 const deLeet = (s: string) => s.replace(/[013457]/g, (c) => LEET[c]);
 
-/** The codes OnMyLead makes itself: 8 (rides) or 10 (groups, friend links) of 0-9 and A-F. */
+/**
+ * The letters-and-numbers codes OnMyLead used to make for every ride and still makes for groups
+ * and friend links: 8 (rides) or 10 (groups, friend links) of 0-9 and A-F. New rides get three
+ * words instead (RED-FOX-TRAIL, new_ride_code() in migration 20261206970000).
+ */
 export const isMadeCode = (code: string) => /^[0-9A-F]{8,10}$/.test(code);
 
 /**
@@ -70,6 +74,19 @@ export function typingShareCode(raw: string | null | undefined): string {
     .replace(/^-+/, '')
     .slice(0, SHARE_CODE_MAX);
 }
+
+/**
+ * A ride code someone typed into a Join box, ready to open: capitals, and any run of spaces or
+ * other marks becomes one dash, so "red fox trail" opens RED-FOX-TRAIL. Not cut to 20 characters:
+ * the server also matches codes typed without spaces (redfoxtrail) or with O for 0 in an old code
+ * (ride_preview in migration 20261206970000), which every app build falls back to.
+ */
+export function joinCode(raw: string | null | undefined): string {
+  return (raw ?? '').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+/** What a new ride's code looks like, for the Join boxes' placeholders. */
+export const RIDE_CODE_EXAMPLE = 'RED FOX TRAIL';
 
 /** The code as it is saved: what typingShareCode makes, without a trailing dash. */
 export function cleanShareCode(raw: string | null | undefined): string {

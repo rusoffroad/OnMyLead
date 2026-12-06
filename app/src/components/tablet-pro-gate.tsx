@@ -11,6 +11,7 @@ import { Colors, font, Radius, Spacing, themedStyles } from '@/constants/theme';
 import { can } from '@/core/entitlements';
 import { FEATURE_INFO } from '@/core/pro';
 import { tabletGateCovers } from '@/core/tablet-gate';
+import { joinCode, RIDE_CODE_EXAMPLE } from '@/core/share-code';
 import { myRides } from '@/lib/api';
 import { isTablet } from '@/lib/device-info';
 import { useEntitlements } from '@/lib/entitlements';
@@ -45,7 +46,7 @@ export function TabletProGate() {
   }, [covers]);
 
   if (!covers) return null;
-  const join = () => code.trim() && router.push(`/r/${code.trim().toUpperCase()}`);
+  const join = () => joinCode(code) && router.push(`/r/${encodeURIComponent(joinCode(code))}`);
   const info = FEATURE_INFO.tablet_web;
   return (
     <View style={styles.cover} accessibilityViewIsModal>
@@ -68,7 +69,7 @@ export function TabletProGate() {
                 autoCorrect={false}
                 returnKeyType="go"
                 onSubmitEditing={join}
-                placeholder={t('MOAB-2026')}
+                placeholder={RIDE_CODE_EXAMPLE}
               />
               <Button title={t('Join')} big disabled={!code.trim()} onPress={join} />
             </View>

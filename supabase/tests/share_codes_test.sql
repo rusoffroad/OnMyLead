@@ -47,7 +47,7 @@ select expect_refused($q$insert into rides (organizer_id, name, meet_at, meet_ar
 select expect_refused($q$update rides set invite_code = 'NO' where id = '09090909-0909-0909-0909-090909090901'$q$, 'direct update to a bad code');
 do $$ begin
   if (select invite_code from rides where id = '09090909-0909-0909-0909-090909090901') <> 'MOAB-RUN-26' then raise exception 'FAIL: typed code not kept in capitals'; end if;
-  if (select invite_code from rides where id = '09090909-0909-0909-0909-090909090902') !~ '^[0-9A-F]{8}$' then raise exception 'FAIL: default code not made'; end if;
+  if (select invite_code from rides where id = '09090909-0909-0909-0909-090909090902') !~ '^[A-Z]{3,6}-[A-Z]{3,6}-[A-Z]{3,6}$' then raise exception 'FAIL: default code not made'; end if;
   if (select id from ride_preview('moab-run-26')) <> '09090909-0909-0909-0909-090909090901' then raise exception 'FAIL: lowercase link doesn''t open the ride'; end if;
 end $$;
 
@@ -146,7 +146,7 @@ set role authenticated;
 do $$
 declare v_code text := admin_reset_ride_code('09090909-0909-0909-0909-090909090901', 'Rude code');
 begin
-  if v_code !~ '^[0-9A-F]{8}$' then raise exception 'FAIL: admin reset code'; end if;
+  if v_code !~ '^[A-Z]{3,6}-[A-Z]{3,6}-[A-Z]{3,6}$' then raise exception 'FAIL: admin reset code'; end if;
   if exists (select 1 from ride_preview('MOAB-RUN-26')) then raise exception 'FAIL: old code after admin reset'; end if;
 end $$;
 reset role;

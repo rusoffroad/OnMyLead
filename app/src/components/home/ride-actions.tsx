@@ -10,6 +10,7 @@ import { Colors, currentScheme, font, Spacing, themedStyles, TileSurface } from 
 import { activityHero, activityInk, type ActivityId } from '@/core/activities';
 import { withAlpha } from '@/core/color';
 import { leadLinePoints, smoothPath, startRideDetail, weekCells, type Quota } from '@/core/home';
+import { RIDE_CODE_EXAMPLE } from '@/core/share-code';
 import { showNotice } from '@/lib/confirm';
 import { Gradient } from './parts';
 import { t } from '@/lib/i18n';
@@ -52,7 +53,7 @@ export function JoinHero({
           autoCapitalize="characters"
           autoCorrect={false}
           returnKeyType="go"
-          placeholder="7F3A 9C21"
+          placeholder={RIDE_CODE_EXAMPLE}
           placeholderTextColor="rgba(255,255,255,0.6)"
           selectionColor="#fff"
           accessibilityLabel={t('Got a code from the leader? Type it here.')}
