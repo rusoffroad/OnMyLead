@@ -30,7 +30,7 @@ On every setting, a phone that is parked still checks in often enough that your 
 
 Battery Saver also slows Ride Mode's own work on your phone: your blue dot on the route moves in bigger steps, and the backup check for other riders runs less often. Other riders still appear the moment their phones send.
 
-:::release 4.2
+:::release 5.0
 While you're moving, your phone also waits a few seconds between updates on straight stretches: at most one every 5 seconds on **Best Accuracy**, 10 on **Balanced** and 15 on **Max Battery Saver**. Through bends it still sends at every step above, so the leader's line keeps the shape of the trail. Other riders' dots glide between updates, and the rider line in Ride Mode moves riders forward at their speed in between, so the group still sees you where you are.
 
 Ride Mode itself also works less to keep your battery going on long days, on every setting:
