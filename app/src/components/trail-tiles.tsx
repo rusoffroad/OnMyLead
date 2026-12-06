@@ -4,7 +4,7 @@ import { Marker, Polyline, UrlTile, WMSTile } from 'react-native-maps';
 
 import { IMAGERY_MAX_NATIVE_Z, USGS_IMAGERY } from '@/core/offline-maps';
 import { font } from '@/constants/theme';
-import { RIDER_TRAIL_INK, type PublicTrail } from '@/core/nav-trails';
+import { RIDER_TRAIL_EDGE, RIDER_TRAIL_INK, type PublicTrail } from '@/core/nav-trails';
 import { parkPieces, parkSummaryLine, type ParkPiece, type ParkSummary, type ParkTrail } from '@/core/park-trails';
 import type { OsmTrail, TrailLabel } from '@/core/osm-trails';
 import { FEATURE_BY_ID } from '@/core/map-features';
@@ -73,7 +73,6 @@ export function TrailTiles({ trail, base = trail.base }: { trail: TrailMap; base
 type Part = OsmTrail['parts'][number];
 const coords = (part: Part) => part.map((p) => ({ latitude: p.lat, longitude: p.lng }));
 
-const OPEN_DASH = [9, 5];
 const CLOSED_DASH = [5, 5];
 
 /**
@@ -96,12 +95,12 @@ const Cased = memo(function Cased({ part, closed, path }: { part: Part; closed: 
   }
   return (
     <>
-      <Polyline coordinates={c} strokeColor={TRAIL_INK.casing} strokeWidth={6.5} zIndex={0} tappable={false} />
+      <Polyline coordinates={c} strokeColor={TRAIL_INK.casing} strokeWidth={closed ? 6.5 : 7} zIndex={0} tappable={false} />
       <Polyline
         coordinates={c}
         strokeColor={closed ? TRAIL_INK.closed : TRAIL_INK.trail}
-        strokeWidth={3.2}
-        lineDashPattern={closed ? CLOSED_DASH : OPEN_DASH}
+        strokeWidth={closed ? 3.2 : 3.6}
+        lineDashPattern={closed ? CLOSED_DASH : undefined}
         zIndex={closed ? 1 : 0}
         tappable={false}
       />
@@ -133,15 +132,15 @@ const ClosedLines = memo(function ClosedLines({ lines }: { lines: ClosedLine[] }
   );
 });
 
-const RIDER_DOTS = [1, 8];
+const RIDER_DASH = [8, 5];
 
-/** One rider-mapped trail: navy casing and mint dots, unlike any agency or OpenStreetMap line. */
+/** One rider-mapped trail: logo blue dashes on a white edge (5.0), unlike any agency or OpenStreetMap line. */
 const RiderLine = memo(function RiderLine({ trail }: { trail: PublicTrail }) {
   const c = useMemo(() => coords(trail.points), [trail.points]);
   return (
     <>
-      <Polyline coordinates={c} strokeColor={TRAIL_INK.casing} strokeWidth={7} zIndex={1} tappable={false} />
-      <Polyline coordinates={c} strokeColor={RIDER_TRAIL_INK} strokeWidth={4} lineDashPattern={RIDER_DOTS} lineCap="round" zIndex={1} tappable={false} />
+      <Polyline coordinates={c} strokeColor={RIDER_TRAIL_EDGE} strokeWidth={6.5} zIndex={1} tappable={false} />
+      <Polyline coordinates={c} strokeColor={RIDER_TRAIL_INK} strokeWidth={4} lineDashPattern={RIDER_DASH} lineCap="butt" zIndex={1} tappable={false} />
     </>
   );
 });

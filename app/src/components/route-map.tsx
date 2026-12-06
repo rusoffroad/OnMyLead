@@ -4,6 +4,7 @@ import Svg, { Circle, Polyline } from 'react-native-svg';
 
 import { Colors, RideColors } from '@/constants/theme';
 import type { LatLng } from '@/core/geo';
+import { RIDER_TRAIL_EDGE } from '@/core/nav-trails';
 import { projectRoute } from '@/core/summary';
 import { useTrailMap } from '@/hooks/use-trail-map';
 import { MapboxMap, MapboxMarker, type MapLine, type MapboxMapHandle } from './mapbox-map';
@@ -30,7 +31,7 @@ function RouteMapboxPreview({ route, width = 320, height = 180, color = RideColo
     if (ready) map.current?.fit(route, { top: 24, right: 24, bottom: 24, left: 24 }, false);
   }, [ready, route]);
   const lines = useMemo<MapLine[]>(
-    () => [{ id: 'preview', points: route, color, width: 4, casing: Colors.background, casingWidth: 8, ...(dotted ? { dash: [1, 8] } : {}) }],
+    () => [{ id: 'preview', points: route, color, width: 4, casing: dotted ? RIDER_TRAIL_EDGE : Colors.background, casingWidth: dotted ? 6.5 : 8, ...(dotted ? { dash: [8, 5] } : {}) }],
     [route, color, dotted],
   );
   const dot = (fill: string) => <View style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: fill, borderWidth: 2, borderColor: '#fff' }} />;
@@ -59,14 +60,18 @@ function SketchRouteMap({ route, width = 320, height = 180, color = RideColors.y
       accessibilityLabel={label}
       style={{ width: '100%', aspectRatio: width / height, borderRadius: 12, overflow: 'hidden', backgroundColor: '#1b1d1f' }}>
       <Svg width="100%" height="100%" viewBox={`0 0 ${width} ${height}`}>
+        {dotted ? (
+          // A rider's trail: blue dashes on a white edge, like on the map (5.0).
+          <Polyline points={xy.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')} fill="none" stroke={RIDER_TRAIL_EDGE} strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />
+        ) : null}
         <Polyline
           points={xy.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}
           fill="none"
           stroke={color}
           strokeWidth={dotted ? 4.5 : 3}
-          strokeDasharray={dotted ? '0.1 8' : undefined}
+          strokeDasharray={dotted ? '9 6' : undefined}
           strokeLinejoin="round"
-          strokeLinecap="round"
+          strokeLinecap={dotted ? 'butt' : 'round'}
         />
         <Circle cx={start.x} cy={start.y} r={6} fill={RideColors.green} stroke="#fff" strokeWidth={2} />
         <Circle cx={end.x} cy={end.y} r={6} fill={RideColors.red} stroke="#fff" strokeWidth={2} />

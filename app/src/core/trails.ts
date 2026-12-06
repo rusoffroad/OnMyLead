@@ -39,13 +39,14 @@ export const TRAILS_MIN_Z = 9;
 
 /**
  * Line colors in RGBA, shared with the app's own trail lines (TRAIL_INK) so every source reads as
- * one map. Trails are a bright amber that stands out on forest, desert and snow imagery alike;
- * roads are near white; both sit on a wide navy casing. Closed lines are red dashes on that navy,
+ * one map. Trails are a solid OnMyLead amber (5.0 redesign: solid, not dashed, so a rider can follow
+ * one at a glance) that stands out on forest, desert and snow imagery alike; roads are thin and
+ * pale sand (dirt roads) so trails stand out; both sit on a navy casing. Closed lines are red dashes on that navy,
  * a barricade look that can't be mistaken for the ride's solid red route.
  */
 const INK = {
-  trail: [255, 196, 61, 255],
-  road: [246, 248, 251, 255],
+  trail: [255, 176, 32, 255],
+  road: [232, 217, 188, 255],
   closed: [255, 69, 58, 255],
   /** Width-limited trails (50" or narrower, or dirt bikes only): orange, shorter dashes. */
   narrow: [255, 122, 26, 255],
@@ -60,8 +61,8 @@ const INK = {
 
 /** The same colors for lines the app draws itself (OpenStreetMap tracks, seasonal closures, the website). */
 export const TRAIL_INK = {
-  trail: '#FFC43D',
-  road: '#F6F8FB',
+  trail: '#FFB020',
+  road: '#E8D9BC',
   closed: '#FF453A',
   casing: 'rgba(10,22,38,0.84)',
 } as const;
@@ -149,7 +150,7 @@ export const MVUM_STREET_LEGAL_SYMBOLS = ['3', '4'];
 const inList = (field: string, values: string[]) => `${field} IN (${values.map((v) => `'${v}'`).join(',')})`;
 const notInList = (field: string, values: string[]) => `(${field} IS NULL OR ${field} NOT IN (${values.map((v) => `'${v}'`).join(',')}))`;
 
-const TRAIL_W = 2.6;
+const TRAIL_W = 3;
 const ROAD_W = 2.2;
 const CLOSED_W = 2.2;
 const HIKE_W = 1.8;
@@ -177,7 +178,7 @@ export const TRAIL_SOURCES: Record<TrailSourceId, TrailSource> = {
     // only are street-legal. Trails sit above roads. Labels read "Name 123".
     dynamicLayers: [
       ...cased(211, 2, INK.narrow, TRAIL_W, { style: 'esriSLSShortDash', where: inList('symbol', MVUM_NARROW_SYMBOLS), feature: 'narrow', labelExpression: '[name] CONCAT " " CONCAT [id]' }),
-      ...cased(201, 2, INK.trail, TRAIL_W, { style: 'esriSLSDash', where: notInList('symbol', MVUM_NARROW_SYMBOLS), feature: 'offroad', labelExpression: '[name] CONCAT " " CONCAT [id]' }),
+      ...cased(201, 2, INK.trail, TRAIL_W, { where: notInList('symbol', MVUM_NARROW_SYMBOLS), feature: 'offroad', labelExpression: '[name] CONCAT " " CONCAT [id]' }),
       ...cased(111, 1, INK.streetLegal, ROAD_W, { where: inList('symbol', MVUM_STREET_LEGAL_SYMBOLS), feature: 'streetLegal', labelExpression: '[name] CONCAT " " CONCAT [id]' }),
       ...cased(101, 1, INK.road, ROAD_W, { where: notInList('symbol', MVUM_STREET_LEGAL_SYMBOLS), feature: 'dirtRoads', labelExpression: '[name] CONCAT " " CONCAT [id]' }),
     ],
@@ -191,7 +192,7 @@ export const TRAIL_SOURCES: Record<TrailSourceId, TrailSource> = {
     // Open routes first so they draw over the rest. Routes closed to motor vehicles are BLM's foot
     // and horse trails, drawn as hiking trails (their card still says closed to off-highway vehicles).
     dynamicLayers: [
-      ...BLM_LAYERS.trails.flatMap((l) => cased(310 + l * 10, l, INK.trail, TRAIL_W, { style: 'esriSLSDash', feature: 'offroad', labelExpression: '[ROUTE_PRMRY_NM]' })),
+      ...BLM_LAYERS.trails.flatMap((l) => cased(310 + l * 10, l, INK.trail, TRAIL_W, { feature: 'offroad', labelExpression: '[ROUTE_PRMRY_NM]' })),
       ...BLM_LAYERS.roads.flatMap((l) => cased(310 + l * 10, l, INK.road, ROAD_W, { feature: 'dirtRoads', labelExpression: '[ROUTE_PRMRY_NM]' })),
       ...BLM_LAYERS.closed.flatMap((l) => cased(310 + l * 10, l, INK.hiking, HIKE_W, { style: 'esriSLSDashDot', feature: 'hiking', casing: false, labelExpression: '[ROUTE_PRMRY_NM]' })),
     ],

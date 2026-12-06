@@ -1132,7 +1132,7 @@ function ExplorePanel({
           <View style={{ gap: 10 }}>
             <Text style={styles.hint}>
               {tr('Tap any line to see what it is.')}{' '}
-              {mintHint[0]}<Text style={{ color: RIDER_TRAIL_INK }}>{tr('Mint dotted lines')}</Text>{mintHint[1]}
+              {mintHint[0]}<Text style={{ color: RIDER_TRAIL_INK }}>{tr('Blue dashed lines')}</Text>{mintHint[1]}
             </Text>
             <Pressable accessibilityRole="button" onPress={onMyTrails} style={({ pressed }) => [styles.wideBtn, pressed && { opacity: 0.85 }]}>
               <Text style={styles.wideBtnText}>{tr('My Trails')}</Text>

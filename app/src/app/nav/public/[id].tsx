@@ -12,7 +12,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Button, ErrorText, Screen } from '@/components/ui';
 import { Colors, font, Radius, Spacing, themedStyles } from '@/constants/theme';
 import {
-  difficultyColor, difficultyLabel, feet, feetOrMiles, mappedBy, RIDER_TRAIL_INK, seasonLabel, surfaceLabel, vehicleLabel, type PublicTrail,
+  difficultyColor, difficultyLabel, feet, feetOrMiles, mappedBy, RIDER_TRAIL_EDGE, RIDER_TRAIL_INK, seasonLabel, surfaceLabel, vehicleLabel, type PublicTrail,
 } from '@/core/nav-trails';
 import { useLayout } from '@/hooks/use-layout';
 import { confirmAsync } from '@/lib/confirm';
@@ -95,7 +95,7 @@ export default function PublicTrailPage() {
   const info = (
     <>
       <View style={styles.userRow}>
-        <Svg width={26} height={8}><Path d="M3 4H23" stroke={RIDER_TRAIL_INK} strokeWidth={3.6} strokeLinecap="round" strokeDasharray="0.1 5.5" /></Svg>
+        <Svg width={26} height={8}><Path d="M2 4H24" stroke={RIDER_TRAIL_EDGE} strokeWidth={6} strokeLinecap="round" /><Path d="M2 4H24" stroke={RIDER_TRAIL_INK} strokeWidth={3.6} strokeDasharray="5 3" /></Svg>
         <Text style={styles.user}>{tr('User Submitted Trail')}</Text>
       </View>
       <Text style={styles.title} accessibilityRole="header">{t.name}</Text>

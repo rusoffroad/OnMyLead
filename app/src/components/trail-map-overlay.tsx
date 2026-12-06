@@ -6,7 +6,7 @@ import Svg, { Defs, Ellipse, LinearGradient, Path, Rect, Stop } from 'react-nati
 
 import { Colors, font, Glass, GlassSurface, Radius, themedStyles } from '@/constants/theme';
 import type { LatLng } from '@/core/geo';
-import { difficultyColor, difficultyLabel, feetOrMiles, mappedBy, RIDER_TRAIL_INK, vehicleLabel, type PublicTrail } from '@/core/nav-trails';
+import { difficultyColor, difficultyLabel, feetOrMiles, mappedBy, RIDER_TRAIL_EDGE, RIDER_TRAIL_INK, vehicleLabel, type PublicTrail } from '@/core/nav-trails';
 import { formatBytes, IMAGERY_ATTRIBUTION, statusLine, type OfflineChoice } from '@/core/offline-maps';
 import { OSM_ATTRIBUTION } from '@/core/osm-trails';
 import { RADAR_ATTRIBUTION } from '@/core/weather';
@@ -425,16 +425,16 @@ function QuickArt({ id, on }: { id: QuickLayer['id']; on: boolean }) {
         {id === 'streets' ? (
           <>
             <Path d="M-4 46 C40 40 80 18 164 12" stroke={casing} strokeWidth={8.5} fill="none" strokeLinecap="round" />
-            <Path d="M-4 46 C40 40 80 18 164 12" stroke={ink(FEATURE_INK.highway)} strokeWidth={5} fill="none" strokeLinecap="round" />
+            <Path d="M-4 46 C40 40 80 18 164 12" stroke={ink(FEATURE_INK.highway)} strokeWidth={3.8} fill="none" strokeLinecap="round" />
             <Path d="M52 -4 C58 20 70 40 74 60" stroke={casing} strokeWidth={6.5} fill="none" />
-            <Path d="M52 -4 C58 20 70 40 74 60" stroke={ink(FEATURE_INK.road)} strokeWidth={3.4} fill="none" />
+            <Path d="M52 -4 C58 20 70 40 74 60" stroke={ink(FEATURE_INK.road)} strokeWidth={2.6} fill="none" />
             <Path d="M110 60 C116 46 128 34 150 30" stroke={casing} strokeWidth={6} fill="none" />
-            <Path d="M110 60 C116 46 128 34 150 30" stroke={ink(FEATURE_INK.dirtRoad)} strokeWidth={2.8} fill="none" />
+            <Path d="M110 60 C116 46 128 34 150 30" stroke={ink(FEATURE_INK.dirtRoad)} strokeWidth={2.2} fill="none" />
           </>
         ) : id === 'offroad' ? (
           <>
             <Path d="M-4 40 C30 44 52 14 92 20 S140 44 164 30" stroke={casing} strokeWidth={7.5} fill="none" strokeLinecap="round" />
-            <Path d="M-4 40 C30 44 52 14 92 20 S140 44 164 30" stroke={ink(FEATURE_INK.trail)} strokeWidth={3.6} strokeDasharray="10 5.5" fill="none" />
+            <Path d="M-4 40 C30 44 52 14 92 20 S140 44 164 30" stroke={ink(FEATURE_INK.trail)} strokeWidth={4} strokeLinecap="round" fill="none" />
             <Path d="M96 20 C104 6 120 2 140 -4" stroke={casing} strokeWidth={7} fill="none" />
             <Path d="M96 20 C104 6 120 2 140 -4" stroke={ink(FEATURE_INK.narrow)} strokeWidth={3.4} strokeDasharray="4.5 3.4" fill="none" />
           </>
@@ -877,7 +877,7 @@ function FeatureSample({ feature, on }: { feature: MapFeature; on: boolean }) {
   return (
     <Svg width={44} height={32} viewBox="0 0 44 32" style={styles.sample}>
       <Rect width={44} height={32} fill={ground} />
-      {ink.casing ? <Path d={d} stroke="rgba(10,22,38,0.9)" strokeWidth={(ink.width + 3.2) * scale} strokeLinecap="round" fill="none" /> : (
+      {ink.casing ? <Path d={d} stroke={ink.edge ?? 'rgba(10,22,38,0.9)'} strokeWidth={(ink.width + (ink.edge ? 2.5 : 3.2)) * scale} strokeLinecap="round" fill="none" /> : (
         <Path d={d} stroke="rgba(10,22,38,0.6)" strokeWidth={(ink.width + 1.6) * scale} fill="none" />
       )}
       <Path
@@ -885,7 +885,7 @@ function FeatureSample({ feature, on }: { feature: MapFeature; on: boolean }) {
         stroke={color}
         strokeWidth={ink.width * scale}
         strokeDasharray={ink.dash ? ink.dash.map((n) => n * scale).join(' ') : undefined}
-        strokeLinecap={feature.id === 'riderTrails' ? 'round' : 'butt'}
+        strokeLinecap={ink.dash ? 'butt' : 'round'}
         fill="none"
       />
     </Svg>
@@ -934,7 +934,7 @@ function StyleThumb({ base }: { base: BaseMap }) {
         <Path d="M52 8 L60 16 L56 18 L50 14 L44 18 Z" fill="#E9E3D2" />
         <Path d="M0 50 C18 40 30 46 44 36 S70 30 100 42" stroke="#FFFFFF" strokeOpacity={0.45} strokeWidth={1} fill="none" />
         <Path d="M0 58 C20 50 34 56 50 46 S76 42 100 52" stroke="#FFFFFF" strokeOpacity={0.45} strokeWidth={1} fill="none" />
-        <Path d="M6 62 C24 52 40 54 54 40" stroke={TRAIL_INK.trail} strokeWidth={2.4} strokeDasharray="5 3" fill="none" />
+        <Path d="M6 62 C24 52 40 54 54 40" stroke={TRAIL_INK.trail} strokeWidth={2.6} strokeLinecap="round" fill="none" />
       </Svg>
     );
   }
@@ -1059,7 +1059,7 @@ export function TrailCard({ info, onClose }: { info: TrailInfo; onClose: () => v
 }
 
 /**
- * A trail another rider mapped and shared. It says plainly that it's user submitted (mint, like its
+ * A trail another rider mapped and shared. It says plainly that it's user submitted (blue, like its
  * dotted line), who mapped it and when, its ratings, and offers Rate, Navigate and Details.
  */
 export function RiderTrailCard({ t, onClose, onRate, onFollow }: { t: PublicTrail; onClose: () => void; onRate: () => void; onFollow: () => void }) {
@@ -1073,7 +1073,7 @@ export function RiderTrailCard({ t, onClose, onRate, onFollow }: { t: PublicTrai
       <View style={styles.cardHead}>
         <View style={{ flex: 1, gap: 3 }}>
           <View style={styles.userRow}>
-            <Svg width={22} height={8}><Path d="M3 4H19" stroke={RIDER_TRAIL_INK} strokeWidth={3.6} strokeLinecap="round" strokeDasharray="0.1 5.5" /></Svg>
+            <Svg width={22} height={8}><Path d="M2 4H20" stroke={RIDER_TRAIL_EDGE} strokeWidth={6} strokeLinecap="round" /><Path d="M2 4H20" stroke={RIDER_TRAIL_INK} strokeWidth={3.6} strokeDasharray="5 3" /></Svg>
             <Text style={styles.userText}>{tr('User Submitted Trail')}</Text>
           </View>
           <Text style={styles.cardTitle} numberOfLines={2}>{t.name}</Text>

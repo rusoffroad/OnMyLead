@@ -82,7 +82,7 @@ export type TrailMap = {
   /** The map's 3D button: 3D Terrain on, or back to the flat style the rider had before (Satellite unless it was Topo). */
   toggle3d: () => void;
   setTrails: (on: boolean) => void;
-  /** Trails riders mapped and shared, drawn mint and dotted (see core/nav-trails). */
+  /** Trails riders mapped and shared, drawn in blue dashes (see core/nav-trails). */
   riderTrailsOn: boolean;
   setRiderTrails: (on: boolean) => void;
   riderTrails: PublicTrail[];

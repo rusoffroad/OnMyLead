@@ -7,7 +7,7 @@ import { Colors } from '@/constants/theme';
 import { isLatLng, type LatLng } from '@/core/geo';
 import type { Inset } from '@/core/map-center';
 import { JUNCTION_QUERY_FILTER, junctionLines } from '@/core/intersections';
-import { RIDER_TRAIL_INK } from '@/core/nav-trails';
+import { RIDER_TRAIL_EDGE, RIDER_TRAIL_INK } from '@/core/nav-trails';
 import { parkPieces, parkSummaryLine, PARK_NAMES_MIN_Z } from '@/core/park-trails';
 import {
   AGENCY_TILE_SIZE, cameraPadding, fitCorners, flatLook, linesGeoJSON, lookPitch, mapboxAgencyTemplate, mapboxStyleFor, metersPerPointAt, NATIVE_TRACKS_MIN_ZOOM,
@@ -458,8 +458,9 @@ const Fill = memo(function Fill({ fill }: { fill: MapFill }) {
   );
 });
 
-const OPEN_DASH = [9 / 3.2, 5 / 3.2];
 const CLOSED_DASH = [5 / 3.2, 5 / 3.2];
+/** Rider trails: logo blue dashes (in line widths) on a white edge (5.0). */
+const RIDER_DASH = [8 / 4, 5 / 4];
 const HIKE = FEATURE_BY_ID.hiking.ink;
 const HIKE_DASH = (HIKE.dash ?? []).map((d) => Math.max(0.1, d / HIKE.width));
 const OSM_LAYERS = osmFeatureLayers();
@@ -468,7 +469,7 @@ const OSM_LAYERS = osmFeatureLayers();
  * Map Features, matching the flat maps: land tints and the agencies' own squares draped on the
  * ground (useTrailMap agencyLayers), OpenStreetMap roads, tracks and paths drawn by Mapbox from
  * the vector squares (core/map-features osmFeatureLayers), the app's own copies of the tracks
- * farther out, today's seasonal closures, trail names, and rider-mapped trails as mint dots.
+ * farther out, today's seasonal closures, trail names, and rider-mapped trails as blue dashes with a white edge.
  */
 const TrailLayers = memo(function TrailLayers({ trail }: { trail: TrailMap }) {
   const { trails, offline, osmLines, closedLines, labels, riderTrails, features, agencyLayers, parkTrails, parkLabels, parks } = trail;
@@ -522,12 +523,12 @@ const TrailLayers = memo(function TrailLayers({ trail }: { trail: TrailMap }) {
           maxZoomLevel={ownMax}
           style={{ lineColor: HIKE.color, lineWidth: HIKE.width, lineDasharray: HIKE_DASH, visibility: shown }}
         />
-        <Mapbox.LineLayer id="oml-tracks-case" filter={['!=', ['get', 'path'], true]} maxZoomLevel={ownMax} style={{ lineColor: TRAIL_INK.casing, lineWidth: 6.5, lineJoin: 'round', visibility: shown }} />
+        <Mapbox.LineLayer id="oml-tracks-case" filter={['!=', ['get', 'path'], true]} maxZoomLevel={ownMax} style={{ lineColor: TRAIL_INK.casing, lineWidth: 7, lineJoin: 'round', visibility: shown }} />
         <Mapbox.LineLayer
           id="oml-tracks-open"
           filter={['all', ['!=', ['get', 'closed'], true], ['!=', ['get', 'path'], true]]}
           maxZoomLevel={ownMax}
-          style={{ lineColor: TRAIL_INK.trail, lineWidth: 3.2, lineDasharray: OPEN_DASH, visibility: shown }}
+          style={{ lineColor: TRAIL_INK.trail, lineWidth: 3.6, lineJoin: 'round', lineCap: 'round', visibility: shown }}
         />
         <Mapbox.LineLayer
           id="oml-tracks-closed"
@@ -541,8 +542,8 @@ const TrailLayers = memo(function TrailLayers({ trail }: { trail: TrailMap }) {
         <Mapbox.LineLayer id="oml-closures-line" style={{ lineColor: TRAIL_INK.closed, lineWidth: 3.2, lineDasharray: CLOSED_DASH, visibility: shown }} />
       </Mapbox.ShapeSource>
       <Mapbox.ShapeSource id="oml-rider-trails" shape={riders}>
-        <Mapbox.LineLayer id="oml-rider-trails-case" style={{ lineColor: TRAIL_INK.casing, lineWidth: 7, lineJoin: 'round' }} />
-        <Mapbox.LineLayer id="oml-rider-trails-dots" style={{ lineColor: RIDER_TRAIL_INK, lineWidth: 4, lineCap: 'round', lineDasharray: [0.25, 2] }} />
+        <Mapbox.LineLayer id="oml-rider-trails-case" style={{ lineColor: RIDER_TRAIL_EDGE, lineWidth: 6.5, lineJoin: 'round' }} />
+        <Mapbox.LineLayer id="oml-rider-trails-dots" style={{ lineColor: RIDER_TRAIL_INK, lineWidth: 4, lineCap: 'butt', lineDasharray: RIDER_DASH }} />
       </Mapbox.ShapeSource>
       <Mapbox.ShapeSource id="oml-park-trails" shape={parkLines}>
         <Mapbox.LineLayer id="oml-park-trails-case" style={{ lineColor: TRAIL_INK.casing, lineWidth: ['case', ['get', 'road'], 5.2, 7], lineJoin: 'round' }} />
