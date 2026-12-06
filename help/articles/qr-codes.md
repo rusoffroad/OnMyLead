@@ -4,7 +4,7 @@ summary: Show your ride's QR code so riders can scan it at the trailhead, share 
 category: joining
 order: 40
 release: "1.0"
-updated: 2026-11-10
+updated: 2026-12-06
 sources:
   - app/src/components/ride-qr-sheet.tsx
   - app/src/components/ride-qr.tsx
@@ -26,7 +26,12 @@ Every ride has its own QR code. It's the quickest way to get riders on your ride
 
 ## Show Your Ride's QR Code
 
+:::until 5.0
 1. Open the ride page. Right after creating a ride, the invite card is at the top. Later, tap **Riders** to find it.
+:::
+:::release 5.0
+1. Open the ride page. Right after creating a ride, the invite card is at the top. Later, tap **Invite Riders**.
+:::
 2. Tap **Show QR Code**, or tap the small QR code on the card.
 
 The QR code opens full screen with the ride name and the invite code under it (**Or Enter Code**), so riders can type the code if their camera won't scan. Tap **Done** to close it.
