@@ -16,7 +16,8 @@ Feature change → cross-platform implementation → testing → documentation �
 3. **Logic in `app/src/core/`** with vitest tests, so every platform runs the same rules.
 4. **Screens** in `app/src/app/` and `app/src/components/`, shared by all devices, laid out for
    phone and tablet (section 2). Platform-specific code only in `app/src/lib/` or `*.ios.tsx` /
-   `*.android.tsx` / `*.web.tsx` files (section 3).
+   `*.android.tsx` / `*.web.tsx` files (section 3). Design, placement and the visual review follow
+   the `onmylead-design-system` skill (`.claude/skills/onmylead-design-system/`).
 5. **Admin Dashboard** (`app/src/app/admin/`) when the feature has data the owner needs to see or
    manage (counts, moderation, subscriptions, settings).
 6. **Help Center + showcase** in the same pull request (`CLAUDE.md`).

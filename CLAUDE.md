@@ -88,6 +88,18 @@ pass; the Help Center and showcase are updated; the parity tracker row is update
 Full standards (layouts, location, billing, testing matrix, store rules):
 `docs/development-standards.md`. What the app does today: `docs/feature-inventory.md`.
 
+## Design: use the `onmylead-design-system` skill
+
+Every change riders can see (a new feature, a screen, layout, navigation, copy, icons, colours,
+the redesign) and every design review starts by loading the project skill
+`.claude/skills/onmylead-design-system/` and follows it: the three primary jobs, the placement
+ladder (no feature clutter), map-first and outdoor rules, tokens and components, and the visual
+quality review with phone and tablet screenshots. Product philosophy: **Open the app. Start
+riding. Everything else is there when you need it.** The skill sits under Chris's word and these
+rules, and above general design skills such as `frontend-design` or Expo's, which are for craft
+only (they never change OnMyLead's brand, Title Case or structure). No feature is removed in the
+name of simplicity.
+
 ## Help Center: update it in the same pull request
 
 The guides at onmylead.com/help (`help/articles/*.md`) must match what the app does. Whenever a
