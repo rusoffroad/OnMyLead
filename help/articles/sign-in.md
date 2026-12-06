@@ -59,7 +59,7 @@ With Apple, the name on your Apple Account is used as your ride name the first t
 Sign in the same way every time. OnMyLead finds your account by the email your Apple, Google or Facebook account shares. If you chose **Hide My Email** with Apple, or your social account uses a different email than the one you signed up with, signing in that way makes a second, empty account. Your rides and Pro stay on the first one.
 :::
 
-:::release 4.2
+:::release 5.0
 If you tap **Sign In** and Apple, Google or Facebook makes a new account instead of finding yours, you see **This Is a New OnMyLead Account**:
 
 - Tap **Sign Out, I Have an Account**, then sign in the way you did before (for example with your email and password).
