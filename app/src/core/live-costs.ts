@@ -66,6 +66,19 @@ export function isTrackRefused(error: { code?: string | null; status?: number | 
   return error.code === '42501' || error.code === '23503' || error.status === 403;
 }
 
+/**
+ * An upload still running after this long is treated as stuck. Every request in it gives up after
+ * 20 s (core/request-timeout), so a healthy upload is long done by then; one that never settles
+ * (seen on the Dec 2026 group ride: positions kept going up but the track stopped for hours until
+ * the app was restarted) must not block every later upload.
+ */
+export const TRACK_FLUSH_STUCK_MS = 3 * 60_000;
+
+/** Whether the upload that started at `startedAt` is stuck, so a new one may start. */
+export function isTrackFlushStuck(startedAt: number | null, now: number): boolean {
+  return startedAt != null && now - startedAt >= TRACK_FLUSH_STUCK_MS;
+}
+
 /** The newest points, at most TRACK_QUEUE_MAX_POINTS. */
 export function capTrackQueue<T>(points: T[]): T[] {
   return points.length > TRACK_QUEUE_MAX_POINTS ? points.slice(points.length - TRACK_QUEUE_MAX_POINTS) : points;
