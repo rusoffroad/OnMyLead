@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import { extendTrail, type LeaderTrail } from '../freeride';
 import type { LatLng } from '../geo';
-import { keepSame, lastCrossing, ridden, TRACKLINE_BREAK_M, tracklineError, tracklineOn, tracklinePieces } from '../leader-trackline';
+import {
+  keepSame, lastCrossing, ridden, TRACKLINE_BREAK_M, TRACKLINE_TAIL_KEEP_M, TRACKLINE_TAIL_STALE_MS, TrailTail, tracklineError, tracklineMode, tracklineOn, tracklinePieces,
+} from '../leader-trackline';
+import { cumulativeM } from '../route';
 
 const start: LatLng = { lat: 38.5, lng: -109.5 };
 const M_LAT = 111_195;
@@ -185,5 +188,103 @@ describe('tracklineError', () => {
     expect(tracklineError('Only the leader can do that.')).toBe('Only the leader can do that.');
     expect(tracklineError('TypeError: Network request failed')).toMatch(/No signal/);
     expect(tracklineError('Something else')).toBe('Something else');
+  });
+});
+
+describe('clearing behind the group (TrailTail)', () => {
+  const NOW = 10_000_000;
+  /** The leader's trail as a phone keeps it (ride 'ride', leader 'lead'). */
+  function keptTrail(spots: LatLng[]): LeaderTrail {
+    let t: LeaderTrail | null = null;
+    for (const p of spots) t = extendTrail(t, 'ride', 'lead', p, NOW);
+    return t!;
+  }
+  const rider = (id: string, spot: LatLng | null, atMs: number | null = NOW) => ({ id, at: spot, atMs });
+  /** Meters along the trail where the line now starts. */
+  const startsAt = (t: LeaderTrail, cut: number) => cumulativeM(t.points)[cut];
+
+  it('picks the mode: clear by default and for rides saved before the column, keep only when asked', () => {
+    expect(tracklineMode(null)).toBe('clear');
+    expect(tracklineMode({})).toBe('clear');
+    expect(tracklineMode({ leader_trackline_mode: null })).toBe('clear');
+    expect(tracklineMode({ leader_trackline_mode: 'clear' })).toBe('clear');
+    expect(tracklineMode({ leader_trackline_mode: 'keep' })).toBe('keep');
+    expect(tracklineMode({ leader_trackline_mode: 'junk' })).toBe('clear');
+  });
+
+  it('clears the line up to just behind the last rider in line', () => {
+    const t = keptTrail(path([[0, 0], [3000, 0]]));
+    const tail = new TrailTail();
+    const cut = tail.cut(t, [rider('lead', at(3000)), rider('a', at(2500)), rider('b', at(1200)), rider('c', at(2000))], NOW);
+    expect(startsAt(t, cut)).toBeGreaterThan(1200 - TRACKLINE_TAIL_KEEP_M - 40);
+    expect(startsAt(t, cut)).toBeLessThanOrEqual(1200 - TRACKLINE_TAIL_KEEP_M + 1);
+    // And the pieces drawn from there start there.
+    expect(tracklinePieces(t.points.slice(cut)).fresh[0][0]).toEqual(t.points[cut]);
+  });
+
+  it('keeps the whole line while the group is still at the start, or nobody else is on the trail', () => {
+    const t = keptTrail(path([[0, 0], [2000, 0]]));
+    expect(new TrailTail().cut(t, [rider('lead', at(2000)), rider('a', at(20))], NOW)).toBe(0);
+    expect(new TrailTail().cut(t, [rider('lead', at(2000))], NOW)).toBe(0);
+    // A rider who took another way (far off the trail) holds nothing back, and clears nothing either.
+    expect(new TrailTail().cut(t, [rider('lead', at(2000)), rider('x', at(1000, 5000))], NOW)).toBe(0);
+    expect(new TrailTail().cut(null, [rider('a', at(10))], NOW)).toBe(0);
+  });
+
+  it('moves up as the last rider rides on, and never past the leader\'s newest piece', () => {
+    const t = keptTrail(path([[0, 0], [2000, 0]]));
+    const tail = new TrailTail();
+    const c1 = tail.cut(t, [rider('lead', at(2000)), rider('a', at(500))], NOW);
+    const c2 = tail.cut(t, [rider('lead', at(2000)), rider('a', at(1500))], NOW);
+    expect(c2).toBeGreaterThan(c1);
+    const c3 = tail.cut(t, [rider('lead', at(2000)), rider('a', at(2000))], NOW);
+    expect(c3).toBeLessThanOrEqual(t.points.length - 2);
+  });
+
+  it('on an out-and-back, a rider still on the way out keeps the line they have yet to ride', () => {
+    // Leader rides 1.5 km north and back 1 km; a rider is 300 m in on the way out, right beside the way back.
+    const t = keptTrail(path([[0, 0], [1500, 0], [1500, 8], [500, 8]]));
+    const tail = new TrailTail();
+    const cut = tail.cut(t, [rider('lead', at(500, 8)), rider('a', at(300))], NOW);
+    expect(startsAt(t, cut)).toBeLessThan(300);
+    // Riding on north, then back south past where the line first came alongside the way back.
+    for (const n of [600, 900, 1200, 1400, 1490]) tail.cut(t, [rider('lead', at(500, 8)), rider('a', at(n))], NOW);
+    let back = 0;
+    for (const n of [1500, 1450, 1400, 1350, 1300, 1250, 1200]) back = tail.cut(t, [rider('lead', at(500, 8)), rider('a', at(n, 8))], NOW);
+    // Now the way out is behind everyone: the line runs from just behind the rider on the way back.
+    expect(startsAt(t, back)).toBeGreaterThan(1500 + 150);
+    // So the old way out no longer shows where the group comes back over it.
+    expect(tracklinePieces(t.points.slice(back)).old).toEqual([]);
+  });
+
+  it('a rider who left the ride, or has shared no spot for a while, stops holding the line back', () => {
+    const t = keptTrail(path([[0, 0], [3000, 0]]));
+    const tail = new TrailTail();
+    tail.cut(t, [rider('lead', at(3000)), rider('a', at(2500)), rider('slow', at(100))], NOW);
+    // 'slow' left the ride.
+    expect(startsAt(t, tail.cut(t, [rider('lead', at(3000)), rider('a', at(2500))], NOW))).toBeGreaterThan(2000);
+    // 'gone' stopped sharing long ago: their old spot no longer holds the line.
+    const t2 = new TrailTail();
+    const stale = NOW - TRACKLINE_TAIL_STALE_MS - 1;
+    expect(startsAt(t, t2.cut(t, [rider('lead', at(3000)), rider('a', at(2500)), rider('gone', at(100), stale)], NOW))).toBeGreaterThan(2000);
+    // ...but once they share again, the line comes back behind them.
+    expect(startsAt(t, t2.cut(t, [rider('lead', at(3000)), rider('a', at(2500)), rider('gone', at(100))], NOW))).toBeLessThan(100);
+  });
+
+  it('a rider with no spot right now still holds the line where they were last seen', () => {
+    const t = keptTrail(path([[0, 0], [3000, 0]]));
+    const tail = new TrailTail();
+    tail.cut(t, [rider('lead', at(3000)), rider('a', at(2500)), rider('b', at(800))], NOW);
+    const cut = tail.cut(t, [rider('lead', at(3000)), rider('a', at(2600)), rider('b', null, NOW - 60_000)], NOW);
+    expect(startsAt(t, cut)).toBeLessThan(800);
+  });
+
+  it('starts over with a new leader', () => {
+    const t = keptTrail(path([[0, 0], [3000, 0]]));
+    const tail = new TrailTail();
+    tail.cut(t, [rider('lead', at(3000)), rider('a', at(2500))], NOW);
+    let other: LeaderTrail | null = null;
+    for (const p of path([[0, 100], [3000, 100]])) other = extendTrail(other, 'ride', 'lead2', p, NOW);
+    expect(tail.cut(other!, [rider('lead2', at(3000, 100)), rider('a', at(5000, 5000))], NOW)).toBe(0);
   });
 });

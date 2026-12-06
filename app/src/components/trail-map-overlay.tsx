@@ -655,7 +655,19 @@ function MapFeaturesList({ trail, lookupHint }: { trail: TrailMap; lookupHint: s
   );
 }
 
-export type TracklineSwitch = { on: boolean; busy?: boolean; onChange: (on: boolean) => void };
+export type TracklineSwitch = {
+  on: boolean;
+  busy?: boolean;
+  onChange: (on: boolean) => void;
+  /** 'clear': the line disappears once the last rider in line has passed it; 'keep': it stays for the ride. */
+  mode?: 'clear' | 'keep';
+  onMode?: (mode: 'clear' | 'keep') => void;
+};
+
+const TRACKLINE_MODES: { id: 'clear' | 'keep'; name: string }[] = [
+  { id: 'clear', name: 'Disappearing' },
+  { id: 'keep', name: 'Permanent' },
+];
 
 /**
  * The leader's Leader Trackline switch: free for everyone, and for the whole ride (every rider's
@@ -685,7 +697,11 @@ function TracklineRow({ sw }: { sw: TracklineSwitch }) {
         </Svg>
         <View style={{ flex: 1, gap: 1 }}>
           <Text style={[styles.featureName, !sw.on && { color: Colors.textSecondary }]} numberOfLines={1}>{sw.on ? tr('On for Everyone') : tr('Off for Everyone')}</Text>
-          <Text style={styles.featureDetail} numberOfLines={3}>{tr('Shows where you’ve led on every rider’s map. Cross back over it and the older pass fades.')}</Text>
+          <Text style={styles.featureDetail} numberOfLines={3}>
+            {sw.on && sw.onMode && sw.mode !== 'keep'
+              ? tr('Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.')
+              : tr('Shows where you’ve led on every rider’s map. Cross back over it and the older pass fades.')}
+          </Text>
         </View>
         {sw.busy ? (
           <ActivityIndicator color={Colors.text} size="small" />
@@ -699,6 +715,34 @@ function TracklineRow({ sw }: { sw: TracklineSwitch }) {
           </View>
         )}
       </Pressable>
+      {sw.on && sw.onMode ? (
+        <View style={styles.switchRow}>
+          <View style={{ flex: 1, gap: 1 }}>
+            <Text style={styles.switchName}>{tr('Trackline Behind the Group')}</Text>
+            <Text style={styles.switchDetail}>
+              {sw.mode === 'keep' ? tr('The whole line stays on the map for the ride.') : tr('Clears behind the last rider, so old passes don’t confuse anyone.')}
+            </Text>
+          </View>
+          <View style={styles.seg} accessibilityRole="radiogroup" accessibilityLabel={tr('Trackline Behind the Group')}>
+            {TRACKLINE_MODES.map((m) => {
+              const picked = (sw.mode ?? 'clear') === m.id;
+              return (
+                <Pressable
+                  key={m.id}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: picked, disabled: !!sw.busy }}
+                  accessibilityLabel={tr(m.name)}
+                  disabled={sw.busy}
+                  onPress={() => !picked && sw.onMode?.(m.id)}
+                  hitSlop={4}
+                  style={[styles.segItem, picked && styles.segOn]}>
+                  <Text style={[styles.segText, picked && styles.segTextOn]}>{tr(m.name)}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+      ) : null}
     </View>
   );
 }

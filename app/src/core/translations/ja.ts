@@ -3945,6 +3945,13 @@ const dict: Record<string, string> = {
   "Events Near You notifications are not switched on yet. They start working with the next server update.": "近くのイベントの通知はまだ有効になっていません。次のサーバー更新から使えるようになります。",
   "Farther Away": "もっと遠く",
   "Nothing within {v} miles yet, so these are farther away.": "{v}マイル以内にはまだ何もないため、もっと遠くのイベントを表示しています。",
+  "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "軌跡をすべて残す機能はまだ使えません。次のサーバー更新で使えるようになります。",
+  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "あなたが先導した道を全員の地図に表示します。列の最後のライダーが通過すると消えます。",
+  "Trackline Behind the Group": "グループ後方の軌跡",
+  "The whole line stays on the map for the ride.": "軌跡はライド中ずっと地図に残ります。",
+  "Clears behind the last rider, so old passes don’t confuse anyone.": "最後のライダーの後ろで消えるので、古い通過跡で迷いません。",
+  "Disappearing": "消える",
+  "Permanent": "残す",
 };
 
 export default dict;
