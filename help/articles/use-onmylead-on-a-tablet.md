@@ -6,6 +6,7 @@ order: 40
 release: "1.0"
 updated: 2026-12-06
 sources:
+  - app/src/components/your-ride-bar.tsx
   - app/src/app/e/[code].tsx
   - app/src/core/layout.ts
   - app/src/hooks/use-layout.ts
@@ -57,6 +58,10 @@ On **Rides**, with the tablet sideways, **Create a Ride**, **Join a Ride** and *
 :::release 2.0
 On **Rides**, with the tablet sideways, **Join a Ride**, **Create a Ride**, **Find a Ride**, **Events**, **Map Mode**, your toolkit and help stay on the left, and your rides, group, public rides, feed and badges are beside them. Upright, it's one column. See [Your Home Screen](/help/home-screen).
 :::
+:::
+
+:::release 4.2
+While you're on a live ride (or one that meets within 2 hours), a **Your Ride** tile sits at the bottom of the rail with the ride's name. Tap it to go back into Ride Mode (or the ride page before the ride starts). Upright, it's a bar on top of the tab bar, like on a phone. See [Back to Your Ride](/help/home-screen#back-to-your-ride).
 :::
 
 ## Ride Mode on a Tablet

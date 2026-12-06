@@ -6,6 +6,8 @@ import { Platform, Pressable, Text, View } from 'react-native';
 import { MAP_BLUE } from '@/components/home/map-mode-card';
 import { Colors, font, themedStyles } from '@/constants/theme';
 import { Icon, type IconName } from './icon';
+import { YourRideStrip, YourRideTile } from './your-ride-bar';
+import { refreshCurrentRide, useCurrentRide } from '@/lib/current-ride';
 import { t as tr } from '@/lib/i18n';
 
 export type TabSpec = { name: string; title: string; a11y?: string; icon: IconName; needsAccount?: boolean; railOnly?: boolean; hidden?: boolean };
@@ -72,7 +74,9 @@ export function TabBar({
   });
   // After Rides, or after Home when Rides is switched off: the middle of the bar.
   const mapAfter = shown.some((r) => r.name === MAP_KEY_AFTER) ? MAP_KEY_AFTER : shown[0]?.name;
-  return (
+  // Back to Your Ride (2026-12-06): your live (or about-to-meet) ride, one tap away on every tab.
+  const ride = useCurrentRide();
+  const bar = (
     <View
       style={rail
         ? [styles.rail, { paddingTop: Math.max(insets.top, 12) + 8, paddingBottom: Math.max(insets.bottom, 12), paddingLeft: insets.left }]
@@ -88,6 +92,7 @@ export function TabBar({
           if (spec.needsAccount && !signedIn) return router.push('/sign-in' as Href);
           const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
           if (!focused && !event.defaultPrevented) navigation.navigate(route.name, route.params);
+          if (signedIn) refreshCurrentRide();
         };
         const tab = (
           <Pressable
@@ -105,6 +110,14 @@ export function TabBar({
         );
         return map && route.name === mapAfter ? [tab, <MapKey key="map-mode" rail={rail} />] : tab;
       })}
+      {rail && ride ? <YourRideTile ride={ride} /> : null}
+    </View>
+  );
+  if (rail || !ride) return bar;
+  return (
+    <View>
+      <YourRideStrip ride={ride} gap={map && !!mapAfter} />
+      {bar}
     </View>
   );
 }
