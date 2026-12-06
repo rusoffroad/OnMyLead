@@ -6,6 +6,8 @@ order: 10
 release: "1.0"
 updated: 2026-12-06
 sources:
+  - app/src/core/current-ride.ts
+  - app/src/components/your-ride-bar.tsx
   - supabase/migrations/20261206700000_remove_ride_member.sql
   - app/src/core/offline-ride.ts
   - app/src/lib/ride-cache.ts
@@ -65,6 +67,10 @@ Ride Mode opens once the organizer starts the ride.
 
 - **Organizers:** on the ride page, tap **Start Ride Mode**. The ride goes live for everyone and Ride Mode opens.
 - **Riders:** once the ride is live, open the ride page and tap **Enter Ride Mode**. Riders on the ride also get a notification when the ride starts.
+
+:::release 4.2
+Left Ride Mode to check something else? Tap the red **Your Ride** bar on top of the tab bar (on a tablet sideways, the **Your Ride** tile at the bottom of the left rail) to go straight back in, from any tab, for as long as the ride is live. See [Back to Your Ride](/help/home-screen#back-to-your-ride).
+:::
 
 :::release 1.0.3
 The map opens centered on you, zoomed in to about 10 miles across so nearby trails show, and clear of the panels over the map. If your phone hasn't found you yet, the map centers on you as soon as it does, unless you've already moved the map yourself. If OnMyLead can't use your location, the map opens on the group, the route or the meeting point instead.
