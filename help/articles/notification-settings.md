@@ -83,7 +83,7 @@ Messages riders type in Ride Mode with **✎ Message** follow the **Rider Status
 - **New Riders**: someone joins or asks to join a ride you organize.
 - **Email When a Ride Is Cancelled**: an email as well as the notification if a ride you joined is cancelled or removed.
 
-:::release 4.2
+:::release 5.0
 **Ride Changes** also covers being taken off a ride by its leader or organizer. See [Organizer Controls](/help/organizer-controls#remove-a-rider).
 :::
 

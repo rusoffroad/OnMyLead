@@ -75,7 +75,7 @@ Tap it to open **Map Settings** (below). Swipe the sheet down, tap the map, or t
 
 In Ride Mode the leader and the ride's organizers also see **Leader Trackline** in Map Settings, to turn the line behind the leader on or off for everyone. See [Follow the Leader's Trackline](/help/leader-trackline).
 
-:::release 4.2
+:::release 5.0
 With the line on, they also pick **Disappearing** (the line clears once the last rider in line has passed it) or **Permanent** (the whole line stays for the ride).
 :::
 :::
