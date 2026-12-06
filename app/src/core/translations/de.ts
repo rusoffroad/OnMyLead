@@ -4007,6 +4007,15 @@ const dict: Record<string, string> = {
   "Invited {n} riders. They get a notification and a You’re Invited banner in the app.": "{n} Fahrer eingeladen. Sie bekommen eine Benachrichtigung und ein Du bist eingeladen-Banner in der App.",
   "Send Invite": "Einladung senden",
   "Send {n} Invites": "{n} Einladungen senden",
+  "You’re Leading Now": "Du führst jetzt",
+  "Your dot is blue and at the front of the rider line, and messages to the leader come to you.": "Dein Punkt ist blau und vorne in der Fahrerlinie, und Nachrichten an den Leader gehen an dich.",
+  "Couldn’t Pass the Lead": "Führung konnte nicht übergeben werden",
+  "Make {name} the Leader?": "{name} zum Leader machen?",
+  "{name} leads again from here: their dot turns blue and moves to the front of the rider line, and messages to the leader go to them.": "{name} führt ab jetzt wieder: Der Punkt wird blau und rückt an die Spitze der Fahrerlinie, und Nachrichten an den Leader gehen an diese Person.",
+  "{name} leads from here: their dot turns blue and moves to the front of the rider line, and messages to the leader go to them. The organizer stays the organizer.": "{name} führt ab jetzt: Der Punkt wird blau und rückt an die Spitze der Fahrerlinie, und Nachrichten an den Leader gehen an diese Person. Der Organisator bleibt Organisator.",
+  "Passing the lead from Ride Mode isn’t switched on yet.": "Die Führung im Tourmodus zu übergeben ist noch nicht eingeschaltet.",
+  "They’re already leading.": "Diese Person führt schon.",
+  "Only the leader can pass the lead.": "Nur der Leader kann die Führung übergeben.",
 };
 
 export default dict;

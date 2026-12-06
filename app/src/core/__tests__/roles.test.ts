@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { canRemoveRider, friendlyRoleError, handOffPrompt, removePrompt, rosterActions, tailGunnerId } from '../roles';
+import { canPassLead, canRemoveRider, friendlyRoleError, handOffPrompt, passLeadPrompt, removePrompt, rosterActions, tailGunnerId } from '../roles';
 
 const m = (user_id: string, role: string, status = 'joined') => ({ user_id, role, status });
 const roster = [m('o', 'organizer'), m('co', 'co_organizer'), m('a', 'rider'), m('b', 'rider'), m('w', 'rider', 'waitlisted')];
@@ -100,5 +100,49 @@ describe('removePrompt', () => {
     expect(friendlyRoleError('only the organizer or leader can remove riders')).toBe('Only the organizer or leader can remove riders.');
     expect(friendlyRoleError('the organizer can\'t be removed')).toBe('The organizer can’t be removed.');
     expect(friendlyRoleError('Could not find the function public.remove_ride_member(p_ride, p_user) in the schema cache')).toContain('switched on yet');
+  });
+});
+
+describe('canPassLead', () => {
+  it('lets the organizer who leads pass the lead to any joined rider, but not to themselves', () => {
+    expect(canPassLead(roster, 'o', 'o', 'a')).toBe(true);
+    expect(canPassLead(roster, 'o', 'o', 'co')).toBe(true);
+    expect(canPassLead(roster, 'o', 'o', 'o')).toBe(false);
+    expect(canPassLead(roster, 'o', 'o', 'w')).toBe(false);
+    expect(canPassLead(roster, 'o', 'o', 'nobody')).toBe(false);
+  });
+
+  it('lets an assigned Leader pass it on, or back to the organizer', () => {
+    const r = [m('o', 'organizer'), m('l', 'leader'), m('a', 'rider'), m('s', 'sweep')];
+    expect(canPassLead(r, 'o', 'l', 'a')).toBe(true);
+    expect(canPassLead(r, 'o', 'l', 's')).toBe(true);
+    expect(canPassLead(r, 'o', 'l', 'o')).toBe(true);
+    expect(canPassLead(r, 'o', 'l', 'l')).toBe(false);
+  });
+
+  it('lets the organizer and co-organizers move the lead while someone else leads', () => {
+    const r = [m('o', 'organizer'), m('co', 'co_organizer'), m('l', 'leader'), m('a', 'rider')];
+    expect(canPassLead(r, 'o', 'o', 'a')).toBe(true);
+    expect(canPassLead(r, 'o', 'co', 'a')).toBe(true);
+    expect(canPassLead(r, 'o', 'co', 'co')).toBe(true);
+    expect(canPassLead(r, 'o', 'co', 'l')).toBe(false);
+  });
+
+  it('never lets a rider or tail gunner who does not lead pass it, nor anyone once the ride is over', () => {
+    const r = [m('o', 'organizer'), m('a', 'rider'), m('s', 'sweep')];
+    expect(canPassLead(r, 'o', 'a', 's')).toBe(false);
+    expect(canPassLead(r, 'o', 's', 'a')).toBe(false);
+    expect(canPassLead(r, 'o', 'o', 'a', true)).toBe(false);
+    expect(canPassLead(r, 'o', null, 'a')).toBe(false);
+  });
+});
+
+describe('passLeadPrompt', () => {
+  it('asks before passing the lead, and says the organizer stays', () => {
+    const p = passLeadPrompt('Gus', false);
+    expect(p.title).toBe('Make Gus the Leader?');
+    expect(p.message).toContain('organizer stays the organizer');
+    expect(p.confirm).toBe('Make Leader');
+    expect(passLeadPrompt('Olga', true).message).toContain('Olga leads again');
   });
 });

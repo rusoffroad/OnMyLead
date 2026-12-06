@@ -4007,6 +4007,15 @@ const dict: Record<string, string> = {
   "Invited {n} riders. They get a notification and a You’re Invited banner in the app.": "라이더 {n}명을 초대했습니다. 알림과 앱 안의 초대 배너를 받습니다.",
   "Send Invite": "초대 보내기",
   "Send {n} Invites": "초대 {n}개 보내기",
+  "You’re Leading Now": "이제 당신이 리더입니다",
+  "Your dot is blue and at the front of the rider line, and messages to the leader come to you.": "당신의 점이 파란색으로 라이더 라인 맨 앞에 표시되고, 리더에게 보내는 메시지가 당신에게 옵니다.",
+  "Couldn’t Pass the Lead": "리드를 넘기지 못했습니다",
+  "Make {name} the Leader?": "{name}님을 리더로 지정할까요?",
+  "{name} leads again from here: their dot turns blue and moves to the front of the rider line, and messages to the leader go to them.": "이제 {name}님이 다시 리드합니다. 점이 파란색으로 바뀌어 라이더 라인 맨 앞으로 가고, 리더에게 보내는 메시지가 그분에게 갑니다.",
+  "{name} leads from here: their dot turns blue and moves to the front of the rider line, and messages to the leader go to them. The organizer stays the organizer.": "이제 {name}님이 리드합니다. 점이 파란색으로 바뀌어 라이더 라인 맨 앞으로 가고, 리더에게 보내는 메시지가 그분에게 갑니다. 주최자는 그대로 주최자입니다.",
+  "Passing the lead from Ride Mode isn’t switched on yet.": "라이드 모드에서 리드 넘기기는 아직 켜지지 않았습니다.",
+  "They’re already leading.": "이미 리드하고 있습니다.",
+  "Only the leader can pass the lead.": "리더만 리드를 넘길 수 있습니다.",
 };
 
 export default dict;

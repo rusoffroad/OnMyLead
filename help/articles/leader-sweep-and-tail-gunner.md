@@ -4,10 +4,13 @@ summary: Who rides up front, who rides at the rear, and how to make someone lead
 category: rides
 order: 50
 release: "1.0"
-updated: 2026-12-06
+updated: 2026-12-07
 sources:
   - app/src/components/rider-list.tsx
   - supabase/migrations/20261206700000_remove_ride_member.sql
+  - supabase/migrations/20261207300000_pass_ride_lead.sql
+  - app/src/components/route-strip.tsx
+  - app/src/components/pass-lead-sheet.tsx
   - app/src/components/rider-pin.tsx
   - app/src/components/rider-puck.tsx
   - app/src/components/rider-dot.tsx
@@ -21,7 +24,7 @@ sources:
   - supabase/migrations/20261014000000_ride_handoff_tail_gunner.sql
   - supabase/migrations/20261015000000_notification_settings.sql
 related: [organizer-controls, ride-mode, ride-bubble, ride-chat, follow-leaders]
-keywords: [leader, lead, sweep, tail gunner, tail, rear, back of the pack, hand off, give ride, transfer, co-leader, roles, tablet]
+keywords: [leader, lead, pass the lead, make leader, tap dot, sweep, tail gunner, tail, rear, back of the pack, hand off, give ride, transfer, co-leader, roles, tablet]
 ---
 
 Every group ride needs someone up front and someone at the back. OnMyLead shows the riding order on the roster: the leader first, the tail gunner last, everyone else in between.
@@ -67,6 +70,19 @@ There's only one tail gunner at a time. Picking someone new moves the job to the
 ## Remove a Rider Who Left
 
 A rider who went home without tapping **Leave Ride** stays on the ride. The organizer, a co-organizer or a rider made leader can take them off: on the ride page tap **Riders**, tap their name and tap **Remove From Ride**, or in Ride Mode tap the red **✕** beside their name in the **Riders** list. Leaders and co-organizers can remove riders and the tail gunner; only the organizer can remove a leader or co-organizer. See [Organizer Controls](/help/organizer-controls#remove-a-rider).
+:::
+
+:::release 5.0
+## Pass the Lead in Ride Mode
+
+Whoever is leading can hand the lead to another rider without leaving Ride Mode. The organizer and co-organizers can do it too, for example if the leader's phone died.
+
+1. Tap the rider's dot, either on the map or on the leader line at the bottom.
+2. Tap **Make Leader**. The confirm is there so a bump while riding can't hand off the lead.
+
+Their dot turns blue and moves to the front of the leader line, the Leader Trackline starts following them, and messages to the leader go to them. They get a **You're Leading Now** notice. Only the lead moves: the organizer stays the organizer, and whoever led before rides along as a rider. To give the lead back to the organizer, tap the organizer's dot and tap **Make Leader**.
+
+Everyone else's taps work as before: tapping a dot on the leader line shows who it is and their place. It needs service, like the other role changes.
 :::
 
 ## Hand Off the Lead

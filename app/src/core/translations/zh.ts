@@ -4007,6 +4007,15 @@ const dict: Record<string, string> = {
   "Invited {n} riders. They get a notification and a You’re Invited banner in the app.": "已邀请 {n} 位骑手。他们会收到通知，并在应用中看到“你已受邀”横幅。",
   "Send Invite": "发送邀请",
   "Send {n} Invites": "发送 {n} 个邀请",
+  "You’re Leading Now": "现在由你带队",
+  "Your dot is blue and at the front of the rider line, and messages to the leader come to you.": "你的圆点变为蓝色并位于骑手线最前面，发给领队的消息会发给你。",
+  "Couldn’t Pass the Lead": "无法移交带队",
+  "Make {name} the Leader?": "把 {name} 设为领队？",
+  "{name} leads again from here: their dot turns blue and moves to the front of the rider line, and messages to the leader go to them.": "{name} 从现在起重新带队：圆点变为蓝色并移到骑手线最前面，发给领队的消息会发给对方。",
+  "{name} leads from here: their dot turns blue and moves to the front of the rider line, and messages to the leader go to them. The organizer stays the organizer.": "{name} 从现在起带队：圆点变为蓝色并移到骑手线最前面，发给领队的消息会发给对方。组织者仍是组织者。",
+  "Passing the lead from Ride Mode isn’t switched on yet.": "从骑行模式移交带队功能尚未开启。",
+  "They’re already leading.": "对方已经在带队了。",
+  "Only the leader can pass the lead.": "只有领队可以移交带队。",
 };
 
 export default dict;

@@ -4,7 +4,7 @@ summary: On an iPad or Android tablet the map fills the screen, with the riders,
 category: getting-started
 order: 40
 release: "1.0"
-updated: 2026-12-06
+updated: 2026-12-07
 sources:
   - app/src/components/your-ride-bar.tsx
   - app/src/app/e/[code].tsx

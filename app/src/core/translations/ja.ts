@@ -4007,6 +4007,15 @@ const dict: Record<string, string> = {
   "Invited {n} riders. They get a notification and a You’re Invited banner in the app.": "{n} 人のライダーを招待しました。通知とアプリ内の「招待されています」バナーが届きます。",
   "Send Invite": "招待を送信",
   "Send {n} Invites": "{n} 件の招待を送信",
+  "You’re Leading Now": "あなたがリーダーになりました",
+  "Your dot is blue and at the front of the rider line, and messages to the leader come to you.": "あなたのドットは青になりライダーラインの先頭に表示され、リーダー宛てのメッセージはあなたに届きます。",
+  "Couldn’t Pass the Lead": "リードを渡せませんでした",
+  "Make {name} the Leader?": "{name} さんをリーダーにしますか？",
+  "{name} leads again from here: their dot turns blue and moves to the front of the rider line, and messages to the leader go to them.": "{name} さんがここから再びリードします。ドットが青になってライダーラインの先頭に移り、リーダー宛てのメッセージは その方に届きます。",
+  "{name} leads from here: their dot turns blue and moves to the front of the rider line, and messages to the leader go to them. The organizer stays the organizer.": "{name} さんがここからリードします。ドットが青になってライダーラインの先頭に移り、リーダー宛てのメッセージは その方に届きます。主催者は主催者のままです。",
+  "Passing the lead from Ride Mode isn’t switched on yet.": "ライドモードからリードを渡す機能はまだオンになっていません。",
+  "They’re already leading.": "すでにリードしています。",
+  "Only the leader can pass the lead.": "リードを渡せるのはリーダーだけです。",
 };
 
 export default dict;
