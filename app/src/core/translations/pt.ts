@@ -3991,6 +3991,22 @@ const dict: Record<string, string> = {
   "Off. Your dot moves freely until it nears the edge": "Desligado. Seu ponto se move livremente até chegar perto da borda",
   "Works when Keep Me Centered is off": "Funciona quando Manter-me Centralizado está desligado",
   "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "Seu ponto fica no meio do mapa enquanto você pilota, mesmo ao aproximar ou afastar.",
+  "Couldn’t Join the Ride": "Não foi possível entrar no passeio",
+  "Join {name}": "Entrar em {name}",
+  "{kicker}: {name}, {when}. Opens the ride": "{kicker}: {name}, {when}. Abre o passeio",
+  "No thanks to {name}": "Não, obrigado, para {name}",
+  "They scan the QR code with their camera, or open OnMyLead, tap Join a Ride and type the code.": "Eles escaneiam o código QR com a câmera, ou abrem o OnMyLead, tocam em Entrar em um passeio e digitam o código.",
+  "Only people you invite can find it. Share the invite, or pick riders you know below.": "Só as pessoas que você convidar podem encontrá-lo. Compartilhe o convite ou escolha abaixo pilotos que você conhece.",
+  "Invite Riders You Know": "Convidar pilotos que você conhece",
+  "Your friends and the riders you’ve ridden with show here. Until then, send the link or the code.": "Seus amigos e os pilotos com quem você já andou aparecem aqui. Até lá, envie o link ou o código.",
+  "You’re Invited by {name}": "Convidado por {name}",
+  "+1 More Invite": "+1 convite",
+  "+{n} More Invites": "+{n} convites",
+  "They’re already invited or on the ride.": "Eles já foram convidados ou estão no passeio.",
+  "Invited 1 rider. They get a notification and a You’re Invited banner in the app.": "1 piloto convidado. Ele recebe uma notificação e um aviso Você foi convidado no app.",
+  "Invited {n} riders. They get a notification and a You’re Invited banner in the app.": "{n} pilotos convidados. Eles recebem uma notificação e um aviso Você foi convidado no app.",
+  "Send Invite": "Enviar convite",
+  "Send {n} Invites": "Enviar {n} convites",
 };
 
 export default dict;

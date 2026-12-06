@@ -78,7 +78,8 @@ describe('sharing a private ride', () => {
     expect(msg).toContain('private ride "Friends only"');
     expect(msg).toContain('https://onmylead.com/r/PRIV1234');
     expect(msg).toContain('PRIV1234');
-    expect(inviteMessage(r, null)).not.toContain('Open:');
+    expect(msg).toContain('Join a Ride and type the code: PRIV1234');
+    expect(inviteMessage(r, null)).not.toContain('Tap to open');
   });
 
   it('builds text and email links', () => {

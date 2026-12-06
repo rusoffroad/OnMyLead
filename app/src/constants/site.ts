@@ -140,6 +140,11 @@ export const SHOWCASE_END_RIDE_IN_MODE: boolean = true;
  */
 export const SHOWCASE_BACK_TO_RIDE: boolean = false;
 /**
+ * Easy private ride invites (Chris after the Hidden Falls ride, 2026-12-06): Invite Riders on the ride
+ * page, invite riders you know one by one, and the You're Invited banner. Off until 5.0 is live.
+ */
+export const SHOWCASE_RIDE_INVITES: boolean = false;
+/**
  * The 5.0 redesign (Chris 2026-12-06, "Open the app. Start riding."): Home leads with Join, Ride
  * Solo and Create, and the tabs are Home, Rides, Map Mode, Social and You. Off until 5.0 is live.
  */

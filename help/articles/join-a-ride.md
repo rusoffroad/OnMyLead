@@ -6,6 +6,9 @@ order: 20
 release: "1.0"
 updated: 2026-12-06
 sources:
+  - app/src/lib/current-ride.ts
+  - app/src/core/ride-invites.ts
+  - app/src/components/invite-bar.tsx
   - app/src/core/offline-ride.ts
   - app/src/lib/outbox.ts
   - app/src/components/events/part-of-event.tsx
@@ -80,11 +83,21 @@ Public rides are listed on the **Rides** tab. Open one and tap **Join Ride**. Se
 
 ## Join From a Group Invite
 
+:::release 5.0
+When an organizer invites you (one by one or with your riding group), you get a notification, and the invitation is hard to miss in the app:
+
+- **Home**: a **You're Invited** card at the top says who invited you, the ride and when it meets. Tap **Join** to join right away, or **No Thanks** to turn it down. With more than one invitation, tap **+1 More Invite** to see the rest.
+- **Every other tab (iPhone and Android phones)**: a blue **You're Invited** bar sits on top of the tab bar, with a red **Join** button. Tap the bar to open the ride first. If you're on a live ride, or one that meets soon, the **Your Ride** bar shows there instead.
+- **iPad, Android tablets and onmylead.com**: with the rail down the left edge, a **You're Invited** tile sits at the bottom of the rail, with **Join**.
+
+Once you join, the ride page opens with the meeting spot and the group.
+:::
+
 :::until 3.0
 When someone invites your riding group, you get a notification and the ride shows under **Ride Invites** on the **Rides** tab.
 :::
 :::release 3.0
-When someone invites your riding group, you get a notification and the ride shows under **Ride Invites** on the **Home** tab.
+When someone invites your riding group, you get a notification and the ride shows on the **Home** tab.
 :::
 
 1. Tap the ride.

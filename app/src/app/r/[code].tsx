@@ -1,7 +1,8 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState, type ComponentProps } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Platform, Pressable, Text, View } from 'react-native';
 
+import { BottomSheet } from '@/components/bottom-sheet';
 import { DirectionsCard } from '@/components/directions';
 import { PartOfEvent } from '@/components/events/part-of-event';
 import { FollowLeaders } from '@/components/follow-leaders';
@@ -45,6 +46,7 @@ import { useFlag } from '@/lib/app-settings';
 import { confirmAndBlock, useBlocks } from '@/lib/blocks';
 import { confirmAsync, showNotice } from '@/lib/confirm';
 import { declineRideInvite } from '@/lib/groups';
+import { forgetInvite } from '@/lib/current-ride';
 import { useEntitlements } from '@/lib/entitlements';
 import { currentNotificationSettings } from '@/lib/notification-settings';
 import { requirePro, requireTripSlot } from '@/lib/pro';
@@ -79,6 +81,7 @@ export default function RidePage() {
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [section, setSection] = useState<RideSection>(isRideSection(startOn) ? startOn : 'details');
+  const [inviting, setInviting] = useState(false);
   const [reporting, setReporting] = useState<ComponentProps<typeof ReportSheet>['target']>(null);
   const isJoined = members.some((m) => m.user_id === me && m.status === 'joined');
   const chat = useRideChat(ride?.id, isJoined);
@@ -160,6 +163,7 @@ export default function RidePage() {
   const joined = members.filter((m) => m.status === 'joined');
   const pending = members.filter((m) => m.status === 'pending');
   const waitlist = members.filter((m) => m.status === 'waitlisted');
+  const onRide = members.filter((m) => ['joined', 'pending', 'waitlisted', 'invited'].includes(m.status)).map((m) => m.user_id);
   const c = counts(members.map((m) => ({ ...m, createdAt: 0, userId: m.user_id })));
   const nameOf = (userId: string) => members.find((m) => m.user_id === userId)?.profiles?.display_name || 'Rider';
   const leaderIds = rideLeaderIds(members, ride.organizer_id);
@@ -174,6 +178,7 @@ export default function RidePage() {
       ? act('join', async () => {
         await joinRide({ rideId: ride.id, inviteCode: /^[0-9a-f-]{36}$/i.test(code) ? undefined : ride.invite_code });
         await dropQueuedLeave(ride.id);
+        forgetInvite(ride.id);
       })
       : router.push('/sign-in');
 
@@ -297,7 +302,7 @@ export default function RidePage() {
           </ThemedText>
         </View>
       ) : null}
-      {justCreated && isManager ? <InviteCard ride={ride} fresh manager onCodeChanged={(c) => router.setParams({ code: c })} /> : null}
+      {justCreated && isManager ? <InviteCard ride={ride} fresh manager onRide={onRide} onCodeChanged={(c) => router.setParams({ code: c })} /> : null}
       {pinned ? <PinnedAnnouncement message={pinned} senderName={nameOf(pinned.user_id)} /> : null}
       {ride.status === 'ended' && isJoined ? <RideSummary ride={ride} members={members} /> : null}
 
@@ -321,7 +326,7 @@ export default function RidePage() {
               {ride.join_policy === 'approval' ? tr('No waiting for approval: you’re on the list.') : tr('Join to see the exact meeting spot and the group.')}
             </ThemedText>
             <Button title={tr('Join Ride')} big loading={busy === 'join'} onPress={join} />
-            <Button title={tr('No Thanks')} kind="secondary" loading={busy === 'decline'} onPress={() => act('decline', () => declineRideInvite(ride.id))} />
+            <Button title={tr('No Thanks')} kind="secondary" loading={busy === 'decline'} onPress={() => act('decline', async () => { await declineRideInvite(ride.id); forgetInvite(ride.id); })} />
           </Card>
         )
       ) : mine.status === 'pending' || mine.status === 'waitlisted' ? null : (
@@ -336,6 +341,10 @@ export default function RidePage() {
           ) : null}
         </View>
       )}
+      {/* Invite Riders (2026-12-06): one obvious button for the ride's organizers, right under Start. */}
+      {isManager && !justCreated && (ride.status === 'scheduled' || ride.status === 'live') ? (
+        <Button title={tr('Invite Riders')} kind="secondary" big onPress={() => { setInviting(true); track('invite_sheet_opened', { platform: Platform.OS }); }} />
+      ) : null}
       {/* Where you stand on the ride, with Leave Ride beside it: no scrolling to find the way out. */}
       <YourSpot ride={ride} members={members} me={me} skip={['decline']} onLeft={onLeft} />
       <ErrorText error={error} />
@@ -571,7 +580,7 @@ export default function RidePage() {
             </Card>
           ) : null}
           {me && ride.status !== 'cancelled' ? <FollowLeaders ids={leadersToFollow(ride.organizer_id, leaderIds, me)} organizerId={ride.organizer_id} /> : null}
-          {!cancelled && !(justCreated && isManager) && (ride.visibility !== 'private' || mine?.status === 'joined') ? <InviteCard ride={ride} manager={isManager} onCodeChanged={(c) => router.setParams({ code: c })} /> : null}
+          {!cancelled && !(justCreated && isManager) && (ride.visibility !== 'private' || mine?.status === 'joined') ? <InviteCard ride={ride} manager={isManager} onRide={onRide} onCodeChanged={(c) => router.setParams({ code: c })} /> : null}
           {mine?.status === 'joined' ? (
             <RideRoster ride={ride} members={members} me={me} waitlisted={waitlist.length} onChanged={load} />
           ) : null}
@@ -593,6 +602,11 @@ export default function RidePage() {
         </Pressable>
       ) : null}
       <ReportSheet target={reporting} onClose={() => setReporting(null)} />
+      {isManager ? (
+        <BottomSheet visible={inviting} onClose={() => setInviting(false)} title={tr('Invite Riders')}>
+          <InviteCard ride={ride} manager bare onRide={onRide} onCodeChanged={(c) => router.setParams({ code: c })} />
+        </BottomSheet>
+      ) : null}
 
       <Pressable
         accessibilityRole="link"

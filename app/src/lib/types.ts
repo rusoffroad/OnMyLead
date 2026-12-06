@@ -76,6 +76,8 @@ export type RideMember = {
   /** Who took this rider off the ride, when the leader or organizer removed them (2026-12). */
   removed_by?: string | null;
   removed_at?: string | null;
+  /** Who sent the invitation while status is 'invited' (2026-12; older invitations have none). */
+  invited_by?: string | null;
   profiles?: { display_name: string; photo_url: string | null } | null;
 };
 

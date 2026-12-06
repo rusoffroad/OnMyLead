@@ -3991,6 +3991,22 @@ const dict: Record<string, string> = {
   "Off. Your dot moves freely until it nears the edge": "Aus. Dein Punkt bewegt sich frei, bis er den Rand erreicht",
   "Works when Keep Me Centered is off": "Funktioniert, wenn Mich zentriert halten aus ist",
   "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "Dein Punkt bleibt beim Fahren in der Mitte der Karte, auch wenn du hinein- oder herauszoomst.",
+  "Couldn’t Join the Ride": "Beitritt zur Ausfahrt fehlgeschlagen",
+  "Join {name}": "{name} beitreten",
+  "{kicker}: {name}, {when}. Opens the ride": "{kicker}: {name}, {when}. Öffnet die Ausfahrt",
+  "No thanks to {name}": "Nein danke zu {name}",
+  "They scan the QR code with their camera, or open OnMyLead, tap Join a Ride and type the code.": "Sie scannen den QR-Code mit der Kamera oder öffnen OnMyLead, tippen auf Einer Ausfahrt beitreten und geben den Code ein.",
+  "Only people you invite can find it. Share the invite, or pick riders you know below.": "Nur Personen, die du einlädst, können sie finden. Teile die Einladung oder wähle unten Fahrer aus, die du kennst.",
+  "Invite Riders You Know": "Fahrer einladen, die du kennst",
+  "Your friends and the riders you’ve ridden with show here. Until then, send the link or the code.": "Hier erscheinen deine Freunde und Fahrer, mit denen du gefahren bist. Bis dahin schick den Link oder den Code.",
+  "You’re Invited by {name}": "Eingeladen von {name}",
+  "+1 More Invite": "+1 weitere Einladung",
+  "+{n} More Invites": "+{n} weitere Einladungen",
+  "They’re already invited or on the ride.": "Sie sind schon eingeladen oder bei der Ausfahrt dabei.",
+  "Invited 1 rider. They get a notification and a You’re Invited banner in the app.": "1 Fahrer eingeladen. Er bekommt eine Benachrichtigung und ein Du bist eingeladen-Banner in der App.",
+  "Invited {n} riders. They get a notification and a You’re Invited banner in the app.": "{n} Fahrer eingeladen. Sie bekommen eine Benachrichtigung und ein Du bist eingeladen-Banner in der App.",
+  "Send Invite": "Einladung senden",
+  "Send {n} Invites": "{n} Einladungen senden",
 };
 
 export default dict;

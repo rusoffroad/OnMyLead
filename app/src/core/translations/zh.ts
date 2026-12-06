@@ -3991,6 +3991,22 @@ const dict: Record<string, string> = {
   "Off. Your dot moves freely until it nears the edge": "关闭。圆点自由移动，直到接近边缘",
   "Works when Keep Me Centered is off": "在“保持我在中心”关闭时生效",
   "Your dot stays in the middle of the map as you ride, even when you zoom in or out.": "骑行时，即使放大或缩小，您的圆点也保持在地图中间。",
+  "Couldn’t Join the Ride": "无法加入骑行",
+  "Join {name}": "加入 {name}",
+  "{kicker}: {name}, {when}. Opens the ride": "{kicker}：{name}，{when}。打开骑行",
+  "No thanks to {name}": "不了，谢谢：{name}",
+  "They scan the QR code with their camera, or open OnMyLead, tap Join a Ride and type the code.": "他们用相机扫描二维码，或打开 OnMyLead，点“加入骑行”并输入邀请码。",
+  "Only people you invite can find it. Share the invite, or pick riders you know below.": "只有你邀请的人才能找到它。分享邀请，或在下方选择你认识的骑手。",
+  "Invite Riders You Know": "邀请你认识的骑手",
+  "Your friends and the riders you’ve ridden with show here. Until then, send the link or the code.": "你的好友和一起骑过的骑手会显示在这里。在此之前，请发送链接或邀请码。",
+  "You’re Invited by {name}": "{name} 邀请了你",
+  "+1 More Invite": "还有 1 个邀请",
+  "+{n} More Invites": "还有 {n} 个邀请",
+  "They’re already invited or on the ride.": "他们已被邀请或已在骑行中。",
+  "Invited 1 rider. They get a notification and a You’re Invited banner in the app.": "已邀请 1 位骑手。他们会收到通知，并在应用中看到“你已受邀”横幅。",
+  "Invited {n} riders. They get a notification and a You’re Invited banner in the app.": "已邀请 {n} 位骑手。他们会收到通知，并在应用中看到“你已受邀”横幅。",
+  "Send Invite": "发送邀请",
+  "Send {n} Invites": "发送 {n} 个邀请",
 };
 
 export default dict;
