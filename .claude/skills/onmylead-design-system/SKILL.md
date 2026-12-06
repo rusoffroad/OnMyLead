@@ -98,6 +98,14 @@ For reviews of someone else's screen or PR, apply steps 1, 2 and 5 and report fi
    `NativeTabs`), and the visible 1.5px tile edge Chris asked for (not borderless cards). Don't
    generate a new palette, font pairing or "design system" from a generator.
 
+## Companion Skills (Craft Only)
+
+Approved by Chris 2026-12-06: `frontend-design` (on his account) plus three skills copied from
+Expo in this repo, `expo-design-system` (token audits, "native slop" list), `expo-router`
+(navigation structure) and `expo-animation` (motion and gestures). Use them for how to build well;
+this skill decides what OnMyLead looks like and where things go. Don't install other design skills
+or plugins without Chris's OK.
+
 ## References
 
 Read the file that fits the task; don't load all of them for a small change.
