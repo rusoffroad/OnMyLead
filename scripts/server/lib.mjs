@@ -36,6 +36,10 @@ export function planMigrations(changes) {
   return { push: added.length > 0, added: added.sort(), edited: edited.sort() };
 }
 
+// Sign-in email templates or their sender changed (supabase/templates, put live by apply.sh).
+export const TEMPLATES_DIR = 'supabase/templates/';
+export const authEmailsChanged = (changes) => changes === null || changes.some((c) => c.path.startsWith(TEMPLATES_DIR));
+
 // The website build differs from what's live in more than its build time and sitemap dates.
 export const WEB_IGNORE = ['help/status.json', 'sitemap.xml'];
 export const websiteChanged = (diffPaths) => diffPaths.some((p) => p && !WEB_IGNORE.includes(p));
@@ -51,7 +55,7 @@ export function parseNameStatus(text) {
     });
 }
 
-export function summary({ migrations, functions, website, first }) {
+export function summary({ migrations, functions, website, first, authEmails = false }) {
   const lines = ['## What this update puts live', ''];
   if (first) lines.push('_First run: no earlier update recorded, so every function is redeployed and the database gets any migrations it is missing._', '');
   lines.push(
@@ -66,6 +70,7 @@ export function summary({ migrations, functions, website, first }) {
       ? `- **Server functions:** ${functions.map((f) => `\`${f.name}\`${f.noVerifyJwt ? ' (no JWT check)' : ''}`).join(', ')}`
       : '- **Server functions:** no changes',
   );
+  lines.push(authEmails ? '- **Sign-in emails:** templates and sender from `supabase/templates`' : '- **Sign-in emails:** no changes');
   lines.push(website ? '- **Website:** the newest web build' : '- **Website:** no changes');
   return lines.join('\n') + '\n';
 }

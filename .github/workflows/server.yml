@@ -3,9 +3,10 @@
 # have to do anything", so merging into main is the production OK (CLAUDE.md Rule 7).
 #
 # After each change to main is built (the "Build web" workflow), this works out what's new since the
-# last update it put live: database migrations, server functions, the website. Then it applies the
-# migrations, deploys the changed functions, and points the `web-live` branch at the new web build,
-# which the server picks up within a minute (deploy/auto-update.sh).
+# last update it put live: database migrations, server functions, sign-in emails, the website. Then
+# it applies the migrations, deploys the changed functions, sends the sign-in emails' templates and
+# sender to Supabase Auth (supabase/templates/apply.sh), and points the `web-live` branch at the new
+# web build, which the server picks up within a minute (deploy/auto-update.sh).
 #
 # Needs: repo variable SERVER_UPDATES = on (off or missing: does nothing), and the `production`
 # environment (main only) with its SUPABASE_ACCESS_TOKEN secret.
@@ -44,6 +45,7 @@ jobs:
       migrations: ${{ steps.plan.outputs.migrations }}
       functions: ${{ steps.plan.outputs.functions }}
       website: ${{ steps.plan.outputs.website }}
+      auth_emails: ${{ steps.plan.outputs.auth_emails }}
       web_sha: ${{ steps.plan.outputs.web_sha }}
       anything: ${{ steps.plan.outputs.anything }}
     steps:
@@ -107,6 +109,10 @@ jobs:
             npx -y "$SUPABASE_CLI" functions deploy "$name" --project-ref "$SUPABASE_PROJECT_REF" --use-api --yes "${flags[@]}"
             echo "::endgroup::"
           done
+
+      - name: Sign-in emails
+        if: needs.plan.outputs.auth_emails == 'true'
+        run: bash supabase/templates/apply.sh
 
       - name: Website
         if: needs.plan.outputs.website == 'true'
