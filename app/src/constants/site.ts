@@ -188,3 +188,10 @@ export const SHOWCASE_ACTIVITIES: boolean = true;
  * the Web, plus Paste an Event Link. On since 4.1 went live in both stores (2026-11-30).
  */
 export const SHOWCASE_WEB_EVENTS: boolean = true;
+
+/**
+ * Remove a Rider (Chris 2026-12-06, after the Hidden Falls ride): the leader and organizers take a
+ * rider who went home without leaving off the ride. Off until the build with it is live in both
+ * stores; then flip on (help text is in :::release 4.2 blocks).
+ */
+export const SHOWCASE_REMOVE_RIDER: boolean = false;

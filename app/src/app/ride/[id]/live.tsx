@@ -56,6 +56,7 @@ import { riderFreshness, viewerOfflineSince } from '@/core/freshness';
 import { followCamActive, followMeStatus, followMeTap } from '@/core/follow-camera';
 import { RESTORE_LABEL, restoreA11yLabel, swipeRestores } from '@/core/full-map';
 import { backPress, canEndRideHere, rideExitAsks } from '@/core/mode-exit';
+import { canRemoveRider, friendlyRoleError, removePrompt } from '@/core/roles';
 import { isVerticalSwipe } from '@/core/panel-swipe';
 import { heldHeading } from '@/core/heading';
 import { positionsFilter, rosterKey } from '@/core/live-costs';
@@ -89,11 +90,11 @@ import { useTilt } from '@/hooks/use-tilt';
 import { useTrailMap } from '@/hooks/use-trail-map';
 import {
   activeRegroup, dropRegroup, getMembers, getPositions, getPrivateDetails, getRide, getRideRoute, myActiveShares, myVehicles,
-  setLeaderTrackline, setRideStatus, startLocationShare, stopLocationShare, type ActiveShare, type VehicleWithCost,
+  removeRider, setLeaderTrackline, setRideStatus, startLocationShare, stopLocationShare, type ActiveShare, type VehicleWithCost,
 } from '@/lib/api';
 import { useBatteryMode } from '@/lib/battery';
 import { clearCarPlay, onCarPlayAction, showRideOnCarPlay } from '@/lib/carplay';
-import { showNotice } from '@/lib/confirm';
+import { confirmAsync, showNotice } from '@/lib/confirm';
 import { openDirections } from '@/lib/directions';
 import { currentPosition, startSendingLocation, stopSendingLocation } from '@/lib/location';
 import { useFlag } from '@/lib/app-settings';
@@ -282,6 +283,21 @@ export default function RideMode() {
   useEffect(() => {
     sirenNow.current = { me, sirenName };
   }, [me, sirenName]);
+  // The leader or organizer took this rider off the ride (remove_ride_member): stop sending, say so
+  // once, and go Home. The server already stopped their share, so the phone would be refused anyway.
+  const wasOnRide = useRef(false);
+  useEffect(() => {
+    if (mine) {
+      wasOnRide.current = true;
+      return;
+    }
+    const row = members.find((m) => m.user_id === me);
+    if (!wasOnRide.current || !row || row.status !== 'cancelled' || !row.removed_by) return;
+    wasOnRide.current = false;
+    void stopSendingLocation();
+    showNotice(t('You’re Off This Ride'), t('The ride’s leader took you off {name}. You can join again from the ride page.', { name: ride?.name ?? t('the ride') }));
+    router.replace('/');
+  }, [mine, members, me, ride?.name]);
 
   // Waypoints: the leader's shared ones and this rider's own. Press and hold the map to drop one.
   const wp = useRideWaypoints(id, !!mine);
@@ -1396,6 +1412,20 @@ export default function RideMode() {
       }}
     />
   ) : null;
+  // The leader and organizers can take a rider off the ride from the riders list (someone who went
+  // home without tapping Leave Ride still shows on the map). It needs service, like a hand-off.
+  const canRemove = (riderId: string) => canRemoveRider(members, ride?.organizer_id, me, riderId, rideOver);
+  const removeFromRide = async (riderId: string) => {
+    const p = removePrompt(nameOf(riderId));
+    if (!(await confirmAsync(p.title, p.message, p.confirm))) return;
+    try {
+      await withTimeout(removeRider(id, riderId));
+      if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      await refresh();
+    } catch (e) {
+      showNotice(t('Couldn’t Remove Rider'), rideActionError(friendlyRoleError(e instanceof Error ? e.message : '')));
+    }
+  };
   // Exit (top left, the Full Map bar, Android back, the car screen) only leaves this screen: the
   // rider stays on the ride. The sheet asks whether the group keeps seeing them while sharing, and
   // offers Leave Ride to anyone who can leave (the Exit button is where riders look for it).
@@ -1629,6 +1659,8 @@ export default function RideMode() {
                   onNavigate={navigateTo}
                   narrow
                   extra={(riderId) => (statuses[riderId]?.status === 'mechanical' ? <BreakdownBadge size={18} /> : null)}
+                  canRemove={canRemove}
+                  onRemove={removeFromRide}
                 />
                 {leaveButton ? <View style={{ marginTop: Spacing.two }}>{leaveButton}</View> : null}
               </ScrollView>
@@ -2005,6 +2037,8 @@ export default function RideMode() {
         onNavigate={navigateTo}
         extra={(riderId) => (statuses[riderId]?.status === 'mechanical' ? <BreakdownBadge size={18} /> : null)}
         footer={leaveButton}
+        canRemove={canRemove}
+        onRemove={removeFromRide}
       />
 
       <WaypointSheet

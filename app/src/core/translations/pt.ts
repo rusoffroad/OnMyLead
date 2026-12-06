@@ -3945,6 +3945,20 @@ const dict: Record<string, string> = {
   "Events Near You notifications are not switched on yet. They start working with the next server update.": "As notificações de Eventos perto de você ainda não estão ativadas. Elas começam a funcionar com a próxima atualização do servidor.",
   "Farther Away": "Mais longe",
   "Nothing within {v} miles yet, so these are farther away.": "Ainda não há nada a até {v} milhas, então estes ficam mais longe.",
+  "You’re Off This Ride": "Você saiu deste passeio",
+  "The ride’s leader took you off {name}. You can join again from the ride page.": "O líder do passeio tirou você de {name}. Você pode entrar de novo pela página do passeio.",
+  "the ride": "o passeio",
+  "Couldn’t Remove Rider": "Não foi possível remover o piloto",
+  "Remove From Ride": "Remover do passeio",
+  "Takes them off the ride and the map. They can join again.": "Tira a pessoa do passeio e do mapa. Ela pode entrar de novo.",
+  "Remove {name} from the ride": "Remover {name} do passeio",
+  "Remove {name} from the ride?": "Remover {name} do passeio?",
+  "{name} comes off the ride and the map, and their location stops sharing with the group. They get a notification and can join again.": "{name} sai do passeio e do mapa, e a localização deixa de ser compartilhada com o grupo. A pessoa recebe uma notificação e pode entrar de novo.",
+  "Removing riders isn’t switched on yet.": "Remover pilotos ainda não está ativado.",
+  "Only the organizer or leader can remove riders.": "Só o organizador ou o líder podem remover pilotos.",
+  "Only the organizer can remove a co-organizer or leader.": "Só o organizador pode remover um coorganizador ou um líder.",
+  "The organizer can’t be removed.": "O organizador não pode ser removido.",
+  "They’re already off the ride.": "A pessoa já saiu do passeio.",
 };
 
 export default dict;

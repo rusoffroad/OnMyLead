@@ -4,8 +4,10 @@ summary: Everything you can do as a ride's organizer, from starting Ride Mode an
 category: rides
 order: 40
 release: "1.0"
-updated: 2026-12-05
+updated: 2026-12-06
 sources:
+  - app/src/components/rider-list.tsx
+  - supabase/migrations/20261206420000_remove_ride_member.sql
   - supabase/migrations/20261204100000_auto_close_idle_rides.sql
   - app/src/app/ride/[id]/edit.tsx
   - app/src/app/e/[code].tsx
@@ -20,7 +22,7 @@ sources:
   - supabase/migrations/20261007000000_init.sql
   - supabase/migrations/20261015000000_notification_settings.sql
 related: [leader-sweep-and-tail-gunner, approvals-and-waitlist, edit-cancel-or-delete-a-ride, ride-mode, invite-riders, ride-chat]
-keywords: [organizer, host, run a ride, start ride, end ride, manage riders, approve, announcement, admin of ride, tablet]
+keywords: [organizer, host, run a ride, start ride, end ride, manage riders, remove rider, kick, kick out, approve, announcement, admin of ride, tablet]
 ---
 
 When you create a ride, you're its organizer. You're also its leader until you hand that job to someone else. Here's what you can do from your ride page.
@@ -62,6 +64,19 @@ Ending the ride stops everyone's location sharing for this ride. Riders then see
 
 :::warning
 Remember to tap **End Ride for Everyone** when you're done, so location sharing for the ride stops. If a live ride is left open, OnMyLead ends it by itself once it has had no activity (no tracks, chat, status taps or regroup points) for 3 days after its date. Its ride summary uses the time of its last activity.
+:::
+
+:::release 4.2
+## Remove a Rider
+
+Someone joined and then went home without tapping **Leave Ride**? They still show on the roster and on the map at their last spot until you take them off.
+
+- **On the ride page:** open **Riders**, tap their name and tap **Remove From Ride**, then **Remove**.
+- **In Ride Mode:** open the **Riders** list (tap **Together** or **Separated** at the top; on a tablet it's the sidebar on the left) and tap the red **✕** beside their name, then **Remove**.
+
+They come off the ride and the map right away, their location stops sharing with the group, and if the ride was full the next rider on the waitlist gets the spot. They get a notification that they're off the ride and can join again from the ride page. Removing a rider needs service.
+
+As organizer you can remove anyone but yourself. A co-organizer or a rider you made leader can remove riders and the tail gunner. Nobody can remove the organizer.
 :::
 
 ## Hand Off the Whole Ride

@@ -6,6 +6,7 @@ order: 10
 release: "1.0"
 updated: 2026-12-06
 sources:
+  - supabase/migrations/20261206420000_remove_ride_member.sql
   - app/src/core/offline-ride.ts
   - app/src/lib/ride-cache.ts
   - app/src/core/map-controls.ts
@@ -244,6 +245,10 @@ A rider whose phone shares only a rough spot shows **Approximate Location**. The
 :::
 
 Tap **Navigate** next to a live rider, or **Go to Last Seen** for a rider whose spot is old, to get directions to them in your maps app.
+
+:::release 4.2
+If you're the organizer, a co-organizer or the leader, a red **✕** beside a rider takes them off the ride, for someone who went home without tapping **Leave Ride**. Tap it, then **Remove**. See [Organizer Controls](/help/organizer-controls#remove-a-rider). If the leader takes you off a ride, Ride Mode says **You're Off This Ride** and goes back to Home; you can join again from the ride page.
+:::
 
 ## See Where You Are on the Route
 

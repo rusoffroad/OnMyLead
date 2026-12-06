@@ -4,8 +4,10 @@ summary: Who rides up front, who rides at the rear, and how to make someone lead
 category: rides
 order: 50
 release: "1.0"
-updated: 2026-12-05
+updated: 2026-12-06
 sources:
+  - app/src/components/rider-list.tsx
+  - supabase/migrations/20261206420000_remove_ride_member.sql
   - app/src/components/rider-pin.tsx
   - app/src/components/rider-puck.tsx
   - app/src/components/rider-dot.tsx
@@ -60,6 +62,12 @@ The organizer or the leader can pick the one rider who rides at the rear.
 3. Tap **Make Tail Gunner**.
 
 There's only one tail gunner at a time. Picking someone new moves the job to them. To clear it, tap the tail gunner's name and tap **Remove as Tail Gunner**. The leader and organizers ride up front, so they can't also be tail gunner.
+
+:::release 4.2
+## Remove a Rider Who Left
+
+A rider who went home without tapping **Leave Ride** stays on the ride. The organizer, a co-organizer or a rider made leader can take them off: on the ride page tap **Riders**, tap their name and tap **Remove From Ride**, or in Ride Mode tap the red **✕** beside their name in the **Riders** list. Leaders and co-organizers can remove riders and the tail gunner; only the organizer can remove a leader or co-organizer. See [Organizer Controls](/help/organizer-controls#remove-a-rider).
+:::
 
 ## Hand Off the Lead
 

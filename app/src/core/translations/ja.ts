@@ -3945,6 +3945,20 @@ const dict: Record<string, string> = {
   "Events Near You notifications are not switched on yet. They start working with the next server update.": "近くのイベントの通知はまだ有効になっていません。次のサーバー更新から使えるようになります。",
   "Farther Away": "もっと遠く",
   "Nothing within {v} miles yet, so these are farther away.": "{v}マイル以内にはまだ何もないため、もっと遠くのイベントを表示しています。",
+  "You’re Off This Ride": "このライドから外れました",
+  "The ride’s leader took you off {name}. You can join again from the ride page.": "リーダーがあなたを {name} から外しました。ライドのページからもう一度参加できます。",
+  "the ride": "このライド",
+  "Couldn’t Remove Rider": "ライダーを外せませんでした",
+  "Remove From Ride": "ライドから外す",
+  "Takes them off the ride and the map. They can join again.": "ライドと地図から外します。本人はもう一度参加できます。",
+  "Remove {name} from the ride": "{name} をライドから外す",
+  "Remove {name} from the ride?": "{name} をライドから外しますか？",
+  "{name} comes off the ride and the map, and their location stops sharing with the group. They get a notification and can join again.": "{name} はライドと地図から外れ、位置情報はグループと共有されなくなります。本人に通知が届き、もう一度参加できます。",
+  "Removing riders isn’t switched on yet.": "ライダーを外す機能はまだオンになっていません。",
+  "Only the organizer or leader can remove riders.": "ライダーを外せるのは主催者かリーダーだけです。",
+  "Only the organizer can remove a co-organizer or leader.": "共同主催者やリーダーを外せるのは主催者だけです。",
+  "The organizer can’t be removed.": "主催者は外せません。",
+  "They’re already off the ride.": "すでにライドから外れています。",
 };
 
 export default dict;

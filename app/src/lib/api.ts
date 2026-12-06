@@ -323,6 +323,12 @@ export async function deleteRide(rideId: string) {
   track('ride_deleted', { ride_id: rideId });
 }
 
+/** Take a rider off the ride (organizer, co-organizer or Leader). Their location stops sharing with it. */
+export async function removeRider(rideId: string, userId: string) {
+  unwrap(await supabase.rpc('remove_ride_member', { p_ride: rideId, p_user: userId }));
+  track('ride_rider_removed', { ride_id: rideId });
+}
+
 export async function setMemberRole(rideId: string, userId: string, role: 'leader' | 'rider' | 'co_organizer') {
   unwrap(await supabase.from('ride_members').update({ role }).eq('ride_id', rideId).eq('user_id', userId));
 }

@@ -3945,6 +3945,20 @@ const dict: Record<string, string> = {
   "Events Near You notifications are not switched on yet. They start working with the next server update.": "Le notifiche di Eventi vicino a te non sono ancora attive. Inizieranno a funzionare con il prossimo aggiornamento del server.",
   "Farther Away": "Più lontano",
   "Nothing within {v} miles yet, so these are farther away.": "Ancora niente entro {v} miglia, quindi questi sono più lontani.",
+  "You’re Off This Ride": "Non fai più parte di questa uscita",
+  "The ride’s leader took you off {name}. You can join again from the ride page.": "Il leader dell’uscita ti ha tolto da {name}. Puoi unirti di nuovo dalla pagina dell’uscita.",
+  "the ride": "l’uscita",
+  "Couldn’t Remove Rider": "Impossibile togliere il pilota",
+  "Remove From Ride": "Togli dall’uscita",
+  "Takes them off the ride and the map. They can join again.": "Lo toglie dall’uscita e dalla mappa. Può unirsi di nuovo.",
+  "Remove {name} from the ride": "Togli {name} dall’uscita",
+  "Remove {name} from the ride?": "Togliere {name} dall’uscita?",
+  "{name} comes off the ride and the map, and their location stops sharing with the group. They get a notification and can join again.": "{name} esce dall’uscita e dalla mappa, e la sua posizione non è più condivisa con il gruppo. Riceve una notifica e può unirsi di nuovo.",
+  "Removing riders isn’t switched on yet.": "La rimozione dei piloti non è ancora attiva.",
+  "Only the organizer or leader can remove riders.": "Solo l’organizzatore o il leader possono togliere piloti.",
+  "Only the organizer can remove a co-organizer or leader.": "Solo l’organizzatore può togliere un co-organizzatore o un leader.",
+  "The organizer can’t be removed.": "L’organizzatore non può essere tolto.",
+  "They’re already off the ride.": "Non fa già più parte dell’uscita.",
 };
 
 export default dict;

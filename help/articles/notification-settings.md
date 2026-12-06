@@ -4,8 +4,9 @@ summary: Choose which ride, chat, group and account notifications you get, set a
 category: account
 order: 30
 release: "1.0"
-updated: 2026-11-29
+updated: 2026-12-06
 sources:
+  - supabase/migrations/20261206420000_remove_ride_member.sql
   - supabase/functions/rider-email/index.ts
   - supabase/functions/_shared/rider-email.ts
   - supabase/migrations/20261110100000_event_group_invite.sql
@@ -81,6 +82,10 @@ Messages riders type in Ride Mode with **✎ Message** follow the **Rider Status
 - **Ride Changes**: a ride starts, is cancelled, or gets a new time or meeting spot, or you get a spot or a role.
 - **New Riders**: someone joins or asks to join a ride you organize.
 - **Email When a Ride Is Cancelled**: an email as well as the notification if a ride you joined is cancelled or removed.
+
+:::release 4.2
+**Ride Changes** also covers being taken off a ride by its leader or organizer. See [Organizer Controls](/help/organizer-controls#remove-a-rider).
+:::
 
 ### Your Riding Groups
 

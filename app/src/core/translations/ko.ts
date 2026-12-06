@@ -3945,6 +3945,20 @@ const dict: Record<string, string> = {
   "Events Near You notifications are not switched on yet. They start working with the next server update.": "내 주변 이벤트 알림이 아직 켜지지 않았습니다. 다음 서버 업데이트부터 작동합니다.",
   "Farther Away": "더 먼 곳",
   "Nothing within {v} miles yet, so these are farther away.": "{v}마일 이내에는 아직 없어서 더 먼 곳의 이벤트를 보여 드립니다.",
+  "You’re Off This Ride": "이 라이드에서 빠졌습니다",
+  "The ride’s leader took you off {name}. You can join again from the ride page.": "리더가 회원님을 {name}에서 뺐습니다. 라이드 페이지에서 다시 참가할 수 있습니다.",
+  "the ride": "라이드",
+  "Couldn’t Remove Rider": "라이더를 뺄 수 없습니다",
+  "Remove From Ride": "라이드에서 빼기",
+  "Takes them off the ride and the map. They can join again.": "라이드와 지도에서 뺍니다. 다시 참가할 수 있습니다.",
+  "Remove {name} from the ride": "{name}님을 라이드에서 빼기",
+  "Remove {name} from the ride?": "{name}님을 라이드에서 뺄까요?",
+  "{name} comes off the ride and the map, and their location stops sharing with the group. They get a notification and can join again.": "{name}님은 라이드와 지도에서 빠지고, 위치가 더 이상 그룹과 공유되지 않습니다. 알림을 받으며 다시 참가할 수 있습니다.",
+  "Removing riders isn’t switched on yet.": "라이더 빼기 기능이 아직 켜지지 않았습니다.",
+  "Only the organizer or leader can remove riders.": "주최자나 리더만 라이더를 뺄 수 있습니다.",
+  "Only the organizer can remove a co-organizer or leader.": "공동 주최자나 리더는 주최자만 뺄 수 있습니다.",
+  "The organizer can’t be removed.": "주최자는 뺄 수 없습니다.",
+  "They’re already off the ride.": "이미 라이드에서 빠졌습니다.",
 };
 
 export default dict;

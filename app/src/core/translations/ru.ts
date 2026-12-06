@@ -3945,6 +3945,20 @@ const dict: Record<string, string> = {
   "Events Near You notifications are not switched on yet. They start working with the next server update.": "Уведомления «События рядом с вами» ещё не включены. Они заработают после следующего обновления сервера.",
   "Farther Away": "Дальше",
   "Nothing within {v} miles yet, so these are farther away.": "В пределах {v} миль пока ничего нет, поэтому эти события дальше.",
+  "You’re Off This Ride": "Вас убрали из этой поездки",
+  "The ride’s leader took you off {name}. You can join again from the ride page.": "Ведущий убрал вас из поездки {name}. Вы можете снова присоединиться на странице поездки.",
+  "the ride": "поездка",
+  "Couldn’t Remove Rider": "Не удалось убрать участника",
+  "Remove From Ride": "Убрать из поездки",
+  "Takes them off the ride and the map. They can join again.": "Убирает участника из поездки и с карты. Он может присоединиться снова.",
+  "Remove {name} from the ride": "Убрать {name} из поездки",
+  "Remove {name} from the ride?": "Убрать {name} из поездки?",
+  "{name} comes off the ride and the map, and their location stops sharing with the group. They get a notification and can join again.": "{name} уходит из поездки и с карты, и его местоположение больше не видно группе. Он получит уведомление и сможет присоединиться снова.",
+  "Removing riders isn’t switched on yet.": "Удаление участников пока не включено.",
+  "Only the organizer or leader can remove riders.": "Убирать участников могут только организатор или ведущий.",
+  "Only the organizer can remove a co-organizer or leader.": "Только организатор может убрать соорганизатора или ведущего.",
+  "The organizer can’t be removed.": "Организатора нельзя убрать.",
+  "They’re already off the ride.": "Этот участник уже не в поездке.",
 };
 
 export default dict;

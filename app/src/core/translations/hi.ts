@@ -3945,6 +3945,20 @@ const dict: Record<string, string> = {
   "Events Near You notifications are not switched on yet. They start working with the next server update.": "आपके पास के इवेंट नोटिफ़िकेशन अभी चालू नहीं हैं। ये अगले सर्वर अपडेट से काम करने लगेंगे।",
   "Farther Away": "और दूर",
   "Nothing within {v} miles yet, so these are farther away.": "{v} मील के अंदर अभी कुछ नहीं है, इसलिए ये और दूर के हैं।",
+  "You’re Off This Ride": "आप इस राइड से हटा दिए गए",
+  "The ride’s leader took you off {name}. You can join again from the ride page.": "राइड के लीडर ने आपको {name} से हटा दिया। आप राइड पेज से फिर से जुड़ सकते हैं।",
+  "the ride": "राइड",
+  "Couldn’t Remove Rider": "राइडर को हटाया नहीं जा सका",
+  "Remove From Ride": "राइड से हटाएँ",
+  "Takes them off the ride and the map. They can join again.": "उन्हें राइड और मैप से हटा देता है। वे फिर से जुड़ सकते हैं।",
+  "Remove {name} from the ride": "{name} को राइड से हटाएँ",
+  "Remove {name} from the ride?": "{name} को राइड से हटाएँ?",
+  "{name} comes off the ride and the map, and their location stops sharing with the group. They get a notification and can join again.": "{name} राइड और मैप से हट जाएँगे, और उनकी लोकेशन ग्रुप के साथ शेयर होना बंद हो जाएगी। उन्हें सूचना मिलेगी और वे फिर से जुड़ सकते हैं।",
+  "Removing riders isn’t switched on yet.": "राइडर हटाना अभी चालू नहीं है।",
+  "Only the organizer or leader can remove riders.": "सिर्फ़ आयोजक या लीडर राइडर हटा सकते हैं।",
+  "Only the organizer can remove a co-organizer or leader.": "सिर्फ़ आयोजक ही सह-आयोजक या लीडर को हटा सकता है।",
+  "The organizer can’t be removed.": "आयोजक को हटाया नहीं जा सकता।",
+  "They’re already off the ride.": "वे पहले ही राइड से हट चुके हैं।",
 };
 
 export default dict;
