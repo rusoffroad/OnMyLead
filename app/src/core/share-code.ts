@@ -56,7 +56,7 @@ const deLeet = (s: string) => s.replace(/[013457]/g, (c) => LEET[c]);
 /**
  * The letters-and-numbers codes OnMyLead used to make for every ride and still makes for groups
  * and friend links: 8 (rides) or 10 (groups, friend links) of 0-9 and A-F. New rides get three
- * words instead (RED-FOX-TRAIL, new_ride_code() in migration 20261206900000).
+ * words instead (RED-FOX-TRAIL, new_ride_code() in migration 20261206970000).
  */
 export const isMadeCode = (code: string) => /^[0-9A-F]{8,10}$/.test(code);
 
@@ -79,7 +79,7 @@ export function typingShareCode(raw: string | null | undefined): string {
  * A ride code someone typed into a Join box, ready to open: capitals, and any run of spaces or
  * other marks becomes one dash, so "red fox trail" opens RED-FOX-TRAIL. Not cut to 20 characters:
  * the server also matches codes typed without spaces (redfoxtrail) or with O for 0 in an old code
- * (ride_preview in migration 20261206900000), which every app build falls back to.
+ * (ride_preview in migration 20261206970000), which every app build falls back to.
  */
 export function joinCode(raw: string | null | undefined): string {
   return (raw ?? '').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-+|-+$/g, '');

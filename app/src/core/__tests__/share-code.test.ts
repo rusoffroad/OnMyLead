@@ -117,7 +117,7 @@ describe('joinCode', () => {
 });
 
 describe('made ride codes', () => {
-  const sql = readFileSync(join(__dirname, '../../../../supabase/migrations/20261206900000_easy_ride_codes.sql'), 'utf8');
+  const sql = readFileSync(join(__dirname, '../../../../supabase/migrations/20261206970000_easy_ride_codes.sql'), 'utf8');
   const words = [...(sql.match(/-- ride-code-words:start([\s\S]*?)-- ride-code-words:end/)?.[1] ?? '').matchAll(/'([A-Z]+)'/g)].map((m) => m[1]);
   it('are three words that fit a code and pass the app\'s rules', () => {
     expect(words.length).toBeGreaterThanOrEqual(1200);

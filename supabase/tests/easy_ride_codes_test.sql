@@ -1,4 +1,4 @@
--- Easy ride codes (20261206900000): new rides get a three-word code, typed codes are matched
+-- Easy ride codes (20261206970000): new rides get a three-word code, typed codes are matched
 -- forgivingly, and every old code, custom code and link keeps working. Each block raises an
 -- exception if a rule is broken. Uses as_user() from privacy_test.sql.
 

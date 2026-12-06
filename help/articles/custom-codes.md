@@ -7,7 +7,7 @@ release: "1.0.3"
 updated: 2026-12-06
 sources:
   - app/src/core/share-code.ts
-  - supabase/migrations/20261206900000_easy_ride_codes.sql
+  - supabase/migrations/20261206970000_easy_ride_codes.sql
   - app/src/components/share-code-field.tsx
   - app/src/components/share-code-editor.tsx
   - app/src/components/invite-card.tsx

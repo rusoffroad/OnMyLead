@@ -8,7 +8,7 @@ updated: 2026-12-06
 sources:
   - app/src/core/share-code.ts
   - app/src/components/home/ride-actions.tsx
-  - supabase/migrations/20261206900000_easy_ride_codes.sql
+  - supabase/migrations/20261206970000_easy_ride_codes.sql
   - app/src/core/offline-ride.ts
   - app/src/lib/outbox.ts
   - app/src/components/events/part-of-event.tsx

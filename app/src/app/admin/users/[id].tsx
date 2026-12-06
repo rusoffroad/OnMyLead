@@ -20,6 +20,7 @@ import { supabaseUrl } from '@/lib/supabase';
 import { BadgePatch } from '@/components/badge-patch';
 import { badgeTitle, HONORS, isBadgeKey, type BadgeLevel, type HonorDef } from '@/core/badges';
 import { adminRiderSocial } from '@/lib/social';
+import { signInLabel } from '@/core/duplicate-accounts';
 
 const STATUS: Record<string, string> = { scheduled: 'Upcoming', live: 'Riding Now', ended: 'Completed', cancelled: 'Cancelled' };
 
@@ -39,6 +40,8 @@ export default function UserDetail() {
   const ownGroups = admin.useAdminData(() => adminUserGroups(id), [id]);
   // Their badges (empty until the Brand Ambassador server update is on).
   const badges = admin.useAdminData(() => admin.userBadges(id), [id]);
+  // Other accounts with the same ride name (a rider who signed in a second way). Empty until the server update is on.
+  const dupes = admin.useAdminData(() => admin.duplicateAccounts(), [id]);
 
   const run = async (key: string, fn: () => Promise<unknown>, done: string) => {
     setBusy(key);
@@ -93,6 +96,29 @@ export default function UserDetail() {
         toast((e as Error).message, 'danger');
         setBusy(null);
       }
+    }
+  };
+  const merge = async (into: admin.DuplicateAccount) => {
+    const intoName = into.display_name || into.email || 'that account';
+    const r = await confirm({
+      title: `Merge ${name}'s Account Into ${intoName}?`,
+      message: `This account's Apple, Google and Facebook sign-ins, complimentary Pro and badges move to ${intoName} (${into.email ?? 'no email'}). After this, signing in that way opens ${intoName}. This account stays so you can check it, then delete it.`,
+      confirmLabel: 'Merge Accounts',
+    });
+    if (!r.ok) return;
+    setBusy(`merge-${into.id}`);
+    try {
+      const m = await admin.mergeAccounts(p.id, into.id);
+      const left = [m.rides_left ? `${m.rides_left} ${m.rides_left === 1 ? 'ride' : 'rides'}` : '', m.store_subscriptions_left ? 'a store subscription' : '']
+        .filter(Boolean).join(' and ');
+      toast(`Moved ${m.sign_ins} ${m.sign_ins === 1 ? 'sign-in' : 'sign-ins'}, ${m.comp_grants} Pro ${m.comp_grants === 1 ? 'grant' : 'grants'} and ${m.badges} ${m.badges === 1 ? 'badge' : 'badges'}.${left ? ` Still on this account: ${left}.` : ''}`);
+      reload();
+      dupes.reload();
+      badges.reload();
+    } catch (e) {
+      toast((e as Error).message, 'danger');
+    } finally {
+      setBusy(null);
     }
   };
   const extend = async () => {
@@ -282,6 +308,28 @@ export default function UserDetail() {
           </>
         ) : null}
       </Panel>
+
+      {(() => {
+        const others = dupes.data?.find((g) => g.accounts.some((a) => a.id === p.id))?.accounts.filter((a) => a.id !== p.id) ?? [];
+        const me = dupes.data?.flatMap((g) => g.accounts).find((a) => a.id === p.id);
+        if (!others.length) return null;
+        return (
+          <Panel title="Other Accounts With This Name">
+            <Text style={styles.note}>
+              {`This account signs in with ${signInLabel(me?.providers, me?.apple_relay)}. If it's the same rider, merge the account they don't use into the one they keep.`}
+            </Text>
+            {others.map((o) => (
+              <View key={o.id} style={[styles.actions, { alignItems: 'center' }]}>
+                <View style={{ flex: 1, minWidth: 200, gap: 1 }}>
+                  <Text style={styles.grantText} onPress={() => router.push(`/admin/users/${o.id}`)}>{`${o.display_name || 'No Name Yet'} · ${o.email ?? 'no email'}`}</Text>
+                  <Text style={styles.note}>{`${signInLabel(o.providers, o.apple_relay)} · registered ${fmtDate(o.created_at)} · active ${fmtAgo(o.last_active_at)}`}</Text>
+                </View>
+                <AdminButton title={`Merge Into ${o.display_name || 'This Account'}`} small onPress={() => merge(o)} loading={busy === `merge-${o.id}`} />
+              </View>
+            ))}
+          </Panel>
+        );
+      })()}
 
       <Panel title="Rides">
         <DataTable

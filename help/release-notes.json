@@ -8,7 +8,8 @@
     "google": null,
     "notes": [
       {"kind": "improved", "text": "The Leader Trackline clears once the last rider in line has passed it, so coming back over ground the ride already covered shows no old line. In Map Settings the leader picks Disappearing (the default) or Permanent for the ride."},
-      {"kind": "improved", "text": "Ride codes are easy now. A new ride gets three plain words, like RED-FOX-TRAIL, instead of random letters and numbers, and you can type a code any way: capitals or not, with spaces or without. Codes from older rides still work."}
+      {"kind": "improved", "text": "Ride codes are easy now. A new ride gets three plain words, like RED-FOX-TRAIL, instead of random letters and numbers, and you can type a code any way: capitals or not, with spaces or without. Codes from older rides still work."},
+      {"kind": "fixed", "text": "Signing in with Apple, Google or Facebook no longer quietly leaves you with a second account. If that sign-in makes a new account, the app says so, so you can sign out and sign in the way you did before."}
     ]
   },
   {
