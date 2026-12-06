@@ -4,8 +4,9 @@ summary: Scout shows off-road parks, OHV areas, trail systems, trailheads and mo
 category: joining
 order: 15
 release: "2.1"
-updated: 2026-11-19
+updated: 2026-12-06
 sources:
+  - app/src/core/home-layout.ts
   - app/src/core/activities.ts
   - app/src/components/scout/scout.tsx
   - app/src/components/scout/mile-slider.tsx
@@ -45,6 +46,10 @@ From 4.0, Places to Ride is part of OnMyLead Pro. On Free, the Places to Ride ca
 
 :::release 4.0
 You can also tap the **Places to Ride** card on Home, under **Create a Ride** and **Events and Group Rides**. It opens the same search on its own page. It says **New** until you open it the first time.
+
+:::release 5.0
+From 5.0 the **Places to Ride** card is no longer on Home unless you turn it on: open **Customize Home** and switch on **Places to Ride**. **Places to Ride** at the top of the **Rides** tab (**Places** on a narrow phone) opens the same search.
+:::
 :::
 
 :::until 4.0

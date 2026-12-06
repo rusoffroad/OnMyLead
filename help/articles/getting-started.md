@@ -73,6 +73,10 @@ Along the bottom of the screen: **Home**, **Rides**, the raised blue **Map Mode*
 
 Your home screen: **Map Mode** first, then **Join a Ride** (the big red card), **Start a Ride** (**Create a Ride** from 4.0) and **Events**, then (from 4.0) **Places to Ride**, then the sections you choose, like **Out Riding Now**, **Up Next**, **Your Group** and your **Feed**. Tap **Customize Home** at the bottom to change them. The bell and your picture at the top open your notifications and **You** (your profile, settings, Garage and tools). See [Your Home Screen](/help/home-screen).
 
+:::release 5.0
+From 5.0 the tabs are **Home**, **Rides**, the **Map Mode** key, **Social** and **You** (**Events** moved into **Rides**). Home starts with **Join a Ride**, then **Ride Solo** (opens Map Mode) and **Create** (a group ride or an event), then **Up Next** and **Rides Near You**. The other sections are still in **Customize Home**. **Rides** has **Group Rides**, **Events** and **Places to Ride** at the top. See [Your Home Screen](/help/home-screen).
+:::
+
 ### Rides
 
 Public rides on a map. Choose **Near Me** or **By State**, or use **Search Near a Place** to look around a trailhead, park or town. See [Find a Ride](/help/find-a-ride).

@@ -3,7 +3,7 @@ import Head from 'expo-router/head';
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 
 import { storeLink } from '@/lib/found-us';
-import { APP_STORE_URL, COMPANY, PLAY_STORE_URL, PRO_DEAL, PRO_PRICES, proDealLive, RUS_URL, SHOWCASE_3D_TERRAIN, SHOWCASE_COMMENT_REPLIES, SHOWCASE_EMERGENCY_SIREN, SHOWCASE_GROUP_PHOTOS, SHOWCASE_IMPORT_WAYPOINTS, SHOWCASE_INTERSECTION_ZOOM, SHOWCASE_LEADER_TRACKLINE, SHOWCASE_TRACKLINE_CLEARS, SHOWCASE_KEEP_CENTERED, SHOWCASE_MAP_FEATURES, SHOWCASE_NO_SERVICE, SHOWCASE_PARK_TRAILS, SHOWCASE_PHOTO_CROP, SHOWCASE_REDESIGN_3, SHOWCASE_EASY_LEAVE, SHOWCASE_END_RIDE_IN_MODE, SHOWCASE_BACK_TO_RIDE, SHOWCASE_FOUNDER_FRIENDS, SHOWCASE_QUICK_CREATE, SHOWCASE_EVENTS_AND_RIDES, SHOWCASE_PLACES_TO_RIDE, SHOWCASE_RADIO_SHARING, SHOWCASE_ROUTE_ETA, SHOWCASE_PRO_PLAN_4, SHOWCASE_WEATHER, SHOWCASE_ACTIVITIES, SHOWCASE_SPREAD_RULER, SHOWCASE_WEB_EVENTS, SHOWCASE_REMOVE_RIDER, TRIAL_DAYS } from '@/constants/site';
+import { APP_STORE_URL, COMPANY, PLAY_STORE_URL, PRO_DEAL, PRO_PRICES, proDealLive, RUS_URL, SHOWCASE_3D_TERRAIN, SHOWCASE_COMMENT_REPLIES, SHOWCASE_EMERGENCY_SIREN, SHOWCASE_GROUP_PHOTOS, SHOWCASE_IMPORT_WAYPOINTS, SHOWCASE_INTERSECTION_ZOOM, SHOWCASE_LEADER_TRACKLINE, SHOWCASE_TRACKLINE_CLEARS, SHOWCASE_KEEP_CENTERED, SHOWCASE_MAP_FEATURES, SHOWCASE_NO_SERVICE, SHOWCASE_PARK_TRAILS, SHOWCASE_PHOTO_CROP, SHOWCASE_REDESIGN_3, SHOWCASE_EASY_LEAVE, SHOWCASE_END_RIDE_IN_MODE, SHOWCASE_BACK_TO_RIDE, SHOWCASE_REDESIGN_5, SHOWCASE_FOUNDER_FRIENDS, SHOWCASE_QUICK_CREATE, SHOWCASE_EVENTS_AND_RIDES, SHOWCASE_PLACES_TO_RIDE, SHOWCASE_RADIO_SHARING, SHOWCASE_ROUTE_ETA, SHOWCASE_PRO_PLAN_4, SHOWCASE_WEATHER, SHOWCASE_ACTIVITIES, SHOWCASE_SPREAD_RULER, SHOWCASE_WEB_EVENTS, SHOWCASE_REMOVE_RIDER, TRIAL_DAYS } from '@/constants/site';
 import type { SocialProvider } from '@/core/auth-link';
 import { FREE_MAP_HOURS, FREE_MAP_HOURS_4 } from '@/core/pro';
 import { REFERRAL_PRICE, referralsSwitchedOn } from '@/core/referrals';
@@ -347,7 +347,11 @@ export function Showcase() {
           <h2 id="more-title" className="section-title">Everything Else in Your Pocket</h2>
           <div className="more-grid">
             <div className="more-list">
-              <Feature title="Nothing Buried">Four tabs along the bottom: Rides, Find, Groups and You. Every ride opens in four parts, Details, Map, Riders and Chat, with what to do next right under its name. Any sheet swipes down to close, and times take a few taps, no typing.</Feature>
+              {SHOWCASE_REDESIGN_5 ? (
+                <Feature title="Open the App. Start Riding.">Home leads with the three things you open it for: Join a Ride with the code from your leader, Ride Solo on your own map, and Create a group ride or event. Along the bottom: Home, Rides (group rides, events and places to ride in one spot), the Map Mode key, Social and You. Everything else is one tap away, and nothing was taken out.</Feature>
+              ) : (
+                <Feature title="Nothing Buried">Four tabs along the bottom: Rides, Find, Groups and You. Every ride opens in four parts, Details, Map, Riders and Chat, with what to do next right under its name. Any sheet swipes down to close, and times take a few taps, no typing.</Feature>
+              )}
               <Feature title="Dark, Light or Your Own Theme">Ride in the dark Night Navy look, switch to Light for bright sun, or let it match your phone. Pick Night Navy, Carbon true black, Desert or Forest. Color Blind Mode swaps rider status, trail and Track Line colors for ones color blind riders can tell apart, with a symbol on every rider who needs a look.</Feature>
               <Feature title="In Your Language">OnMyLead speaks English, Español, Português, Français, Deutsch, Italiano, Русский, 中文, 日本語, 한국어, हिन्दी and Bahasa Indonesia. It starts in your phone’s language, and the flag at the top of Home switches it any time, on every device you sign in on.</Feature>
               <Feature title="Status Taps You Can Trust">Tap On My Way or Need Fuel and everyone on the ride gets a notification. A light comes on for each rider who has it, and Cancel takes it back with a follow-up so nobody turns around for nothing.</Feature>

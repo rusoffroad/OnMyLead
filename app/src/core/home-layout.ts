@@ -1,20 +1,26 @@
 /**
  * Customize Home (3.0, Chris 2026-11-10): riders show, hide and reorder the sections under the
- * four fixed cards at the top of Home (Map Mode, Join a Ride, Start a Ride, Events). Badges sit
- * at the very top, over the map above the greeting, and Your Toolkit at the very bottom (Chris
- * 2026-11-10), so neither is a section here; a saved layout that still lists them drops them. The choice
- * follows the account (core/synced-settings `home.layout.v1`). Pure, so it is tested without a phone.
+ * fixed cards at the top of Home. The choice follows the account (core/synced-settings
+ * `home.layout.v1`). Pure, so it is tested without a phone.
+ *
+ * Redesign (Chris 2026-12-06, "Open the app. Start riding."): Home leads with Join a Ride, Ride Solo
+ * and Create, then only Up Next and Rides Near You by default. Everything else Home used to show is
+ * still here, off by default: Out Riding Now, Your Group and Feed (also in Social), Places to Ride
+ * (also in the Rides tab), Your Toolkit (also in You) and Past Rides. A rider who saved their own
+ * layout keeps it; sections new to them are added switched off.
  */
 
-export type HomeSection = 'out' | 'next' | 'group' | 'feed' | 'public' | 'past';
+export type HomeSection = 'out' | 'next' | 'group' | 'feed' | 'public' | 'places' | 'toolkit' | 'past';
 
 /** Every section, in the default order, with its title and whether it shows by default. */
 export const HOME_SECTIONS: { id: HomeSection; title: string; on: boolean }[] = [
-  { id: 'out', title: 'Out Riding Now', on: true },
   { id: 'next', title: 'Up Next', on: true },
-  { id: 'group', title: 'Your Group', on: true },
-  { id: 'feed', title: 'Feed', on: true },
-  { id: 'public', title: 'Public Rides Near You', on: false },
+  { id: 'public', title: 'Rides Near You', on: true },
+  { id: 'out', title: 'Out Riding Now', on: false },
+  { id: 'group', title: 'Your Group', on: false },
+  { id: 'feed', title: 'Feed', on: false },
+  { id: 'places', title: 'Places to Ride', on: false },
+  { id: 'toolkit', title: 'Your Toolkit', on: false },
   { id: 'past', title: 'Past Rides', on: false },
 ];
 

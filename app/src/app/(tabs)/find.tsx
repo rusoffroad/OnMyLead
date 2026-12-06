@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FlagGate } from '@/components/app-notices';
@@ -12,7 +12,13 @@ import { RidesMap } from '@/components/rides-map';
 import { ThemedText } from '@/components/themed-text';
 import { Button, Card, Choice, ErrorText, Screen, Section, Segmented } from '@/components/ui';
 import { TwoPane } from '@/components/two-pane';
-import { Colors, Spacing } from '@/constants/theme';
+import { Colors, font, Spacing, themedStyles, TileSurface } from '@/constants/theme';
+import EventsScreen from '@/app/events/index';
+import { CreateSheet } from '@/components/home/start-tiles';
+import { Icon } from '@/components/icon';
+import { createQuota } from '@/core/home';
+import { useEntitlements } from '@/lib/entitlements';
+import { useSession } from '@/lib/session';
 import { boundsAround, RADIUS_CHOICES_MI, stateByCode, US_STATES, type Bounds } from '@/core/discovery';
 import type { LatLng } from '@/core/geo';
 import { sideColumnWidth } from '@/core/layout';
@@ -44,36 +50,67 @@ export default function FindRidesScreen() {
   );
 }
 
-type View2 = 'rides' | 'places';
+type View2 = 'rides' | 'events' | 'places';
 
 /**
- * The Find tab holds two searches: public rides (below) and places to ride (Scout,
- * components/scout/scout.tsx), switched at the top. /find?view=places opens on places.
+ * The Rides tab (redesign, Chris 2026-12-06): one place to find somewhere to ride. Group Rides
+ * (public rides near you or in a state, below), Events (the Events and Group Rides screen's events
+ * and Yours, components in app/events) and Places to Ride (Scout, components/scout/scout.tsx, Pro),
+ * switched at the top. /find?view=events and /find?view=places open on those. Create, top right,
+ * asks Group Ride or Event, the same as Home.
  */
 function FindTab() {
   const params = useLocalSearchParams<{ view?: string }>();
   const navigation = useNavigation();
   const scoutOn = useFlag('scout');
-  const view: View2 = params.view === 'places' ? 'places' : 'rides';
-  // 4.0 plan: Places to Ride is Pro; a Free rider stays on Rides and gets the Pro prompt.
+  const { session } = useSession();
+  const { ent, can } = useEntitlements();
+  const [creating, setCreating] = useState(false);
+  const view: View2 = params.view === 'places' ? 'places' : params.view === 'events' ? 'events' : 'rides';
+  // 4.0 plan: Places to Ride is Pro; a Free rider stays where they were and gets the Pro prompt.
   const placesOk = useCan('places');
-  const places = scoutOn && view === 'places' && placesOk;
+  const shown: View2 = view === 'places' && !(scoutOn && placesOk) ? 'rides' : view;
+  const narrow = useLayout().width < 430;
   useEffect(() => {
-    navigation.setOptions({ title: places ? t('Scout') : t('Rides Near You') });
-  }, [navigation, places]);
-  const pick = (v: View2) => (v === 'rides' || requirePro('places')) && router.setParams({ view: v });
-  const top = scoutOn ? (
+    navigation.setOptions({
+      title: t('Rides'),
+      headerRight: () => (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('Create a group ride or an event')}
+          hitSlop={8}
+          onPress={() => setCreating(true)}
+          style={({ pressed }) => [styles.create, pressed && { opacity: 0.85 }]}>
+          <Icon name="plus" size={18} color={Colors.accent} strokeWidth={2.4} />
+          <Text style={styles.createText}>{t('Create')}</Text>
+        </Pressable>
+      ),
+    });
+  }, [navigation]);
+  const pick = (v: View2) => (v !== 'places' || requirePro('places')) && router.setParams({ view: v });
+  const top = (
     <Segmented<View2>
-      value={places ? 'places' : 'rides'}
+      value={shown}
       onChange={pick}
       options={[
-        { value: 'rides', label: t('Rides') },
-        { value: 'places', label: t('Places to Ride') },
+        { value: 'rides', label: t('Group Rides') },
+        { value: 'events', label: t('Events') },
+        ...(scoutOn ? [{ value: 'places' as const, label: narrow ? t('Places') : t('Places to Ride') }] : []),
       ]}
     />
-  ) : null;
-  return places ? <Scout top={top} /> : <FindRides top={top} />;
+  );
+  return (
+    <>
+      {shown === 'places' ? <Scout top={top} /> : shown === 'events' ? <EventsScreen embedded top={top} /> : <FindRides top={top} />}
+      <CreateSheet visible={creating} onClose={() => setCreating(false)} signedIn={!!session} quota={session ? createQuota(ent) : null} canEvents={can('create_events')} />
+    </>
+  );
 }
+
+const styles = themedStyles(() => ({
+  create: { marginRight: Spacing.three, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 14, height: 42, borderRadius: 12, ...TileSurface },
+  createText: { color: Colors.text, fontFamily: font(700, 'display'), fontSize: 18 },
+}));
 
 function FindRides({ top }: { top: React.ReactNode }) {
   // Activities (4.0): only the rider's activity while the switcher is on.
