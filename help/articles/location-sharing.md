@@ -94,7 +94,7 @@ Closing Ride Mode, or locking your phone, doesn't stop sharing. If the app was c
 :::release 3.0
 1. Tap **You** (your picture at the top of Home).
 :::
-2. Under **On the Trail**, tap **Share My Location**.
+2. Under **On the Trail** (**Riding** from 5.0), tap **Share My Location**.
 3. Under **Who Can See You**, tap the riders you want. Only people you've been on a ride with are listed.
 4. To share with someone who doesn't have the app, turn on **Family Link**. See [Share a Family Link](/help/family-link).
 :::until 1.0.2

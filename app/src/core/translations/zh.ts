@@ -4102,6 +4102,13 @@ const dict: Record<string, string> = {
   "Your settings and Solo Ride trails follow you to every phone, tablet and the website. Your account and rides are on every device for free.": "你的设置和独自骑行路线会同步到每台手机、平板和网站。你的账户和骑行在所有设备上都免费。",
   "See your group and send status taps from your car’s screen. Group Ride, status taps and EMERGENCY stay free on your phone.": "在车载屏幕上查看车队并发送状态。群组骑行、状态按钮和紧急求助在手机上仍然免费。",
   "See the hills and canyons in 3D with contours and peaks in Group Ride and Solo Ride. The standard map stays free.": "在群组骑行和独自骑行中以 3D 查看山丘和峡谷，带等高线和山峰。标准地图仍然免费。",
+  "Search Settings": "搜索设置",
+  "Not Here? Search the Help Center": "没找到？在帮助中心搜索",
+  "Maps": "地图",
+  "Your Dot on the Map": "你在地图上的点",
+  "Riding": "骑行",
+  "App": "应用",
+  "Plan and Privacy": "订阅与隐私",
 };
 
 export default dict;

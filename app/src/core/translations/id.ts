@@ -4102,6 +4102,13 @@ const dict: Record<string, string> = {
   "Your settings and Solo Ride trails follow you to every phone, tablet and the website. Your account and rides are on every device for free.": "Pengaturan dan jalur Riding Solo mengikutimu ke setiap ponsel, tablet, dan situs web. Akun dan riding-mu ada di setiap perangkat secara gratis.",
   "See your group and send status taps from your car’s screen. Group Ride, status taps and EMERGENCY stay free on your phone.": "Lihat grupmu dan kirim status dari layar mobil. Riding Grup, tombol status, dan DARURAT tetap gratis di ponselmu.",
   "See the hills and canyons in 3D with contours and peaks in Group Ride and Solo Ride. The standard map stays free.": "Lihat bukit dan ngarai dalam 3D dengan garis kontur dan puncak di Riding Grup dan Riding Solo. Peta standar tetap gratis.",
+  "Search Settings": "Cari Pengaturan",
+  "Not Here? Search the Help Center": "Tidak ada di sini? Cari di Pusat Bantuan",
+  "Maps": "Peta",
+  "Your Dot on the Map": "Titik Anda di Peta",
+  "Riding": "Berkendara",
+  "App": "Aplikasi",
+  "Plan and Privacy": "Paket dan Privasi",
 };
 
 export default dict;

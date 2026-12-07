@@ -4,7 +4,7 @@ summary: See every permission OnMyLead uses in one place, which ones are off, an
 category: troubleshooting
 order: 15
 release: "3.1"
-updated: 2026-11-19
+updated: 2026-12-07
 sources:
   - app/src/app/permissions.tsx
   - app/src/core/permissions.ts
@@ -20,7 +20,7 @@ When something doesn't work, like riders not showing over Bluetooth or alerts no
 ## Open Permissions
 
 1. Tap **You**.
-2. Under **Settings**, tap **Permissions**. The row says whether everything a group ride needs is allowed, or how many permissions need your OK.
+2. Under **Settings** (**App** from 5.0), tap **Permissions**. The row says whether everything a group ride needs is allowed, or how many permissions need your OK.
 
 The top of the page shows a light for each permission, green when it's allowed and amber when a group ride needs it and it's off, with **Ready to Ride** when nothing is missing.
 

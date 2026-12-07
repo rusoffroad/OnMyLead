@@ -1,10 +1,10 @@
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { Linking, Platform, Pressable, Switch, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, Switch, Text, TextInput, View } from 'react-native';
 
 import { BadgeStrip } from '@/components/badge-strip';
 import { Icon } from '@/components/icon';
-import { MenuGroup, MenuRow } from '@/components/menu';
+import { MenuGroup, MenuRow, MenuSearch } from '@/components/menu';
 import { usePermissions } from '@/hooks/use-permissions';
 import { RiderPhoto } from '@/components/rider-photo';
 import { ThemedText } from '@/components/themed-text';
@@ -65,6 +65,9 @@ import { ProTag } from '@/components/pro-tag';
  * then your gear, the tools you reach for on the trail, settings, and the account at the bottom.
  */
 export default function You() {
+  // Settings search (redesign stage 4): type to narrow every section to the rows that match.
+  const [query, setQuery] = useState('');
+  const searching = query.trim().length > 0;
   const { session, loading } = useSession();
   const ads = useAdMeasurement();
   const permissions = usePermissions();
@@ -180,6 +183,27 @@ export default function You() {
         </View>
       )}
 
+      <View style={styles.search}>
+        <Icon name="search" size={18} color={Colors.textSecondary} />
+        <TextInput
+          value={query}
+          onChangeText={setQuery}
+          placeholder={t('Search Settings')}
+          placeholderTextColor={Colors.textSecondary}
+          accessibilityLabel={t('Search Settings')}
+          autoCorrect={false}
+          autoCapitalize="none"
+          returnKeyType="search"
+          style={styles.searchInput}
+        />
+        {searching ? (
+          <Pressable accessibilityRole="button" accessibilityLabel={t('Clear Search')} hitSlop={10} onPress={() => setQuery('')}>
+            <Icon name="close" size={18} color={Colors.textSecondary} />
+          </Pressable>
+        ) : null}
+      </View>
+
+      <MenuSearch.Provider value={query}>
       {session && ent.accountType === 'admin' ? (
         // Admin only: first in the list so Chris doesn't scroll past every setting to reach it.
         <MenuGroup>
@@ -194,17 +218,20 @@ export default function You() {
       ) : null}
 
       <MenuGroup title={t('Your Gear')}>
-        <MenuRow icon="machine" color={Colors.accent} title={t('Garage')} detail={t('Your machines, mods and fuel range')} onPress={needsAccount('/garage')} />
+        <MenuRow icon="machine" color={Colors.accent} title={t('Garage')} keywords="machines vehicles fuel" detail={t('Your machines, mods and fuel range')} onPress={needsAccount('/garage')} />
         {tripsOn ? (
           <MenuRow icon="checklist" color={RideColors.green} title={t('Trip Planner')} detail={t('Packing lists you tick off and reuse')} onPress={needsAccount('/trips')} right={can('trip_planner') ? undefined : <ProTag feature="trip_planner" />} />
         ) : null}
-        <MenuRow icon="map" color={Colors.sky} title={t('Offline Maps')} detail={offlineSummary} onPress={() => router.push('/maps')} />
+        {starlinkOn ? (
+          <MenuRow icon="dish" color={RideColors.yellow} title="Starlink" detail={t('Your dish, your plan and battery run time')} onPress={() => router.push('/starlink')} right={can('starlink') ? undefined : <ProTag feature="starlink" />} />
+        ) : null}
       </MenuGroup>
 
-      <MenuGroup title={t('On the Trail')}>
+      <MenuGroup title={t('Maps')}>
         {navOn ? (
           <MenuRow icon="map" color={RIDER_TRAIL_INK} title={t('Solo Ride')} detail={myTrails.length ? `${t('Your offroad map')}. ${myTrails.length === 1 ? t('1 trail') : t('{n} trails', { n: myTrails.length })}` : t('Your offroad map: trails, record, draw')} onPress={() => router.push('/nav')} />
         ) : null}
+        <MenuRow icon="map" color={Colors.sky} title={t('Offline Maps')} keywords="download no signal no service" detail={offlineSummary} onPress={() => router.push('/maps')} />
         <MenuRow
           icon="map"
           color={RIDER_TRAIL_INK}
@@ -237,6 +264,9 @@ export default function You() {
             />
           }
         />
+      </MenuGroup>
+
+      <MenuGroup title={t('Your Dot on the Map')}>
         <MenuRow
           icon="follow"
           color={Colors.sky}
@@ -253,7 +283,7 @@ export default function You() {
             />
           }
         />
-        <MenuRow icon="locate" color={Colors.sky} title={t('Dot Style')} detail={t('How your own dot looks on the map.')}>
+        <MenuRow icon="locate" color={Colors.sky} title={t('Dot Style')} keywords="my dot icon" detail={t('How your own dot looks on the map.')}>
           <DotStyleChoice />
         </MenuRow>
         <MenuRow icon="locate" color={Colors.sky} title={t('Dot Size')} detail={t('How big your own dot is on the map.')} right={<DotSizeChoice />} />
@@ -306,27 +336,22 @@ export default function You() {
             />
           }
         />
-        <MenuRow icon="pin" color={Colors.sky} title={t('Share My Location')} detail={sharingUntil != null ? t('Sharing now, {until}. Tap to stop', { until: shareEndText(sharingUntil, sharingCheckedAt) }) : t('With chosen riders or family, for as long as you pick')} onPress={needsAccount('/share')} />
+      </MenuGroup>
+
+      <MenuGroup title={t('Riding')}>
+        <MenuRow icon="pin" color={Colors.sky} title={t('Share My Location')} keywords="family live location" detail={sharingUntil != null ? t('Sharing now, {until}. Tap to stop', { until: shareEndText(sharingUntil, sharingCheckedAt) }) : t('With chosen riders or family, for as long as you pick')} onPress={needsAccount('/share')} />
         <MenuRow
           icon="battery"
           color={batteryMode === 'best' ? RideColors.green : RideColors.yellow}
-          title={t('Battery Saver')}
+          title={t('Battery Saver')} keywords="power battery life"
           detail={`${t(BATTERY_PLANS[batteryMode].label)}. ${t(BATTERY_PLANS[batteryMode].short)}`}
           onPress={() => router.push('/battery')}
-        />
-        <MenuRow icon="theme" color={Colors.sky} title={t('Appearance')} detail={describeAppearance(appearance, t)} onPress={() => router.push('/appearance')} />
-        <MenuRow
-          icon="globe"
-          color={Colors.sky}
-          title={t('Language')}
-          detail={`${languageByCode(language.language).flag} ${describeLanguage(language.choice, language.language, t('Match Phone'))}`}
-          onPress={() => router.push('/language' as Href)}
         />
         {Platform.OS !== 'web' ? (
           <MenuRow
             icon="tilt"
             color={RideColors.green}
-            title={t('Tilt and Crash Alert')}
+            title={t('Tilt and Crash Alert')} keywords="crash rollover angle"
             detail={t('Roll and pitch meter, tilt warnings, and an alert to your group after a crash')}
             onPress={() => router.push('/tilt')}
           />
@@ -334,7 +359,7 @@ export default function You() {
         <MenuRow
           icon="voice"
           color={Colors.sky}
-          title={t('Voice')}
+          title={t('Voice')} keywords="speak read aloud spoken alerts"
           detail={voiceChoice === AUTO_VOICE ? t('Automatic. The most natural voice on this device reads Group Ride alerts') : t('Your pick reads Group Ride alerts')}
           onPress={() => router.push('/voice')}
         />
@@ -393,18 +418,26 @@ export default function You() {
             onPress={() => router.push('/radio' as Href)}
           />
         ) : null}
-        {starlinkOn ? (
-          <MenuRow icon="dish" color={RideColors.yellow} title="Starlink" detail={t('Your dish, your plan and battery run time')} onPress={() => router.push('/starlink')} right={can('starlink') ? undefined : <ProTag feature="starlink" />} />
-        ) : null}
       </MenuGroup>
 
-      {session ? (
-        <MenuGroup title={t('Settings')}>
-          <MenuRow icon="bell" color={RideColors.sweep} title={t('Notifications')} detail={settingsSummary(notifications)} onPress={() => router.push('/notifications')} />
+      <MenuGroup title={t('App')}>
+        <MenuRow icon="theme" color={Colors.sky} title={t('Appearance')} keywords="dark mode light theme colors color blind" detail={describeAppearance(appearance, t)} onPress={() => router.push('/appearance')} />
+        <MenuRow
+          icon="globe"
+          color={Colors.sky}
+          title={t('Language')} keywords="translate"
+          detail={`${languageByCode(language.language).flag} ${describeLanguage(language.choice, language.language, t('Match Phone'))}`}
+          onPress={() => router.push('/language' as Href)}
+        />
+        {session ? (
+          <MenuRow icon="bell" color={RideColors.sweep} title={t('Notifications')} keywords="alerts push sounds quiet hours" detail={settingsSummary(notifications)} onPress={() => router.push('/notifications')} />
+        ) : null}
+        {session ? (
           <MenuRow
             icon="lock"
             color={permissions.attention.length ? RideColors.yellow : RideColors.green}
             title={t('Permissions')}
+            keywords="location bluetooth camera photos motion"
             detail={!permissions.rows
               ? t('Location, Bluetooth, notifications and more')
               : permissions.attention.length === 0
@@ -414,10 +447,13 @@ export default function You() {
                   : t('{n} permissions need your OK. Tap to fix them', { n: permissions.attention.length })}
             onPress={() => router.push('/permissions' as Href)}
           />
+        ) : null}
+        {session ? (
           <MenuRow
             icon="turn"
             color={RideColors.green}
             title={t('Directions')}
+            keywords="apple maps google maps waze navigate"
             detail={t('Navigate opens: {app}', { app: directionsSummary })}
             onPress={() => setDirectionsOpen(!directionsOpen)}
             right={<ThemedText type="small" style={{ color: Colors.sky, fontWeight: 600 }}>{directionsOpen ? t('Done') : t('Change')}</ThemedText>}>
@@ -432,11 +468,12 @@ export default function You() {
               />
             ) : null}
           </MenuRow>
-          {syncAvailable ? (
+        ) : null}
+          {session && syncAvailable ? (
             <MenuRow
               icon="sync"
               color={Colors.sky}
-              title={t('Sync Across Devices')}
+              title={t('Sync Across Devices')} keywords="backup tablet website"
               detail={syncLine}
               onPress={() => {
                 if (!requirePro('sync')) return;
@@ -447,11 +484,15 @@ export default function You() {
               right={can('sync') ? <ThemedText type="small" style={{ color: Colors.sky, fontWeight: 600 }}>{t('Sync Now')}</ThemedText> : <ProTag feature="sync" />}
             />
           ) : null}
-          <MenuRow icon="star" color={RideColors.yellow} title={t('Subscription')} detail={subscriptionSummary} onPress={() => router.push('/subscription')} />
+      </MenuGroup>
+
+      {session ? (
+        <MenuGroup title={t('Plan and Privacy')}>
+          <MenuRow icon="star" color={RideColors.yellow} title={t('Subscription')} keywords="pro billing restore purchases promo code cancel plan" detail={subscriptionSummary} onPress={() => router.push('/subscription')} />
           {referralsOn ? (
             <MenuRow icon="addFriend" color={Colors.accent} title={t('Invite Friends')} detail={t('You both get 50% off Pro Annual when they finish a ride')} onPress={() => router.push('/invite-friends')} />
           ) : null}
-          <MenuRow icon="block" color={Colors.danger} title={t('Blocked Riders')} detail={blockedSummary} onPress={() => router.push('/blocked')} />
+          <MenuRow icon="block" color={Colors.danger} title={t('Blocked Riders')} keywords="block unblock" detail={blockedSummary} onPress={() => router.push('/blocked')} />
           {/* Ad measurement for OnMyLead's own ads (lib/ad-tracking.ts). iPhone and iPad: Apple's
               Allow Apps to Request to Track decides, so this opens Settings. Android: this switch. */}
           {Platform.OS === 'ios' ? (
@@ -528,7 +569,22 @@ export default function You() {
         <MenuRow icon="checklist" color={Colors.textSecondary} title={t('Help and Support')} detail={t('Quick answers to common questions')} onPress={() => router.push('/support')} />
       </MenuGroup>
 
-      {session ? (
+      </MenuSearch.Provider>
+
+      {searching ? (
+        <MenuGroup>
+          <MenuRow
+            icon="book"
+            color={Colors.sky}
+            title={t('Not Here? Search the Help Center')}
+            detail={t('Step-by-step instructions for every feature, at {site}', { site: HELP_CENTER_DISPLAY })}
+            onPress={() => openHelpCenter()}
+            right={<Icon name="external" size={18} color={Colors.sky} />}
+          />
+        </MenuGroup>
+      ) : null}
+
+      {session && !searching ? (
         <>
           <Button
             title={t('Sign Out')}
@@ -646,6 +702,11 @@ function DeleteAccount() {
 }
 
 const styles = themedStyles(() => ({
+  search: {
+    flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, paddingHorizontal: 14,
+    borderRadius: Radius.card, backgroundColor: Colors.backgroundElement,
+  },
+  searchInput: { flex: 1, minHeight: 44, color: Colors.text, fontFamily: font(500), fontSize: 17, outlineStyle: 'none' } as object,
   identity: {
     flexDirection: 'row', alignItems: 'center', gap: Spacing.three, borderRadius: Radius.card, padding: Spacing.three,
     backgroundColor: Colors.backgroundElement,

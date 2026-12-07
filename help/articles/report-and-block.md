@@ -153,7 +153,7 @@ You can also block from:
 :::release 3.0
 1. Tap **You** (your picture at the top of Home).
 :::
-2. Under **Settings**, tap **Blocked Riders**.
+2. Under **Settings** (**Plan and Privacy** from 5.0), tap **Blocked Riders**.
 3. Tap **Unblock** next to the rider.
 
 You can also tap the rider in a ride's **Going** list and tap **Unblock Rider**.

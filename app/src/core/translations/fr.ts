@@ -4102,6 +4102,13 @@ const dict: Record<string, string> = {
   "Your settings and Solo Ride trails follow you to every phone, tablet and the website. Your account and rides are on every device for free.": "Vos réglages et pistes du Balade en Solo vous suivent sur chaque téléphone, tablette et le site web. Votre compte et vos balades sont sur tous vos appareils gratuitement.",
   "See your group and send status taps from your car’s screen. Group Ride, status taps and EMERGENCY stay free on your phone.": "Voyez votre groupe et envoyez des statuts depuis l’écran de votre voiture. Le Balade de Groupe, les statuts et URGENCE restent gratuits sur votre téléphone.",
   "See the hills and canyons in 3D with contours and peaks in Group Ride and Solo Ride. The standard map stays free.": "Voyez collines et canyons en 3D avec courbes de niveau et sommets en Balade de Groupe et Balade en Solo. La carte standard reste gratuite.",
+  "Search Settings": "Rechercher dans les Réglages",
+  "Not Here? Search the Help Center": "Pas ici ? Cherchez dans le Centre d’Aide",
+  "Maps": "Cartes",
+  "Your Dot on the Map": "Votre Point sur la Carte",
+  "Riding": "En Balade",
+  "App": "App",
+  "Plan and Privacy": "Abonnement et Confidentialité",
 };
 
 export default dict;
