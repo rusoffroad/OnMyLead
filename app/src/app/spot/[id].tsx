@@ -189,7 +189,7 @@ export default function SpotScreen() {
       <View style={{ gap: Spacing.two }}>
         <Button title={t('Create a Ride Here')} onPress={() => router.push(createRideHref(spot) as never)} />
         <Button
-          title={t('Open in Map Mode')}
+          title={t('Open in Solo Ride')}
           kind="secondary"
           onPress={() => {
             track('spot_map_mode');

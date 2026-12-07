@@ -114,7 +114,7 @@ export function RideSummary({ ride, members }: { ride: Ride; members: RideMember
           </>
         ) : (
           <ThemedText type="small" themeColor="textSecondary">
-            {t('No track for you on this ride. Your stats come from sharing your location in Ride Mode.')}
+            {t('No track for you on this ride. Your stats come from sharing your location in Group Ride.')}
           </ThemedText>
         )}
       </Card>

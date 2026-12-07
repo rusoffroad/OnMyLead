@@ -45,7 +45,7 @@ On a tablet, **Home**, **Rides**, **Map Mode**, **Events**, **Social** and **You
 On **Home**, with the tablet sideways, **Map Mode**, **Join a Ride**, **Start a Ride** (**Create a Ride** from 4.0), **Events**, **Places to Ride** (from 4.0) and **Customize Home** stay on the left, and your sections (Out Riding Now, Up Next, Your Group, Feed and any others you turned on) are beside them, with **Your Toolkit** at the bottom. Your badges sit at the top, just above the greeting. Upright, it's one column. See [Your Home Screen](/help/home-screen).
 
 :::release 5.0
-From 5.0 the rail is **Home**, **Rides**, **Map Mode**, **Social** and **You** (events are in **Rides**). On **Home**, sideways, **Join a Ride**, **Ride Solo**, **Create** and **Customize Home** are on the left and your sections (**Up Next**, **Rides Near You** and any others you turned on) are on the right. Your badges are on **You**.
+From 5.0 the rail is **Home**, **Rides**, **Solo Ride**, **Social** and **You** (events are in **Rides**). On **Home**, sideways, **Join a Ride**, **Solo Ride**, **Create** and **Customize Home** are on the left and your sections (**Up Next**, **Rides Near You** and any others you turned on) are on the right. Your badges are on **You**.
 :::
 :::
 
@@ -65,7 +65,7 @@ On **Rides**, with the tablet sideways, **Join a Ride**, **Create a Ride**, **Fi
 :::
 
 :::release 5.0
-While you're on a live ride (or one that meets within 2 hours), a **Your Ride** tile sits at the bottom of the rail with the ride's name. Tap it to go back into Ride Mode (or the ride page before the ride starts). Upright, it's a bar on top of the tab bar, like on a phone. See [Back to Your Ride](/help/home-screen#back-to-your-ride).
+While you're on a live ride (or one that meets within 2 hours), a **Your Ride** tile sits at the bottom of the rail with the ride's name. Tap it to go back into Group Ride (or the ride page before the ride starts). Upright, it's a bar on top of the tab bar, like on a phone. See [Back to Your Ride](/help/home-screen#back-to-your-ride).
 
 When someone invites you to a ride (and you're not on a live ride), a **You're Invited** tile sits there instead, with **Join**. See [Join a Ride](/help/join-a-ride).
 :::

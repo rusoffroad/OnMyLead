@@ -35,7 +35,7 @@ export function CustomizeHomeSheet({
       footer={<Button title={t('Done')} onPress={() => { onSave(draft); onClose(); }} />}>
       <View style={styles.note}>
         <Icon name="lock" size={15} color={Colors.textSecondary} />
-        <Text style={styles.noteText}>{t('Map Mode, Join a Ride, Start a Ride and Events and Group Rides always show first.')}</Text>
+        <Text style={styles.noteText}>{t('Solo Ride, Join a Ride, Start a Ride and Events and Group Rides always show first.')}</Text>
       </View>
       <View style={styles.list}>
         {draft.order.map((id, i) => {

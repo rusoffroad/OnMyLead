@@ -4,7 +4,7 @@ summary: Choose how often your phone sends your location while you share, to mak
 category: safety-privacy
 order: 15
 release: "1.0.1"
-updated: 2026-12-06
+updated: 2026-12-07
 sources:
   - app/src/app/battery.tsx
   - app/src/core/battery.ts
@@ -31,9 +31,9 @@ On every setting, a phone that is parked still checks in often enough that your 
 Battery Saver also slows Ride Mode's own work on your phone: your blue dot on the route moves in bigger steps, and the backup check for other riders runs less often. Other riders still appear the moment their phones send.
 
 :::release 5.0
-While you're moving, your phone also waits a few seconds between updates on straight stretches: at most one every 5 seconds on **Best Accuracy**, 10 on **Balanced** and 15 on **Max Battery Saver**. Through bends it still sends at every step above, so the leader's line keeps the shape of the trail. Other riders' dots glide between updates, and the rider line in Ride Mode moves riders forward at their speed in between, so the group still sees you where you are.
+While you're moving, your phone also waits a few seconds between updates on straight stretches: at most one every 5 seconds on **Best Accuracy**, 10 on **Balanced** and 15 on **Max Battery Saver**. Through bends it still sends at every step above, so the leader's line keeps the shape of the trail. Other riders' dots glide between updates, and the rider line in Group Ride moves riders forward at their speed in between, so the group still sees you where you are.
 
-Ride Mode itself also works less to keep your battery going on long days, on every setting:
+Group Ride itself also works less to keep your battery going on long days, on every setting:
 
 - Other riders' dots are updated together once a second instead of each time any phone sends.
 - While live updates keep coming in, the backup check that reloads the whole ride runs once a minute. If they stop, it goes back to the rate above right away.

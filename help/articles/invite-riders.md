@@ -4,7 +4,7 @@ summary: Send your ride by text, email or any app, copy its link, show a QR code
 category: joining
 order: 30
 release: "1.0"
-updated: 2026-12-06
+updated: 2026-12-07
 sources:
   - supabase/migrations/20261207200000_ride_invites.sql
   - app/src/core/ride-invites.ts
@@ -31,7 +31,7 @@ Right after you create a ride, its page opens with the invite card at the top.
 Later, open the ride page and tap **Riders** to find the **Invite Riders** card.
 :::
 :::release 5.0
-Later, open the ride page and tap **Invite Riders**, right under **Start Ride Mode**. Everything for inviting is in that one sheet: **Share Invite**, the code and QR code, **Invite Riders You Know** and **Invite a Group**. Riders on the ride also find the card under **Riders**.
+Later, open the ride page and tap **Invite Riders**, right under **Start Group Ride**. Everything for inviting is in that one sheet: **Share Invite**, the code and QR code, **Invite Riders You Know** and **Invite a Group**. Riders on the ride also find the card under **Riders**.
 :::
 
 Anyone on a ride can share it, not just the organizer. On a public ride, anyone who can see the ride page can share it. On a private ride, only riders who have joined see the invite card.

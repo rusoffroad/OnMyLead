@@ -149,7 +149,7 @@ function Sheet({ file, mapExisting, ride, startOnRide, onDone, onClose }: SheetP
               <View style={{ gap: Spacing.two }}>
                 <Text style={styles.label}>{tr('Add To')}</Text>
                 <View style={styles.places} accessibilityRole="radiogroup">
-                  <Place on={!onRide} title={tr('My Map')} body={tr('Only you, in Map Mode')} onPress={() => place(false)} />
+                  <Place on={!onRide} title={tr('My Map')} body={tr('Only you, on a Solo Ride')} onPress={() => place(false)} />
                   <Place on={onRide} title={tr('This Ride')} body={rideBody} onPress={() => place(true)} />
                 </View>
               </View>

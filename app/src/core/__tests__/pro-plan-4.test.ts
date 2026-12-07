@@ -82,7 +82,7 @@ describe('the Pro screen comparison', () => {
     expect(row('Create Rides')?.free).toBe(false);
     expect(row('Join Rides and Follow the Leader')?.free).toBe('Unlimited');
     expect(row('Live Tracking, EMERGENCY, Need Help, Crash Alert and Ride Bubble')?.free).toBe(true);
-    expect(row('Map Mode')?.free).toBe(`${FREE_MAP_HOURS_4} Hours a Month`);
+    expect(row('Solo Ride')?.free).toBe(`${FREE_MAP_HOURS_4} Hours a Month`);
     expect(FREE_MAP_HOURS_4).toBe(5);
     expect(row('Places to Ride')?.free).toBe(false);
   });

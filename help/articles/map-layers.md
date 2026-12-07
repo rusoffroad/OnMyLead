@@ -59,7 +59,7 @@ The round **Map Settings** button (a two-slider icon) is in the top-left corner 
 In Full Map on Ride Mode and Map Mode, the round **‹** (Exit) takes the top-left corner and **Map Settings** sits just right of it.
 
 :::release 5.0
-From 5.0, Map Mode on a phone puts **Map Settings** in the top-right corner, under the search box, and Full Map in Map Mode tucks it away with every other button. Tap **Exit Full Map** to get it back.
+From 5.0, Solo Ride on a phone puts **Map Settings** in the top-right corner, under the search box, and Full Map in Solo Ride tucks it away with every other button. Tap **Exit Full Map** to get it back.
 :::
 :::
 :::

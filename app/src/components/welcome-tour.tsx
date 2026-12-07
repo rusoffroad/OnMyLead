@@ -128,7 +128,7 @@ export function TourPager({ mode: start, onClose }: { mode: TourMode; onClose: (
     </Pressable>
   );
   // Phones and tablet portrait: Skip sits in its own bar above the picture, so it never covers
-  // anything in the screenshot (like Ride Mode's "1 Separated"). Landscape: over the words side.
+  // anything in the screenshot (like Group Ride's "1 Separated"). Landscape: over the words side.
   const skipBar = <View style={styles.skipBar}>{showSkip ? skipButton : null}</View>;
 
   if (wide) {

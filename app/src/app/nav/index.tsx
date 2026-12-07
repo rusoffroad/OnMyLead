@@ -187,7 +187,7 @@ export default function NavMode() {
   const fixListener = useRef<(l: Location.LocationObject) => void>(() => {});
   // The phone's compass, for the Heading readout while standing still (phones only).
   const [compass, setCompass] = useState<number | null>(null);
-  // Trip meter: miles and moving time while Map Mode is open, kept on this phone until reset.
+  // Trip meter: miles and moving time while Solo Ride is open, kept on this phone until reset.
   const [trip, setTripState] = useState<TripMeter>(EMPTY_TRIP);
   const tripRef = useRef<TripMeter>(EMPTY_TRIP);
   const tripSaved = useRef(0);
@@ -800,7 +800,7 @@ export default function NavMode() {
           />
         ) : (
           <View style={styles.topRow}>
-            <ExitModeButton onPress={() => void leave()} label={tr('Exit Map Mode')} />
+            <ExitModeButton onPress={() => void leave()} label={tr('Exit Solo Ride')} />
             <Pressable
               onPress={() => setSearching(looking.current ?? me)}
               accessibilityRole="search"
@@ -816,7 +816,7 @@ export default function NavMode() {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={tr('Solo. Only you see this map. Tap to learn more')}
-              onPress={() => showNotice(tr('Riding Solo'), tr('Map Mode is just you: nobody sees where you are. To ride with others, tap Make It a Group Ride and invite them with a code.'))}
+              onPress={() => showNotice(tr('Riding Solo'), tr('A Solo Ride is just you: nobody sees where you are. To ride with others, tap Make It a Group Ride and invite them with a code.'))}
               style={({ pressed }) => [styles.solo, pressed && { opacity: 0.85 }]}>
               <View style={styles.soloDot} />
               <Text style={styles.soloText} accessibilityRole="header">{tr('Solo')}</Text>
@@ -880,7 +880,7 @@ export default function NavMode() {
           {mode === 'measure' ? <ToolHead title={tr('Draw')} onDone={() => setMode('explore')} /> : null}
           {mapTimeText ? (
             <Text style={styles.mapTime} accessibilityLiveRegion="polite" onPress={() => showProGate({ kind: 'pro_required', feature: 'map_mode' })}>
-              {tr('Free Map Mode: {mapTimeText}', { mapTimeText })}
+              {tr('Free Solo Ride: {mapTimeText}', { mapTimeText })}
             </Text>
           ) : null}
 
@@ -1163,7 +1163,7 @@ function RecordPanel({
               ? tr('Recording works in the OnMyLead app on your phone or tablet. Here you can measure, plan and look at trails.')
               : noLocation
                 ? tr('Turn on location for OnMyLead in Settings to record.')
-                : tr('Ride and OnMyLead draws your line. It stays on this phone unless you share it. Keep Map Mode open: the screen stays on while recording.')}
+                : tr('Ride and OnMyLead draws your line. It stays on this phone unless you share it. Keep Solo Ride open: the screen stays on while recording.')}
           </Text>
         ) : null}
       </>

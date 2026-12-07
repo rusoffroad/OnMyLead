@@ -578,7 +578,7 @@ export default function HomeScreen() {
     </Pressable>
   ) : null;
 
-  // On a tablet in landscape (or a wide window) Map Mode, Join, Start and Events stay on the left
+  // On a tablet in landscape (or a wide window) Solo Ride, Join, Start and Events stay on the left
   // and the rider's sections sit beside them, instead of one long column.
   return (
     <>

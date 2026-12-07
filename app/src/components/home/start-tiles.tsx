@@ -31,7 +31,7 @@ export function StartTiles({
       {mapOn ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${t('Ride Solo')}. ${t('Open Map Mode')}`}
+          accessibilityLabel={t('Open Solo Ride')}
           onPress={() => router.push('/nav')}
           style={({ pressed }) => [styles.tile, styles.solo, compact && styles.tileCompact, { transform: [{ scale: pressed ? 0.98 : 1 }] }]}>
           {image ? (
@@ -44,7 +44,7 @@ export function StartTiles({
             <Icon name="go" size={19} color="#fff" strokeWidth={2.3} />
           </View>
           <View>
-            <Text style={[styles.title, styles.onMap]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{t('Ride Solo')}</Text>
+            <Text style={[styles.title, styles.onMap]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{t('Solo Ride')}</Text>
             <Text style={[styles.detail, styles.onMapDetail]} numberOfLines={1}>{t('Map, record, go offline')}</Text>
           </View>
         </Pressable>

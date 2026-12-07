@@ -90,7 +90,7 @@ export function WeatherSettings({ trail, pro, forecastHere }: { trail: TrailMap;
           accessibilityRole="switch"
           accessibilityState={{ checked: w.forecastOn }}
           accessibilityLabel={tr('Forecast Where You Are')}
-          accessibilityHint={tr('A forecast button on Ride Mode and Map Mode')}
+          accessibilityHint={tr('A forecast button on Group Ride and Solo Ride')}
           onPress={() => w.setForecast(!w.forecastOn)}
           style={({ pressed }) => [styles.feature, w.forecastOn && styles.featureOn, pressed && { opacity: 0.85 }]}>
           <ForecastSample />
@@ -99,7 +99,7 @@ export function WeatherSettings({ trail, pro, forecastHere }: { trail: TrailMap;
             <Text style={styles.featureDetail} numberOfLines={3}>
               {forecastHere
                 ? tr('The next hours, 7 days and weather alerts from the National Weather Service. Tap the temperature on the map.')
-                : tr('Shows on Ride Mode and Map Mode: the next hours, 7 days and weather alerts from the National Weather Service.')}
+                : tr('Shows on Group Ride and Solo Ride: the next hours, 7 days and weather alerts from the National Weather Service.')}
             </Text>
           </View>
           <Tick on={w.forecastOn} />

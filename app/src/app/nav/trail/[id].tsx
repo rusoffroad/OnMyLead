@@ -272,7 +272,7 @@ export default function TrailDetail() {
         </View>
       ) : (
         <ThemedText type="small" themeColor="textSecondary">
-          {tr('Name ledges, crossings and viewpoints with Mark a Spot while drawing or recording in Map Mode. Tap one here to rename or remove it.')}
+          {tr('Name ledges, crossings and viewpoints with Mark a Spot while drawing or recording in Solo Ride. Tap one here to rename or remove it.')}
         </ThemedText>
       )}
       <Section title={tr('Photos')} right={<Text style={styles.count}>{tr('{length} of {MAX_PHOTOS}', { length: saved.photos.length, MAX_PHOTOS })}</Text>} />
@@ -310,7 +310,7 @@ export default function TrailDetail() {
           <Button title={tr('Share with Everyone')} pro="share_trails" big loading={busy === 'share'} onPress={share} />
         )
       ) : null}
-      <Button title={tr('Follow in Map Mode')} kind="secondary" onPress={() => router.push(`/nav?trail=${saved.id}`)} />
+      <Button title={tr('Follow in Solo Ride')} kind="secondary" onPress={() => router.push(`/nav?trail=${saved.id}`)} />
       <Button title={tr('Plan a Group Ride on This Trail')} pro="trail_rides" kind="secondary" onPress={() => requirePro('trail_rides') && router.push(`/ride/new?trail=${saved.id}`)} />
       <Button title={tr('Delete Trail')} kind="ghost" loading={busy === 'delete'} onPress={remove} />
     </>

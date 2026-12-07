@@ -58,7 +58,7 @@ In [Find a Ride](/help/find-a-ride), tap the **Full Map** button at the top of t
 Tap **Controls** in the bar at the bottom, or swipe the bar up.
 
 :::release 5.0
-In Map Mode and Ride Mode the button says **Exit Full Map** instead of **Controls**. It's the big button at the left of the bar.
+In Solo Ride and Group Ride the button says **Exit Full Map** instead of **Controls**. It's the big button at the left of the bar.
 :::
 
 :::release 2.1
@@ -90,7 +90,7 @@ In Ride Mode and Map Mode, a round **‹** button stays in the top-left corner o
 :::
 
 :::release 5.0
-In Ride Mode and Map Mode, Full Map tucks away every button on the map, including Map Settings and the round **‹**. Tap **Exit Full Map** first, then **‹ Exit**. See [Leave Ride Mode](/help/ride-mode#leave-ride-mode) and [Leave Map Mode](/help/navigation-mode#leave-map-mode). In Ride Mode, **EMERGENCY** and the rider line always stay.
+In Group Ride and Solo Ride, Full Map tucks away every button on the map, including Map Settings and the round **‹**. Tap **Exit Full Map** first, then **‹ Exit**. See [Leave Group Ride](/help/ride-mode#leave-ride-mode) and [Leave Solo Ride](/help/navigation-mode#leave-map-mode). In Group Ride, **EMERGENCY** and the rider line always stay.
 :::
 
 ## Phones, Tablets and the Website

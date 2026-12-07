@@ -27,12 +27,12 @@ export default function MyTrails() {
   return (
     <Screen width="readable">
       <Stack.Screen options={{ title: tr('My Trails') }} />
-      <Button title={tr('Open Map Mode')} onPress={() => router.push('/nav')} />
+      <Button title={tr('Open Solo Ride')} onPress={() => router.push('/nav')} />
       {loaded && !trails.length ? (
         <View style={styles.empty}>
           <ThemedText type="heading">{tr('No Trails Yet')}</ThemedText>
           <ThemedText themeColor="textSecondary">
-            {tr('In Map Mode, tap Record and ride, or Draw to map a custom trail. Your trails are private until you share them, and they show on every device you sign in on. A rider trail you save shows here too.')}
+            {tr('In Solo Ride, tap Record and ride, or Draw to map a custom trail. Your trails are private until you share them, and they show on every device you sign in on. A rider trail you save shows here too.')}
           </ThemedText>
         </View>
       ) : null}

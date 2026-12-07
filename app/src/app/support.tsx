@@ -34,7 +34,7 @@ export default function Support() {
           body: [
             ANDROID
               ? 'Allow location While Using the App when the app asks. While you share, OnMyLead shows a Sharing Your Location notification, and that keeps your group updated with the phone locked. You can change this anytime in Settings > Apps > OnMyLead > Permissions.'
-              : 'For Ride Mode to keep your group updated with the phone locked, allow location Always when the app asks. You can change this anytime in Settings > OnMyLead > Location.',
+              : 'For Group Ride to keep your group updated with the phone locked, allow location Always when the app asks. You can change this anytime in Settings > OnMyLead > Location.',
             'Out of service, the app keeps your last known position for the group and shows how old it is. Offline maps keep the map and your route on screen; other riders’ positions update again once you have signal.',
           ],
         },

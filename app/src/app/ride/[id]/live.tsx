@@ -1600,7 +1600,7 @@ export default function RideMode() {
         pointerEvents="box-none"
         style={[styles.top, tablet && [styles.topTablet, { width: sideW + 2 * Spacing.two, bottom: panelBottom - Spacing.two }]]}>
         <View style={styles.topRow} onLayout={(e) => setTopRowBottom(Math.round(e.nativeEvent.layout.y + e.nativeEvent.layout.height))}>
-          <ExitModeButton onPress={() => exitRide()} label={t('Exit Ride Mode')} />
+          <ExitModeButton onPress={() => exitRide()} label={t('Exit Group Ride')} />
           <Pressable
             onPress={() => (activeShare ? toggleShareOpen() : setAskShare(true))}
             hitSlop={6}

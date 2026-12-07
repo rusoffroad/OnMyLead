@@ -153,7 +153,7 @@ export function friendlyRoleError(message: string): string {
     return tc('Handing off the ride and picking a tail gunner aren’t switched on yet.');
   }
   if (/pass_ride_lead/.test(message) && /could not find|schema cache|does not exist/i.test(message)) {
-    return tc('Passing the lead from Ride Mode isn’t switched on yet.');
+    return tc('Passing the lead from Group Ride isn’t switched on yet.');
   }
   if (/already lead/i.test(message)) return tc('They’re already leading.');
   if (/only the leader can pass/i.test(message)) return tc('Only the leader can pass the lead.');

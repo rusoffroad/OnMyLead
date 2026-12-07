@@ -70,5 +70,5 @@ export function currentRideLine(c: CurrentRide): string {
 
 /** The button on the bar: "Ride Mode" for a live ride, else "Open Ride". */
 export function currentRideAction(c: CurrentRide): string {
-  return c.live ? tc('Ride Mode') : tc('Open Ride');
+  return c.live ? tc('Group Ride') : tc('Open Ride');
 }

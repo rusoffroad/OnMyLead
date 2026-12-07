@@ -35,7 +35,7 @@ export function TrailPickerSheet({ visible, onPick, onClose }: { visible: boolea
               ))
             ) : (
               <ThemedText themeColor="textSecondary">
-                {tr('No trails yet. Record or draw one in Map Mode, or save a rider trail, and it shows here.')}
+                {tr('No trails yet. Record or draw one in Solo Ride, or save a rider trail, and it shows here.')}
               </ThemedText>
             )}
           </SheetScroll>

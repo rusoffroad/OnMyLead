@@ -4,7 +4,7 @@ summary: OnMyLead finds public rallies, rides and shows on the web for every act
 category: joining
 order: 62
 release: "4.1"
-updated: 2026-12-06
+updated: 2026-12-07
 sources:
   - app/src/core/web-events.ts
   - app/src/app/events/index.tsx

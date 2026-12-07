@@ -43,7 +43,7 @@ export function UpdateRequired() {
               style={{ alignSelf: 'stretch' }}
             />
             <ThemedText type="small" themeColor="textSecondary" style={{ textAlign: 'center' }}>
-              {t('On a ride with no signal? Tap Not Now. Ride Mode and Help and SOS keep working, and we\'ll ask again next time you open the app.')}
+              {t('On a ride with no signal? Tap Not Now. Group Ride and Help and SOS keep working, and we\'ll ask again next time you open the app.')}
             </ThemedText>
           </View>
         </ScrollView>

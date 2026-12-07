@@ -40,7 +40,7 @@ export const mapClockRuns = (s: { onScreen: boolean; appActive: boolean; onGroup
 /** "5 h 20 m Left This Month", "45 m Left This Month", "No Time Left This Month", or null when unlimited. */
 export function mapTimeLeftText(left: number | null): string | null {
   if (left == null) return null;
-  if (left <= 0) return tc('No Map Mode Time Left This Month');
+  if (left <= 0) return tc('No Solo Ride Time Left This Month');
   const mins = Math.ceil(left / 60);
   const h = Math.floor(mins / 60);
   const m = mins % 60;

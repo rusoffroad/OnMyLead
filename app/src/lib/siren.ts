@@ -35,7 +35,7 @@ const endedHere = new Set<string>();
 const plainNotified = new Set<string>();
 // Calls already left on the lock screen as a quiet reminder: once each.
 const reminded = new Set<string>();
-// Each ride's latest status per rider, as Ride Mode last saw it, so a call that arrives later by
+// Each ride's latest status per rider, as Group Ride last saw it, so a call that arrives later by
 // push is checked against it too.
 const knownLatest: Record<string, Record<string, { id?: string | null; status: string; at: number }>> = {};
 let loaded: Promise<void> | null = null;

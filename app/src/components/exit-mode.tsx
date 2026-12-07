@@ -28,7 +28,7 @@ export function ExitModeButton({
   onPress, label, bare, style,
 }: {
   onPress: () => void;
-  /** What a screen reader says ("Exit Ride Mode"). */
+  /** What a screen reader says ("Exit Group Ride"). */
   label: string;
   bare?: boolean;
   style?: StyleProp<ViewStyle>;

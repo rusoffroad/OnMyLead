@@ -192,7 +192,7 @@ function RootLayout() {
         <Stack.Screen name="events/new" options={{ title: tr('Create an Event') }} />
         <Stack.Screen name="events/link" options={{ title: tr('Paste an Event Link') }} />
         <Stack.Screen name="e/[code]" options={{ title: '' }} />
-        <Stack.Screen name="ride/[id]/live" options={{ title: tr('Ride Mode'), headerShown: false }} />
+        <Stack.Screen name="ride/[id]/live" options={{ title: tr('Group Ride'), headerShown: false }} />
         <Stack.Screen name="ride/[id]/route" options={{ title: tr('Route'), headerShown: false }} />
         <Stack.Screen name="ride/[id]/waypoints" options={{ title: tr('Waypoints'), headerShown: false }} />
         <Stack.Screen name="ride/[id]/edit" options={{ title: tr('Edit Ride Details') }} />
@@ -224,7 +224,7 @@ function RootLayout() {
         <Stack.Screen name="subscription" options={{ title: tr('Subscription') }} />
         <Stack.Screen name="maps/index" options={{ title: tr('Offline Maps') }} />
         <Stack.Screen name="maps/area" options={{ title: tr('Pick an Area'), headerShown: false }} />
-        <Stack.Screen name="nav/index" options={{ title: tr('Map Mode'), headerShown: false }} />
+        <Stack.Screen name="nav/index" options={{ title: tr('Solo Ride'), headerShown: false }} />
         <Stack.Screen name="nav/trails" options={{ title: tr('My Trails') }} />
         <Stack.Screen name="nav/trail/[id]" options={{ title: tr('Trail') }} />
         <Stack.Screen name="nav/public/[id]" options={{ title: tr('Rider Trail') }} />

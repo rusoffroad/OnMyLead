@@ -27,7 +27,7 @@ export function MapModeBanner({ image, trailsNear, compact, tight, line }: { ima
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${t('Open Map Mode')}. ${t('Ride Solo')}. ${sub}`}
+      accessibilityLabel={`${t('Open Solo Ride')}. ${t('Solo Ride')}. ${sub}`}
       onPress={open}
       style={({ pressed }) => [styles.card, compact && styles.cardCompact, { transform: [{ scale: pressed ? 0.99 : 1 }] }]}>
       {image ? (
@@ -40,14 +40,14 @@ export function MapModeBanner({ image, trailsNear, compact, tight, line }: { ima
       <View>
         <View style={styles.kicker}>
           <Icon name="map" size={15} color="#7FB2FF" strokeWidth={2.2} />
-          <Text style={styles.kickerText}>{t('Ride Solo')}</Text>
+          <Text style={styles.kickerText}>{t('Solo Ride')}</Text>
         </View>
-        <Text style={[styles.title, compact && styles.titleCompact, tight && styles.titleTight]} accessibilityRole="header" numberOfLines={1}>{t('Map Mode')}</Text>
+        <Text style={[styles.title, compact && styles.titleCompact, tight && styles.titleTight]} accessibilityRole="header" numberOfLines={1}>{t('Solo Ride')}</Text>
         <Text style={[styles.sub, compact && styles.subCompact]} numberOfLines={compact ? 1 : 2}>{sub}</Text>
       </View>
       <View style={[styles.button, compact && styles.buttonCompact, tight && styles.buttonTight]}>
         <Icon name="map" size={20} color="#fff" strokeWidth={2.2} />
-        <Text style={styles.buttonText} numberOfLines={1}>{t('Open Map Mode')}</Text>
+        <Text style={styles.buttonText} numberOfLines={1}>{t('Open Solo Ride')}</Text>
       </View>
     </Pressable>
   );

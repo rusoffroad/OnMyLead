@@ -46,7 +46,7 @@ export function endRidePrompt(rideName: string): EndRidePrompt {
   return {
     label: tc('End Ride for Everyone'),
     title: tc('End the Ride for Everyone?'),
-    message: tc('{rideName} ends for the whole group. Everyone’s location sharing stops and Ride Mode closes. Do this when the ride is over.', { rideName }),
+    message: tc('{rideName} ends for the whole group. Everyone’s location sharing stops and Group Ride closes. Do this when the ride is over.', { rideName }),
     confirm: tc('End Ride'),
     stay: tc('Keep Riding'),
   };
@@ -61,13 +61,13 @@ export type RideExitPrompt = { title: string; message: string; keep: string; sto
  */
 export function rideExitPrompt(rideName: string, sharing = true, canEnd = false): RideExitPrompt {
   return {
-    title: tc('Exit Ride Mode?'),
+    title: tc('Exit Group Ride?'),
     message: sharing
       ? tc('You stay on {rideName}, and the group keeps seeing your spot until your sharing ends. Come back any time from Home or the ride page.', { rideName })
       : tc('You stay on {rideName}. Come back any time from Home or the ride page.', { rideName }),
-    keep: sharing ? tc('Exit and Keep Sharing') : tc('Exit Ride Mode'),
+    keep: sharing ? tc('Exit and Keep Sharing') : tc('Exit Group Ride'),
     stop: sharing ? tc('Stop Sharing and Exit') : null,
-    stay: tc('Stay in Ride Mode'),
+    stay: tc('Stay in Group Ride'),
     done: canEnd
       ? tc('Ride over? End it for everyone. Just done yourself? Leave the ride.')
       : tc('Done with this ride? Leaving takes you off it for good.'),
@@ -83,10 +83,10 @@ export type MapExitPrompt = { title: string; message: string; confirm: string; s
 export function mapExitPrompt(recording: { paused: boolean } | null): MapExitPrompt | null {
   if (!recording || recording.paused) return null;
   return {
-    title: tc('Exit Map Mode?'),
-    message: tc('Your recording pauses while you’re out of Map Mode. It’s saved, and you can resume it when you come back.'),
+    title: tc('Exit Solo Ride?'),
+    message: tc('Your recording pauses while you’re out of Solo Ride. It’s saved, and you can resume it when you come back.'),
     confirm: tc('Pause and Exit'),
-    stay: tc('Stay in Map Mode'),
+    stay: tc('Stay in Solo Ride'),
   };
 }
 

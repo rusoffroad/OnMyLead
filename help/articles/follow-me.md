@@ -58,11 +58,11 @@ With **Keep Me Centered** on (it's on unless you turn it off), the map keeps you
 
 **Zoom whenever you like.** Pinch, double-tap or turn the map with two fingers and Follow Me keeps going: once you let go, your dot slides back to the middle at your new zoom.
 
-**Dragging the map** with one finger pauses Follow Me so you can look around. It picks back up by itself once you've left the map alone for about 15 seconds and ridden on about 50 m (160 ft), so a bump on the mount never leaves the map behind. If you're stopped, the map stays where you put it until you ride on or tap **Center on Me**. Searching for a place or showing imported waypoints in Map Mode holds the map there until you tap **Center on Me** or the **Follow Me** button.
+**Dragging the map** with one finger pauses Follow Me so you can look around. It picks back up by itself once you've left the map alone for about 15 seconds and ridden on about 50 m (160 ft), so a bump on the mount never leaves the map behind. If you're stopped, the map stays where you put it until you ride on or tap **Center on Me**. Searching for a place or showing imported waypoints in Solo Ride holds the map there until you tap **Center on Me** or the **Follow Me** button.
 
 Turn **Keep Me Centered** off and your dot moves freely through the middle of the map instead: the first time it gets within about a tenth of the screen of an edge, the map zooms out one step (with **Zoom Out at the Edge** on), and the next time it centers on your dot and moves with you.
 
-On onmylead.com's Map Mode, scrolling to zoom also keeps following, and only dragging pauses it. Without the Mapbox map (rare: the basic map shows only if Mapbox can't load), pinching still pauses Follow Me until it picks back up by itself or you tap **Center on Me**.
+On onmylead.com's Solo Ride, scrolling to zoom also keeps following, and only dragging pauses it. Without the Mapbox map (rare: the basic map shows only if Mapbox can't load), pinching still pauses Follow Me until it picks back up by itself or you tap **Center on Me**.
 :::
 
 ## Zoom In at Intersections

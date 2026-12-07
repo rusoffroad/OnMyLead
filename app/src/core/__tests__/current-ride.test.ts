@@ -21,7 +21,7 @@ describe('Back to Your Ride bar', () => {
     const c = currentRide([row('a', 'live', -30 * 3600_000)], NOW)!;
     expect(c).toMatchObject({ rideId: 'a', live: true, href: '/ride/a/live', meetsInMin: null });
     expect(currentRideLine(c)).toBe('Live Now');
-    expect(currentRideAction(c)).toBe('Ride Mode');
+    expect(currentRideAction(c)).toBe('Group Ride');
   });
 
   it('a live ride beats a ride meeting soon; with two live, the newer one', () => {

@@ -325,7 +325,7 @@ function GroupRides({
       <View style={{ flex: 1, minWidth: 0 }}>
         <Text style={styles.section} accessibilityRole="header">{located ? t('Group Rides Near You') : t('Public Group Rides')}</Text>
         <ThemedText type="small" themeColor="textSecondary">
-          {located ? t('One ride on one day. Join one and ride together in Ride Mode.') : t('Every public ride coming up. Allow location to see the ones near you first.')}
+          {located ? t('One ride on one day. Join one and ride together in Group Ride.') : t('Every public ride coming up. Allow location to see the ones near you first.')}
         </ThemedText>
       </View>
       {located && radius != null ? <RadiusChip radius={radius} onPress={onRadius} /> : null}

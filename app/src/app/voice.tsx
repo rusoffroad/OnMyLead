@@ -56,7 +56,7 @@ export default function VoiceScreen() {
     <Screen width="readable">
       <Stack.Screen options={{ title: tr('Voice') }} />
       <ThemedText themeColor="textSecondary">
-        {tr('The voice that reads Ride Mode alerts out loud: announcements, regroup points, a rider falling behind and Mechanical Issue. Every voice here is on this device, so it keeps talking with no service.')}
+        {tr('The voice that reads Group Ride alerts out loud: announcements, regroup points, a rider falling behind and Mechanical Issue. Every voice here is on this device, so it keeps talking with no service.')}
       </ThemedText>
 
       {voices == null ? (

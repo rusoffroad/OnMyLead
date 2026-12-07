@@ -4,7 +4,7 @@ summary: What's on your home screen. Joining a ride, riding solo, creating a rid
 category: getting-started
 order: 15
 release: "2.0"
-updated: 2026-12-06
+updated: 2026-12-07
 sources:
   - app/src/components/invite-bar.tsx
   - app/src/lib/current-ride.ts
@@ -159,7 +159,7 @@ Your badges moved from the top of Home to **You**, under your name. See [Earn Ba
 
 ## When Your Ride Is Live
 
-While a ride you joined is live, Home starts with a red **Live Now** card with the ride's name and a big **Back to Your Ride** button. Tap it to go straight back into Ride Mode.
+While a ride you joined is live, Home starts with a red **Live Now** card with the ride's name and a big **Back to Your Ride** button. Tap it to go straight back into Group Ride.
 
 ## Join a Ride
 
@@ -169,7 +169,7 @@ The big red card. Type the invite code from the ride leader and tap **Join**. Yo
 
 Two tiles under Join a Ride:
 
-- **Ride Solo** opens Map Mode, your own offroad map: trails, recording, Track Line, drawing a custom trail and offline maps. Nobody else sees where you are. The blue **Map Mode** key in the middle of the tab bar opens it too. See [Navigate Offroad and Map Your Own Trails](/help/navigation-mode).
+- **Solo Ride** opens Solo Ride, your own offroad map: trails, recording, Track Line, drawing a custom trail and offline maps. Nobody else sees where you are. The blue **Solo Ride** key in the middle of the tab bar opens it too. See [Navigate Offroad and Map Your Own Trails](/help/navigation-mode).
 - **Create** asks what you're making: a **Group Ride** or an **Event**. **Group Ride** opens Create a Ride, and **Event** opens the event form. On Free the tile says how many rides you have left this month (**1 Left This Month**, or **None Left This Month**, which opens Pro), and Create a Ride and events show a **Pro** tag when your plan doesn't include them. See [Create a Ride](/help/create-a-ride), [Events](/help/events) and [Free and Pro](/help/free-vs-pro).
 
 **Create** is also at the top right of the **Rides** tab.
@@ -217,7 +217,7 @@ Join a Ride, Ride Solo and Create always show first. **Reset to Default** puts e
 
 ## The Tab Bar
 
-**Home**, **Rides**, the blue **Map Mode** key in the middle, **Social** and **You**.
+**Home**, **Rides**, the blue **Solo Ride** key in the middle, **Social** and **You**.
 
 - **Rides** is where you find somewhere to ride: **Group Rides** (public rides near you or in a state, on a map), **Events** (rallies, poker runs and ride weekends, and **Yours**) and **Places to Ride**. **Events** used to be its own tab; old links to it open **Rides** on **Events**. See [Find a Ride](/help/find-a-ride) and [Events](/help/events).
 - **Social** has your friends, activity, posts and **Riding Groups**.
@@ -225,9 +225,9 @@ Join a Ride, Ride Solo and Create always show first. **Reset to Default** puts e
 
 ## Back to Your Ride
 
-While you're on a live ride, a **Your Ride** bar sits right on top of the tab bar on every tab: **Live Now**, the ride's name and a red **Ride Mode** button. Tap it to go straight back into Ride Mode, wherever you are in the app. It's there for any ride you've joined, whether you organize it, lead it or ride along, and it stays for the whole ride, even one that runs over several days.
+While you're on a live ride, a **Your Ride** bar sits right on top of the tab bar on every tab: **Live Now**, the ride's name and a red **Group Ride** button. Tap it to go straight back into Group Ride, wherever you are in the app. It's there for any ride you've joined, whether you organize it, lead it or ride along, and it stays for the whole ride, even one that runs over several days.
 
-Before the ride starts, the bar shows up 2 hours before the meeting time, in blue, with **Meets in 25 Min** (or **Meeting Now**) and **Open Ride**, which opens the ride page for directions, chat and, for organizers, **Start Ride Mode**. If the ride never starts, the bar goes away 12 hours after the meeting time.
+Before the ride starts, the bar shows up 2 hours before the meeting time, in blue, with **Meets in 25 Min** (or **Meeting Now**) and **Open Ride**, which opens the ride page for directions, chat and, for organizers, **Start Group Ride**. If the ride never starts, the bar goes away 12 hours after the meeting time.
 
 The bar goes away when the ride ends, or when you leave the ride. Ride requests, waitlists and invitations don't show it, only rides you've joined. On a tablet sideways (and on a big window on onmylead.com) it's a **Your Ride** tile at the bottom of the rail down the left edge.
 

@@ -4,7 +4,7 @@ summary: Find rallies, poker runs and ride weekends, see the agenda and join the
 category: joining
 order: 60
 release: "2.0"
-updated: 2026-12-06
+updated: 2026-12-07
 sources:
   - app/src/components/home/start-tiles.tsx
   - app/src/app/(tabs)/find.tsx

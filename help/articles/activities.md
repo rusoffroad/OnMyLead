@@ -4,7 +4,7 @@ summary: Use OnMyLead for offroad, motorcycle, road trip or snowmobile rides. Ea
 category: getting-started
 order: 35
 release: "4.0"
-updated: 2026-12-06
+updated: 2026-12-07
 sources:
   - app/src/core/activities.ts
   - app/src/lib/activity.ts

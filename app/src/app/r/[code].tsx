@@ -308,7 +308,7 @@ export default function RidePage() {
 
       {/* What to do next sits right under the name: start the ride, join, check in or enter Ride Mode. */}
       {isManager && ride.status === 'scheduled' ? (
-        <Button title={tr('Start Ride Mode')} big loading={busy === 'start'} onPress={start} />
+        <Button title={tr('Start Group Ride')} big loading={busy === 'start'} onPress={start} />
       ) : null}
       {cancelled ? null : !mine || mine.status === 'cancelled' || mine.status === 'declined' ? (
         ride.status === 'ended' ? (
@@ -332,7 +332,7 @@ export default function RidePage() {
       ) : mine.status === 'pending' || mine.status === 'waitlisted' ? null : (
         <View style={{ gap: Spacing.two }}>
           {ride.status === 'live' ? (
-            <Button title={tr('Enter Ride Mode')} big onPress={() => router.push(`/ride/${ride.id}/live`)} />
+            <Button title={tr('Enter Group Ride')} big onPress={() => router.push(`/ride/${ride.id}/live`)} />
           ) : null}
           {!mine.checked_in_at && ride.status !== 'ended' ? (
             <Button title={tr('I\'m Here and Ready')} kind="secondary" loading={busy === 'checkin'} onPress={() => act('checkin', () => checkIn(ride.id))} />
@@ -476,17 +476,17 @@ export default function RidePage() {
                   />
                   <ThemedText type="small" themeColor="textSecondary">
                     {ride.status === 'live'
-                      ? tr('Open Ride Mode to see where you and everyone else are on it.')
+                      ? tr('Open Group Ride to see where you and everyone else are on it.')
                       : tr('Saved on your phone once you’ve opened it, so it’s there without signal.')}
                   </ThemedText>
                 </>
               ) : ride.freeride ? (
                 <ThemedText themeColor="textSecondary">
-                  {tr('Freeride: no mapped route. Everyone follows the leader, and Ride Mode shows where each rider is.')}
+                  {tr('Freeride: no mapped route. Everyone follows the leader, and Group Ride shows where each rider is.')}
                 </ThemedText>
               ) : (
                 <ThemedText themeColor="textSecondary">
-                  {tr('Draw the trail on the map or import a GPX file. Riders see it in Ride Mode with everyone placed along it.')}
+                  {tr('Draw the trail on the map or import a GPX file. Riders see it in Group Ride with everyone placed along it.')}
                 </ThemedText>
               )}
               {isManager && ride.status !== 'ended' && ride.status !== 'cancelled' ? (

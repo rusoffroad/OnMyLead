@@ -64,7 +64,7 @@ export function AppNotices() {
       ) : null}
       {showTrial && trialKey ? (
         <NoticeCard
-          notice={{ text: t('Every Pro feature is yours free until {date}. After that you keep riding on Free, and joining rides, Ride Mode and EMERGENCY stay free.', { date: trialEnds }) }}
+          notice={{ text: t('Every Pro feature is yours free until {date}. After that you keep riding on Free, and joining rides, Group Ride and EMERGENCY stay free.', { date: trialEnds }) }}
           color={Colors.gold}
           tint="rgba(230,194,122,0.12)"
           icon="star"
@@ -78,8 +78,8 @@ export function AppNotices() {
         <NoticeCard
           notice={{
             text: plan.kind === 'grace'
-              ? t('Thanks for riding with us early. You can keep creating one ride a month on Free through {date}. After that, creating rides is part of OnMyLead Pro. Joining rides, Ride Mode, chat and EMERGENCY stay free.', { date: graceDayText() })
-              : t('Creating rides and most features are part of OnMyLead Pro. On Free you join rides other riders create, follow along, talk to the group and get free Map Mode hours each month. EMERGENCY is on every plan.'),
+              ? t('Thanks for riding with us early. You can keep creating one ride a month on Free through {date}. After that, creating rides is part of OnMyLead Pro. Joining rides, Group Ride, chat and EMERGENCY stay free.', { date: graceDayText() })
+              : t('Creating rides and most features are part of OnMyLead Pro. On Free you join rides other riders create, follow along, talk to the group and get free Solo Ride hours each month. EMERGENCY is on every plan.'),
           }}
           color={Colors.gold}
           tint="rgba(230,194,122,0.12)"

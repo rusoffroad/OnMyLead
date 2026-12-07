@@ -45,6 +45,10 @@ related: [carplay, sync-across-devices, home-screen, follow-me, map-layers, rout
 keywords: [map mode, custom trail, map a custom trail, draw a trail, track line, breadcrumb, where i have been, obstacle, named spot, hide my start, navigate, navigation, nav mode, navigation mode, offroad map, gps, record a trail, track, my trails, share a trail, rider trails, user submitted trails, rate a trail, trail rating, accuracy, distance finder, measure, ruler, how far, trail photos, difficulty]
 ---
 
+:::release 5.0
+**From 5.0, Map Mode is called Solo Ride.** It's the same offroad map, opened from **Solo Ride** on Home or the key in the middle of the tab bar. Riding with friends is a **Group Ride** (called Ride Mode before 5.0).
+:::
+
 :::until 2.0
 **Navigate** is OnMyLead's offroad map for when you're not on a group ride. It has the same trails and roads as the rest of the app, shows where you are, and lets you record your own trails, keep them on your phone or share them with every rider. The map, following trails, measuring and rating trails are free. Recording, sharing your trails and planning group rides on them are part of [OnMyLead Pro](/help/free-vs-pro).
 
@@ -86,7 +90,7 @@ On a Free account, the top of Map Mode shows your time left, like **Free Map Mod
 From 3.0, Map Mode is the first card on Home, labelled **Ride Solo**: tap **Open Map Mode**. The blue round key in the middle of the tab bar opens it from anywhere. **Map a Custom Trail** and the **Track Line** switch are inside Map Mode.
 
 :::release 5.0
-From 5.0 the Map Mode card on Home is the **Ride Solo** tile under **Join a Ride**: tap it to open Map Mode. The blue round key in the middle of the tab bar still opens it from anywhere.
+From 5.0 the Solo Ride card on Home is the **Solo Ride** tile under **Join a Ride**: tap it to open Solo Ride. The blue round key in the middle of the tab bar still opens it from anywhere.
 :::
 :::
 
@@ -154,7 +158,7 @@ On a tablet, the panel sits beside the map in landscape, and floats over the cor
 :::
 
 :::release 5.0
-**More** at the bottom of Map Mode has **Import Waypoints**, which brings in the pins you saved in another map app from a GPX, KML or KMZ file. It needs Pro. See [Import Waypoints From Another App](/help/import-waypoints).
+**More** at the bottom of Solo Ride has **Import Waypoints**, which brings in the pins you saved in another map app from a GPX, KML or KMZ file. It needs Pro. See [Import Waypoints From Another App](/help/import-waypoints).
 :::
 
 :::release 4.0
@@ -378,7 +382,7 @@ Group rides that already used the trail as their route keep their route.
 Trails other riders shared are called rider trails. They're drawn as **mint dotted lines**, so they stand out from the agency and OpenStreetMap trails. They show in Navigate (Map Mode from 2.0) and on the other maps with trail lines once you zoom in, when you're signed in.
 :::
 :::release 5.0
-Trails other riders shared are called rider trails. They're drawn as **blue dashed lines with a white edge**, so they stand out from the agency and OpenStreetMap trails. They show in Navigate (Map Mode from 2.0) and on the other maps with trail lines once you zoom in, when you're signed in.
+Trails other riders shared are called rider trails. They're drawn as **blue dashed lines with a white edge**, so they stand out from the agency and OpenStreetMap trails. They show in Navigate (Solo Ride from 2.0) and on the other maps with trail lines once you zoom in, when you're signed in.
 :::
 
 Tap one to see its card. It says **User Submitted Trail**, who mapped it, the difficulty, distance, its **Quality** and **Line Accuracy** stars, and buttons to rate it, navigate it or see the details. The details page adds the vehicles, notes, photos and **Save to My Trails**.
