@@ -4,6 +4,7 @@ import { Marker, Polyline } from 'react-native-maps';
 
 import { Colors, RideColors, themedStyles } from '@/constants/theme';
 import type { LatLng } from '@/core/geo';
+import { GUIDE_CASING, GUIDE_DASH, GUIDE_WIDTH, type GuideLine } from './guide-line';
 
 import { t } from '@/lib/i18n';
 const coords = (points: LatLng[]) => points.map((p) => ({ latitude: p.lat, longitude: p.lng }));
@@ -20,6 +21,18 @@ export function RouteLine({ points }: { points: LatLng[] }) {
     <>
       <Polyline coordinates={c} strokeColor={Colors.background} strokeWidth={9} lineCap="round" lineJoin="round" zIndex={1} />
       <Polyline coordinates={c} strokeColor={Colors.accent} strokeWidth={5} lineCap="round" lineJoin="round" zIndex={2} />
+    </>
+  );
+}
+
+/** Navigate to a Rider's way on the flat map (components/guide-line). */
+export function GuidePolyline({ guide }: { guide: GuideLine }) {
+  const c = useMemo(() => coords(guide.points), [guide.points]);
+  const dash = guide.straight ? GUIDE_DASH : undefined;
+  return (
+    <>
+      <Polyline coordinates={c} strokeColor={Colors.background} strokeWidth={GUIDE_CASING} lineCap="round" lineJoin="round" zIndex={4} />
+      <Polyline coordinates={c} strokeColor={Colors.sky} strokeWidth={GUIDE_WIDTH} lineDashPattern={dash} lineCap="round" lineJoin="round" zIndex={5} />
     </>
   );
 }

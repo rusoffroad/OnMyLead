@@ -4150,6 +4150,20 @@ const dict: Record<string, string> = {
   "Faded": "Apagada",
   "Bright": "Brilhante",
   "Turn on Out Riding to see friends and nearby riders who are out right now, and message them. Riding Status on Home shows who is riding or free. Only a rough distance is shown, never your exact spot.": "Ative Rodando agora para ver amigos e riders por perto que estão rodando agora e mandar mensagem. O Status para rodar na Início mostra quem está rodando ou livre. Só aparece uma distância aproximada, nunca seu local exato.",
+  "Finding a Way Along the Trails…": "Procurando um caminho pelas trilhas…",
+  "No Trail or Road Found Between You. Straight Line Shown.": "Nenhuma trilha ou estrada entre vocês. Mostrando a linha reta.",
+  "No Trail Difficulty Ratings Here. Check the Trail Before You Ride It.": "Não há níveis de dificuldade de trilhas aqui. Confira a trilha antes de seguir por ela.",
+  "Avoids Trails Rated Hard": "Evita trilhas classificadas como difíceis",
+  "{name} Stopped Sharing. Heading to Their Last Spot.": "{name} parou de compartilhar. Indo para o último ponto.",
+  "{name} Last Seen {ago}. Heading to That Spot.": "{name} visto por último {ago}. Indo para esse ponto.",
+  "You’re With {name}": "Você está com {name}",
+  "To {name}": "Até {name}",
+  "Updating…": "Atualizando…",
+  "Stop Navigating to {name}": "Parar de navegar até {name}",
+  "Easier Route": "Rota Mais Fácil",
+  "Faster Route": "Rota Mais Rápida",
+  "Uses {mi} mi of Hard or Extreme Trail": "Usa {mi} mi de trilha difícil ou extrema",
+  "Uses {mi} mi of Hard Trail": "Usa {mi} mi de trilha difícil",
 };
 
 export default dict;

@@ -4150,6 +4150,20 @@ const dict: Record<string, string> = {
   "Faded": "Бледный",
   "Bright": "Яркий",
   "Turn on Out Riding to see friends and nearby riders who are out right now, and message them. Riding Status on Home shows who is riding or free. Only a rough distance is shown, never your exact spot.": "Включите «В пути», чтобы видеть друзей и райдеров рядом, которые катаются сейчас, и писать им. Статус поездок на Главной показывает, кто катается или свободен. Видно только примерное расстояние, никогда ваше точное место.",
+  "Finding a Way Along the Trails…": "Ищем путь по трассам…",
+  "No Trail or Road Found Between You. Straight Line Shown.": "Между вами не найдено трасс или дорог. Показана прямая линия.",
+  "No Trail Difficulty Ratings Here. Check the Trail Before You Ride It.": "Здесь у трасс нет оценок сложности. Проверьте трассу, прежде чем ехать.",
+  "Avoids Trails Rated Hard": "Обходит трассы со сложностью «Сложная»",
+  "{name} Stopped Sharing. Heading to Their Last Spot.": "{name} больше не делится местом. Путь к последней точке.",
+  "{name} Last Seen {ago}. Heading to That Spot.": "{name}: последний раз {ago}. Путь к этой точке.",
+  "You’re With {name}": "Вы рядом с {name}",
+  "To {name}": "К {name}",
+  "Updating…": "Обновление…",
+  "Stop Navigating to {name}": "Остановить путь к {name}",
+  "Easier Route": "Путь проще",
+  "Faster Route": "Путь быстрее",
+  "Uses {mi} mi of Hard or Extreme Trail": "{mi} mi по сложной или экстремальной трассе",
+  "Uses {mi} mi of Hard Trail": "{mi} mi по сложной трассе",
 };
 
 export default dict;

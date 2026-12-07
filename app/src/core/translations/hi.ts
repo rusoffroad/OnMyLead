@@ -4150,6 +4150,20 @@ const dict: Record<string, string> = {
   "Faded": "फीकी",
   "Bright": "चमकदार",
   "Turn on Out Riding to see friends and nearby riders who are out right now, and message them. Riding Status on Home shows who is riding or free. Only a rough distance is shown, never your exact spot.": "राइड पर चालू करें और अभी राइड कर रहे दोस्तों और पास के राइडर्स को देखें और उन्हें मैसेज करें। होम पर राइड स्टेटस दिखाता है कि कौन राइड कर रहा है या फ्री है। सिर्फ़ अनुमानित दूरी दिखती है, आपकी सटीक जगह कभी नहीं।",
+  "Finding a Way Along the Trails…": "ट्रेल पर रास्ता खोजा जा रहा है…",
+  "No Trail or Road Found Between You. Straight Line Shown.": "आपके बीच कोई ट्रेल या सड़क नहीं मिली। सीधी रेखा दिखाई गई है।",
+  "No Trail Difficulty Ratings Here. Check the Trail Before You Ride It.": "यहाँ ट्रेल की कठिनाई रेटिंग नहीं है। चलाने से पहले ट्रेल जाँच लें।",
+  "Avoids Trails Rated Hard": "कठिन रेटिंग वाले ट्रेल से बचता है",
+  "{name} Stopped Sharing. Heading to Their Last Spot.": "{name} ने शेयर करना बंद किया। उनकी आखिरी जगह की ओर।",
+  "{name} Last Seen {ago}. Heading to That Spot.": "{name} आखिरी बार देखा {ago}। उस जगह की ओर।",
+  "You’re With {name}": "आप {name} के साथ हैं",
+  "To {name}": "{name} तक",
+  "Updating…": "अपडेट हो रहा है…",
+  "Stop Navigating to {name}": "{name} तक नेविगेशन रोकें",
+  "Easier Route": "आसान रास्ता",
+  "Faster Route": "तेज़ रास्ता",
+  "Uses {mi} mi of Hard or Extreme Trail": "{mi} mi कठिन या बेहद कठिन ट्रेल शामिल",
+  "Uses {mi} mi of Hard Trail": "{mi} mi कठिन ट्रेल शामिल",
 };
 
 export default dict;

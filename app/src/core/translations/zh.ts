@@ -4150,6 +4150,20 @@ const dict: Record<string, string> = {
   "Faded": "变淡",
   "Bright": "醒目",
   "Turn on Out Riding to see friends and nearby riders who are out right now, and message them. Riding Status on Home shows who is riding or free. Only a rough distance is shown, never your exact spot.": "打开“正在骑行”，查看正在外面骑行的好友和附近骑手，并给他们发消息。首页的骑行状态显示谁在骑行或有空。只显示大致距离，绝不显示你的确切位置。",
+  "Finding a Way Along the Trails…": "正在沿路线寻找路径…",
+  "No Trail or Road Found Between You. Straight Line Shown.": "你们之间没有找到路线或道路。显示直线。",
+  "No Trail Difficulty Ratings Here. Check the Trail Before You Ride It.": "这里的路线没有难度评级。出发前请先查看路线。",
+  "Avoids Trails Rated Hard": "避开评为困难的路线",
+  "{name} Stopped Sharing. Heading to Their Last Spot.": "{name} 已停止共享。前往其最后位置。",
+  "{name} Last Seen {ago}. Heading to That Spot.": "{name} 最后出现于 {ago}。前往该位置。",
+  "You’re With {name}": "你已和 {name} 会合",
+  "To {name}": "前往 {name}",
+  "Updating…": "正在更新…",
+  "Stop Navigating to {name}": "停止导航到 {name}",
+  "Easier Route": "较易路线",
+  "Faster Route": "较快路线",
+  "Uses {mi} mi of Hard or Extreme Trail": "经过 {mi} mi 困难或极限路线",
+  "Uses {mi} mi of Hard Trail": "经过 {mi} mi 困难路线",
 };
 
 export default dict;

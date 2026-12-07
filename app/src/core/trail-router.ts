@@ -40,6 +40,11 @@ export type RoadLine = {
   unpaved?: boolean;
   /** A path made for walkers or bikes (footway, pedestrian, cycleway). */
   foot?: boolean;
+  /**
+   * Counts this many times its length on top of its class (at least 1): Navigate to a Rider's
+   * Easier Route weighs trails rated Hard this way (core/rider-route). Unset everywhere else.
+   */
+  avoid?: number;
 };
 
 /**
@@ -90,6 +95,10 @@ const FOOT_ROAD_COST = 20;
 
 /** How much a line costs per meter on a profile. */
 export function lineCost(l: RoadLine, profile: RouteProfile = 'trails'): number {
+  return classCost(l, profile) * Math.max(1, l.avoid ?? 1);
+}
+
+function classCost(l: RoadLine, profile: RouteProfile): number {
   if (profile === 'trails' || !l.cls) return l.cost;
   if (l.foot) return FOOT_ROAD_COST;
   const base = ROAD_COST[l.cls] ?? l.cost;

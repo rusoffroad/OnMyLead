@@ -4150,6 +4150,20 @@ const dict: Record<string, string> = {
   "Faded": "흐리게",
   "Bright": "선명하게",
   "Turn on Out Riding to see friends and nearby riders who are out right now, and message them. Riding Status on Home shows who is riding or free. Only a rough distance is shown, never your exact spot.": "라이딩 중을 켜면 지금 달리고 있는 친구와 주변 라이더를 보고 메시지를 보낼 수 있습니다. 홈의 라이딩 상태에서 누가 달리는지, 누가 시간이 되는지 보여줍니다. 대략적인 거리만 표시되고 정확한 위치는 절대 표시되지 않습니다.",
+  "Finding a Way Along the Trails…": "트레일을 따라 길을 찾는 중…",
+  "No Trail or Road Found Between You. Straight Line Shown.": "두 사람 사이에 트레일이나 도로가 없습니다. 직선을 표시합니다.",
+  "No Trail Difficulty Ratings Here. Check the Trail Before You Ride It.": "이 지역에는 트레일 난이도 정보가 없습니다. 달리기 전에 트레일을 확인하세요.",
+  "Avoids Trails Rated Hard": "어려움 등급 트레일을 피합니다",
+  "{name} Stopped Sharing. Heading to Their Last Spot.": "{name}님이 공유를 멈췄습니다. 마지막 위치로 안내합니다.",
+  "{name} Last Seen {ago}. Heading to That Spot.": "{name} 마지막 확인 {ago}. 그 위치로 안내합니다.",
+  "You’re With {name}": "{name}님과 만났습니다",
+  "To {name}": "{name}에게",
+  "Updating…": "업데이트 중…",
+  "Stop Navigating to {name}": "{name} 길 안내 중지",
+  "Easier Route": "더 쉬운 경로",
+  "Faster Route": "더 빠른 경로",
+  "Uses {mi} mi of Hard or Extreme Trail": "어려움 또는 익스트림 트레일 {mi} mi 포함",
+  "Uses {mi} mi of Hard Trail": "어려움 트레일 {mi} mi 포함",
 };
 
 export default dict;
