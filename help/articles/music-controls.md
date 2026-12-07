@@ -1,6 +1,6 @@
 ---
 title: Control Your Music While You Ride
-summary: Play, pause, skip songs and change the volume of the music on your phone from Ride Mode and Navigate, without leaving OnMyLead.
+summary: Play, pause, skip songs and change the volume of the music on your phone from Group Ride and Navigate, without leaving OnMyLead.
 category: ride-mode
 order: 45
 release: "2.0"
@@ -23,7 +23,7 @@ Music controls are a Pro feature. See [Free and Pro](/help/free-vs-pro). On a Fr
 
 ## Open Music Controls
 
-1. In **Ride Mode** or **Navigate**, tap the round **Music** button with the music note. It sits on the right, just above **Center on Me**.
+1. In **Group Ride** or **Navigate**, tap the round **Music** button with the music note. It sits on the right, just above **Center on Me**.
 2. The Music sheet shows what's playing and which app it's in, with big **Previous Song**, **Play** or **Pause** and **Next Song** buttons, and the volume with **−** and **+**.
 3. Swipe the sheet down or tap **Close** to go back to the map.
 
@@ -51,7 +51,7 @@ The buttons are big enough to use with gloves on, but pull over before you look 
 Don't want it? Tap **Hide Music Button** at the bottom of the Music sheet, or go to the **You** tab and switch off **Music Controls**. The button disappears from Ride Mode and Navigate. Switch **Music Controls** back on in the **You** tab any time. The setting is kept on each phone or tablet separately.
 :::
 :::release 3.0
-Don't want it? Tap **Hide Music Button** at the bottom of the Music sheet, or go to **You** (your picture at the top of Home) and switch off **Music Controls**. The button disappears from Ride Mode and Navigate. Switch **Music Controls** back on in **You** (your picture at the top of Home) any time. The setting is kept on each phone or tablet separately.
+Don't want it? Tap **Hide Music Button** at the bottom of the Music sheet, or go to **You** (your picture at the top of Home) and switch off **Music Controls**. The button disappears from Group Ride and Navigate. Switch **Music Controls** back on in **You** (your picture at the top of Home) any time. The setting is kept on each phone or tablet separately.
 :::
 
 :::release 2.1

@@ -33,7 +33,7 @@ screenshots:
     shows: app/src/components/ride-message-sheet.tsx
 ---
 
-Ride Mode has big buttons so you can tell the group what's going on without typing. Every rider on the ride sees your tap, and you can see whose phone has it.
+Group Ride has big buttons so you can tell the group what's going on without typing. Every rider on the ride sees your tap, and you can see whose phone has it.
 
 :::release 4.0
 From 4.0, **Message** is free on every plan: type your own one-line message to the group. Saving it as one of **My Quick Replies** is still part of Pro.
@@ -86,7 +86,7 @@ Need to say something the buttons don't cover, like "Gas stop at the next town"?
 2. Type your message. It's one line of up to 120 characters, and the counter shows how many are left.
 3. Tap **Send to Everyone**, or the send key on your keyboard.
 
-![Message the Group in Ride Mode, with two saved quick replies above the message box](/help/img/ride-message.webp)
+![Message the Group in Group Ride, with two saved quick replies above the message box](/help/img/ride-message.webp)
 
 It goes out just like a quick reply: the same **Sending** and **Sent to the Group** card with a light for each rider, **Cancel** to take it back, and it waits for signal if you have none. Riders get a notification titled with your name and the message, and it shows in the ride chat in italics.
 
@@ -141,7 +141,7 @@ Tap **Controls**, or swipe the bar up, to bring the rest back.
 
 ## Send a Status
 
-1. In Ride Mode, tap a quick reply or a status button.
+1. In Group Ride, tap a quick reply or a status button.
 2. A card appears above the buttons. It says **Sending**, then **Sent to the Group**.
 3. Watch the row of lights on the card, one per rider, with their first initial:
    - A solid green light means that rider's app has it.
@@ -223,5 +223,5 @@ Leaders can also tap **Regroup** on a separation alert. See [Ride Bubble](/help/
 :::release 4.0
 ### Buttons for Your Activity
 
-The **Tell the Group** sheet under **More** follows the ride's activity: a Snowmobile ride adds **Warming Up** and **Belt Broke** and leaves out **Flat Tire**, a Road Trip adds **Food Stop** and **Restroom Stop**, and a Motorcycle ride adds **Rest Stop**. The Ride Mode panel itself is the same in every activity. See [Switch Activities](/help/activities).
+The **Tell the Group** sheet under **More** follows the ride's activity: a Snowmobile ride adds **Warming Up** and **Belt Broke** and leaves out **Flat Tire**, a Road Trip adds **Food Stop** and **Restroom Stop**, and a Motorcycle ride adds **Rest Stop**. The Group Ride panel itself is the same in every activity. See [Switch Activities](/help/activities).
 :::

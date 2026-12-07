@@ -14,7 +14,7 @@ related: [getting-started, home-screen, activities, use-onmylead-on-a-tablet]
 keywords: [tour, walkthrough, tutorial, intro, onboarding, what's new, first time, new features]
 ---
 
-The Welcome Tour is a short run of cards that shows you around OnMyLead: joining and creating rides, the live map in Ride Mode, status taps and EMERGENCY, sharing with no service, Map Mode, Out Riding, Places to Ride and Events, Social, badges and Starlink. It takes under a minute.
+The Welcome Tour is a short run of cards that shows you around OnMyLead: joining and creating rides, the live map in Group Ride, status taps and EMERGENCY, sharing with no service, Solo Ride, Out Riding, Places to Ride and Events, Social, badges and Starlink. It takes under a minute.
 
 ## When It Shows
 

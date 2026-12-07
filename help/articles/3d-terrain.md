@@ -1,6 +1,6 @@
 ---
 title: 3D Terrain
-summary: See the satellite map on the real shape of the land in Ride Mode and Map Mode, with contour lines and peak heights in feet, and tilt and turn it.
+summary: See the satellite map on the real shape of the land in Group Ride and Solo Ride, with contour lines and peak heights in feet, and tilt and turn it.
 category: routes-maps
 order: 52
 release: "2.1"
@@ -28,13 +28,13 @@ From 4.0, 3D Terrain is part of OnMyLead Pro (it was already a Map Style, which 
 
 ## Turn On 3D Terrain
 
-1. Open Ride Mode or Map Mode.
+1. Open Group Ride or Solo Ride.
 2. Tap the round **Map Settings** button (two sliders) in the top-left corner of the map.
 3. Under **Map Style**, tap **3D Terrain**.
 
 The map tilts to show the land in 3D. To lay it flat again, tap **Satellite** or **Topo** under **Map Style**.
 
-Your choice is remembered and used in Ride Mode and Map Mode. Other maps, like the route builder and Find a Ride, show plain satellite while 3D Terrain is picked.
+Your choice is remembered and used in Group Ride and Solo Ride. Other maps, like the route builder and Find a Ride, show plain satellite while 3D Terrain is picked.
 
 3D Terrain is a map style, so like the other map styles it's a Pro feature. See [Free and Pro](/help/free-vs-pro).
 
@@ -51,7 +51,7 @@ On the website, right-drag or hold Ctrl and drag to tilt and turn (two fingers o
 - **Contour lines**: thin white lines, with every fifth line heavier and labeled in feet when you zoom in.
 - **Peaks**: mountain names with their height in feet.
 - **Trails and roads**: the same public trail, road, closure and rider trail lines as the flat maps. See [Map Layers and Trails](/help/map-layers).
-- **Your ride**: rider dots, the route, waypoints, planned stops and the regroup pin in Ride Mode; your recording, followed trail, Track Line and the distance finder in Map Mode.
+- **Your ride**: rider dots, the route, waypoints, planned stops and the regroup pin in Group Ride; your recording, followed trail, Track Line and the distance finder in Solo Ride.
 
 Follow Me and Center on Me work the same as on the flat map.
 
@@ -61,4 +61,4 @@ Follow Me and Center on Me work the same as on the flat map.
 
 ## On iPhone, iPad, Android and the Website
 
-3D Terrain works the same on iPhone, iPad, Android phones and tablets, and on the website in Ride Mode and Map Mode. Every map in the app is drawn by Mapbox from 2.1, so the other maps look the same as this one, just flat. See [Map Layers and Trails](/help/map-layers).
+3D Terrain works the same on iPhone, iPad, Android phones and tablets, and on the website in Group Ride and Solo Ride. Every map in the app is drawn by Mapbox from 2.1, so the other maps look the same as this one, just flat. See [Map Layers and Trails](/help/map-layers).

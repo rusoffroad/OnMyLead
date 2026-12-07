@@ -94,12 +94,12 @@ export const SHOWCASE_LEADER_TRACKLINE: boolean = true;
  * The Leader Trackline line says it fades behind the last rider (Faded, the default) or stays
  * bright for the ride (Bright). Off until the app version with it (5.0) is live in the stores.
  */
-export const SHOWCASE_TRACKLINE_CLEARS: boolean = false;
+export const SHOWCASE_TRACKLINE_CLEARS: boolean = true;
 /**
  * The Follow Me line says the map keeps your dot centered even as you zoom, and picks back up by
  * itself after a drag (Keep Me Centered, F161). Off until the app version with it (5.0) is live in the stores.
  */
-export const SHOWCASE_KEEP_CENTERED: boolean = false;
+export const SHOWCASE_KEEP_CENTERED: boolean = true;
 /** The group spread ruler line in the showcase (leader-to-last-rider distance under the leader line). Off until 2.1 is live in the stores. */
 export const SHOWCASE_SPREAD_RULER: boolean = true;
 /** The Park Trails line in the showcase. Off until the app version with park trails (2.1) is live in the stores. */
@@ -138,17 +138,17 @@ export const SHOWCASE_END_RIDE_IN_MODE: boolean = true;
  * Back to Your Ride (Chris after the Hidden Falls ride, 2026-12-06): the Your Ride bar on top of the
  * tab bar. Off until the app version with it is live in the stores.
  */
-export const SHOWCASE_BACK_TO_RIDE: boolean = false;
+export const SHOWCASE_BACK_TO_RIDE: boolean = true;
 /**
  * Easy private ride invites (Chris after the Hidden Falls ride, 2026-12-06): Invite Riders on the ride
  * page, invite riders you know one by one, and the You're Invited banner. Off until 5.0 is live.
  */
-export const SHOWCASE_RIDE_INVITES: boolean = false;
+export const SHOWCASE_RIDE_INVITES: boolean = true;
 /**
  * The 5.0 redesign (Chris 2026-12-06, "Open the app. Start riding."): Home leads with Join, Ride
  * Solo and Create, and the tabs are Home, Rides, Map Mode, Social and You. Off until 5.0 is live.
  */
-export const SHOWCASE_REDESIGN_5: boolean = false;
+export const SHOWCASE_REDESIGN_5: boolean = true;
 /**
  * True once 3.3 is in the stores: every rider starts out friends with OnMyLead's founder, whose
  * name carries an OnMyLead Founder tag. Until then the showcase's Friends line doesn't mention it.
@@ -219,25 +219,25 @@ export const SHOWCASE_WEB_EVENTS: boolean = true;
  * rider who went home without leaving off the ride. Off until the build with it is live in both
  * stores; then flip on (help text is in :::release 5.0 blocks).
  */
-export const SHOWCASE_REMOVE_RIDER: boolean = false;
+export const SHOWCASE_REMOVE_RIDER: boolean = true;
 
 /**
  * Pass the Lead in Ride Mode (Chris 2026-12-06): the leader taps a rider's dot on the map or the
  * rider line and taps Make Leader. Off until 5.0 is live in both stores; then flip on (help text
  * is in :::release 5.0 blocks).
  */
-export const SHOWCASE_PASS_LEAD: boolean = false;
+export const SHOWCASE_PASS_LEAD: boolean = true;
 
 /**
  * Navigate to a Rider in Group Ride (Chris 2026-12-07): tap a rider's dot, get a way to them along
  * the trails, with an Easier Route and a Faster Route when a trail is rated Hard. Off until 5.0 is
  * live in both stores; then flip on (help is a release 5.0 article).
  */
-export const SHOWCASE_NAVIGATE_TO_RIDER: boolean = false;
+export const SHOWCASE_NAVIGATE_TO_RIDER: boolean = true;
 
 /**
  * Riding Availability on Home (Chris 2026-12-07): Available to Ride until a time you pick or Always
  * On, seen by friends and riders you know. Off until 5.0 is live in both stores; then flip on (help
  * text is in :::release 5.0 blocks).
  */
-export const SHOWCASE_RIDING_STATUS: boolean = false;
+export const SHOWCASE_RIDING_STATUS: boolean = true;

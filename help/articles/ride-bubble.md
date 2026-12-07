@@ -16,7 +16,7 @@ related: [ride-mode, leader-sweep-and-tail-gunner, status-buttons, create-a-ride
 keywords: [bubble, separated, together, left behind, gap, distance alert, stopped rider, tight trail, desert, highway, tablet]
 ---
 
-Ride Bubble keeps an eye on the gaps in the group while Ride Mode is open. When a rider gets too far from everyone else, stops while the group keeps moving, or goes quiet, Ride Bubble flags them. It's free on every plan.
+Ride Bubble keeps an eye on the gaps in the group while Group Ride is open. When a rider gets too far from everyone else, stops while the group keeps moving, or goes quiet, Ride Bubble flags them. It's free on every plan.
 
 ## How It Decides
 
@@ -59,7 +59,7 @@ The stopped and no-update times are the same for every setting.
 With **Color Blind Mode** on (**You** > **Appearance**), the ring is yellow or orange-red, OK riders show sky blue, and a **!** or **✕** appears before the rider's name. See [Change the Look](/help/appearance).
 :::
 
-- At the top of Ride Mode, **Together** in green, or the number of red riders, such as **2 Separated**, in red. Tap it to see every rider and when they last updated.
+- At the top of Group Ride, **Together** in green, or the number of red riders, such as **2 Separated**, in red. Tap it to see every rider and when they last updated.
 
 ## What the Leader and Tail Gunner See
 

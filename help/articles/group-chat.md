@@ -75,7 +75,7 @@ To turn off notifications for all your groups' chats, switch off **Riding Group 
 :::release 3.1
 ## On CarPlay
 
-With no ride in Ride Mode, tap **Messages** on the CarPlay map to see your group chats. Tap a message to hear it, or tap **Reply** to send a quick reply with one tap. See [CarPlay](/help/carplay).
+With no ride in Group Ride, tap **Messages** on the CarPlay map to see your group chats. Tap a message to hear it, or tap **Reply** to send a quick reply with one tap. See [CarPlay](/help/carplay).
 :::
 
 ## Report or Block a Rider

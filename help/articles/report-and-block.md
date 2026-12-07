@@ -141,7 +141,7 @@ You can also block from:
 
 ### What Blocking Doesn't Do
 
-- Announcements and Ride Mode quick replies from them still show, because they carry the plan and safety of a ride you're both on.
+- Announcements and Group Ride quick replies from them still show, because they carry the plan and safety of a ride you're both on.
 - Their Need Help and EMERGENCY alerts always come through.
 - It doesn't remove them from a ride or stop them seeing you on a ride you're both on. If you're worried about your safety on a ride, leave the ride or stop sharing your location. See [Share Your Location](/help/location-sharing).
 

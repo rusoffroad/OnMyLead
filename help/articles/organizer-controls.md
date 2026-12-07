@@ -1,6 +1,6 @@
 ---
 title: Organizer Controls
-summary: Everything you can do as a ride's organizer, from starting Ride Mode and approving riders to ending the ride for everyone.
+summary: Everything you can do as a ride's organizer, from starting Group Ride and approving riders to ending the ride for everyone.
 category: rides
 order: 40
 release: "1.0"
@@ -42,13 +42,13 @@ You get a notification when someone joins or asks to join a ride you organize. Y
 ## Start the Ride
 
 1. Open the ride page.
-2. Tap **Start Ride Mode**.
+2. Tap **Start Group Ride**.
 
 :::until 3.0
 The ride goes live, riders on it get a notification that it started, and Ride Mode opens for you. Everyone else on the ride sees **Enter Ride Mode** on the ride page, and a banner on their **Rides** tab. See [Ride Mode](/help/ride-mode).
 :::
 :::release 3.0
-The ride goes live, riders on it get a notification that it started, and Ride Mode opens for you. Everyone else on the ride sees **Enter Ride Mode** on the ride page, and a banner on their **Home** tab. See [Ride Mode](/help/ride-mode).
+The ride goes live, riders on it get a notification that it started, and Group Ride opens for you. Everyone else on the ride sees **Enter Group Ride** on the ride page, and a banner on their **Home** tab. See [Group Ride](/help/ride-mode).
 :::
 
 ## End the Ride
@@ -59,7 +59,7 @@ When everyone is off the trail:
 2. In the **You're Organizing** card on **Details**, tap **End Ride for Everyone**.
 
 :::release 3.2
-You can also end it from [Ride Mode](/help/ride-mode): tap **‹ Exit** at the top left, then **End Ride for Everyone** under **Ride over?**, and confirm with **End Ride**. Ride Mode closes. This needs service.
+You can also end it from [Group Ride](/help/ride-mode): tap **‹ Exit** at the top left, then **End Ride for Everyone** under **Ride over?**, and confirm with **End Ride**. Group Ride closes. This needs service.
 :::
 
 :::release 5.0

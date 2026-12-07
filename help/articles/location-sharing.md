@@ -29,19 +29,19 @@ Every share ends on its own.
 
 There are two ways to share:
 
-- **With a ride:** everyone on the ride sees you on the Ride Mode map.
+- **With a ride:** everyone on the ride sees you on the Group Ride map.
 
 :::release 2.0
-On a Freeride, if you're the leader, each rider's phone keeps the path you've ridden while they're in Ride Mode, built from the same live location they already see, to measure how far behind you everyone is. It stays on their phone, isn't uploaded, and is cleared after 18 hours or when they open another Freeride.
+On a Freeride, if you're the leader, each rider's phone keeps the path you've ridden while they're in Group Ride, built from the same live location they already see, to measure how far behind you everyone is. It stays on their phone, isn't uploaded, and is cleared after 18 hours or when they open another Freeride.
 :::
 
 - **With chosen people:** riders you pick, a family link, or both, from **Share My Location**.
 
 ## Share with Your Ride
 
-When you open Ride Mode on a live ride and aren't sharing yet, the app asks **Share Your Location with This Ride?**
+When you open Group Ride on a live ride and aren't sharing yet, the app asks **Share Your Location with This Ride?**
 
-1. Open Ride Mode. See [Use Ride Mode](/help/ride-mode).
+1. Open Group Ride. See [Use Group Ride](/help/ride-mode).
 :::until 1.0.2
 2. Pick how long to share: **2 Hours**, **4 Hours**, **8 Hours** or **Until I Leave the Ride**.
 3. Or type your own length in **Hours** and tap **Share**. The longest you can pick is 24 hours.
@@ -54,11 +54,11 @@ When you open Ride Mode on a live ride and aren't sharing yet, the app asks **Sh
 
 4. If your iPhone asks for location access, allow it. Choose **Always** so the group keeps seeing you with the phone locked.
 
-Only riders on this ride see you. Tap **Not Now** to skip. You can start sharing later by tapping the **Off** pill at the top of Ride Mode.
+Only riders on this ride see you. Tap **Not Now** to skip. You can start sharing later by tapping the **Off** pill at the top of Group Ride.
 
 ### Check or Stop Ride Sharing
 
-The pill at the top of Ride Mode shows the time left, such as **1h 20m**, or **On** when you picked
+The pill at the top of Group Ride shows the time left, such as **1h 20m**, or **On** when you picked
 
 :::until 1.0.2
 **Until I Leave the Ride**.
@@ -84,7 +84,7 @@ Sharing with a ride stops on its own at the first of these:
 Even **Until I Turn It Off** stops when the ride ends or you leave it. Sharing with a ride never carries on after the ride.
 :::
 
-Closing Ride Mode, or locking your phone, doesn't stop sharing. If the app was closed or your phone restarted, opening Ride Mode picks your share back up.
+Closing Group Ride, or locking your phone, doesn't stop sharing. If the app was closed or your phone restarted, opening Group Ride picks your share back up.
 
 ## Share with Chosen Riders or Family
 
@@ -147,7 +147,7 @@ To keep your group updated while your phone is locked or in your pocket, OnMyLea
 On Android, allow location **While Using the App**. OnMyLead doesn't need **Allow All the Time**. While you share, Android shows a **Sharing Your Location** notification, and that is what keeps your group updated with the phone locked. Tap it to see who can see you or to stop sharing. On Android 13 and later, also allow notifications when asked, or that notification stays hidden.
 
 :::release 1.0.1
-If you turn off location for OnMyLead while you're sharing with a ride, Ride Mode shows a **Location Is Off** notice once, because your group can't see you move. Turn location back on for OnMyLead in your phone's **Settings** to keep sharing.
+If you turn off location for OnMyLead while you're sharing with a ride, Group Ride shows a **Location Is Off** notice once, because your group can't see you move. Turn location back on for OnMyLead in your phone's **Settings** to keep sharing.
 :::
 
 Keep **Precise Location** on for OnMyLead (on Android, **Use precise location**). With only an approximate location, your group sees you up to a few miles from where you are. See [Make Your Location Accurate](/help/accurate-location).

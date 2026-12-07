@@ -21,7 +21,7 @@ keywords: [meshtastic, lora, radio, mesh, no service, no signal, offline, long r
 
 Bluetooth Sharing reaches riders a few hundred feet away. If you carry a Meshtastic radio, OnMyLead can send the same spots, status taps, EMERGENCY, quick replies and messages over the radio too, so riders on your ride who also have a radio get them from much farther away with no service at all. Radios pass packets on for each other, so a strung-out group stays in touch.
 
-Radio Sharing goes along with [Bluetooth Sharing](/help/bluetooth-sharing): the same things go out, with the same plan rules, and only while Bluetooth Sharing is on in Ride Mode.
+Radio Sharing goes along with [Bluetooth Sharing](/help/bluetooth-sharing): the same things go out, with the same plan rules, and only while Bluetooth Sharing is on in Group Ride.
 
 ## What You Need
 
@@ -40,7 +40,7 @@ The page then shows **Connected**, the radio's battery and how busy the channel 
 
 ## On a Ride
 
-Open Ride Mode as usual. With Bluetooth Sharing on, your phone connects to your radio and sends over it too. Riders heard over the radio show on your map and in Ride Chat like riders heard over Bluetooth.
+Open Group Ride as usual. With Bluetooth Sharing on, your phone connects to your radio and sends over it too. Riders heard over the radio show on your map and in Ride Chat like riders heard over Bluetooth.
 
 - **EMERGENCY always goes first,** over the radio and over Bluetooth.
 - **Spots go out less often over the radio** than over Bluetooth, because a radio channel is slow and shared by everyone in range: about every 2 minutes on Meshtastic's default setting, sooner when you've moved, and less often in big groups.

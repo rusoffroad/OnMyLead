@@ -4,7 +4,7 @@ summary: If a rider shows up a mile or more from where they really are, turn on 
 category: troubleshooting
 order: 15
 release: "1.0"
-updated: 2026-12-06
+updated: 2026-12-07
 sources:
   - app/src/core/precise-location.ts
   - app/src/hooks/use-precise-location.ts
@@ -31,13 +31,13 @@ Menu names differ a little between phone makers. Search Settings for "precise" o
 
 ## Everywhere
 
-Go outside or near a window with a clear view of the sky for a minute. Then open Ride Mode again: the dot moves to where the rider really is with the next update.
+Go outside or near a window with a clear view of the sky for a minute. Then open Group Ride again: the dot moves to where the rider really is with the next update.
 
 :::release 2.0
 ## What OnMyLead Does for You
 
 - **When you start sharing on Android**, OnMyLead asks once to change to a precise location if you allowed only an approximate one, and shows Android's prompt to turn on Google Location Accuracy if it's off.
-- **Ride Mode shows a yellow banner** when your own location isn't sharp: **Precise Location Is Off**, **Google Location Accuracy Is Off**, or **Your Phone Has a Rough Location Right Now**. Tap it to fix it: Android asks or opens Location settings, iPhone and iPad open Settings, and a rough location shows the steps above.
+- **Group Ride shows a yellow banner** when your own location isn't sharp: **Precise Location Is Off**, **Google Location Accuracy Is Off**, or **Your Phone Has a Rough Location Right Now**. Tap it to fix it: Android asks or opens Location settings, iPhone and iPad open Settings, and a rough location shows the steps above.
 - **Other riders see Approximate Location** in the riders list under a rider whose phone shares only a rough spot, so nobody goes looking for them a mile away.
 - **[Ride Bubble](/help/ride-bubble)** leaves out the distance a rough location could be off by, so a rider beside you isn't called separated.
 :::

@@ -61,10 +61,10 @@ The layers button is the round button with a stacked layers icon in the top-righ
 :::
 
 :::release 2.1
-The round **Map Settings** button (a two-slider icon) is in the top-left corner of the map, level with the compass on the right (the compass shows once the map is turned away from north). While a screen's top bar is showing, both sit just under it so nothing covers them; in [Full Map](/help/full-map) they move up to the top of the screen and stay there. On an iPad or Android tablet, Ride Mode puts the button just right of the riders column, and Map Mode, the route builder and the waypoints map held sideways put it just right of the panel. On onmylead.com the compass is with the zoom buttons instead. You'll find it on:
+The round **Map Settings** button (a two-slider icon) is in the top-left corner of the map, level with the compass on the right (the compass shows once the map is turned away from north). While a screen's top bar is showing, both sit just under it so nothing covers them; in [Full Map](/help/full-map) they move up to the top of the screen and stay there. On an iPad or Android tablet, Group Ride puts the button just right of the riders column, and Solo Ride, the route builder and the waypoints map held sideways put it just right of the panel. On onmylead.com the compass is with the zoom buttons instead. You'll find it on:
 
 :::release 3.1
-In Full Map on Ride Mode and Map Mode, the round **‹** (Exit) takes the top-left corner and **Map Settings** sits just right of it.
+In Full Map on Group Ride and Solo Ride, the round **‹** (Exit) takes the top-left corner and **Map Settings** sits just right of it.
 
 :::release 5.0
 From 5.0, Solo Ride on a phone puts **Map Settings** in the top-right corner, under the search box, and Full Map in Solo Ride tucks it away with every other button. Tap **Exit Full Map** to get it back.
@@ -72,8 +72,8 @@ From 5.0, Solo Ride on a phone puts **Map Settings** in the top-right corner, un
 :::
 :::
 
-- Ride Mode's map
-- Map Mode
+- Group Ride's map
+- Solo Ride
 - A ride's waypoints map
 - The route builder
 - The area picker for offline maps
@@ -85,7 +85,7 @@ Tap it to open the **Map Style** panel. Tap it again to close the panel.
 :::release 2.1
 Tap it to open **Map Settings** (below). Swipe the sheet down, tap the map, or tap **X** to close it.
 
-In Ride Mode the leader and the ride's organizers also see **Leader Trackline** in Map Settings, to turn the line behind the leader on or off for everyone. See [Follow the Leader's Trackline](/help/leader-trackline).
+In Group Ride the leader and the ride's organizers also see **Leader Trackline** in Map Settings, to turn the line behind the leader on or off for everyone. See [Follow the Leader's Trackline](/help/leader-trackline).
 
 :::release 5.0
 With the line on, they also pick **Faded** (the part the last rider in line has passed turns faded and dashed) or **Bright** (the whole line stays bright for the ride).
@@ -99,7 +99,7 @@ From 2.1 the stacked-layers button is the round **Map Settings** button, with a 
 
 - **Map Style**: **Satellite**, **Topo** and **3D Terrain**, each shown as a picture. The one you're using has a blue ring and a check.
 :::release 4.0
-- **Weather**: **Weather Radar** (Pro) draws rain and snow from NOAA radar over the map, and **Forecast Where You Are** (free) adds a temperature button to Ride Mode and Map Mode. Both start off. See [Weather Radar and Forecast](/help/weather).
+- **Weather**: **Weather Radar** (Pro) draws rain and snow from NOAA radar over the map, and **Forecast Where You Are** (free) adds a temperature button to Group Ride and Solo Ride. Both start off. See [Weather Radar and Forecast](/help/weather).
 :::
 - **On the Map**: four big switches, each with a strip of map showing the lines it draws:
   - **Streets and Roads**: highways, paved roads, dirt roads and street-legal-only roads.
@@ -109,19 +109,19 @@ From 2.1 the stacked-layers button is the round **Map Settings** button, with a 
 
   A switch is on while any of its lines shows. Tapping it turns them all off, or all on.
 - **Every Map Feature**: tap **Fine-Tune** to open the full list below, one row per kind of line or land.
-- **Leader Trackline**: for the leader and organizers in Ride Mode.
+- **Leader Trackline**: for the leader and organizers in Group Ride.
 :::until 3.0
 - **Your Dot** (Ride Mode and Map Mode): **Dot Style** picks how your own dot looks: **Red, White and Blue** (a glossy navy dome with a white arrow inside a red band and a white rim, the default; a white star when your phone can't tell which way you're facing), **Safety Orange** (an orange 3D dome with a white arrow and a silver rim), **Hi-Viz Dome** (lime with a black arrow), **Reflective Ring**, **Floating Arrowhead** or **Classic** (the cyan dot). **Dot Size** sets how big it is: **Small**, **Medium** or **Large**. Both are also on the **You** tab. Picking a style or size other than Red, White and Blue at Medium is part of OnMyLead Pro; on Free the picker shows the **Pro** tag and your dot stays the default.
 :::
 :::release 3.0
-- **Your Dot** (Ride Mode and Map Mode): **Dot Style** picks how your own dot looks: **Red, White and Blue** (a glossy navy dome with a white arrow inside a red band and a white rim, the default; a white star when your phone can't tell which way you're facing), **Safety Orange** (an orange 3D dome with a white arrow and a silver rim), **Hi-Viz Dome** (lime with a black arrow), **Reflective Ring**, **Floating Arrowhead** or **Classic** (the cyan dot). **Dot Size** sets how big it is: **Small**, **Medium** or **Large**. Both are also on **You** (your picture at the top of Home). Picking a style or size other than Red, White and Blue at Medium is part of OnMyLead Pro; on Free the picker shows the **Pro** tag and your dot stays the default.
+- **Your Dot** (Group Ride and Solo Ride): **Dot Style** picks how your own dot looks: **Red, White and Blue** (a glossy navy dome with a white arrow inside a red band and a white rim, the default; a white star when your phone can't tell which way you're facing), **Safety Orange** (an orange 3D dome with a white arrow and a silver rim), **Hi-Viz Dome** (lime with a black arrow), **Reflective Ring**, **Floating Arrowhead** or **Classic** (the cyan dot). **Dot Size** sets how big it is: **Small**, **Medium** or **Large**. Both are also on **You** (your picture at the top of Home). Picking a style or size other than Red, White and Blue at Medium is part of OnMyLead Pro; on Free the picker shows the **Pro** tag and your dot stays the default.
 :::
-- **Following** (Ride Mode and Map Mode): **Follow Me** keeps your dot on screen; **Zoom Out at the Edge** zooms out one step the first time your dot nears an edge, then the next time the map centers on you and moves with you; **Zoom In at Intersections** (on the Mapbox map) closes in on a junction so you can see which way to go. See [Follow Me](/help/follow-me).
+- **Following** (Group Ride and Solo Ride): **Follow Me** keeps your dot on screen; **Zoom Out at the Edge** zooms out one step the first time your dot nears an edge, then the next time the map centers on you and moves with you; **Zoom In at Intersections** (on the Mapbox map) closes in on a junction so you can see which way to go. See [Follow Me](/help/follow-me).
 :::release 5.0
 - From 5.0 **Following** also has **Keep Me Centered** (on unless you turn it off): your dot stays in the middle of the map as you ride, even when you zoom. **Zoom Out at the Edge** only applies with it off.
 :::
-- **Map Buttons** (Ride Mode and Map Mode): **Tilt Meter** (iPhone, iPad and Android) and **Music Button** (where music controls are available).
-- **Download This Ride's Map** (Ride Mode), **Offline Maps**, and who the map data comes from.
+- **Map Buttons** (Group Ride and Solo Ride): **Tilt Meter** (iPhone, iPad and Android) and **Music Button** (where music controls are available).
+- **Download This Ride's Map** (Group Ride), **Offline Maps**, and who the map data comes from.
 
 :::until 3.0
 The Your Dot, Following and Map Buttons settings are the same ones as on the **You** tab, so a change shows everywhere.
@@ -146,7 +146,7 @@ The map on your car's CarPlay screen draws the same Map Features, and **Layers**
 :::release 2.1
 ## One Map Everywhere
 
-From 2.1 every map in the app, on iPhone, iPad, Android and onmylead.com, is drawn by Mapbox, so a map looks and works the same wherever you open it: the same satellite photos, the same topo, the same trail lines and names, and the same pinch, turn and tap. The website's Ride Mode now has the same live map as the apps.
+From 2.1 every map in the app, on iPhone, iPad, Android and onmylead.com, is drawn by Mapbox, so a map looks and works the same wherever you open it: the same satellite photos, the same topo, the same trail lines and names, and the same pinch, turn and tap. The website's Group Ride now has the same live map as the apps.
 
 On a Free account the map is Mapbox's outdoors map, with roads, trails, contour lines and shaded hills. Satellite, Topo and 3D Terrain are Pro.
 :::
@@ -163,7 +163,7 @@ Each style has a small picture of how it looks; the one you're using has a blue 
 - **Topo**: the USGS topographic map, with contour lines.
 
 :::release 2.1
-- **3D Terrain**: satellite on the real shape of the land, with contour lines and peak heights. It shows in Ride Mode and Map Mode; the other maps show plain satellite while it's picked. See [3D Terrain](/help/3d-terrain).
+- **3D Terrain**: satellite on the real shape of the land, with contour lines and peak heights. It shows in Group Ride and Solo Ride; the other maps show plain satellite while it's picked. See [3D Terrain](/help/3d-terrain).
 :::
 
 :::release 2.1
@@ -352,7 +352,7 @@ Found a gate, a posted limit or a narrow gap? Add it so other riders know before
 
 Your width counts once per trail. To change it, tap **Change Your Width** on the same trail. To take it back, tap **Change Your Width**, then **Remove My Width**. OnMyLead can remove a width that's far off from what other riders found.
 
-Trails other riders mapped show the width their mapper entered. See [Map Mode](/help/navigation-mode).
+Trails other riders mapped show the width their mapper entered. See [Solo Ride](/help/navigation-mode).
 :::
 
 :::warning

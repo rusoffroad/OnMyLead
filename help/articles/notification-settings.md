@@ -61,14 +61,14 @@ Everything below starts on.
 
 ### On the Trail
 
-- **Rider Status**: status buttons and quick replies from Ride Mode, like **On My Way**, **Need Fuel** and **Flat Tire**, and when a rider cancels one.
+- **Rider Status**: status buttons and quick replies from Group Ride, like **On My Way**, **Need Fuel** and **Flat Tire**, and when a rider cancels one.
 - **Announcements**: what the organizer tells the whole group.
 :::release 2.1
 - **Announcements** also cover new waypoints the leader shares while the ride is live. See [New Waypoint Alerts](/help/waypoints-and-planned-stops#new-waypoint-alerts).
 :::
 
 :::release 2.0
-Messages riders type in Ride Mode with **✎ Message** follow the **Rider Status** setting too.
+Messages riders type in Group Ride with **✎ Message** follow the **Rider Status** setting too.
 :::
 
 ### Ride Chat
@@ -130,7 +130,7 @@ Now and then OnMyLead emails riders news, like a new app version or an offer, fr
 
 Tapping a notification takes you straight to what it's about, whether OnMyLead was open, in the background or closed:
 
-- A status tap like **Need Help**, a quick reply, or a ride going live opens **Ride Mode** for that ride.
+- A status tap like **Need Help**, a quick reply, or a ride going live opens **Group Ride** for that ride.
 - A ride chat message opens the ride's **Chat**.
 - A riding group message opens that group's chat.
 - Ride changes, new riders, invites and reminders open the ride.

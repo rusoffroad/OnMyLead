@@ -40,7 +40,7 @@ OnMyLead is free to download and use. Free accounts can join as many rides as th
 :::
 
 :::release 4.0
-OnMyLead is free to download. On Free you join rides other riders create, follow the leader in Ride Mode, talk to the group and get 5 hours of Map Mode every month. Every safety feature is free on every plan. Creating your own rides and almost everything else is part of OnMyLead Pro.
+OnMyLead is free to download. On Free you join rides other riders create, follow the leader in Group Ride, talk to the group and get 5 hours of Solo Ride every month. Every safety feature is free on every plan. Creating your own rides and almost everything else is part of OnMyLead Pro.
 :::
 
 Pro is $4.99 a month or $29.99 a year in the US. Other countries see the price in local currency. Every new account starts with a [free 30-day Pro Trial](/help/pro-trial).
@@ -144,7 +144,7 @@ This is the same comparison as the **Free and Pro** table on the Pro screen.
 | Ride Chat, Group Chat, Messages and Poll Voting | Yes | Yes |
 | Friends, Badges, the Feed and Events | Yes | Yes |
 | Forecast and Weather Alerts Where You Are | Yes | Yes |
-| Map Mode | 5 Hours a Month | Unlimited |
+| Solo Ride | 5 Hours a Month | Unlimited |
 | Create Rides | No | Unlimited |
 | Draw Routes, Waypoints and Directions | No | Yes |
 | Import Waypoints From Other Map Apps | No | Yes |
@@ -177,11 +177,11 @@ Safety never depends on your plan. On every plan you get Ride Mode, live trackin
 :::
 
 :::release 2.0
-Joining a ride and following the leader are free and unlimited, on every device. Safety never depends on your plan. On every plan you get Ride Mode, live tracking, Need Help, EMERGENCY, Mechanical Issue alerts, Crash Alert, Ride Bubble, location sharing, family links, ride chat, the status buttons and the leader's route and waypoints on the ride map. Directions to a rider who needs help are free too.
+Joining a ride and following the leader are free and unlimited, on every device. Safety never depends on your plan. On every plan you get Group Ride, live tracking, Need Help, EMERGENCY, Mechanical Issue alerts, Crash Alert, Ride Bubble, location sharing, family links, ride chat, the status buttons and the leader's route and waypoints on the ride map. Directions to a rider who needs help are free too.
 :::
 
 :::release 4.0
-From 4.0, these are free too: typing your own message to the group in Ride Mode, voting on ride polls, and directions to the meeting point of a ride you're on.
+From 4.0, these are free too: typing your own message to the group in Group Ride, voting on ride polls, and directions to the meeting point of a ride you're on.
 :::
 
 ## The Free Monthly Ride
@@ -203,20 +203,20 @@ Free accounts create one ride each calendar month.
 When you create a ride on a Free account, the Create a Ride screen shows how many you've created this month, like **Rides Created This Month: 0 of 1**. If you've used it, the app tells you the date your next free ride opens, and you can tap **See OnMyLead Pro** or **Not Now**.
 
 :::release 2.0
-## Free Map Mode Time
+## Free Solo Ride Time
 
 :::until 4.0
 Free accounts get 8 hours of Map Mode every calendar month (UTC time). Pro has no limit.
 :::
 :::release 4.0
-Free accounts get 5 hours of Map Mode every calendar month (UTC time). Pro has no limit.
+Free accounts get 5 hours of Solo Ride every calendar month (UTC time). Pro has no limit.
 :::
 
-- The clock only runs while Map Mode is open on your screen. It stops when you leave Map Mode or put the app in the background.
+- The clock only runs while Solo Ride is open on your screen. It stops when you leave Solo Ride or put the app in the background.
 - It never runs while you're sharing your location on a group ride, so riding with a group and following the leader stay unlimited.
 - Your time is counted on your OnMyLead account, so it's the same on every device and doesn't reset if you reinstall the app.
-- Map Mode shows the time you have left, like **Free Map Mode: 5 h 20 m Left This Month**.
-- When the time is used up, Map Mode tells you and offers **See OnMyLead Pro**. It opens again at the start of the next month.
+- Solo Ride shows the time you have left, like **Free Solo Ride: 5 h 20 m Left This Month**.
+- When the time is used up, Solo Ride tells you and offers **See OnMyLead Pro**. It opens again at the start of the next month.
 :::
 
 ## What Each Pro Feature Does
@@ -247,11 +247,11 @@ Free accounts get 5 hours of Map Mode every calendar month (UTC time). Pro has n
 :::
 
 :::release 4.0
-- **Weather Radar:** rain and snow from NOAA radar over the map in Ride Mode and Map Mode. **Forecast Where You Are**, with weather alerts, stays free. See [Weather Radar and Forecast](/help/weather).
+- **Weather Radar:** rain and snow from NOAA radar over the map in Group Ride and Solo Ride. **Forecast Where You Are**, with weather alerts, stays free. See [Weather Radar and Forecast](/help/weather).
 :::
 
 :::release 2.0
-- **Unlimited Map Mode:** Free includes 8 hours of Map Mode a month. Pro has no limit.
+- **Unlimited Solo Ride:** Free includes 8 hours of Solo Ride a month. Pro has no limit.
 - **Map a Custom Trail:** draw a trail on the map and measure distances along it. Following trails stays free.
 - **Record, Save, Rate and Share Trails:** record your line, keep your trails in My Trails, rate trails and share yours on the public map. Seeing and following other riders' trails stays free. See [Navigate Offroad and Map Your Own Trails](/help/navigation-mode).
 - **Track Line:** see where you've been on the map for the last 7 days. Your dot on the map stays free.
@@ -264,8 +264,8 @@ Free accounts get 5 hours of Map Mode every calendar month (UTC time). Pro has n
 - **Saved Riding Groups:** save your crew, add riders and invite everyone in one tap. Joining a group, its chat and its ride invites stay free. See [Riding Groups](/help/riding-groups).
 - **Custom Share Codes:** pick your own easy code for a ride, group or friend link. Every ride and group still gets a free code that works. See [Choose Your Own Code](/help/custom-codes).
 - **Ride Polls:** create polls and vote on them in ride chat. Reading a poll and its results stays free. See [Ride Polls](/help/ride-polls).
-- **Your Own Messages:** type your own one-line message to the group in Ride Mode and save your quick replies. The status buttons, Need Help and EMERGENCY stay free. See [Send a Status or Quick Reply](/help/status-buttons).
-- **Music Controls:** play, pause, skip and change the volume from Ride Mode and Map Mode. See [Control Your Music While You Ride](/help/music-controls).
+- **Your Own Messages:** type your own one-line message to the group in Group Ride and save your quick replies. The status buttons, Need Help and EMERGENCY stay free. See [Send a Status or Quick Reply](/help/status-buttons).
+- **Music Controls:** play, pause, skip and change the volume from Group Ride and Solo Ride. See [Control Your Music While You Ride](/help/music-controls).
 - **Full Ride History:** Free shows your last 5 past rides. Pro shows every ride you've been on. Nothing is ever deleted, so older rides come back if you upgrade.
 - **Advanced Ride Statistics:** moving time, average and top speed, climbing and the group's totals after every ride. Distance and time out stay free.
 - **Premium Ride Cards:** share your ride with the Full Stats and Big Number layouts. The standard card stays free.
@@ -273,8 +273,8 @@ Free accounts get 5 hours of Map Mode every calendar month (UTC time). Pro has n
 - **Garage Build Sheet:** track parts and extras with costs, build totals, the Build Sheet and CSV export. Your machines, specs and fuel range stay free. See [Your Garage](/help/garage).
 - **Themes and Light Mode:** pick Light, Match Phone or one of the themes. Dark mode and Color Blind Mode stay free. See [Change the Look](/help/appearance).
 - **Natural Voices:** pick a voice for spoken alerts. Alerts are still read out loud with the Automatic voice on Free. See [Choose the Voice for Spoken Alerts](/help/voice).
-- **Sync Across Devices:** your settings and Map Mode trails follow you to every device. Your account and rides are on every device for free. See [Use OnMyLead on More Than One Device](/help/sync-across-devices).
-- **iPad, Android Tablets and the Website:** use OnMyLead on a big screen. On a Free account, a tablet or the website still lets you join a ride, open your rides, follow the leader in Ride Mode and manage your account. See [Use OnMyLead on a Tablet](/help/use-onmylead-on-a-tablet).
+- **Sync Across Devices:** your settings and Solo Ride trails follow you to every device. Your account and rides are on every device for free. See [Use OnMyLead on More Than One Device](/help/sync-across-devices).
+- **iPad, Android Tablets and the Website:** use OnMyLead on a big screen. On a Free account, a tablet or the website still lets you join a ride, open your rides, follow the leader in Group Ride and manage your account. See [Use OnMyLead on a Tablet](/help/use-onmylead-on-a-tablet).
 
 If you were already using a theme or a voice before 2.0, the app keeps it.
 :::
@@ -284,7 +284,7 @@ New in Pro with 4.0:
 
 - **Create Rides:** lead your own group rides, as many as you like, on your phone, tablet or the website. Accounts made before 4.0 keep one free ride a month through February 1, 2027.
 - **Places to Ride:** off-road parks, OHV areas, trail systems and tracks near you. See [Find Places to Ride With Scout](/help/scout).
-- **3D Terrain:** hills and canyons in 3D in Ride Mode and Map Mode. See [3D Terrain](/help/3d-terrain).
+- **3D Terrain:** hills and canyons in 3D in Group Ride and Solo Ride. See [3D Terrain](/help/3d-terrain).
 - **Garage:** one machine stays free, so the fuel check on your rides keeps working. More machines need Pro. Machines you already added stay. See [Your Garage](/help/garage).
 - **Trip Planner** and **Starlink**: trips you already saved are kept. See [Trip Planner](/help/trip-planner) and [Starlink](/help/starlink).
 - **Co-Host Events:** a co-host's tools (edit, photos, agenda, rides) need Pro. Seeing events and saying you're going stay free. See [Events](/help/events).
@@ -297,9 +297,9 @@ The Welcome Tour, Activities and Forecast Where You Are are free on every plan. 
 New in Pro with 2.1:
 
 - **Bluetooth Sharing With No Service:** with no cell service, see nearby riders on your map and pass your spot, status taps and messages to them over Bluetooth, and phones pass them along the group. On every plan, your phone passes everything along for the group, and status taps go out and come in over Bluetooth, so EMERGENCY, Need Help and Crash Alerts always get through, and so does the I'm OK that ends one. On Free, the switch shows the Pro tag. See [Share With Nearby Riders With No Service](/help/bluetooth-sharing).
-- **CarPlay:** see your group and send status taps from your car's screen. On Free, the car screen says **CarPlay Is Part of OnMyLead Pro**, and Ride Mode, status taps and EMERGENCY keep working on your phone. See [Use OnMyLead in CarPlay](/help/carplay).
+- **CarPlay:** see your group and send status taps from your car's screen. On Free, the car screen says **CarPlay Is Part of OnMyLead Pro**, and Group Ride, status taps and EMERGENCY keep working on your phone. See [Use OnMyLead in CarPlay](/help/carplay).
 :::release 3.0
-On CarPlay, Map Mode shows your speed, elevation, heading, trip and the trail you're following when no group ride is running (Pro).
+On CarPlay, Solo Ride shows your speed, elevation, heading, trip and the trail you're following when no group ride is running (Pro).
 :::
 - **Customize Your Dot:** pick your Dot Style and Dot Size. On Free your dot is the Red, White and Blue dot at Medium. If you picked another one during a trial, it comes back when you have Pro again.
 - **Group Photos:** give a riding group you made a photo. Everyone can still see group photos for free. See [Riding Groups](/help/riding-groups).
@@ -310,11 +310,11 @@ When 2.1 arrives, every rider without Pro gets a fresh 30-day Pro trial first, s
 When you tap something that needs Pro, a short prompt explains it. Tap **See OnMyLead Pro** to see the plans, or **Not Now** to close it.
 
 :::release 2.0
-On a Free account, a small gold **Pro** tag sits beside each button that needs Pro, so you know before you tap. You'll see it on buttons like **Import GPX**, **Record a Trail**, **Download** for offline maps, **New Group**, **Create an Event**, **Directions**, **Add Waypoint**, **Message** in Ride Mode, the music button, **Map Style**, **Track Line**, **Mark a Spot**, poll voting, the theme and voice choices, and **Sync**. Tapping one opens the same prompt. During your Pro Trial and on Pro the tags are gone. Create a Ride doesn't carry a tag, because Free includes a ride a month; it shows how many you have left instead.
+On a Free account, a small gold **Pro** tag sits beside each button that needs Pro, so you know before you tap. You'll see it on buttons like **Import GPX**, **Record a Trail**, **Download** for offline maps, **New Group**, **Create an Event**, **Directions**, **Add Waypoint**, **Message** in Group Ride, the music button, **Map Style**, **Track Line**, **Mark a Spot**, poll voting, the theme and voice choices, and **Sync**. Tapping one opens the same prompt. During your Pro Trial and on Pro the tags are gone. Create a Ride doesn't carry a tag, because Free includes a ride a month; it shows how many you have left instead.
 :::
 
 :::release 4.0
-From 4.0 you'll also see the Pro tag on **Places to Ride**, the **3D Terrain** map style, **Trip Planner**, **Starlink**, the Leaderboard's **Where You Ride** and country filters, a second machine in the **Garage**, and an event's host tools when you're a co-host. A Free account made after 4.0 sees it on **Create a Ride** too. **Message** in Ride Mode and poll voting no longer carry it; saving a message as one of **My Quick Replies** still does.
+From 4.0 you'll also see the Pro tag on **Places to Ride**, the **3D Terrain** map style, **Trip Planner**, **Starlink**, the Leaderboard's **Where You Ride** and country filters, a second machine in the **Garage**, and an event's host tools when you're a co-host. A Free account made after 4.0 sees it on **Create a Ride** too. **Message** in Group Ride and poll voting no longer carry it; saving a message as one of **My Quick Replies** still does.
 :::
 
 ## See Your Plan

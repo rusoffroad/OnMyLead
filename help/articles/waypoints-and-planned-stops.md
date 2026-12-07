@@ -54,7 +54,7 @@ Waypoints are named spots you drop on a ride's map, such as camp, fuel, water, a
 Waypoints are never public. Shared ones and planned stops show only to riders on that ride.
 
 :::release 2.0
-Adding waypoints and planned stops is a Pro feature. See [Free and Pro](/help/free-vs-pro). On a Free account, **Add Waypoint**, **Add a Waypoint**, **Add a Planned Stop** and **Add at My Location** carry a **Pro** tag. Seeing the leader's waypoints and stops on a ride, and following them in Ride Mode, stay free.
+Adding waypoints and planned stops is a Pro feature. See [Free and Pro](/help/free-vs-pro). On a Free account, **Add Waypoint**, **Add a Waypoint**, **Add a Planned Stop** and **Add at My Location** carry a **Pro** tag. Seeing the leader's waypoints and stops on a ride, and following them in Group Ride, stay free.
 :::
 
 ## Who Sees What
@@ -90,32 +90,32 @@ Changed your mind? Swipe the sheet down, or tap **Cancel**, to close it without 
 To find a spot by name, tap **Search** at the top of the waypoints map and type a park, trailhead, town or address, such as "Hidden Falls Adventure Park". Pick a result and the map moves there and labels it. Then press and hold (or click) the map at that spot to drop the waypoint. Search only moves the map; nothing is added until you drop it. See [Search for a Place](/help/place-search).
 :::
 
-In Ride Mode, tap **Tools**, then **Add Waypoint** (before 5.0, **Add Waypoint** sits just above the panel) to drop one where you are, or press and hold the map. See [Ride Mode](/help/ride-mode).
+In Group Ride, tap **Tools**, then **Add Waypoint** (before 5.0, **Add Waypoint** sits just above the panel) to drop one where you are, or press and hold the map. See [Group Ride](/help/ride-mode).
 
 :::release 2.1
 :::release 4.0
 ## Import From Another App
 
-Have waypoints saved in another map app? Tap **Import Waypoints** on the Waypoints page (or in Map Mode) to bring them in from a GPX, KML or KMZ file. See [Import Waypoints From Another App](/help/import-waypoints).
+Have waypoints saved in another map app? Tap **Import Waypoints** on the Waypoints page (or in Solo Ride) to bring them in from a GPX, KML or KMZ file. See [Import Waypoints From Another App](/help/import-waypoints).
 :::
 
 ## Press and Hold the Map
 
-In Ride Mode and Map Mode, press and hold anywhere on the map. The **New Waypoint** sheet opens for that spot: pick a symbol, change the name if you like, add a note and tap **Save Waypoint**. On onmylead.com, right-click the map in Map Mode instead (or press and hold on a touch screen).
+In Group Ride and Solo Ride, press and hold anywhere on the map. The **New Waypoint** sheet opens for that spot: pick a symbol, change the name if you like, add a note and tap **Save Waypoint**. On onmylead.com, right-click the map in Solo Ride instead (or press and hold on a touch screen).
 
-- **On a group ride** (Ride Mode, or Map Mode while you're sharing your location with a live ride): the waypoint goes on that ride. If you're the leader or an organizer it starts as **Everyone on the Ride**, so the whole group sees it. Other riders' waypoints are just for them.
-- **In Map Mode on your own**: the waypoint is yours and saved on your phone, so it works with no signal. With [Sync Across Devices](/help/sync-across-devices) (Pro) it also shows on your other devices.
+- **On a group ride** (Group Ride, or Solo Ride while you're sharing your location with a live ride): the waypoint goes on that ride. If you're the leader or an organizer it starts as **Everyone on the Ride**, so the whole group sees it. Other riders' waypoints are just for them.
+- **In Solo Ride on your own**: the waypoint is yours and saved on your phone, so it works with no signal. With [Sync Across Devices](/help/sync-across-devices) (Pro) it also shows on your other devices.
 
-While the **Draw** tab is open in Map Mode, taps add points to the line, so press and hold doesn't drop waypoints until you switch tabs.
+While the **Draw** tab is open in Solo Ride, taps add points to the line, so press and hold doesn't drop waypoints until you switch tabs.
 
 To change one later, tap it on the map, then tap **Edit** (name, symbol, note) or **Remove**.
 
 ## New Waypoint Alerts
 
-When the leader or an organizer shares a waypoint or a planned stop while the ride is live, everyone else on the ride gets a notification with a sound, like "Lou added a new waypoint: Fuel Stop". Tap it to open Ride Mode with that waypoint showing. It also goes into your [Notifications](/help/notifications-inbox).
+When the leader or an organizer shares a waypoint or a planned stop while the ride is live, everyone else on the ride gets a notification with a sound, like "Lou added a new waypoint: Fuel Stop". Tap it to open Group Ride with that waypoint showing. It also goes into your [Notifications](/help/notifications-inbox).
 
 - It goes out once per waypoint: when it's added for everyone, or when a **Just Me** waypoint is switched to **Everyone on the Ride**. Editing it afterwards, or switching it to **Just Me** and back, doesn't send another.
-- Waypoints set up before the ride starts don't send alerts. They're on the map when riders open Ride Mode.
+- Waypoints set up before the ride starts don't send alerts. They're on the map when riders open Group Ride.
 - New waypoint alerts follow the **Announcements** switch in [Notification Settings](/help/notification-settings) and your quiet hours.
 :::
 
@@ -199,7 +199,7 @@ Tap a waypoint on the map or in the list to open it. You'll see its symbol, who 
 The waypoints map works on onmylead.com too. Click the map to drop a waypoint, and click a waypoint to open it.
 
 :::release 2.1
-From 2.1 the waypoints map is drawn by Mapbox on every device, so it looks the same on the phone and the website, and Ride Mode on the website has a live map where you can press and hold too. On the website, right-click a trail line to see its card. If the Mapbox map isn't available there, Ride Mode on the website shows the route sketch instead, so add ride waypoints from the ride's waypoints map.
+From 2.1 the waypoints map is drawn by Mapbox on every device, so it looks the same on the phone and the website, and Group Ride on the website has a live map where you can press and hold too. On the website, right-click a trail line to see its card. If the Mapbox map isn't available there, Group Ride on the website shows the route sketch instead, so add ride waypoints from the ride's waypoints map.
 :::
 
 On a tablet held sideways, the waypoint list sits beside the map; swipe it up or tap **Hide** to fold it.
@@ -217,7 +217,7 @@ The waypoints you can see are saved on your phone, so they stay on the map witho
 Each rider can add up to 100 waypoints on a ride. If you reach that, remove one to add another.
 
 :::release 2.1
-In Map Mode you can keep up to 2,000 waypoints of your own.
+In Solo Ride you can keep up to 2,000 waypoints of your own.
 :::
 
 :::note

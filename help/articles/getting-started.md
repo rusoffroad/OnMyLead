@@ -71,11 +71,11 @@ New accounts start with a free Pro Trial. See [The Pro Trial](/help/pro-trial).
 ## Find Your Way Around
 
 :::release 3.0
-Along the bottom of the screen: **Home**, **Rides**, the raised blue **Map Mode** key in the middle, **Events** and **Social**. On a tablet they run down the left edge instead, with **You** at the bottom. See [Use OnMyLead on a Tablet](/help/use-onmylead-on-a-tablet).
+Along the bottom of the screen: **Home**, **Rides**, the raised blue **Solo Ride** key in the middle, **Events** and **Social**. On a tablet they run down the left edge instead, with **You** at the bottom. See [Use OnMyLead on a Tablet](/help/use-onmylead-on-a-tablet).
 
 ### Home
 
-Your home screen: **Map Mode** first, then **Join a Ride** (the big red card), **Start a Ride** (**Create a Ride** from 4.0) and **Events**, then (from 4.0) **Places to Ride**, then the sections you choose, like **Out Riding Now**, **Up Next**, **Your Group** and your **Feed**. Tap **Customize Home** at the bottom to change them. The bell and your picture at the top open your notifications and **You** (your profile, settings, Garage and tools). See [Your Home Screen](/help/home-screen).
+Your home screen: **Solo Ride** first, then **Join a Ride** (the big red card), **Start a Ride** (**Create a Ride** from 4.0) and **Events**, then (from 4.0) **Places to Ride**, then the sections you choose, like **Out Riding Now**, **Up Next**, **Your Group** and your **Feed**. Tap **Customize Home** at the bottom to change them. The bell and your picture at the top open your notifications and **You** (your profile, settings, Garage and tools). See [Your Home Screen](/help/home-screen).
 
 :::release 5.0
 From 5.0 the tabs are **Home**, **Rides**, the **Solo Ride** key, **Social** and **You** (**Events** moved into **Rides**). Home starts with **Join a Ride**, then **Solo Ride** and **Create Group Ride** (a group ride, or an event), then a **Riding Status** row (set **Available to Ride** and see which friends are riding now or available), then **Up Next** and **Rides Near You**. The other sections are still in **Customize Home**. **Rides** has **Group Rides**, **Events** and **Places to Ride** at the top. See [Your Home Screen](/help/home-screen).
@@ -85,7 +85,7 @@ From 5.0 the tabs are **Home**, **Rides**, the **Solo Ride** key, **Social** and
 
 Public rides on a map. Choose **Near Me** or **By State**, or use **Search Near a Place** to look around a trailhead, park or town. See [Find a Ride](/help/find-a-ride).
 
-### Map Mode
+### Solo Ride
 
 Your offroad map, for riding solo: trails, recording, Track Line and offline maps. Pro riders can turn it into a group ride with **Make It a Group Ride**. See [Navigate Offroad and Map Your Own Trails](/help/navigation-mode).
 
@@ -241,12 +241,12 @@ Some things also work at onmylead.com in a web browser:
 - Send us a message with **Contact Us**.
 - On a computer, once you're signed in, **Rides**, **Find**, **Groups** and **You** run down the left side of the page.
 :::release 2.0
-- **Map Mode** sits in the same menu, under **Find**.
+- **Solo Ride** sits in the same menu, under **Find**.
 :::
 - The first time you visit, a notice at the bottom asks about ad cookies. Nothing from Meta, Google or TikTok loads unless you tap **Allow**. See [Ad Measurement and Tracking](/help/ad-measurement).
 - Read these guides: click **Help** at the top of the home page, on a computer or a phone.
 
-Ride Mode and live tracking stay in the app on your phone or tablet.
+Group Ride and live tracking stay in the app on your phone or tablet.
 
 ## Notices From the Team
 

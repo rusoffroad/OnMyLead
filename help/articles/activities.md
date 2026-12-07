@@ -23,7 +23,7 @@ related: [home-screen, status-buttons, find-a-ride, events, scout]
 keywords: [activity, mode, offroad, motorcycle, road trip, snowmobile, sled, car, rv, switch, colors, snow, avalanche, twisty roads, byways, campgrounds, splash]
 ---
 
-OnMyLead isn't only for offroad. Pick the activity you're riding today and the app changes to match: its colors, the words on Home, the buttons in Ride Mode, and the rides, events and places you see.
+OnMyLead isn't only for offroad. Pick the activity you're riding today and the app changes to match: its colors, the words on Home, the buttons in Group Ride, and the rides, events and places you see.
 
 The activities are **Offroad**, **Motorcycle**, **Road Trip** and **Snowmobile**.
 
@@ -44,12 +44,12 @@ The app shows a short picture of the activity, then redraws in its color. Tap th
   - **Road Trip:** scenic drives and campgrounds.
 - **The map.** Each activity adds its own **Map Features** (below).
 - **New rides and events.** A ride or event you create is for the activity you're in.
-- **Ride Mode buttons.** The Ride Mode panel is the same in every activity. Under **More**, the **Tell the Group** sheet shows the activity at the top, leaves out buttons that don't fit and adds its own:
+- **Group Ride buttons.** The Group Ride panel is the same in every activity. Under **More**, the **Tell the Group** sheet shows the activity at the top, leaves out buttons that don't fit and adds its own:
   - **Motorcycle:** adds **Rest Stop**, and leaves out **Stuck**.
   - **Road Trip:** adds **Food Stop** and **Restroom Stop**, and leaves out **Stuck**.
   - **Snowmobile:** adds **Warming Up** and **Belt Broke**, and leaves out **Flat Tire**.
 
-A ride keeps the activity it was created for. When you join someone's Snowmobile ride, you get the Snowmobile buttons in its Ride Mode, whatever your own activity is.
+A ride keeps the activity it was created for. When you join someone's Snowmobile ride, you get the Snowmobile buttons in its Group Ride, whatever your own activity is.
 
 ## Your Activity's Map
 

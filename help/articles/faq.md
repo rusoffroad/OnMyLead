@@ -36,7 +36,7 @@ keywords: [no service, bluetooth, questions, faq, release notes, what's new, upd
 Yes. Free accounts create one ride each calendar month and can join as many rides as they like, and the safety features are always free. [OnMyLead Pro](/help/free-vs-pro) adds unlimited rides and more.
 
 :::release 2.0
-From version 2.0, Free also includes 8 hours of Map Mode a month, and joining a ride and following the leader stay free and unlimited on every device. Using OnMyLead on an iPad, an Android tablet or the website, and extras like map layers, drawing routes, waypoints and directions, are part of Pro.
+From version 2.0, Free also includes 8 hours of Solo Ride a month, and joining a ride and following the leader stay free and unlimited on every device. Using OnMyLead on an iPad, an Android tablet or the website, and extras like map layers, drawing routes, waypoints and directions, are part of Pro.
 :::
 
 ## I Deleted the Ride I Made This Month. Can I Make Another on Free?
@@ -75,7 +75,7 @@ Yes, until the ride goes live. On the ride page, tap **Edit Ride Details** in th
 The organizer taps **End Ride for Everyone** on the ride page. Ending a ride stops everyone's location sharing for that ride. If nobody ends it, OnMyLead ends a live ride by itself after 3 days with no activity past its date.
 
 :::release 3.2
-In Ride Mode, the organizer can also tap **‹ Exit**, then **End Ride for Everyone**.
+In Group Ride, the organizer can also tap **‹ Exit**, then **End Ride for Everyone**.
 :::
 
 :::release 5.0
@@ -116,7 +116,7 @@ No. Positions only update when a phone has a connection. [Offline maps](/help/of
 :::
 
 :::release 2.1
-Yes, for riders close to you. With no service, OnMyLead phones on the same ride pass spots, status taps, EMERGENCY and Ride Mode messages to each other over Bluetooth, about 100 to 300 feet between phones in the open, and each phone passes them along the group, up to six phones down the line. Riders out of Bluetooth range show where they were last seen, and the first phone to get signal sends everything it heard to OnMyLead. Seeing riders, sharing your spot and messages over Bluetooth are part of OnMyLead Pro (every new account gets 30 days free); on every plan your phone passes things along and EMERGENCY goes out over Bluetooth. It's on by default. See [Share With Nearby Riders With No Service](/help/bluetooth-sharing), and download the ride's [offline map](/help/offline-maps) before you go.
+Yes, for riders close to you. With no service, OnMyLead phones on the same ride pass spots, status taps, EMERGENCY and Group Ride messages to each other over Bluetooth, about 100 to 300 feet between phones in the open, and each phone passes them along the group, up to six phones down the line. Riders out of Bluetooth range show where they were last seen, and the first phone to get signal sends everything it heard to OnMyLead. Seeing riders, sharing your spot and messages over Bluetooth are part of OnMyLead Pro (every new account gets 30 days free); on every plan your phone passes things along and EMERGENCY goes out over Bluetooth. It's on by default. See [Share With Nearby Riders With No Service](/help/bluetooth-sharing), and download the ride's [offline map](/help/offline-maps) before you go.
 :::
 
 :::release 2.0
@@ -134,7 +134,7 @@ Yes. OnMyLead is in the App Store for iPhone and iPad, and on Google Play for An
 :::release 2.1
 ## Does OnMyLead Work With CarPlay?
 
-Yes, on iPhone. Open Ride Mode on your phone, connect to your car and tap **OnMyLead** on the car screen. See [Use OnMyLead on CarPlay](/help/carplay). OnMyLead doesn't support Android Auto.
+Yes, on iPhone. Open Group Ride on your phone, connect to your car and tap **OnMyLead** on the car screen. See [Use OnMyLead on CarPlay](/help/carplay). OnMyLead doesn't support Android Auto.
 :::
 
 ## How Do I See What Changed in an Update?
@@ -146,7 +146,7 @@ Every version's changes are listed in the [Release Notes](/help/release-notes), 
 
 We show this when your version has a problem that's fixed in a newer one. Tap **Update Now** to open the App Store (iPhone and iPad) or Google Play (Android), then update OnMyLead. Your rides, groups and settings stay as they are.
 
-On a ride with no signal? Tap **Not Now**. Ride Mode, Help and SOS and everything else keep working, and the app asks again the next time you open it.
+On a ride with no signal? Tap **Not Now**. Group Ride, Help and SOS and everything else keep working, and the app asks again the next time you open it.
 
 You might also see:
 

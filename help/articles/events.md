@@ -43,7 +43,7 @@ From 4.0, a co-host's tools (Edit Details, photos, the agenda and rides) are par
 
 They're different things, and an event can hold public rides.
 
-- A **Public Ride** is one ride on one day: a leader, a meeting point and a time. Anyone nearby finds it in **Find a Ride**, joins it, and you ride together in Ride Mode. See [Find a Ride](/help/find-a-ride) and [Create a Ride](/help/create-a-ride).
+- A **Public Ride** is one ride on one day: a leader, a meeting point and a time. Anyone nearby finds it in **Find a Ride**, joins it, and you ride together in Group Ride. See [Find a Ride](/help/find-a-ride) and [Create a Ride](/help/create-a-ride).
 - An **Event** is a bigger gathering, like a rally, poker run or ride weekend. It has dates, a place, photos, an agenda and **Going** or **Interested**, and it can hold several group rides that you join one by one.
 
 Just riding? Create a Public Ride. Running a rally or a weekend? Create an Event and add its rides to it.
@@ -66,7 +66,7 @@ The **+** (or **Create**) button at the top right creates an event while you're 
 1. On the **Rides** tab, tap the gold **Events** card (under Create a Ride, Find a Ride and Map Mode).
 :::
 :::release 3.0
-1. On the **Home** tab, tap the gold **Events** card (under Create a Ride, Find a Ride and Map Mode).
+1. On the **Home** tab, tap the gold **Events** card (under Create a Ride, Find a Ride and Solo Ride).
 :::
 
 :::release 3.0

@@ -51,7 +51,7 @@ Once you've joined a ride, the other riders on it can see:
 
 - That you're on the ride, your role, and whether you've checked in.
 - Your messages in the ride chat, except leader-only messages, which only you and the leader can read.
-- Your status taps and quick replies from Ride Mode (and, from 2.0, messages you type there). A status tap carries your phone's location at the moment you tapped it.
+- Your status taps and quick replies from Group Ride (and, from 2.0, messages you type there). A status tap carries your phone's location at the moment you tapped it.
 - Your live location, but only while you're sharing with the ride.
 
 :::release 2.1
@@ -123,7 +123,7 @@ On Android, Google delivers notifications (Firebase Cloud Messaging), handles pu
 [Music Controls](/help/music-controls) read what's playing only on your phone. On Android, the optional Notification Access is used only to see the song and the app playing it; OnMyLead never reads or keeps your notifications.
 
 :::release 2.0
-Your app settings and your own Map Mode trails (with their photos) are backed up to your account so they show on every device you sign in on. Only you can read that backup; a trail becomes public only when you tap **Share with Everyone**. Track Line and your live location are never part of it. See [Use OnMyLead on More Than One Device](/help/sync-across-devices).
+Your app settings and your own Solo Ride trails (with their photos) are backed up to your account so they show on every device you sign in on. Only you can read that backup; a trail becomes public only when you tap **Share with Everyone**. Track Line and your live location are never part of it. See [Use OnMyLead on More Than One Device](/help/sync-across-devices).
 :::
 :::
 
@@ -132,7 +132,7 @@ When you agree to the Rider Safety and Liability Agreement, a record of it is sa
 :::
 
 :::release 3.2
-The app counts how often you open it and how long you use it, Map Mode and Ride Mode, as daily totals on your account, on every plan. It never records where you were or what you tapped for this. Only the OnMyLead team sees these counts, to learn which parts of the app riders really use, and they're deleted with your account.
+The app counts how often you open it and how long you use it, Solo Ride and Group Ride, as daily totals on your account, on every plan. It never records where you were or what you tapped for this. Only the OnMyLead team sees these counts, to learn which parts of the app riders really use, and they're deleted with your account.
 :::
 
 You can delete your account and its data at any time. See [Delete Your Account](/help/delete-account).

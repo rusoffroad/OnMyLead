@@ -79,7 +79,7 @@ From the ride's map:
 :::
 
 :::release 2.1
-1. Open Ride Mode or the ride's waypoints map.
+1. Open Group Ride or the ride's waypoints map.
 2. Tap the round **Map Settings** button.
 3. Tap **Download This Ride's Map**.
 :::

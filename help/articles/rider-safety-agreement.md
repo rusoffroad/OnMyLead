@@ -4,7 +4,7 @@ summary: Why OnMyLead asks you to agree before you ride, what the agreement says
 category: safety-privacy
 order: 45
 release: "2.0"
-updated: 2026-11-06
+updated: 2026-12-07
 sources:
   - app/src/components/rider-agreement.tsx
   - app/src/app/rider-agreement.tsx
@@ -51,7 +51,7 @@ You're asked once, the first time you open the app. You won't see it again on th
 Version 2 of the agreement (November 6, 2026) adds **Always Call 911 in an Emergency**, so after you update to OnMyLead 2.1 the **Before You Ride** screen shows once more. Read it, tick the box and tap **I Agree** to keep riding.
 :::
 
-No signal? Tapping **I Agree** works offline, so you can still use Ride Mode and Help and SOS. The app sends the record as soon as it's back online.
+No signal? Tapping **I Agree** works offline, so you can still use Group Ride and Help and SOS. The app sends the record as soon as it's back online.
 
 The **Terms of Use** and **Privacy Policy** links on the screen open those pages. Go back to return to the agreement.
 

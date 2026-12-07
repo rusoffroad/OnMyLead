@@ -49,7 +49,7 @@ A live rider's dot has a bold white ring (the leader's is solid blue). A last-se
 A live rider's dot is a solid disc with a white rim and an arrow inside it (blue for the leader, violet for the tail gunner, graphite for everyone else). A last-seen rider's dot is a thin grey ring with no arrow instead.
 :::
 
-If **everyone** suddenly shows as last seen, it's probably your phone. After about 35 seconds without hearing from the server, Ride Mode shows **No Service. Riders Show Where They Were Last Seen**. It doesn't mark the others as lost because of your own dropout.
+If **everyone** suddenly shows as last seen, it's probably your phone. After about 35 seconds without hearing from the server, Group Ride shows **No Service. Riders Show Where They Were Last Seen**. It doesn't mark the others as lost because of your own dropout.
 
 See [Share Your Location](/help/location-sharing).
 
@@ -61,19 +61,19 @@ If a rider right beside you shows up a mile or two away, their phone is giving e
 
 1. Open your iPhone's **Settings > OnMyLead > Location**.
 2. Choose **Always**.
-3. Open Ride Mode again. If your share is still running, it picks back up.
+3. Open Group Ride again. If your share is still running, it picks back up.
 
-On Android, check that the **Sharing Your Location** notification is showing while you share. If it isn't, open Ride Mode again to restart it. If your phone has a battery saver that closes apps, set OnMyLead's battery use to **Unrestricted** in **Settings > Apps > OnMyLead > Battery**.
+On Android, check that the **Sharing Your Location** notification is showing while you share. If it isn't, open Group Ride again to restart it. If your phone has a battery saver that closes apps, set OnMyLead's battery use to **Unrestricted** in **Settings > Apps > OnMyLead > Battery**.
 
 :::release 1.0.1
 If sharing drains your battery too fast on long days, try [Battery Saver](/help/battery-saver). Your group sees you less often, so switch back to **Best Accuracy** when you can charge.
 :::
 
 :::release 1.0.1
-If Ride Mode shows **Location Is Off**, location is turned off for OnMyLead, so your group can't see you move. Turn it back on in your phone's **Settings**, then open Ride Mode again.
+If Group Ride shows **Location Is Off**, location is turned off for OnMyLead, so your group can't see you move. Turn it back on in your phone's **Settings**, then open Group Ride again.
 :::
 
-Closing Ride Mode or locking your phone doesn't stop sharing. Sharing ends when your timer runs out, the ride ends, you leave the ride, or you tap **Stop**.
+Closing Group Ride or locking your phone doesn't stop sharing. Sharing ends when your timer runs out, the ride ends, you leave the ride, or you tap **Stop**.
 
 ## I Tapped a Status Button With No Signal
 
@@ -82,7 +82,7 @@ It waits on your phone as **Waiting for Signal** and sends by itself as soon as 
 :::release 2.1
 ## Nearby Riders Don't Show Up Over Bluetooth
 
-Bluetooth Sharing reaches about 30 to 100 meters between phones. Check that Bluetooth is on in the phone's settings, that OnMyLead is allowed to use Bluetooth (iPhone and iPad: **Settings > OnMyLead > Bluetooth**; Android: **Settings > Apps > OnMyLead > Permissions > Nearby devices**), that **Bluetooth Sharing** is on in the You tab (or the Bluetooth button on Ride Mode's no-service banner is on), and that you opened Ride Mode once with service. On Free, riders' spots and messages over Bluetooth don't show (they're Pro); status taps, including EMERGENCY, Need Help, Crash Alerts and I'm OK, still do. Riders only send their spot while they share with the ride. See [Share With Nearby Riders With No Service](/help/bluetooth-sharing).
+Bluetooth Sharing reaches about 30 to 100 meters between phones. Check that Bluetooth is on in the phone's settings, that OnMyLead is allowed to use Bluetooth (iPhone and iPad: **Settings > OnMyLead > Bluetooth**; Android: **Settings > Apps > OnMyLead > Permissions > Nearby devices**), that **Bluetooth Sharing** is on in the You tab (or the Bluetooth button on Group Ride's no-service banner is on), and that you opened Group Ride once with service. On Free, riders' spots and messages over Bluetooth don't show (they're Pro); status taps, including EMERGENCY, Need Help, Crash Alerts and I'm OK, still do. Riders only send their spot while they share with the ride. See [Share With Nearby Riders With No Service](/help/bluetooth-sharing).
 :::
 
 ## I'm Not Getting Alerts
@@ -133,7 +133,7 @@ Closing the app pauses a running download. Open **You > Offline Maps** and tap *
 :::release 2.1
 ## The 3D Map Went Flat
 
-With no signal, Ride Mode and Map Mode show 3D Terrain only over an area you saved with **3D Terrain** ticked in Offline Maps. Anywhere else they show the flat downloaded map, so you still have a map. The 3D view comes back with signal. See [3D Terrain](/help/3d-terrain).
+With no signal, Group Ride and Solo Ride show 3D Terrain only over an area you saved with **3D Terrain** ticked in Offline Maps. Anywhere else they show the flat downloaded map, so you still have a map. The 3D view comes back with signal. See [3D Terrain](/help/3d-terrain).
 :::
 
 ## I Don't See a Fuel Check on My Ride

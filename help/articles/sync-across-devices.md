@@ -1,6 +1,6 @@
 ---
 title: Use OnMyLead on More Than One Device
-summary: Sign in with the same account on your iPhone, iPad, Android phone, tablet or the website, and your settings and Map Mode trails follow you.
+summary: Sign in with the same account on your iPhone, iPad, Android phone, tablet or the website, and your settings and Solo Ride trails follow you.
 category: account
 order: 25
 release: "2.0"
@@ -59,7 +59,7 @@ Syncing your settings and trails is a Pro feature. See [Free and Pro](/help/free
 - **Tilt**: your warning angles, Warn Me, the spoken warnings, the Tilt Meter switch, and Crash Alert (the Zero stays on each device)
 - **Voice**: the voice that speaks your alerts. A device that doesn't have that voice uses its best one.
 - Your saved quick replies for ride chat
-- Which panels you keep open or folded in Ride Mode, Map Mode, Route Builder and Waypoints
+- Which panels you keep open or folded in Group Ride, Solo Ride, Route Builder and Waypoints
 - The search distance in Find a Ride and Events
 
 :::release 3.0
@@ -72,16 +72,16 @@ Syncing your settings and trails is a Pro feature. See [Free and Pro](/help/free
 - The one-time **Invite Friends** pop-up on Home, so you see it on one device only
 :::
 
-**Map Mode trails**
+**Solo Ride trails**
 
 Every trail in **My Trails** (ones you recorded, drew or saved from other riders), with its details, named spots and photos, is backed up privately to your account. Sign in on another device and they're there. Delete a trail on one device and it's deleted on the others too.
 
 The backup is private: only you can see it. Sharing still works exactly as before. A trail only becomes public when you tap **Share with Everyone**.
 
 :::release 2.1
-**Map Mode waypoints**
+**Solo Ride waypoints**
 
-Waypoints you drop in Map Mode on your own (press and hold the map) are backed up privately the same way, so they show on your other devices, and a waypoint you remove on one is removed on the others. See [Waypoints and Planned Stops](/help/waypoints-and-planned-stops#press-and-hold-the-map).
+Waypoints you drop in Solo Ride on your own (press and hold the map) are backed up privately the same way, so they show on your other devices, and a waypoint you remove on one is removed on the others. See [Waypoints and Planned Stops](/help/waypoints-and-planned-stops#press-and-hold-the-map).
 :::
 
 **Offline map areas**

@@ -1,6 +1,6 @@
 ---
 title: Draw a Route
-summary: Tap the map to lay down your ride's route. It snaps to trails for you, and every rider sees it in Ride Mode.
+summary: Tap the map to lay down your ride's route. It snaps to trails for you, and every rider sees it in Group Ride.
 category: routes-maps
 order: 10
 release: "1.0"
@@ -31,7 +31,7 @@ related: [navigation-mode, import-gpx, waypoints-and-planned-stops, map-layers, 
 keywords: [eta, estimated time, average speed, how long, route builder, draw route, map a route, trail snapping, follow trails, straight line, undo, route miles, mapped ride, edit route]
 ---
 
-A route is the line your group will follow. Once it's saved, every rider on the ride sees it on the ride page and in Ride Mode, with everyone placed along it. You draw it by tapping points on a satellite map, and OnMyLead follows the trails between your taps for you.
+A route is the line your group will follow. Once it's saved, every rider on the ride sees it on the ride page and in Group Ride, with everyone placed along it. You draw it by tapping points on a satellite map, and OnMyLead follows the trails between your taps for you.
 
 :::until 2.0
 Drawing a route is free.

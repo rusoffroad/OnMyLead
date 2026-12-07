@@ -36,9 +36,9 @@ Everything on this page is free on every plan. None of it needs Pro.
 
 ## What EMERGENCY Does
 
-The **EMERGENCY** button in Ride Mode alerts everyone on your ride at once.
+The **EMERGENCY** button in Group Ride alerts everyone on your ride at once.
 
-1. In Ride Mode, tap **EMERGENCY**. It stays on screen even when the bottom panel is folded.
+1. In Group Ride, tap **EMERGENCY**. It stays on screen even when the bottom panel is folded.
 2. Read the **Emergency** screen. If you're sharing your location, it shows your coordinates in large type, so you can read them out on a call.
 :::until 1.0.3
 3. Press and hold **Alert My Group** until it sends. A quick tap won't send it.
@@ -58,7 +58,7 @@ In [Full Map](/help/ride-mode), **EMERGENCY** stays in the slim bar at the botto
 When the alert goes out:
 
 - Every rider on the ride gets a notification, "EMERGENCY: your name needs help now", with "Tap to see where they are."
-- It shows in red on their Ride Mode screen. If you're sharing your location, they see you on the map and can tap **Navigate** to get directions to you.
+- It shows in red on their Group Ride screen. If you're sharing your location, they see you on the map and can tap **Navigate** to get directions to you.
 - Help and EMERGENCY notifications are always on for every rider, even in quiet hours, and they come through even from a rider someone has blocked.
 
 :::release 2.1
@@ -68,7 +68,7 @@ When the alert goes out:
 You see a card showing whose phones have the alert. If you sent it by mistake, tap **Cancel** on the card and the group is told to ignore it. See [Send a Status or Quick Reply](/help/status-buttons).
 
 :::release 2.0
-**Crash Alert** can also send it for you: if your phone detects a hard hit or a rollover in Ride Mode and you don't tap **I'm OK** before its countdown ends, your group gets the EMERGENCY alert with your location. See [Use the Tilt Meter and Crash Alert](/help/tilt-and-crash-alert).
+**Crash Alert** can also send it for you: if your phone detects a hard hit or a rollover in Group Ride and you don't tap **I'm OK** before its countdown ends, your group gets the EMERGENCY alert with your location. See [Use the Tilt Meter and Crash Alert](/help/tilt-and-crash-alert).
 :::
 
 ## What EMERGENCY Doesn't Do
@@ -99,5 +99,5 @@ When things are sorted, tap **Resolved, I'm OK** so the group knows.
 - **Allow location Always**, so your group can see you with your phone locked.
 
 On Android, allow location **While Using the App**: the **Sharing Your Location** notification keeps your group seeing you with the phone locked. **Need Help** and **EMERGENCY** arrive in the **Rider Alerts** notification category, which Android shows at the highest priority.
-- **Never type or read the screen while driving or riding.** Pull over first. Ride Mode is built for one-tap use when you're stopped.
+- **Never type or read the screen while driving or riding.** Pull over first. Group Ride is built for one-tap use when you're stopped.
 - **Carry what you need to get yourself home**, and ride within your skill and your machine's limits.
