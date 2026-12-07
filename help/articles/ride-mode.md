@@ -1,5 +1,5 @@
 ---
-title: Use Ride Mode
+title: Use Group Ride
 summary: The live group map for ride day. See every rider, who is live and who was last seen, where you are on the route, and the one-tap buttons.
 category: ride-mode
 order: 10
@@ -65,7 +65,7 @@ screenshots:
 **From 5.0, Ride Mode is called Group Ride.** It's the same screen with your group on the map, opened with **Open Group Ride** or the Your Ride bar. Riding on your own is a **Solo Ride** (called Map Mode before 5.0).
 :::
 
-Ride Mode is the screen you use on the trail. It puts the whole group on one map, shows how fresh each rider's position is, places everyone along the route, and gives you big one-tap buttons for telling the group what's going on. Ride Mode is free on every plan.
+Group Ride is the screen you use on the trail. It puts the whole group on one map, shows how fresh each rider's position is, places everyone along the route, and gives you big one-tap buttons for telling the group what's going on. Group Ride is free on every plan.
 
 :::until 5.0
 ![Ride Mode with the route strip and status buttons](/help/img/live.webp)
@@ -75,12 +75,12 @@ Ride Mode is the screen you use on the trail. It puts the whole group on one map
 ![Group Ride with the rider line, a separated rider alert, the status buttons, Regroup Here and EMERGENCY](/help/img/live-5.webp)
 :::
 
-## Open Ride Mode
+## Open Group Ride
 
-Ride Mode opens once the organizer starts the ride.
+Group Ride opens once the organizer starts the ride.
 
-- **Organizers:** on the ride page, tap **Start Ride Mode**. The ride goes live for everyone and Ride Mode opens.
-- **Riders:** once the ride is live, open the ride page and tap **Enter Ride Mode**. Riders on the ride also get a notification when the ride starts.
+- **Organizers:** on the ride page, tap **Start Group Ride**. The ride goes live for everyone and Group Ride opens.
+- **Riders:** once the ride is live, open the ride page and tap **Enter Group Ride**. Riders on the ride also get a notification when the ride starts.
 
 :::release 5.0
 Left Group Ride to check something else? Tap the red **Your Ride** bar on top of the tab bar (on a tablet sideways, the **Your Ride** tile at the bottom of the left rail) to go straight back in, from any tab, for as long as the ride is live. See [Back to Your Ride](/help/home-screen#back-to-your-ride).
@@ -90,10 +90,10 @@ Left Group Ride to check something else? Tap the red **Your Ride** bar on top of
 The map opens centered on you, zoomed in to about 10 miles across so nearby trails show, and clear of the panels over the map. If your phone hasn't found you yet, the map centers on you as soon as it does, unless you've already moved the map yourself. If OnMyLead can't use your location, the map opens on the group, the route or the meeting point instead.
 :::
 
-The first time you open Ride Mode on a ride, it asks **Share Your Location with This Ride?** Pick how long to share, or tap **Not Now**. You can see the group without sharing, but the group can't see you. See [Share Your Location](/help/location-sharing).
+The first time you open Group Ride on a ride, it asks **Share Your Location with This Ride?** Pick how long to share, or tap **Not Now**. You can see the group without sharing, but the group can't see you. See [Share Your Location](/help/location-sharing).
 
 :::tip
-Your screen stays on while Ride Mode is open, so the map is ready when you glance at it. Keep a charger handy on long rides.
+Your screen stays on while Group Ride is open, so the map is ready when you glance at it. Keep a charger handy on long rides.
 :::
 
 ## What's on the Screen
@@ -101,7 +101,7 @@ Your screen stays on while Ride Mode is open, so the map is ready when you glanc
 ### The Top Bar
 
 :::release 3.1
-- **‹ Exit:** the button on the left closes Ride Mode. You stay on the ride; see [Leave Ride Mode](#leave-ride-mode).
+- **‹ Exit:** the button on the left closes Group Ride. You stay on the ride; see [Leave Group Ride](#leave-ride-mode).
 :::
 
 :::until 2.0
@@ -154,7 +154,7 @@ A blue line follows behind the leader, showing exactly where they rode. Once the
 :::
 :::
 
-You don't need to leave Ride Mode to see new riders. Someone who joins the ride while you're on the map appears within a few seconds of starting to share, and a rider whose share ends or who leaves the ride drops off the map within about 15 seconds.
+You don't need to leave Group Ride to see new riders. Someone who joins the ride while you're on the map appears within a few seconds of starting to share, and a rider whose share ends or who leaves the ride drops off the map within about 15 seconds.
 
 :::until 2.1
 To switch map layers or download the ride's map for riding with no signal, use the layers button on the map. See [Map Layers](/help/map-layers) and [Offline Maps](/help/offline-maps).
@@ -255,7 +255,7 @@ When the leader shares one during the ride, everyone else gets a notification wi
 :::
 See [Get Directions](/help/directions) and [Waypoints and Planned Stops](/help/waypoints-and-planned-stops).
 
-On Android, **Directions** opens Google Maps, and while you share, a **Sharing Your Location** notification stays in the notification shade. Tap it to come back to OnMyLead. If your phone restarted or the app was updated while you were sharing, opening Ride Mode starts that notification and your sharing again.
+On Android, **Directions** opens Google Maps, and while you share, a **Sharing Your Location** notification stays in the notification shade. Tap it to come back to OnMyLead. If your phone restarted or the app was updated while you were sharing, opening Group Ride starts that notification and your sharing again.
 
 ## Read the Rider Dots
 
@@ -344,7 +344,7 @@ A thin measuring line runs under the leader line, from under the leader's dot to
 :::release 2.0
 ### See the Group Behind the Leader on a Freeride
 
-A Freeride has no route, so the line at the bottom of Ride Mode shows the group behind the leader instead. The leader is at the far left, the tail gunner (or the rider furthest back) is at the far right, and everyone else is in order between them.
+A Freeride has no route, so the line at the bottom of Group Ride shows the group behind the leader instead. The leader is at the far left, the tail gunner (or the rider furthest back) is at the far right, and everyone else is in order between them.
 
 :::until 2.1
 - The top of the line shows how spread out the group is, such as **0.9 mi spread, Leader to Tail Gunner**. When everyone is close, it says how many riders are together.
@@ -353,8 +353,8 @@ A Freeride has no route, so the line at the bottom of Ride Mode shows the group 
 - The measuring line under the dots shows how spread out the group is, such as **0.9 mi** from the leader to the tail gunner.
 :::
 - Below the line it tells you where you stand, for example "The leader is 0.3 mi ahead". The leader sees how far back the tail gunner (or the last rider) is.
-- Distances are measured along the path the leader has ridden, so bends and switchbacks count. Your phone keeps that path from the leader's live location while you're in Ride Mode; it stays on your phone and isn't uploaded.
-- A hollow dot is a rider who isn't on the leader's path, such as someone who took another way or was already behind when you opened Ride Mode. Their distance is measured in a straight line.
+- Distances are measured along the path the leader has ridden, so bends and switchbacks count. Your phone keeps that path from the leader's live location while you're in Group Ride; it stays on your phone and isn't uploaded.
+- A hollow dot is a rider who isn't on the leader's path, such as someone who took another way or was already behind when you opened Group Ride. Their distance is measured in a straight line.
 - Until the leader shares their location, the line says it's waiting for the leader.
 - Tap a dot to see who it is and their place, just like on a route.
 :::
@@ -414,22 +414,22 @@ The bar also has **Exit Full Map**, with a badge counting any other alerts. Tap 
 :::release 2.1
 ## On the Car Screen
 
-If your vehicle has Apple CarPlay, connect your iPhone and tap **OnMyLead** on the car screen while Ride Mode is open. You get big status buttons, your group and EMERGENCY on the dash. See [Use OnMyLead on CarPlay](/help/carplay).
+If your vehicle has Apple CarPlay, connect your iPhone and tap **OnMyLead** on the car screen while Group Ride is open. You get big status buttons, your group and EMERGENCY on the dash. See [Use OnMyLead on CarPlay](/help/carplay).
 :::
 
 ## Control Your Music
 
-Tap the round **Music** button above **Center on Me** to pause, skip or change the volume of the music on your phone without leaving Ride Mode. See [Control Your Music While You Ride](/help/music-controls).
+Tap the round **Music** button above **Center on Me** to pause, skip or change the volume of the music on your phone without leaving Group Ride. See [Control Your Music While You Ride](/help/music-controls).
 
 :::release 2.0
-The **Tilt** tile on the left of the map shows your vehicle's roll and pitch (until you calibrate the tilt meter it says **Calibrate Tilt**); tap it for the full tilt meter. **Crash Alert** also runs while Ride Mode is open: after a hard hit or a rollover it starts a countdown, and if you don't tap **I'm OK** in time, your group gets an EMERGENCY alert. See [Use the Tilt Meter and Crash Alert](/help/tilt-and-crash-alert).
+The **Tilt** tile on the left of the map shows your vehicle's roll and pitch (until you calibrate the tilt meter it says **Calibrate Tilt**); tap it for the full tilt meter. **Crash Alert** also runs while Group Ride is open: after a hard hit or a rollover it starts a countdown, and if you don't tap **I'm OK** in time, your group gets an EMERGENCY alert. See [Use the Tilt Meter and Crash Alert](/help/tilt-and-crash-alert).
 :::
 :::
 
 :::release 2.0
 ## Spoken Alerts
 
-Ride Mode reads announcements, regroup points, a rider falling behind and Mechanical Issue out loud in the most natural voice on your phone. To hear and pick another voice, go to **You** > **Voice**. See [Choose the Voice for Spoken Alerts](/help/voice).
+Group Ride reads announcements, regroup points, a rider falling behind and Mechanical Issue out loud in the most natural voice on your phone. To hear and pick another voice, go to **You** > **Voice**. See [Choose the Voice for Spoken Alerts](/help/voice).
 :::
 
 ## When Your Location Isn't Sharp
@@ -456,16 +456,16 @@ From 3.1 the no-service banner is one small line, such as **No Service Last-Seen
 Status taps and quick replies you make with no service wait on your phone and send on their own when you get signal.
 
 :::release 3.1
-Ride Mode also opens with no service. It shows the ride and riders as your phone last saw them, with your downloaded maps, and Bluetooth Sharing starts as usual. Organizers can tap **Start Ride Mode** with no service: Ride Mode opens right away, and the ride goes live for everyone once your phone gets signal. **Leave Ride** works with no service too (see [Join a Ride](/help/join-a-ride)). Open the ride page once with service before you go, so your phone has the ride saved.
+Group Ride also opens with no service. It shows the ride and riders as your phone last saw them, with your downloaded maps, and Bluetooth Sharing starts as usual. Organizers can tap **Start Group Ride** with no service: Group Ride opens right away, and the ride goes live for everyone once your phone gets signal. **Leave Ride** works with no service too (see [Join a Ride](/help/join-a-ride)). Open the ride page once with service before you go, so your phone has the ride saved.
 :::
 
 :::release 2.1
 ## See the Land in 3D
 
-From 2.1 the live map is drawn by Mapbox on every device, and on onmylead.com too, so the website's Ride Mode shows the same live map as the phone. Tap the **Map Settings** button and pick **3D Terrain** under **Map Style** to see the ride on the real shape of the land, with contour lines and peak heights. Rider dots, the route, waypoints and the regroup pin all show the same way. See [3D Terrain](/help/3d-terrain).
+From 2.1 the live map is drawn by Mapbox on every device, and on onmylead.com too, so the website's Group Ride shows the same live map as the phone. Tap the **Map Settings** button and pick **3D Terrain** under **Map Style** to see the ride on the real shape of the land, with contour lines and peak heights. Rider dots, the route, waypoints and the regroup pin all show the same way. See [3D Terrain](/help/3d-terrain).
 :::
 
-## Leave Ride Mode
+## Leave Group Ride
 
 :::until 2.0
 Tap **‹ Ride name** at the top to go back to the ride page.
@@ -482,23 +482,23 @@ Leaving the screen doesn't stop sharing: your location keeps going to the group 
 :::
 
 :::release 3.1
-Tap **‹ Exit** at the top left. In [Full Map](/help/full-map) (before 5.0), tap the round **‹** in the top-left corner; from 5.0, tap **Exit Full Map** first. On an Android phone or tablet, the Back button does the same (in Full Map, the first Back brings the controls back). You go back to where you opened Ride Mode from, or to **Home** if you opened it from a notification, a link or the car screen.
+Tap **‹ Exit** at the top left. In [Full Map](/help/full-map) (before 5.0), tap the round **‹** in the top-left corner; from 5.0, tap **Exit Full Map** first. On an Android phone or tablet, the Back button does the same (in Full Map, the first Back brings the controls back). You go back to where you opened Group Ride from, or to **Home** if you opened it from a notification, a link or the car screen.
 
-Exiting Ride Mode only closes the screen. You stay on the ride, and nothing changes for the rest of the group. Open Ride Mode again from Home or the ride page any time.
+Exiting Group Ride only closes the screen. You stay on the ride, and nothing changes for the rest of the group. Open Group Ride again from Home or the ride page any time.
 
 If you're sharing your location, Exit first asks what you want:
 
 - **Exit and Keep Sharing:** the group keeps seeing your spot until your timer runs out, the ride ends or you stop sharing.
 - **Stop Sharing and Exit:** your location stops going to the group, and you're still on the ride.
-- **Stay in Ride Mode:** nothing changes (or swipe the sheet down).
+- **Stay in Group Ride:** nothing changes (or swipe the sheet down).
 
 **Leave Ride** sits under these choices, for when you're done with the ride for good.
 
-When you aren't sharing, **‹ Exit** still asks once, so the way off the ride is right there: tap **Exit Ride Mode** to close the screen and stay on the ride, or **Leave Ride** at the bottom, under **Done with this ride?**, to leave it. The Android Back button closes Ride Mode straight away when you aren't sharing.
+When you aren't sharing, **‹ Exit** still asks once, so the way off the ride is right there: tap **Exit Group Ride** to close the screen and stay on the ride, or **Leave Ride** at the bottom, under **Done with this ride?**, to leave it. The Android Back button closes Group Ride straight away when you aren't sharing.
 :::
 
 :::release 3.2
-**Organizers: end the ride from here.** While the ride is live, the organizer and co-organizers also see **End Ride for Everyone** in the Exit sheet, under **Ride over?**. Tap it and confirm with **End Ride**: the ride ends for the whole group, everyone's location sharing stops, and Ride Mode closes. Ending a ride needs service; with no signal you're told to try again when you have it. **Leave Ride** is still right under it if only you are done.
+**Organizers: end the ride from here.** While the ride is live, the organizer and co-organizers also see **End Ride for Everyone** in the Exit sheet, under **Ride over?**. Tap it and confirm with **End Ride**: the ride ends for the whole group, everyone's location sharing stops, and Group Ride closes. Ending a ride needs service; with no signal you're told to try again when you have it. **Leave Ride** is still right under it if only you are done.
 :::
 
 :::release 5.0

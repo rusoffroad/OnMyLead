@@ -48,9 +48,9 @@ Directions are a Pro feature. See [Free and Pro](/help/free-vs-pro). On a Free a
 
 The **Directions** card shows while the ride is scheduled or live. **Meeting Point** and **Along the Route** only show for riders who have joined the ride, because the exact meeting spot and the route are private to them. See [Privacy](/help/privacy).
 
-## Get Directions in Ride Mode
+## Get Directions in Group Ride
 
-1. In Ride Mode, tap **Tools** at the top right of the bottom panel, then **Directions**. (Before 5.0, **Directions** sits just above the bottom panel, on the left.)
+1. In Group Ride, tap **Tools** at the top right of the bottom panel, then **Directions**. (Before 5.0, **Directions** sits just above the bottom panel, on the left.)
 2. Tap a row:
    - **Regroup Point:** where the leader asked everyone to meet up, when one is set.
    - **Meeting Point**
@@ -58,7 +58,7 @@ The **Directions** card shows while the ride is scheduled or live. **Meeting Poi
    - **Destination**
 3. Pick your maps app, if asked.
 
-You can also get directions from other places in Ride Mode:
+You can also get directions from other places in Group Ride:
 
 - Tap the **Regroup point set. Tap to navigate** banner.
 - Tap **Navigate** on a rider's alert card.

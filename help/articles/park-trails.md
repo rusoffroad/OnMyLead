@@ -21,7 +21,7 @@ related: [map-layers, navigation-mode, find-a-ride, offline-maps, route-builder]
 keywords: [park trails, offroad park, off-road park, ohv park, orv park, atv park, hidden falls, hidden falls adventure park, katemcy, hollister hills, svra, park map, trail levels, level 5, trail names, private park, openstreetmap]
 ---
 
-OnMyLead draws the trails of offroad parks on every map: Ride Mode, Map Mode, the route builder, waypoints, Find a Ride and the maps on onmylead.com. Hidden Falls Adventure Park, Katemcy Rocks, Wolf Caves, General Sam's, Hollister Hills, Hungry Valley, Ocotillo Wells, Interlake, SMORR, Sand Mountain and about fifty more parks and OHV areas are in, with their trail names and, where the park rates its trails, the park's own levels.
+OnMyLead draws the trails of offroad parks on every map: Group Ride, Solo Ride, the route builder, waypoints, Find a Ride and the maps on onmylead.com. Hidden Falls Adventure Park, Katemcy Rocks, Wolf Caves, General Sam's, Hollister Hills, Hungry Valley, Ocotillo Wells, Interlake, SMORR, Sand Mountain and about fifty more parks and OHV areas are in, with their trail names and, where the park rates its trails, the park's own levels.
 
 ## See a Park's Trails
 

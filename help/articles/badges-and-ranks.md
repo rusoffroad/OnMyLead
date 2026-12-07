@@ -41,7 +41,7 @@ Leading counts when you are the ride's leader as it ends: the organizer, or the 
 ## How a Ride Counts
 
 - A ride counts once it ends.
-- It counts for you when your own location track on that ride covers at least half a mile, so share your location in **Ride Mode** while you ride.
+- It counts for you when your own location track on that ride covers at least half a mile, so share your location in **Group Ride** while you ride.
 - **Trail Boss**, **Tail Gunner** and **Crew Rider** also need at least two riders with a track, so a ride you end on your own doesn't count toward them. Your miles on it still do.
 - Miles come from your own track, with GPS jumps and time stopped left out, the same way as the ride summary.
 
@@ -107,7 +107,7 @@ You get a notification, for example **New Badge: Trail Boss Silver**. Tap it to 
 
 ## Other Riders' Badges
 
-Each rider's top badge shows as a small patch beside their name in the ride's **Going** list, the **Riders** list in **Ride Mode** and the riders list beside the map on a tablet. Other riders see your badges and rank level, never your exact ride count or miles.
+Each rider's top badge shows as a small patch beside their name in the ride's **Going** list, the **Riders** list in **Group Ride** and the riders list beside the map on a tablet. Other riders see your badges and rank level, never your exact ride count or miles.
 
 :::release 2.1
 ## The Leaderboard

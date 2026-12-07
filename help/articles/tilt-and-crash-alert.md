@@ -20,14 +20,14 @@ related: [emergency-and-safety, ride-mode, navigation-mode]
 keywords: [tilt, inclinometer, roll, pitch, angle, side hill, off camber, rollover, crash detection, crash alert, accident, level]
 ---
 
-The tilt meter shows how far your vehicle leans side to side (**Roll**) and tips nose up or down (**Pitch**), using the motion sensors in your phone or tablet. It works with no signal. Crash Alert uses the same sensors to spot a likely crash in Ride Mode and tell your group if you don't answer.
+The tilt meter shows how far your vehicle leans side to side (**Roll**) and tips nose up or down (**Pitch**), using the motion sensors in your phone or tablet. It works with no signal. Crash Alert uses the same sensors to spot a likely crash in Group Ride and tell your group if you don't answer.
 
 ## See Your Tilt
 
 The **Tilt** tile shows your roll and pitch over the map:
 
-- In **Map Mode**, under your speed and the dash.
-- In **Ride Mode**, on the left side of the map above the panel. On a tablet it sits in the map's bottom-left corner. It hides in Full Map and when there isn't room.
+- In **Solo Ride**, under your speed and the dash.
+- In **Group Ride**, on the left side of the map above the panel. On a tablet it sits in the map's bottom-left corner. It hides in Full Map and when there isn't room.
 
 :::release 3.1
 - From 3.1, on a phone the tile sits level with **Follow Me** and **Center on Me**, just above **Directions** and **Add Waypoint**.
@@ -44,22 +44,22 @@ You can also open it from **You** (your picture at the top of Home): tap **Tilt 
 
 ## Turn the Tilt Meter Off
 
-Don't want it? At the top of the Tilt screen, under the Crash Alert switch, tap **Tilt Meter On** to turn it off. The Tilt tile leaves Map Mode and Ride Mode, the Tilt screen hides the readings, and tilt warnings stop. Crash Alert keeps working on its own switch. Tap **Tilt Meter Off** to bring it back. The switch follows your account to your other devices.
+Don't want it? At the top of the Tilt screen, under the Crash Alert switch, tap **Tilt Meter On** to turn it off. The Tilt tile leaves Solo Ride and Group Ride, the Tilt screen hides the readings, and tilt warnings stop. Crash Alert keeps working on its own switch. Tap **Tilt Meter Off** to bring it back. The switch follows your account to your other devices.
 
 :::release 2.1
-The same switch is under **Map Buttons** in **Map Settings**: tap the round **Map Settings** button on Ride Mode's or Map Mode's map and switch **Tilt Meter**.
+The same switch is under **Map Buttons** in **Map Settings**: tap the round **Map Settings** button on Group Ride's or Solo Ride's map and switch **Tilt Meter**.
 :::
 
 ## Calibrate It for Your Mount
 
-The tilt meter is off until you calibrate it, because your phone probably doesn't sit flat in its mount. Until then the Tilt screen shows **Calibrate** instead of readings, and the tile in Map Mode says **Calibrate Tilt**.
+The tilt meter is off until you calibrate it, because your phone probably doesn't sit flat in its mount. Until then the Tilt screen shows **Calibrate** instead of readings, and the tile in Solo Ride says **Calibrate Tilt**.
 
 :::until 3.1
 In Ride Mode the tile says **Calibrate Tilt** too.
 :::
 
 :::release 3.1
-In Ride Mode it's a small round button with the tilt symbol until you calibrate. Tap it to open the Tilt screen.
+In Group Ride it's a small round button with the tilt symbol until you calibrate. Tap it to open the Tilt screen.
 :::
 
 Tilt warnings don't buzz, and Crash Alert only watches for hard hits, not rollovers.
@@ -81,7 +81,7 @@ On a motorcycle, turn **Warn Me** off, since leaning into turns is normal. To hi
 
 ## Crash Alert
 
-Crash Alert is on unless you turn it off. To turn it on or off, open the Tilt screen and tap the **Crash Alert On** / **Crash Alert Off** switch at the top. The switch follows your account to your other devices. While Ride Mode is open, it watches for a hard hit or (once you've zeroed the tilt meter) a rollover while you're riding, followed by your vehicle stopping. When it sees one:
+Crash Alert is on unless you turn it off. To turn it on or off, open the Tilt screen and tap the **Crash Alert On** / **Crash Alert Off** switch at the top. The switch follows your account to your other devices. While Group Ride is open, it watches for a hard hit or (once you've zeroed the tilt meter) a rollover while you're riding, followed by your vehicle stopping. When it sees one:
 
 1. A full-screen countdown starts, with vibration and a spoken warning.
 2. Tap **I'm OK** to cancel. Nothing is sent.
@@ -108,7 +108,7 @@ Crash Alert is much harder to set off by accident than it used to be. A hit only
  Dropping your phone doesn't count either: Crash Alert notices the moment of falling and ignores the landing, and a dropped phone lying at an angle doesn't count as a rollover until it's back in its mount. If something still sets it off by mistake, tap **I'm OK**.
 
 :::warning
-Crash Alert tells your group only. It doesn't call 911 or emergency services. It only works while Ride Mode is open and you've joined the ride. With no service the alert waits on your phone and sends as soon as it reconnects, and riders need service to receive it. See [Emergencies and Staying Safe](/help/emergency-and-safety).
+Crash Alert tells your group only. It doesn't call 911 or emergency services. It only works while Group Ride is open and you've joined the ride. With no service the alert waits on your phone and sends as soon as it reconnects, and riders need service to receive it. See [Emergencies and Staying Safe](/help/emergency-and-safety).
 :::
 
 ## Where It Works

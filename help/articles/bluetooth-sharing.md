@@ -35,7 +35,7 @@ Seeing nearby riders, sharing your spot, and sending messages over Bluetooth are
 :::release 2.1
 - **The Emergency Siren over Bluetooth.** An EMERGENCY from a nearby rider sounds the siren on your phone with no service, and a notification with the siren if OnMyLead is in the background. See [Hear the Emergency Siren](/help/emergency-siren).
 :::
-- **Quick replies and messages.** Your quick replies and the messages you type in Ride Mode reach nearby riders too. Their phones read them out loud, and they show in Ride Chat marked **Via Bluetooth**. Every Ride Mode message goes over Bluetooth whole, in any language.
+- **Quick replies and messages.** Your quick replies and the messages you type in Group Ride reach nearby riders too. Their phones read them out loud, and they show in Ride Chat marked **Via Bluetooth**. Every Group Ride message goes over Bluetooth whole, in any language.
 :::release 3.1
 - **Cancel.** Tap **Cancel** on your tap's card with no service and nearby riders drop it over Bluetooth right away. The first phone with signal, yours or theirs, takes it back for everyone else. Nearby phones on a version before 3.1 keep showing it until they get service.
 :::
@@ -44,7 +44,7 @@ Seeing nearby riders, sharing your spot, and sending messages over Bluetooth are
 - **A phone with service helps the rest.** Any phone on the ride that has signal puts what OnMyLead knows about the group, the other riders' spots, status taps and messages, on the air for the riders near it with none.
 - **Uploaded when anyone gets signal.** When any phone on the ride gets service, it passes what it heard to OnMyLead, including messages and who has seen what, so riders elsewhere and people at home see the group too.
 
-When it's working, the no-service banner in Ride Mode shows how many nearby phones you're sharing with over Bluetooth.
+When it's working, the no-service banner in Group Ride shows how many nearby phones you're sharing with over Bluetooth.
 
 :::release 3.1
 From 3.1 the banner is one small line, for example **No Service 2 Nearby on Bluetooth**. Tap it to read the full sentence, and tap again to shrink it.
@@ -54,7 +54,7 @@ From 3.1 the banner is one small line, for example **No Service 2 Nearby on Blue
 
 Bluetooth reaches about 30 to 100 meters (100 to 300 feet) between phones in the open, and less through trees, hills, bodies and steel. It works best when the group is bunched up, at a regroup, or riding close. Riders a half mile apart are usually out of range of each other unless riders in between pass it along.
 
-Riders farther away than that show where they were last seen, as before. See [Use Ride Mode](/help/ride-mode).
+Riders farther away than that show where they were last seen, as before. See [Use Group Ride](/help/ride-mode).
 
 ## Before You Lose Service
 
@@ -62,7 +62,7 @@ Riders farther away than that show where they were last seen, as before. See [Us
 - **Open Ride Mode once with service.** Your phone gets the ride's Bluetooth keys from OnMyLead then and keeps them for that ride. Joining a ride needs service.
 :::
 :::release 3.1
-- **Open the ride page once with service.** Your phone gets the ride's Bluetooth keys from OnMyLead then and keeps them, with the ride and its riders, so Ride Mode and Bluetooth Sharing work from the first time you open them with no service. Joining a ride needs service.
+- **Open the ride page once with service.** Your phone gets the ride's Bluetooth keys from OnMyLead then and keeps them, with the ride and its riders, so Group Ride and Bluetooth Sharing work from the first time you open them with no service. Joining a ride needs service.
 :::
 - **Allow Bluetooth.** The first time, iPhone and iPad ask to use Bluetooth, and Android asks for **Nearby devices**. Say yes.
 - **Keep Bluetooth on.** If Bluetooth is off in the phone's settings, nothing goes out.
@@ -77,7 +77,7 @@ If you said no to Bluetooth, open **You > Settings > Permissions** and tap **Blu
 Bluetooth Sharing is on by default. Turn it off or back on in either place:
 
 - **You:** switch **Bluetooth Sharing** off or on.
-- **Ride Mode:** when you have no service, the no-service banner has a Bluetooth button that shows whether it's on. Tap it to turn Bluetooth Sharing off, and tap again to turn it back on. It starts again right away.
+- **Group Ride:** when you have no service, the no-service banner has a Bluetooth button that shows whether it's on. Tap it to turn Bluetooth Sharing off, and tap again to turn it back on. It starts again right away.
 
 :::release 3.1
 From 3.1 the button is smaller and says **On** or **Off** next to the Bluetooth symbol.
@@ -91,7 +91,7 @@ With it off, your phone doesn't use Bluetooth for OnMyLead at all. Your status t
 - Phones near you that aren't on your ride see only that an OnMyLead phone is nearby. They can't see your name, your ride or where you are.
 - Your spot goes out only while you're sharing with the ride. Stop sharing and it stops.
 - Each spot, tap, message and receipt carries a code that only your phone and OnMyLead can make, so nobody can upload a fake spot, put words in your mouth or mark your message seen for you.
-- It runs only in Ride Mode, and ends when the ride ends.
+- It runs only in Group Ride, and ends when the ride ends.
 
 ## Battery
 
@@ -105,7 +105,7 @@ Bluetooth uses far less battery than GPS, but it adds a little to Group Ride's b
 ## On Each Device
 
 - **iPhone and iPad:** keeps working with the screen locked while you share with the ride. A locked iPhone can be a little slower to find other phones.
-- **Android phones and tablets:** keeps working with the screen off while Ride Mode shows its sharing notification. An Android phone may not find a locked iPhone on its own; the iPhone finds the Android phone instead, and they then talk both ways.
+- **Android phones and tablets:** keeps working with the screen off while Group Ride shows its sharing notification. An Android phone may not find a locked iPhone on its own; the iPhone finds the Android phone instead, and they then talk both ways.
 
 ## Good to Know
 

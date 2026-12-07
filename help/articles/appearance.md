@@ -4,7 +4,7 @@ summary: Switch between Dark, Light and Match Phone, pick one of four themes, an
 category: account
 order: 75
 release: "2.0"
-updated: 2026-11-19
+updated: 2026-12-07
 sources:
   - app/src/app/appearance.tsx
   - app/src/core/appearance.ts
@@ -46,7 +46,7 @@ The maps look the same in every theme, and so do the name tags on the map, so ri
 
 Turn on **Color Blind Mode** if red and green (or blue and yellow) are hard to tell apart. It changes:
 
-- Rider status colors: OK is sky blue, falling behind is yellow and separated is orange-red, and Ride Mode adds a symbol (✓, ! or ✕) next to a rider who needs a look.
+- Rider status colors: OK is sky blue, falling behind is yellow and separated is orange-red, and Group Ride adds a symbol (✓, ! or ✕) next to a rider who needs a look.
 - Trail ratings, trail spots (obstacles, hazards, water crossings and viewpoints) and your Track Line days.
 
 The Appearance screen shows a preview of these colors as you switch.

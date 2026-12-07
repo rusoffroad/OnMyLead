@@ -26,7 +26,7 @@ screenshots:
     shows: app/src/components/route-builder-map.web.tsx
 ---
 
-You can plan a ride on the big screen at onmylead.com. It's the same ride as one made in the app: the ride, its route and its stops show up in the OnMyLead app on your phone or tablet as soon as you save. Ride Mode and live tracking stay in the app.
+You can plan a ride on the big screen at onmylead.com. It's the same ride as one made in the app: the ride, its route and its stops show up in the OnMyLead app on your phone or tablet as soon as you save. Group Ride and live tracking stay in the app.
 
 :::release 4.0
 From 4.0, creating rides on the website is part of OnMyLead Pro too, the same as in the app. Accounts made before 4.0 keep one free ride a month through February 1, 2027. See [Free and Pro](/help/free-vs-pro).
@@ -35,7 +35,7 @@ From 4.0, creating rides on the website is part of OnMyLead Pro too, the same as
 ![Drawing a route on onmylead.com](/help/img/web-route.webp)
 
 :::release 2.0
-Using OnMyLead on the website is a Pro feature. See [Free and Pro](/help/free-vs-pro). On a Free account, the website still lets you join a ride, open your rides and follow the leader in Ride Mode.
+Using OnMyLead on the website is a Pro feature. See [Free and Pro](/help/free-vs-pro). On a Free account, the website still lets you join a ride, open your rides and follow the leader in Group Ride.
 :::
 
 ## Create a Ride on the Web

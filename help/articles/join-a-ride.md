@@ -133,7 +133,7 @@ The ride shows under **Your Rides** on the **Rides** tab. On the ride page you'l
 The ride shows under **Your Rides** on the **Home** tab. On the ride page you'll find **Details**, **Map**, **Riders** and **Chat** sections. When you get to the meeting spot, tap **I'm Here and Ready** to check in. See [Check In](/help/check-in).
 :::
 
-When the organizer starts the ride, tap **Enter Ride Mode**. See [Ride Mode](/help/ride-mode).
+When the organizer starts the ride, tap **Enter Group Ride**. See [Group Ride](/help/ride-mode).
 
 If the ride is full, you go on the waitlist. If the organizer approves riders, you wait for them to say yes. See [Approvals and the Waitlist](/help/approvals-and-waitlist).
 
@@ -152,7 +152,7 @@ In Ride Mode, tap **Together** (or **Separated**) at the top to open **Riders**,
 
 Still waiting to get in? The same spot says **Request Sent** with **Withdraw**, or **You're on the Waitlist** with **Leave Waitlist**.
 
-In Ride Mode, tap **‹ Exit** at the top left: **Leave Ride** is at the bottom of the box, under **Done with this ride?**. It's also under the list in **Riders** (tap **Together** or **Separated** at the top), and at the bottom of the **Riders** sidebar on a tablet. You go back to the **Home** tab when you've left.
+In Group Ride, tap **‹ Exit** at the top left: **Leave Ride** is at the bottom of the box, under **Done with this ride?**. It's also under the list in **Riders** (tap **Together** or **Separated** at the top), and at the bottom of the **Riders** sidebar on a tablet. You go back to the **Home** tab when you've left.
 
 On onmylead.com, the ride page works the same way.
 :::

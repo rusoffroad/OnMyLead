@@ -1,6 +1,6 @@
 ---
 title: Choose the Voice for Spoken Alerts
-summary: Pick the natural-sounding voice that reads Ride Mode alerts out loud, hear each one first, and download a better free voice that works with no service.
+summary: Pick the natural-sounding voice that reads Group Ride alerts out loud, hear each one first, and download a better free voice that works with no service.
 category: ride-mode
 order: 47
 release: "2.0"
@@ -13,7 +13,7 @@ related: [ride-mode, ride-bubble, status-buttons, music-controls, sync-across-de
 keywords: [voice, speech, spoken alerts, text to speech, robot, robotic, read aloud, out loud, siri, premium voice, enhanced voice, helmet, headset]
 ---
 
-Ride Mode reads some things out loud so you don't have to look at your phone: announcements from the leader, **Regroup Point Set**, a rider falling behind the group (leader and tail gunner) and a **Mechanical Issue** tap. OnMyLead reads them in the most natural voice on your phone, and you can pick a different one.
+Group Ride reads some things out loud so you don't have to look at your phone: announcements from the leader, **Regroup Point Set**, a rider falling behind the group (leader and tail gunner) and a **Mechanical Issue** tap. OnMyLead reads them in the most natural voice on your phone, and you can pick a different one.
 
 Every voice OnMyLead uses is stored on your phone, so spoken alerts keep working with no service.
 

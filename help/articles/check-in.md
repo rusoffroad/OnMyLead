@@ -27,7 +27,7 @@ You can check in once you've joined the ride, until the ride ends. Checking in d
 
 ## See Who's Here
 
-On the ride page, tap **Riders**. Riders who checked in show **Here** under their name in the **Going** list. Organizers use this to see who's made it before starting Ride Mode.
+On the ride page, tap **Riders**. Riders who checked in show **Here** under their name in the **Going** list. Organizers use this to see who's made it before starting Group Ride.
 
 :::note
 Once you've checked in, you can't undo it.

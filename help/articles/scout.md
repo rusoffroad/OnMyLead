@@ -104,7 +104,7 @@ Tap a place in the list, or tap its pin on the map and then **Open Place**. Its 
 - what kind of place it is, where it is, how far away it is, and **Save** to add it to your Favorite Places;
 - **Directions** in your maps app (see [Directions](/help/directions)), **Call** when we have the park's phone number, **Website** when it has one, and **Share** to send the place's link;
 - **Create a Ride Here**, which starts a public ride with the meeting point already on the place;
-- **Open in Map Mode**, which opens Map Mode centred on the place so you can look at the trails and terrain around it (see [Navigate Offroad and Map Your Own Trails](/help/navigation-mode));
+- **Open in Solo Ride**, which opens Solo Ride centred on the place so you can look at the trails and terrain around it (see [Navigate Offroad and Map Your Own Trails](/help/navigation-mode));
 - **Trails**, for off-road parks whose trails we draw: miles of mapped trails, how many trails, how many are closed now and how many at each level (the park's own ratings);
 - the park's **Address**, **Phone**, **Hours**, **Fees**, **Season** and **Website**, when we have them (tap the address for directions or the phone number to call);
 - **Rider Reviews** from OnMyLead riders (see below), and **Reviews on Google**, which opens the place on Google Maps;

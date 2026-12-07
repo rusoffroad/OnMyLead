@@ -34,11 +34,11 @@ Every app words this a little differently. Look for **Export** or **Share** on y
 
 There are two ways. Use whichever is easier.
 
-**From the other app.** When the other app shows the share sheet, pick **OnMyLead**. You can also open the file later from Files, Mail or Drive the same way. OnMyLead opens Map Mode with the file ready.
+**From the other app.** When the other app shows the share sheet, pick **OnMyLead**. You can also open the file later from Files, Mail or Drive the same way. OnMyLead opens Solo Ride with the file ready.
 
 **From inside OnMyLead.**
 
-1. Open **Map Mode**.
+1. Open **Solo Ride**.
 2. Tap **More** at the bottom, then **Import Waypoints** (before 5.0: on the **Explore** tab, under **My Trails**).
 3. Pick the file.
 
@@ -48,7 +48,7 @@ To put them on a group ride instead, open the ride, open **Waypoints**, and tap 
 
 A sheet lists every waypoint in the file with the symbol OnMyLead picked for it.
 
-- **Add To** shows when you're on a ride. **My Map** keeps them private to you in Map Mode. **This Ride** puts them on the ride.
+- **Add To** shows when you're on a ride. **My Map** keeps them private to you in Solo Ride. **This Ride** puts them on the ride.
 - Untick any you don't want. Waypoints you already have (same name, same spot) start unticked and are marked **Already Have**.
 - Tap **Show All** to see the whole list.
 - Tap **Import Waypoints**.
@@ -73,7 +73,7 @@ What doesn't: the other app's colors, photos and folders. Tracks and lines in th
 
 ## On the Website
 
-**Import Waypoints** is in Map Mode and on a ride's Waypoints page at onmylead.com. In Map Mode you can also drag the file from your computer onto the map.
+**Import Waypoints** is in Solo Ride and on a ride's Waypoints page at onmylead.com. In Solo Ride you can also drag the file from your computer onto the map.
 
 ## Limits
 

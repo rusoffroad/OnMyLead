@@ -42,7 +42,7 @@ The summary has three parts.
 
 Your **Distance** and how long you were **Out For**, plus a map of your route. Only you can see your route.
 
-Your stats come from sharing your location in Ride Mode. If you didn't share, there's no track for you on that ride. See [Location Sharing](/help/location-sharing).
+Your stats come from sharing your location in Group Ride. If you didn't share, there's no track for you on that ride. See [Location Sharing](/help/location-sharing).
 
 :::release 2.0
 Your distance counts only the miles you actually rode. OnMyLead leaves out:

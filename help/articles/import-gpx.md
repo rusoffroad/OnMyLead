@@ -19,7 +19,7 @@ related: [route-builder, free-vs-pro, map-layers, offline-maps]
 keywords: [gpx, import, track, gaia, onx, file, upload route, gpx file, tablet]
 ---
 
-Already have the trail you want to ride as a track in another app? Export it as a GPX file and import it as your ride's route. Riders see it in Ride Mode just like a route drawn in OnMyLead.
+Already have the trail you want to ride as a track in another app? Export it as a GPX file and import it as your ride's route. Riders see it in Group Ride just like a route drawn in OnMyLead.
 
 This is a Pro feature. See [Free and Pro](/help/free-vs-pro). Drawing a route on the map stays free: see [Draw a Route](/help/route-builder).
 

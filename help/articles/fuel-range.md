@@ -1,6 +1,6 @@
 ---
 title: Check Your Fuel Range for a Ride
-summary: See if your machine's tank covers the ride's miles, using the thirds rule, before you leave and in Ride Mode.
+summary: See if your machine's tank covers the ride's miles, using the thirds rule, before you leave and in Group Ride.
 category: routes-maps
 order: 40
 release: "1.0"
@@ -73,9 +73,9 @@ You can change your machine while the ride is scheduled or live.
 
 If the card says to add tank size and mpg, tap **Edit Machine**. If your garage is empty, tap **Add Your Machine to the Garage**.
 
-## In Ride Mode
+## In Group Ride
 
-When the ride has a mapped route, Ride Mode shows your range check with the route progress, colored green, yellow or red. It uses the route's length and the machine you picked for the ride. See [Ride Mode](/help/ride-mode).
+When the ride has a mapped route, Group Ride shows your range check with the route progress, colored green, yellow or red. It uses the route's length and the machine you picked for the ride. See [Group Ride](/help/ride-mode).
 
 :::tip
 Running low on the trail? Use the **Need Fuel** status button to let the group know. See [Status Buttons](/help/status-buttons).

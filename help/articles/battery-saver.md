@@ -28,7 +28,7 @@ Sharing your location keeps the GPS on and sends your position to your group. Ba
 
 On every setting, a phone that is parked still checks in often enough that your group sees you as live, not as **No Signal**. Taps like **Need Help** and **EMERGENCY** always send right away.
 
-Battery Saver also slows Ride Mode's own work on your phone: your blue dot on the route moves in bigger steps, and the backup check for other riders runs less often. Other riders still appear the moment their phones send.
+Battery Saver also slows Group Ride's own work on your phone: your blue dot on the route moves in bigger steps, and the backup check for other riders runs less often. Other riders still appear the moment their phones send.
 
 :::release 5.0
 While you're moving, your phone also waits a few seconds between updates on straight stretches: at most one every 5 seconds on **Best Accuracy**, 10 on **Balanced** and 15 on **Max Battery Saver**. Through bends it still sends at every step above, so the leader's line keeps the shape of the trail. Other riders' dots glide between updates, and the rider line in Group Ride moves riders forward at their speed in between, so the group still sees you where you are.
@@ -52,7 +52,7 @@ Group Ride itself also works less to keep your battery going on long days, on ev
 2. Tap the setting you want.
 3. If you picked **Balanced** or **Max Battery Saver**, the app tells you what your group loses and asks you to confirm. Tap **Use Balanced** or **Use Max Battery Saver**, or **Keep Current** to leave it.
 
-The change takes effect right away, even in the middle of a share. While you're on Balanced or Max Battery Saver, the sharing banner in Ride Mode shows the setting's name, and **Switch Back to Best Accuracy** is at the top of the Battery Saver screen.
+The change takes effect right away, even in the middle of a share. While you're on Balanced or Max Battery Saver, the sharing banner in Group Ride shows the setting's name, and **Switch Back to Best Accuracy** is at the top of the Battery Saver screen.
 
 :::note
 Battery Saver is set on each phone or tablet separately, and other riders aren't told which setting you picked.

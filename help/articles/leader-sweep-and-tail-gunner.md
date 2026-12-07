@@ -31,7 +31,7 @@ Every group ride needs someone up front and someone at the back. OnMyLead shows 
 
 ## The Roles
 
-- **Organizer**: the rider who created the ride (or was given it). Runs the ride page, starts and ends Ride Mode, and leads unless someone else is made leader.
+- **Organizer**: the rider who created the ride (or was given it). Runs the ride page, starts and ends Group Ride, and leads unless someone else is made leader.
 - **Leader**: rides up front. Messages sent to the leader in ride chat go to them.
 - **Tail Gunner**: rides at the rear so nobody gets left behind. In OnMyLead, the tail gunner is the sweep.
 - **Rider**: everyone else.
@@ -41,7 +41,7 @@ On the **Riders** section of the ride page, the line at the top of the **Going**
 :::release 2.1
 ## On the Map
 
-In Ride Mode the leader and the tail gunner stand out from everyone else: the leader is the biggest dot, in blue with a blue name tag, and the tail gunner is the next biggest, in violet with a violet name tag. Every other rider is a graphite dot with a dark name tag. The riders list uses the same colors.
+In Group Ride the leader and the tail gunner stand out from everyone else: the leader is the biggest dot, in blue with a blue name tag, and the tail gunner is the next biggest, in violet with a violet name tag. Every other rider is a graphite dot with a dark name tag. The riders list uses the same colors.
 
 A blue line also follows behind the leader on every rider's map, so the group can see exactly where the leader went. The leader can turn it off for everyone in **Map Settings**. See [Follow the Leader's Trackline](/help/leader-trackline).
 :::
@@ -114,7 +114,7 @@ Can't make it? You don't have to cancel the ride on everyone.
 1. Tap **Leave Ride** at the bottom of the ride page (or under **Riders** in Ride Mode).
 :::
 :::release 3.1
-1. Tap **Leave Ride** beside **You're Organizing**, right under the ride's name on the ride page (in Ride Mode, tap **‹ Exit** and it's at the bottom of the box).
+1. Tap **Leave Ride** beside **You're Organizing**, right under the ride's name on the ride page (in Group Ride, tap **‹ Exit** and it's at the bottom of the box).
 :::
 2. **Who Takes Over?** lists everyone who has joined, leaders and co-organizers first. Tap who should run it.
 3. Tap **Give Ride and Leave**.

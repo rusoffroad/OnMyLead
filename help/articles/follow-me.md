@@ -35,7 +35,7 @@ related: [ride-mode, navigation-mode, full-map, use-onmylead-on-a-tablet]
 keywords: [map not following, map stops following, pinch zoom, dot in the middle, zoom in at intersections, intersection zoom, junction, auto zoom, zoom out, keep dot on screen, compass, follow me, follow, map follows me, keep me centered, auto center, recenter, map moves with me, tracking mode, my arrow, heading, direction arrow, which way am i going, my dot, blue dot]
 ---
 
-With **Follow Me** on, the map in [Ride Mode](/help/ride-mode) and [Navigate](/help/navigation-mode) moves with you as you ride, so your dot stays in view and you never have to drag the map to find yourself.
+With **Follow Me** on, the map in [Group Ride](/help/ride-mode) and [Navigate](/help/navigation-mode) moves with you as you ride, so your dot stays in view and you never have to drag the map to find yourself.
 
 :::until 2.1
 The map keeps your zoom and doesn't turn; it slides so you stay in the open part of the map, clear of the panels.
@@ -87,7 +87,7 @@ If another junction is coming up within about a quarter mile once you're through
 
 ## Your Dot
 
-Your own dot has an arrow built into it and a soft beam ahead of it (Red, White and Blue unless you pick another **Dot Style** in [Map Settings](/help/map-layers), a Pro feature). The arrow always shows which way you're facing: the direction you're riding while you move, and your phone's compass when you're stopped, so it turns as you turn. The beam is long while you ride and shorter when you stop. The dot takes its stopped look as soon as your phone reports you've stopped, or after a short while with no new location (about 8 seconds; in Ride Mode on Android phones and tablets using the basic map instead of Mapbox, about 25 seconds with Balanced and about 37 seconds with Max Battery Saver, which update less often). It stays true when you turn the map. On the Mapbox map in the iPhone, iPad and Android apps, if your device has no compass reading while you're stopped, the dot shows a round centre with no arrow instead of guessing a direction; the basic map and the website keep pointing the last way you were heading.
+Your own dot has an arrow built into it and a soft beam ahead of it (Red, White and Blue unless you pick another **Dot Style** in [Map Settings](/help/map-layers), a Pro feature). The arrow always shows which way you're facing: the direction you're riding while you move, and your phone's compass when you're stopped, so it turns as you turn. The beam is long while you ride and shorter when you stop. The dot takes its stopped look as soon as your phone reports you've stopped, or after a short while with no new location (about 8 seconds; in Group Ride on Android phones and tablets using the basic map instead of Mapbox, about 25 seconds with Balanced and about 37 seconds with Max Battery Saver, which update less often). It stays true when you turn the map. On the Mapbox map in the iPhone, iPad and Android apps, if your device has no compass reading while you're stopped, the dot shows a round centre with no arrow instead of guessing a direction; the basic map and the website keep pointing the last way you were heading.
 :::
 
 ## The Follow Me Button
@@ -104,7 +104,7 @@ Your own dot has an arrow built into it and a soft beam ahead of it (Red, White 
 Follow Me is on until you turn it off. Your phone remembers the choice for Ride Mode and Navigate alike, and you can also switch it in the **You** tab under **On the Trail** (**Your Dot on the Map** from 5.0): **Follow Me on Maps**.
 :::
 :::release 3.0
-Follow Me is on until you turn it off. Your phone remembers the choice for Ride Mode and Navigate alike, and you can also switch it in **You** (your picture at the top of Home) under **On the Trail** (**Your Dot on the Map** from 5.0): **Follow Me on Maps**.
+Follow Me is on until you turn it off. Your phone remembers the choice for Group Ride and Navigate alike, and you can also switch it in **You** (your picture at the top of Home) under **On the Trail** (**Your Dot on the Map** from 5.0): **Follow Me on Maps**.
 :::
 
 :::release 2.1
@@ -112,7 +112,7 @@ Follow Me is on until you turn it off. Your phone remembers the choice for Ride 
 From 2.1 these switches are also under **Following** in **Map Settings** (the round **Map Settings** button on Ride Mode's and Map Mode's map): **Follow Me**, **Zoom Out at the Edge** and **Zoom In at Intersections**. Turn **Zoom Out at the Edge** off and the map centers on your dot and moves with you the first time you near an edge, without zooming out first; it's also on the **You** tab under **On the Trail** (**Your Dot on the Map** from 5.0). The zoom switches work while Follow Me is on.
 :::
 :::release 3.0
-From 2.1 these switches are also under **Following** in **Map Settings** (the round **Map Settings** button on Ride Mode's and Map Mode's map): **Follow Me**, **Zoom Out at the Edge** and **Zoom In at Intersections**. Turn **Zoom Out at the Edge** off and the map centers on your dot and moves with you the first time you near an edge, without zooming out first; it's also on **You** (your picture at the top of Home) under **On the Trail** (**Your Dot on the Map** from 5.0). The zoom switches work while Follow Me is on.
+From 2.1 these switches are also under **Following** in **Map Settings** (the round **Map Settings** button on Group Ride's and Solo Ride's map): **Follow Me**, **Zoom Out at the Edge** and **Zoom In at Intersections**. Turn **Zoom Out at the Edge** off and the map centers on your dot and moves with you the first time you near an edge, without zooming out first; it's also on **You** (your picture at the top of Home) under **On the Trail** (**Your Dot on the Map** from 5.0). The zoom switches work while Follow Me is on.
 :::
 :::
 
@@ -135,8 +135,8 @@ In [Full Map](/help/full-map), **Follow Me** stays on the map as a round arrow b
 :::release 3.1
 - On a very narrow phone with the Tilt tile on, **Follow Me** shows just its arrow, so it fits beside the Tilt tile. It still turns blue while it's following and gets a blue outline when it's paused.
 :::
-- **iPad and Android tablets:** both sit at the bottom of the map, just left of the buttons panel in Ride Mode, and in the bottom corner in Navigate.
-- **Website:** Navigate has **Follow Me** too, and shows your arrow when your browser reports your direction (most phones do while you move; computers usually don't). Ride Mode on the website shows the route instead of a live map, so it has no Follow Me button.
+- **iPad and Android tablets:** both sit at the bottom of the map, just left of the buttons panel in Group Ride, and in the bottom corner in Navigate.
+- **Website:** Navigate has **Follow Me** too, and shows your arrow when your browser reports your direction (most phones do while you move; computers usually don't). Group Ride on the website shows the route instead of a live map, so it has no Follow Me button.
 
 :::release 2.1
 The website has no compass, so on onmylead.com your dot keeps pointing the last way you were heading when you stop.

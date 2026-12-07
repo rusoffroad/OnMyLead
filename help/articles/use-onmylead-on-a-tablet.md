@@ -28,7 +28,7 @@ keywords: [ipad, android tablet, tablet, landscape, split view, sidebar, big scr
 OnMyLead works the same on a tablet as on a phone, with the same account, rides and Pro plan. A tablet just gets layouts made for the bigger screen: the map fills it, and the riders, the ride details and your buttons sit beside the map instead of on top of it.
 
 :::release 2.0
-Using OnMyLead on a tablet or the website is a Pro feature. See [Free and Pro](/help/free-vs-pro). On a Free account, a tablet or the website opens a screen with **Join a Ride**, **Your Rides**, **See OnMyLead Pro** and **Your Account**. Joining a ride, the ride page and Ride Mode always work, so you can follow the leader on any device for free.
+Using OnMyLead on a tablet or the website is a Pro feature. See [Free and Pro](/help/free-vs-pro). On a Free account, a tablet or the website opens a screen with **Join a Ride**, **Your Rides**, **See OnMyLead Pro** and **Your Account**. Joining a ride, the ride page and Group Ride always work, so you can follow the leader on any device for free.
 :::
 
 ## Turn It Either Way
@@ -40,9 +40,9 @@ You can also run OnMyLead next to another app (Split View or Slide Over on an iP
 ## Getting Around
 
 :::release 3.0
-On a tablet, **Home**, **Rides**, **Map Mode**, **Events**, **Social** and **You** run down the left edge of the screen instead of along the bottom. **Map Mode** opens your offroad map full screen.
+On a tablet, **Home**, **Rides**, **Solo Ride**, **Events**, **Social** and **You** run down the left edge of the screen instead of along the bottom. **Solo Ride** opens your offroad map full screen.
 
-On **Home**, with the tablet sideways, **Map Mode**, **Join a Ride**, **Start a Ride** (**Create a Ride** from 4.0), **Events**, **Places to Ride** (from 4.0) and **Customize Home** stay on the left, and your sections (Out Riding Now, Up Next, Your Group, Feed and any others you turned on) are beside them, with **Your Toolkit** at the bottom. Your badges sit at the top, just above the greeting. Upright, it's one column. See [Your Home Screen](/help/home-screen).
+On **Home**, with the tablet sideways, **Solo Ride**, **Join a Ride**, **Start a Ride** (**Create a Ride** from 4.0), **Events**, **Places to Ride** (from 4.0) and **Customize Home** stay on the left, and your sections (Out Riding Now, Up Next, Your Group, Feed and any others you turned on) are beside them, with **Your Toolkit** at the bottom. Your badges sit at the top, just above the greeting. Upright, it's one column. See [Your Home Screen](/help/home-screen).
 
 :::release 5.0
 From 5.0 the rail is **Home**, **Rides**, **Solo Ride**, **Social** and **You** (events are in **Rides**). On **Home**, sideways, **Join a Ride**, **Solo Ride**, **Create** and **Customize Home** are on the left and your sections (**Up Next**, **Rides Near You** and any others you turned on) are on the right. Your badges are on **You**.
@@ -70,7 +70,7 @@ While you're on a live ride (or one that meets within 2 hours), a **Your Ride** 
 When someone invites you to a ride (and you're not on a live ride), a **You're Invited** tile sits there instead, with **Join**. See [Join a Ride](/help/join-a-ride).
 :::
 
-## Ride Mode on a Tablet
+## Group Ride on a Tablet
 
 The live map fills the screen.
 
@@ -84,11 +84,11 @@ Tap **Message** at the top of the buttons panel to type a message to the group. 
 :::
 
 :::release 1.0.3
-On a tablet, Ride Mode's pop-up cards (Share Your Location, **EMERGENCY**) and sheets close when you swipe them down, just like on a phone.
+On a tablet, Group Ride's pop-up cards (Share Your Location, **EMERGENCY**) and sheets close when you swipe them down, just like on a phone.
 :::
 
 :::release 1.0.2
-The round target button at the bottom of the map, just left of the buttons panel, centers the map on you. See [Use Ride Mode](/help/ride-mode).
+The round target button at the bottom of the map, just left of the buttons panel, centers the map on you. See [Use Group Ride](/help/ride-mode).
 
 :::release 2.0
 **Follow Me** sits just left of that button and keeps the map moving with you as you ride. Drag the map to look around and it pauses; tap **Paused** to follow you again. See [Follow Me on the Map](/help/follow-me).
@@ -96,7 +96,7 @@ The round target button at the bottom of the map, just left of the buttons panel
 :::
 
 :::release 1.0.3
-Tap **⤢ Full Map** at the top of the buttons panel to hide the riders list, the ride name and the buttons. A slim bar stays at the bottom right with the route line and **EMERGENCY**. See [Use Ride Mode](/help/ride-mode).
+Tap **⤢ Full Map** at the top of the buttons panel to hide the riders list, the ride name and the buttons. A slim bar stays at the bottom right with the route line and **EMERGENCY**. See [Use Group Ride](/help/ride-mode).
 :::
 
 :::until 2.0
@@ -116,7 +116,7 @@ Once you've joined a ride, the ride and its details stay on the left, and **Map*
 **Leave Ride** is at the bottom of the left side of the ride page, and at the bottom of the **Riders** list in Ride Mode. See [Join a Ride](/help/join-a-ride).
 :::
 :::release 3.1
-**Leave Ride** is near the top of the left side of the ride page, beside **You're Going**, and in Ride Mode under **‹ Exit** and at the bottom of the **Riders** sidebar. See [Join a Ride](/help/join-a-ride).
+**Leave Ride** is near the top of the left side of the ride page, beside **You're Going**, and in Group Ride under **‹ Exit** and at the bottom of the **Riders** sidebar. See [Join a Ride](/help/join-a-ride).
 
 :::release 5.0
 The leader and organizers see a red **✕** beside each rider they can remove in the **Riders** sidebar. See [Organizer Controls](/help/organizer-controls#remove-a-rider).
