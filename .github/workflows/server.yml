@@ -89,6 +89,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Sign-in session settings (read only)
+        run: bash supabase/auth/check-sessions.sh
+
       - name: Database migrations
         if: needs.plan.outputs.migrations == 'true'
         run: |
