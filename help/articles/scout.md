@@ -4,7 +4,7 @@ summary: Scout shows off-road parks, OHV areas, trail systems, trailheads and mo
 category: joining
 order: 15
 release: "2.1"
-updated: 2026-12-06
+updated: 2026-12-07
 sources:
   - app/src/core/home-layout.ts
   - app/src/core/activities.ts

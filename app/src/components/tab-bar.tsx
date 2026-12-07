@@ -41,7 +41,7 @@ function MapKey({ rail }: { rail: boolean }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={tr('Map Mode. Open your offroad map')}
+      accessibilityLabel={tr('Solo Ride. Open your offroad map')}
       onPress={() => {
         if (Platform.OS === 'ios') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
         router.push('/nav' as Href);
@@ -56,7 +56,7 @@ function MapKey({ rail }: { rail: boolean }) {
           <Icon name="map" size={26} color="#fff" strokeWidth={2.3} />
         </View>
       )}
-      <Text style={[styles.label, styles.mapLabel]} numberOfLines={1}>{tr('Map Mode')}</Text>
+      <Text style={[styles.label, styles.mapLabel]} numberOfLines={1}>{tr('Solo Ride')}</Text>
     </Pressable>
   );
 }

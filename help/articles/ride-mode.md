@@ -58,6 +58,10 @@ screenshots:
     shows: app/src/app/ride/[id]/live.tsx
 ---
 
+:::release 5.0
+**From 5.0, Ride Mode is called Group Ride.** It's the same screen with your group on the map, opened with **Open Group Ride** or the Your Ride bar. Riding on your own is a **Solo Ride** (called Map Mode before 5.0).
+:::
+
 Ride Mode is the screen you use on the trail. It puts the whole group on one map, shows how fresh each rider's position is, places everyone along the route, and gives you big one-tap buttons for telling the group what's going on. Ride Mode is free on every plan.
 
 ![Ride Mode with the route strip and status buttons](/help/img/live.webp)
@@ -70,7 +74,7 @@ Ride Mode opens once the organizer starts the ride.
 - **Riders:** once the ride is live, open the ride page and tap **Enter Ride Mode**. Riders on the ride also get a notification when the ride starts.
 
 :::release 5.0
-Left Ride Mode to check something else? Tap the red **Your Ride** bar on top of the tab bar (on a tablet sideways, the **Your Ride** tile at the bottom of the left rail) to go straight back in, from any tab, for as long as the ride is live. See [Back to Your Ride](/help/home-screen#back-to-your-ride).
+Left Group Ride to check something else? Tap the red **Your Ride** bar on top of the tab bar (on a tablet sideways, the **Your Ride** tile at the bottom of the left rail) to go straight back in, from any tab, for as long as the ride is live. See [Back to Your Ride](/help/home-screen#back-to-your-ride).
 :::
 
 :::release 1.0.3
@@ -271,7 +275,7 @@ A rider whose phone shares only a rough spot shows **Approximate Location**. The
 Tap **Navigate** next to a live rider, or **Go to Last Seen** for a rider whose spot is old, to get directions to them in your maps app.
 
 :::release 5.0
-If you're the organizer, a co-organizer or the leader, a red **✕** beside a rider takes them off the ride, for someone who went home without tapping **Leave Ride**. Tap it, then **Remove**. See [Organizer Controls](/help/organizer-controls#remove-a-rider). If the leader takes you off a ride, Ride Mode says **You're Off This Ride** and goes back to Home; you can join again from the ride page.
+If you're the organizer, a co-organizer or the leader, a red **✕** beside a rider takes them off the ride, for someone who went home without tapping **Leave Ride**. Tap it, then **Remove**. See [Organizer Controls](/help/organizer-controls#remove-a-rider). If the leader takes you off a ride, Group Ride says **You're Off This Ride** and goes back to Home; you can join again from the ride page.
 :::
 
 ## See Where You Are on the Route
@@ -307,7 +311,7 @@ Every rider who is sharing has a dot on the leader line, strung out in running o
 - A hollow dot is a rider off the route. A grey dashed dot is where a rider was last seen.
 - Tap a dot to see who it is and their place, such as "Mia · 3rd of 6 · 0.4 mi behind the leader".
 :::release 5.0
-- If you're leading (or you're the organizer or a co-organizer), tapping another rider's dot here or on the map also asks **Make {Name} the Leader?** Tap **Make Leader** to pass them the lead, or **Cancel**. See [Pass the Lead in Ride Mode](/help/leader-sweep-and-tail-gunner#pass-the-lead-in-ride-mode).
+- If you're leading (or you're the organizer or a co-organizer), tapping another rider's dot here or on the map also asks **Make {Name} the Leader?** Tap **Make Leader** to pass them the lead, or **Cancel**. See [Pass the Lead in Group Ride](/help/leader-sweep-and-tail-gunner#pass-the-lead-in-ride-mode).
 :::
 - Riders who aren't sharing their location aren't on the line.
 - With a big group, the dots get smaller to fit the line.
@@ -389,7 +393,7 @@ The bar also has **Controls**, with a badge counting any other alerts. Tap it, o
 :::
 
 :::release 5.0
-The bar also has **Exit Full Map**, with a badge counting any other alerts. Tap it, or swipe the bar up, to bring back the status buttons, quick replies and everything else. Every other button on the map (Map Settings, **Center on Me**, **Follow Me**, the Tilt tile) tucks away too; the map keeps following you, and tapping a trail line still shows its card. Your phone remembers Full Map, so Ride Mode opens the same way next time. See [Full Map](/help/full-map).
+The bar also has **Exit Full Map**, with a badge counting any other alerts. Tap it, or swipe the bar up, to bring back the status buttons, quick replies and everything else. Every other button on the map (Map Settings, **Center on Me**, **Follow Me**, the Tilt tile) tucks away too; the map keeps following you, and tapping a trail line still shows its card. Your phone remembers Full Map, so Group Ride opens the same way next time. See [Full Map](/help/full-map).
 :::
 :::
 

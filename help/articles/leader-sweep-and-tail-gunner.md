@@ -69,13 +69,13 @@ There's only one tail gunner at a time. Picking someone new moves the job to the
 :::release 5.0
 ## Remove a Rider Who Left
 
-A rider who went home without tapping **Leave Ride** stays on the ride. The organizer, a co-organizer or a rider made leader can take them off: on the ride page tap **Riders**, tap their name and tap **Remove From Ride**, or in Ride Mode tap the red **✕** beside their name in the **Riders** list. Leaders and co-organizers can remove riders and the tail gunner; only the organizer can remove a leader or co-organizer. See [Organizer Controls](/help/organizer-controls#remove-a-rider).
+A rider who went home without tapping **Leave Ride** stays on the ride. The organizer, a co-organizer or a rider made leader can take them off: on the ride page tap **Riders**, tap their name and tap **Remove From Ride**, or in Group Ride tap the red **✕** beside their name in the **Riders** list. Leaders and co-organizers can remove riders and the tail gunner; only the organizer can remove a leader or co-organizer. See [Organizer Controls](/help/organizer-controls#remove-a-rider).
 :::
 
 :::release 5.0
-## Pass the Lead in Ride Mode
+## Pass the Lead in Group Ride
 
-Whoever is leading can hand the lead to another rider without leaving Ride Mode. The organizer and co-organizers can do it too, for example if the leader's phone died.
+Whoever is leading can hand the lead to another rider without leaving Group Ride. The organizer and co-organizers can do it too, for example if the leader's phone died.
 
 1. Tap the rider's dot, either on the map or on the leader line at the bottom.
 2. Tap **Make Leader**. The confirm is there so a bump while riding can't hand off the lead.

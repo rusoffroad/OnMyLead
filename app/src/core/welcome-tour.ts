@@ -72,7 +72,7 @@ export const TOUR_CARDS: TourCard[] = [
     id: 'live',
     image: 'live',
     title: 'Everyone on One Live Map',
-    body: 'In Ride Mode you see every rider on the map: who is up front, who is at the back, and who got separated.',
+    body: 'In Group Ride you see every rider on the map: who is up front, who is at the back, and who got separated.',
   },
   {
     id: 'status',
@@ -91,7 +91,7 @@ export const TOUR_CARDS: TourCard[] = [
   {
     id: 'mapMode',
     image: 'mapMode',
-    title: 'Map Mode for Solo Rides',
+    title: 'Solo Ride',
     body: 'Trails, speed, elevation, recording and offline maps. Map Features show what matters for your activity. Turn any trail into a group ride when friends want in.',
     flags: ['nav_mode'],
   },
@@ -99,7 +99,7 @@ export const TOUR_CARDS: TourCard[] = [
     id: 'weather',
     image: 'weather',
     title: 'Weather Before It Hits',
-    body: 'Tap the temperature in Ride Mode or Map Mode for the hourly and 7-day forecast and weather alerts. Weather Radar shows storms moving over your map. Turn them on in Map Settings. U.S. only.',
+    body: 'Tap the temperature in Group Ride or Solo Ride for the hourly and 7-day forecast and weather alerts. Weather Radar shows storms moving over your map. Turn them on in Map Settings. U.S. only.',
     isNew: true,
     pro: 'Weather Radar',
     flags: ['weather_forecast', 'weather_radar'],

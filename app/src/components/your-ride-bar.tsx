@@ -23,7 +23,7 @@ function open(ride: CurrentRide) {
 
 function label(ride: CurrentRide) {
   return ride.live
-    ? t('Back to your ride, {name}. It’s live. Opens Ride Mode', { name: ride.name })
+    ? t('Back to your ride, {name}. It’s live. Opens Group Ride', { name: ride.name })
     : t('Back to your ride, {name}. {when}. Opens the ride', { name: ride.name, when: currentRideLine(ride) });
 }
 

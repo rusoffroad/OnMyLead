@@ -92,7 +92,7 @@ function TiltMeter() {
       />
       <BigToggle
         name={tr('Tilt Meter')} icon="tilt" ink={Colors.sky} on={settings.show} onChange={setTiltShown}
-        onText={tr('Roll and pitch on this screen and in Map Mode and Ride Mode.')}
+        onText={tr('Roll and pitch on this screen and in Solo Ride and Group Ride.')}
         offText={tr('No tilt tile, readings or tilt warnings. Crash Alert still works.')}
       />
 
@@ -138,7 +138,7 @@ function TiltMeter() {
             <Text style={styles.cardTitle}>{tr('Crash Alert')}</Text>
           </View>
           <ThemedText type="small" themeColor="textSecondary">
-            {tr('In Ride Mode, a hard hit or a rollover followed by a stop starts a 60 second countdown. If you don’t tap I’m OK, your group gets an EMERGENCY alert with your location. A dropped phone doesn’t set it off.')}
+            {tr('In Group Ride, a hard hit or a rollover followed by a stop starts a 60 second countdown. If you don’t tap I’m OK, your group gets an EMERGENCY alert with your location. A dropped phone doesn’t set it off.')}
           </ThemedText>
           <View accessibilityRole="radiogroup" style={{ gap: Spacing.one, opacity: crash.enabled ? 1 : 0.5 }}>
             <Text style={styles.rowTitle}>{tr('Sensitivity')}</Text>
@@ -147,7 +147,7 @@ function TiltMeter() {
             ))}
           </View>
           <ThemedText type="small" themeColor="textSecondary">
-            {tr('Crash Alert tells your group only. It doesn’t call 911 or emergency services. It works while Ride Mode is open, and with no signal the alert sends as soon as your phone reconnects.')}
+            {tr('Crash Alert tells your group only. It doesn’t call 911 or emergency services. It works while Group Ride is open, and with no signal the alert sends as soon as your phone reconnects.')}
           </ThemedText>
         </View>
       </View>
@@ -160,7 +160,7 @@ function CrashToggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => 
   return (
     <BigToggle
       name={tr('Crash Alert')} icon="warning" ink={RideColors.red} on={on} onChange={onChange}
-      onText={tr('Watching for a crash while Ride Mode is open.')}
+      onText={tr('Watching for a crash while Group Ride is open.')}
       offText={tr('Your group won’t be told automatically if you crash.')}
     />
   );

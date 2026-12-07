@@ -88,7 +88,7 @@ export function RateTrailSheet({ trail, ridden, onClose, onRated }: {
                       <Text style={styles.q}>{t('Rode It? How Accurate Is the Line?')}</Text>
                       <ThemedText type="small" themeColor="textSecondary">
                         {ridden && ridden > 0
-                          ? t('You followed {v} of it in Map Mode.', { v: feetOrMiles(ridden) })
+                          ? t('You followed {v} of it in Solo Ride.', { v: feetOrMiles(ridden) })
                           : t('Only rate this if you rode it. Does the line on the map match the trail on the ground?')}
                       </ThemedText>
                       <StarInput label={t('Line accuracy')} value={accuracy} onChange={setAccuracy} words={ACCURACY_WORDS} color={RIDER_TRAIL_INK} />

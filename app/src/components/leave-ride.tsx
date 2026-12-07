@@ -32,7 +32,7 @@ type Props = {
   sharing?: boolean;
   /** Called once the rider is off the ride (or the ride is cancelled). */
   onLeft: (what: 'left' | 'cancelled') => void;
-  /** 'bar' is the full-width button; 'dark' fits Ride Mode's dark panels; 'chip' is the short button in Your Spot. */
+  /** 'bar' is the full-width button; 'dark' fits Group Ride's dark panels; 'chip' is the short button in Your Spot. */
   look?: 'bar' | 'dark' | 'chip';
   /** Kinds this screen already offers another way (the ride page has its own No Thanks for invites). */
   skip?: LeaveKind[];

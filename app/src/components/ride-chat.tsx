@@ -149,7 +149,7 @@ export function RideChat({
       ) : (
         <>
           <ThemedText type="small" themeColor="textSecondary">
-            {t('Only riders on this ride can see this. Don’t type while driving: Ride Mode has one-tap replies.')}
+            {t('Only riders on this ride can see this. Don’t type while driving: Group Ride has one-tap replies.')}
           </ThemedText>
           {messages.length > visible.length ? (
             <Button title={t('Show {v} Earlier', { v: messages.length - visible.length })} kind="secondary" onPress={() => setShowAll(true)} />

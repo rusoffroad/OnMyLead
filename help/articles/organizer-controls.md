@@ -72,7 +72,7 @@ Remember to tap **End Ride for Everyone** when you're done, so location sharing 
 Someone joined and then went home without tapping **Leave Ride**? They still show on the roster and on the map at their last spot until you take them off.
 
 - **On the ride page:** open **Riders**, tap their name and tap **Remove From Ride**, then **Remove**.
-- **In Ride Mode:** open the **Riders** list (tap **Together** or **Separated** at the top; on a tablet it's the sidebar on the left) and tap the red **✕** beside their name, then **Remove**.
+- **In Group Ride:** open the **Riders** list (tap **Together** or **Separated** at the top; on a tablet it's the sidebar on the left) and tap the red **✕** beside their name, then **Remove**.
 
 They come off the ride and the map right away, their location stops sharing with the group, and if the ride was full the next rider on the waitlist gets the spot. They get a notification that they're off the ride and can join again from the ride page. Removing a rider needs service.
 

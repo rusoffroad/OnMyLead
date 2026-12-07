@@ -58,7 +58,7 @@ function SirenScreen({ calls }: { calls: EmergencyCall[] }) {
             onPress={showMe}
             accessibilityRole="button"
             accessibilityLabel={t('Show Me Where')}
-            accessibilityHint={t('Silences the siren and opens Ride Mode with their location')}
+            accessibilityHint={t('Silences the siren and opens Group Ride with their location')}
             style={({ pressed }) => [styles.show, pressed && { opacity: 0.85 }]}>
             <Text style={styles.showText}>{t('Show Me Where')}</Text>
           </Pressable>

@@ -65,7 +65,7 @@ export default function OfflineMaps() {
     return (
       <Screen>
         <Stack.Screen options={{ title: t('Offline Maps') }} />
-        <ThemedText themeColor="textSecondary">{t('Offline maps are in the iPhone app, where Ride Mode can use them with no signal.')}</ThemedText>
+        <ThemedText themeColor="textSecondary">{t('Offline maps are in the iPhone app, where Group Ride can use them with no signal.')}</ThemedText>
       </Screen>
     );
   }
@@ -77,7 +77,7 @@ export default function OfflineMaps() {
       <View style={styles.hero}>
         <Text style={styles.heroTitle}>{t('Maps for No Signal')}</Text>
         <Text style={styles.heroBody}>
-          {t('Download an area or a ride before you leave. Ride Mode switches to it on its own when the signal drops.')}
+          {t('Download an area or a ride before you leave. Group Ride switches to it on its own when the signal drops.')}
         </Text>
         <View style={styles.gauge} accessible accessibilityLabel={t('{v} of maps saved{v2}', { v: formatBytes(used), v2: free != null ? `, ${formatBytes(free)} free on this phone` : '' })}>
           <Text style={styles.gaugeBig}>{maps.length ? formatBytes(used) : t('None Yet')}</Text>

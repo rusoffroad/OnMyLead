@@ -33,7 +33,7 @@ export default function BatteryScreen() {
     setError(null);
     setBatteryMode(next);
     // A share that is running switches now, not at the next share.
-    applyBatteryPlan().catch(() => setError(t('Saved, but your current share didn’t switch over. Open Ride Mode to restart sharing with the new setting.')));
+    applyBatteryPlan().catch(() => setError(t('Saved, but your current share didn’t switch over. Open Group Ride to restart sharing with the new setting.')));
   }
 
   return (

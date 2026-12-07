@@ -63,7 +63,7 @@ function RadioPage() {
 
       {r.saved ? (
         <ThemedText type="small" themeColor="textSecondary">
-          {r.sharing ? t('Sharing over the radio on this ride.') : t('Goes to work when you open Ride Mode with Bluetooth Sharing on.')}
+          {r.sharing ? t('Sharing over the radio on this ride.') : t('Goes to work when you open Group Ride with Bluetooth Sharing on.')}
           {r.heard || r.sent ? ` ${t('Heard {heard}, sent {sent} this ride.', { heard: r.heard, sent: r.sent })}` : ''}
         </ThemedText>
       ) : null}

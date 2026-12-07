@@ -116,7 +116,7 @@ export const FEATURE_NAMES: Record<FeatureKey, string> = {
   waypoints: 'Add Waypoints and Planned Stops',
   directions: 'Directions in Apple or Google Maps',
   map_layers: 'Map Layers',
-  map_mode: 'Unlimited Map Mode',
+  map_mode: 'Unlimited Solo Rides',
   custom_trails: 'Map a Custom Trail',
   save_trails: 'Save Trails to My Trails',
   rate_trails: 'Rate Trails',

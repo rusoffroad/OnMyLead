@@ -89,7 +89,7 @@ export function TrailsBlock({ trails }: { trails: SpotTrails }) {
           ))}
         </View>
       ) : null}
-      <ThemedText type="small" themeColor="textSecondary">{t('Levels are the park’s own ratings. Trails show on the map in Map Mode and Ride Mode.')}</ThemedText>
+      <ThemedText type="small" themeColor="textSecondary">{t('Levels are the park’s own ratings. Trails show on the map in Solo Ride and Group Ride.')}</ThemedText>
     </View>
   );
 }

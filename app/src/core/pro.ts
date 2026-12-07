@@ -61,7 +61,7 @@ export const FEATURE_INFO: Record<FeatureKey, { title: string; body: string; var
   },
   offline_maps: {
     title: 'Offline Maps',
-    body: 'Download satellite, topo and trail maps so Ride Mode keeps working with no signal. Maps already on your phone keep working on Free.',
+    body: 'Download satellite, topo and trail maps so Group Ride keeps working with no signal. Maps already on your phone keep working on Free.',
   },
   saved_groups: {
     title: 'Saved Riding Groups',
@@ -90,7 +90,7 @@ export const FEATURE_INFO: Record<FeatureKey, { title: string; body: string; var
   },
   record_trails: {
     title: 'Record Your Trails',
-    body: 'Ride and Map Mode draws your line, with distance, climb and time. The offroad map, following trails, measuring and rating trails stay free.',
+    body: 'Ride and OnMyLead draws your line, with distance, climb and time. The offroad map, following trails, measuring and rating trails stay free.',
   },
   share_trails: {
     title: 'Share Your Trails',
@@ -114,11 +114,11 @@ export const FEATURE_INFO: Record<FeatureKey, { title: string; body: string; var
   },
   quick_replies: {
     title: 'My Quick Replies',
-    body: 'Save the messages you send most as My Quick Replies, one tap away in Ride Mode. Typing your own message, the status buttons, Need Help and EMERGENCY stay free.',
+    body: 'Save the messages you send most as My Quick Replies, one tap away in Group Ride. Typing your own message, the status buttons, Need Help and EMERGENCY stay free.',
   },
   music_controls: {
     title: 'Music Controls',
-    body: 'Play, pause, skip and change the volume from Ride Mode and Map Mode without leaving the map. Your music app itself stays free to use.',
+    body: 'Play, pause, skip and change the volume from Group Ride and Solo Ride without leaving the map. Your music app itself stays free to use.',
   },
   vote_polls: {
     title: 'Vote on Ride Polls',
@@ -141,8 +141,8 @@ export const FEATURE_INFO: Record<FeatureKey, { title: string; body: string; var
     body: 'Switch between satellite, topo and the trails layer with trail names and closures. The standard map stays free.',
   },
   map_mode: {
-    title: 'Unlimited Map Mode',
-    body: 'Free includes hours of Map Mode every month. Pro has no limit. Riding with a group in Ride Mode is always unlimited.',
+    title: 'Unlimited Solo Rides',
+    body: 'Free includes hours of Solo Ride every month. Pro has no limit. Group rides are always unlimited.',
   },
   custom_trails: {
     title: 'Map a Custom Trail',
@@ -170,7 +170,7 @@ export const FEATURE_INFO: Record<FeatureKey, { title: string; body: string; var
   },
   sync: {
     title: 'Sync Across Devices',
-    body: 'Your settings and Map Mode trails follow you to every phone, tablet and the website. Your account and rides are on every device for free.',
+    body: 'Your settings and Solo Ride trails follow you to every phone, tablet and the website. Your account and rides are on every device for free.',
   },
   themes: {
     title: 'Themes and Light Mode',
@@ -198,7 +198,7 @@ export const FEATURE_INFO: Record<FeatureKey, { title: string; body: string; var
   },
   carplay: {
     title: 'CarPlay',
-    body: 'See your group and send status taps from your car’s screen. Ride Mode, status taps and EMERGENCY stay free on your phone.',
+    body: 'See your group and send status taps from your car’s screen. Group Ride, status taps and EMERGENCY stay free on your phone.',
   },
   places: {
     title: 'Places to Ride',
@@ -206,7 +206,7 @@ export const FEATURE_INFO: Record<FeatureKey, { title: string; body: string; var
   },
   terrain_3d: {
     title: '3D Terrain',
-    body: 'See the hills and canyons in 3D with contours and peaks in Ride Mode and Map Mode. The standard map stays free.',
+    body: 'See the hills and canyons in 3D with contours and peaks in Group Ride and Solo Ride. The standard map stays free.',
   },
   garage: {
     title: 'Your Whole Garage',
@@ -239,7 +239,7 @@ export const COMPARISON_BEFORE_4: ComparisonRow[] = [
   { label: 'Join Rides and Follow the Leader', free: 'Unlimited', pro: 'Unlimited' },
   { label: 'Live Tracking, SOS, Crash Alert and Ride Bubble', free: true, pro: true },
   { label: 'Ride Chat', free: true, pro: true },
-  { label: 'Map Mode', free: '8 Hours a Month', pro: 'Unlimited' },
+  { label: 'Solo Ride', free: '8 Hours a Month', pro: 'Unlimited' },
   { label: 'Social Feed: See, Like and Read Comments', free: true, pro: true },
   { label: 'Badges, Events and Friends', free: true, pro: true },
   { label: 'Draw Routes, Waypoints and Directions', free: false, pro: true },
@@ -277,7 +277,7 @@ export const COMPARISON_4: ComparisonRow[] = [
   { label: 'Ride Chat, Group Chat, Messages and Poll Voting', free: true, pro: true },
   { label: 'Friends, Badges, the Feed and Events', free: true, pro: true },
   { label: 'Forecast and Weather Alerts Where You Are', free: true, pro: true },
-  { label: 'Map Mode', free: `${FREE_MAP_HOURS_4} Hours a Month`, pro: 'Unlimited' },
+  { label: 'Solo Ride', free: `${FREE_MAP_HOURS_4} Hours a Month`, pro: 'Unlimited' },
   { label: 'Create Rides', free: false, pro: 'Unlimited' },
   { label: 'Draw Routes, Waypoints and Directions', free: false, pro: true },
   { label: 'Import Waypoints From Other Map Apps', free: false, pro: true },

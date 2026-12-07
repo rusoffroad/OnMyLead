@@ -26,6 +26,10 @@ related: [welcome-tour, home-screen, sign-in, ride-name-and-profile, create-a-ri
 keywords: [install, download, new, start, tabs, home, first time, setup, permissions, website, iphone, ipad]
 ---
 
+:::release 5.0
+**New names in 5.0:** Map Mode is now **Solo Ride** and Ride Mode is now **Group Ride**.
+:::
+
 OnMyLead is a group ride app for off-road riders. The leader creates a ride, the crew joins with a code, link or QR code, and on the trail everyone shares one live map, a group chat and quick taps like **Need Fuel** and **Flat Tire** that tell the whole group at once.
 
 ## Get the App
@@ -74,7 +78,7 @@ Along the bottom of the screen: **Home**, **Rides**, the raised blue **Map Mode*
 Your home screen: **Map Mode** first, then **Join a Ride** (the big red card), **Start a Ride** (**Create a Ride** from 4.0) and **Events**, then (from 4.0) **Places to Ride**, then the sections you choose, like **Out Riding Now**, **Up Next**, **Your Group** and your **Feed**. Tap **Customize Home** at the bottom to change them. The bell and your picture at the top open your notifications and **You** (your profile, settings, Garage and tools). See [Your Home Screen](/help/home-screen).
 
 :::release 5.0
-From 5.0 the tabs are **Home**, **Rides**, the **Map Mode** key, **Social** and **You** (**Events** moved into **Rides**). Home starts with **Join a Ride**, then **Ride Solo** (opens Map Mode) and **Create** (a group ride or an event), then **Up Next** and **Rides Near You**. The other sections are still in **Customize Home**. **Rides** has **Group Rides**, **Events** and **Places to Ride** at the top. See [Your Home Screen](/help/home-screen).
+From 5.0 the tabs are **Home**, **Rides**, the **Solo Ride** key, **Social** and **You** (**Events** moved into **Rides**). Home starts with **Join a Ride**, then **Solo Ride** and **Create** (a group ride or an event), then **Up Next** and **Rides Near You**. The other sections are still in **Customize Home**. **Rides** has **Group Rides**, **Events** and **Places to Ride** at the top. See [Your Home Screen](/help/home-screen).
 :::
 
 ### Rides

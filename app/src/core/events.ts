@@ -30,7 +30,7 @@ export const EVENT_OR_RIDE = {
   link: 'What’s the Difference?',
   ride: {
     title: 'Public Ride',
-    text: 'One ride on one day: a leader, a meeting point and a time. Anyone nearby finds it in Find a Ride, joins, and rides together in Ride Mode.',
+    text: 'One ride on one day: a leader, a meeting point and a time. Anyone nearby finds it in Find a Ride, joins, and rides together in Group Ride.',
   },
   event: {
     title: 'Event',

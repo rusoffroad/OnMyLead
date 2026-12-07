@@ -351,7 +351,7 @@ export function Showcase() {
           <div className="more-grid">
             <div className="more-list">
               {SHOWCASE_REDESIGN_5 ? (
-                <Feature title="Open the App. Start Riding.">Home leads with the three things you open it for: Join a Ride with the code from your leader, Ride Solo on your own map, and Create a group ride or event. Along the bottom: Home, Rides (group rides, events and places to ride in one spot), the Map Mode key, Social and You. Everything else is one tap away, and nothing was taken out.</Feature>
+                <Feature title="Open the App. Start Riding.">Home leads with the three things you open it for: Join a Ride with the code from your leader, Solo Ride on your own map, and Create a group ride or event. Along the bottom: Home, Rides (group rides, events and places to ride in one spot), the Solo Ride key, Social and You. Riding with friends is a Group Ride: everyone on one map. Everything else is one tap away, and nothing was taken out.</Feature>
               ) : (
                 <Feature title="Nothing Buried">Four tabs along the bottom: Rides, Find, Groups and You. Every ride opens in four parts, Details, Map, Riders and Chat, with what to do next right under its name. Any sheet swipes down to close, and times take a few taps, no typing.</Feature>
               )}

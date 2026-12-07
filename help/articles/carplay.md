@@ -18,6 +18,10 @@ related: [ride-mode, navigation-mode, status-buttons, emergency-and-safety, ride
 keywords: [carplay, car play, car screen, dashboard, truck, jeep, car, apple carplay, android auto, head unit, infotainment]
 ---
 
+:::release 5.0
+In the app, Map Mode is called **Solo Ride** and Ride Mode is called **Group Ride** from 5.0. The car screen keeps its own words.
+:::
+
 If your truck, Jeep or car has Apple CarPlay, OnMyLead shows on the car's screen during a ride. You get big buttons for the status taps you use most, your group, and EMERGENCY, so you can keep your phone in the mount and your eyes on the trail.
 
 CarPlay works with iPhone. iPad, Android phones and Android tablets don't have it, and OnMyLead doesn't support Android Auto.

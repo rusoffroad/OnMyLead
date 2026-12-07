@@ -203,7 +203,7 @@ export default function You() {
 
       <MenuGroup title={t('On the Trail')}>
         {navOn ? (
-          <MenuRow icon="map" color={RIDER_TRAIL_INK} title={t('Map Mode')} detail={myTrails.length ? `${t('Your offroad map')}. ${myTrails.length === 1 ? t('1 trail') : t('{n} trails', { n: myTrails.length })}` : t('Your offroad map: trails, record, draw')} onPress={() => router.push('/nav')} />
+          <MenuRow icon="map" color={RIDER_TRAIL_INK} title={t('Solo Ride')} detail={myTrails.length ? `${t('Your offroad map')}. ${myTrails.length === 1 ? t('1 trail') : t('{n} trails', { n: myTrails.length })}` : t('Your offroad map: trails, record, draw')} onPress={() => router.push('/nav')} />
         ) : null}
         <MenuRow
           icon="map"
@@ -241,7 +241,7 @@ export default function You() {
           icon="follow"
           color={Colors.sky}
           title={t('Follow Me on Maps')}
-          detail={followMe ? t('The map keeps your dot in view in Ride Mode and Map Mode') : t('Off. The map stays where you put it')}
+          detail={followMe ? t('The map keeps your dot in view in Group Ride and Solo Ride') : t('Off. The map stays where you put it')}
           right={
             <Switch
               value={followMe}
@@ -335,7 +335,7 @@ export default function You() {
           icon="voice"
           color={Colors.sky}
           title={t('Voice')}
-          detail={voiceChoice === AUTO_VOICE ? t('Automatic. The most natural voice on this device reads Ride Mode alerts') : t('Your pick reads Ride Mode alerts')}
+          detail={voiceChoice === AUTO_VOICE ? t('Automatic. The most natural voice on this device reads Group Ride alerts') : t('Your pick reads Group Ride alerts')}
           onPress={() => router.push('/voice')}
         />
         {musicAvailable && musicFlag ? (
@@ -343,7 +343,7 @@ export default function You() {
             icon="music"
             color={Colors.sky}
             title={t('Music Controls')}
-            detail={musicMine ? t('A Music button in Ride Mode and Map Mode: play, pause, skip and volume') : t('Hidden. Turn it on for a Music button in Ride Mode and Map Mode')}
+            detail={musicMine ? t('A Music button in Group Ride and Solo Ride: play, pause, skip and volume') : t('Hidden. Turn it on for a Music button in Group Ride and Solo Ride')}
             right={
               <Switch
                 value={musicMine}
@@ -365,7 +365,7 @@ export default function You() {
             detail={!bluetoothMine
               ? t('Off. Turn it on to keep sharing with nearby riders when there is no service')
               : bluetoothPro
-                ? t('With no service, Ride Mode passes spots and alerts to nearby riders on your ride')
+                ? t('With no service, Group Ride passes spots and alerts to nearby riders on your ride')
                 : t('With no service, your phone passes alerts along for your group and sends EMERGENCY. Spots and messages over Bluetooth are Pro.')}
             right={
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>

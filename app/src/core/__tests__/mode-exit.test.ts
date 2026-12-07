@@ -13,9 +13,9 @@ describe('Exit Ride Mode and Map Mode', () => {
     expect(rideExitAsks(false)).toBe(false);
     expect(rideExitAsks(true)).toBe(true);
     const p = rideExitPrompt('Moab Saturday');
-    expect(p.title).toBe('Exit Ride Mode?');
+    expect(p.title).toBe('Exit Group Ride?');
     expect(p.message).toContain('You stay on Moab Saturday');
-    expect([p.keep, p.stop, p.stay]).toEqual(['Exit and Keep Sharing', 'Stop Sharing and Exit', 'Stay in Ride Mode']);
+    expect([p.keep, p.stop, p.stay]).toEqual(['Exit and Keep Sharing', 'Stop Sharing and Exit', 'Stay in Group Ride']);
   });
 
   it('Exit offers Leave Ride to a rider who can leave, but Android back stays quick', () => {
@@ -25,7 +25,7 @@ describe('Exit Ride Mode and Map Mode', () => {
     expect(rideExitAsks(false, false)).toBe(false);
     const p = rideExitPrompt('Moab Saturday', false);
     expect(p.message).toBe('You stay on Moab Saturday. Come back any time from Home or the ride page.');
-    expect(p.keep).toBe('Exit Ride Mode');
+    expect(p.keep).toBe('Exit Group Ride');
     expect(p.stop).toBeNull();
     expect(p.done).toMatch(/Leaving takes you off it/);
   });
@@ -56,7 +56,7 @@ describe('Exit Ride Mode and Map Mode', () => {
     expect(mapExitPrompt({ paused: true })).toBeNull();
     const p = mapExitPrompt({ paused: false });
     expect(p?.confirm).toBe('Pause and Exit');
-    expect(p?.stay).toBe('Stay in Map Mode');
+    expect(p?.stay).toBe('Stay in Solo Ride');
   });
 
   it('Android back closes Full Map, then the search, then exits', () => {

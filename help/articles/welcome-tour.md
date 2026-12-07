@@ -4,7 +4,7 @@ summary: A quick tour of OnMyLead that shows once when you first open the app, a
 category: getting-started
 order: 15
 release: "4.0"
-updated: 2026-11-19
+updated: 2026-12-07
 sources:
   - app/src/components/welcome-tour.tsx
   - app/src/core/welcome-tour.ts

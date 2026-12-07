@@ -29,7 +29,7 @@ describe('Map Mode time on Free', () => {
 
   it('says how much is left in plain words', () => {
     expect(mapTimeLeftText(null)).toBeNull();
-    expect(mapTimeLeftText(0)).toBe('No Map Mode Time Left This Month');
+    expect(mapTimeLeftText(0)).toBe('No Solo Ride Time Left This Month');
     expect(mapTimeLeftText(8 * 3600)).toBe('8 h Left This Month');
     expect(mapTimeLeftText(5 * 3600 + 20 * 60)).toBe('5 h 20 m Left This Month');
     expect(mapTimeLeftText(45 * 60 - 10)).toBe('45 m Left This Month');
