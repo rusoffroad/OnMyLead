@@ -156,10 +156,12 @@ export function MapMoreSheet({
 
 /**
  * Tools, in Ride Mode (redesign stage 3): Full Map, Directions and Add Waypoint, which used to float
- * over the map, plus Music. Pressing and holding the map still drops a waypoint.
+ * over the map, plus Music. Pressing and holding the map still drops a waypoint. The organizer and
+ * co-organizers also get End Ride for Everyone at the bottom while the ride is live (Chris
+ * 2026-12-07: end the ride from the map), the same action as in the Exit sheet; it asks first.
  */
 export function RideToolsSheet({
-  visible, onClose, onFullMap, onDirections, onAddWaypoint, onMusic,
+  visible, onClose, onFullMap, onDirections, onAddWaypoint, onMusic, onEndRide,
 }: {
   visible: boolean;
   onClose: () => void;
@@ -169,6 +171,8 @@ export function RideToolsSheet({
   /** Shown to riders who can add waypoints to this ride. */
   onAddWaypoint?: () => void;
   onMusic?: () => void;
+  /** Organizer and co-organizers of a live ride: End Ride for Everyone (asks first). */
+  onEndRide?: () => void;
 }) {
   const then = (fn: () => void) => () => {
     onClose();
@@ -185,23 +189,32 @@ export function RideToolsSheet({
           <Row icon="pin" title={t('Add Waypoint')} detail={t('Drop one at your location. You can also press and hold the map')} pro="waypoints" onPress={then(onAddWaypoint)} />
         ) : null}
         {onMusic ? <Row icon="music" title={t('Music')} detail={t('Play, pause and skip without leaving the map')} onPress={then(onMusic)} /> : null}
+        {onEndRide ? (
+          <Row
+            icon="flag"
+            title={t('End Ride for Everyone')}
+            detail={t('Ride over? Ends it for the whole group and closes Group Ride. Asks first')}
+            danger
+            onPress={then(onEndRide)}
+          />
+        ) : null}
       </View>
     </BottomSheet>
   );
 }
 
-function Row({ icon, title, detail, pro, busy, onPress }: { icon: IconName; title: string; detail: string; pro?: FeatureKey; busy?: boolean; onPress: () => void }) {
+function Row({ icon, title, detail, pro, busy, danger, onPress }: { icon: IconName; title: string; detail: string; pro?: FeatureKey; busy?: boolean; danger?: boolean; onPress: () => void }) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`${title}. ${detail}`}
       disabled={busy}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, (pressed || busy) && { opacity: 0.85 }]}>
-      <Icon name={icon} size={22} color={Colors.textSecondary} />
+      style={({ pressed }) => [styles.row, danger && styles.rowDanger, (pressed || busy) && { opacity: 0.85 }]}>
+      <Icon name={icon} size={22} color={danger ? Colors.danger : Colors.textSecondary} />
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          <Text style={styles.rowTitle} numberOfLines={1}>{title}</Text>
+          <Text style={[styles.rowTitle, danger && { color: Colors.danger }]} numberOfLines={1}>{title}</Text>
           {pro ? <ProTag feature={pro} style={{ alignSelf: 'auto' }} /> : null}
         </View>
         <Text style={styles.rowDetail} numberOfLines={2}>{detail}</Text>
@@ -227,6 +240,7 @@ const styles = themedStyles(() => ({
   doneText: { color: Colors.text, fontFamily: font(700), fontSize: 15 },
   hint: { color: Colors.textSecondary, fontFamily: font(500), fontSize: 15, lineHeight: 21 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, paddingHorizontal: 14, paddingVertical: 10, borderRadius: Radius.card, ...TileSurface },
+  rowDanger: { borderColor: Colors.danger },
   rowTitle: { color: Colors.text, fontFamily: font(700, 'display'), fontSize: 19 },
   rowDetail: { color: Colors.textSecondary, fontFamily: font(500), fontSize: 14, lineHeight: 19 },
   days: { flexDirection: 'row', alignItems: 'center', gap: 12, flexWrap: 'wrap' },

@@ -89,6 +89,24 @@ export function useModeBackButton(onBack: () => void) {
 }
 
 /**
+ * End Ride for Everyone, from wherever the organizer finds it (the Exit sheet, or Tools on the map):
+ * it always asks first, so a bump can't end the ride, then runs the screen's one end-ride path.
+ * `busy` shows a spinner while the server ends it.
+ */
+export async function confirmEndRide(rideName: string, onEndRide: () => Promise<void>, busy?: (on: boolean) => void) {
+  const e = endRidePrompt(rideName);
+  if (!(await confirmAsync(e.title, e.message, e.confirm, e.stay))) return;
+  busy?.(true);
+  try {
+    await onEndRide();
+  } catch (err) {
+    showNotice(t('Could Not End the Ride'), rideActionError(err instanceof Error ? err.message : String(err)));
+  } finally {
+    busy?.(false);
+  }
+}
+
+/**
  * Exit Ride Mode: the rider stays on the ride, and while sharing picks whether the group keeps
  * seeing them. `leave` is the Leave Ride button, under the choices, for a rider who's done.
  * `onEndRide` (the organizer, while the ride is live) adds End Ride for Everyone above it: it asks
@@ -111,16 +129,7 @@ export function ExitRideSheet({
   const p = rideExitPrompt(rideName, sharing, !!onEndRide);
   const end = async () => {
     if (!onEndRide) return;
-    const e = endRidePrompt(rideName);
-    if (!(await confirmAsync(e.title, e.message, e.confirm, e.stay))) return;
-    setEnding(true);
-    try {
-      await onEndRide();
-    } catch (err) {
-      showNotice(t('Could Not End the Ride'), rideActionError(err instanceof Error ? err.message : String(err)));
-    } finally {
-      setEnding(false);
-    }
+    await confirmEndRide(rideName, onEndRide, setEnding);
   };
   const stop = async () => {
     setBusy(true);

@@ -4109,6 +4109,8 @@ const dict: Record<string, string> = {
   "Riding": "라이딩",
   "App": "앱",
   "Plan and Privacy": "요금제 및 개인정보",
+  "Full Map, Directions, Add Waypoint and End Ride for Everyone": "전체 지도, 길찾기, 웨이포인트 추가, 모두의 라이드 종료",
+  "Ride over? Ends it for the whole group and closes Group Ride. Asks first": "라이드가 끝났나요? 그룹 전체의 라이드를 종료하고 그룹 라이드를 닫습니다. 먼저 확인합니다",
 };
 
 export default dict;

@@ -78,6 +78,10 @@ The organizer taps **End Ride for Everyone** on the ride page. Ending a ride sto
 In Ride Mode, the organizer can also tap **‹ Exit**, then **End Ride for Everyone**.
 :::
 
+:::release 5.0
+From 5.0 it's also under **Tools** on the Group Ride map: tap **Tools**, then **End Ride for Everyone**.
+:::
+
 ## Why Can't I See the Exact Meeting Spot?
 
 Only riders who have joined see it. Before you join, you see the general area, within about a mile. See [Privacy](/help/privacy).
