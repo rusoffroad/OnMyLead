@@ -4109,6 +4109,8 @@ const dict: Record<string, string> = {
   "Riding": "라이딩",
   "App": "앱",
   "Plan and Privacy": "요금제 및 개인정보",
+  "Create Group Ride": "그룹 라이드 만들기",
+  "Or plan an event": "또는 이벤트 계획",
 };
 
 export default dict;

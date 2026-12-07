@@ -4109,6 +4109,8 @@ const dict: Record<string, string> = {
   "Riding": "राइडिंग",
   "App": "ऐप",
   "Plan and Privacy": "प्लान और गोपनीयता",
+  "Create Group Ride": "ग्रुप राइड बनाएं",
+  "Or plan an event": "या कोई इवेंट प्लान करें",
 };
 
 export default dict;

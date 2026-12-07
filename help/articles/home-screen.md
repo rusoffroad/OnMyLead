@@ -170,7 +170,7 @@ The big red card. Type the invite code from the ride leader and tap **Join**. Yo
 Two tiles under Join a Ride:
 
 - **Solo Ride** opens Solo Ride, your own offroad map: trails, recording, Track Line, drawing a custom trail and offline maps. Nobody else sees where you are. The blue **Solo Ride** key in the middle of the tab bar opens it too. See [Navigate Offroad and Map Your Own Trails](/help/navigation-mode).
-- **Create** asks what you're making: a **Group Ride** or an **Event**. **Group Ride** opens Create a Ride, and **Event** opens the event form. On Free the tile says how many rides you have left this month (**1 Left This Month**, or **None Left This Month**, which opens Pro), and Create a Ride and events show a **Pro** tag when your plan doesn't include them. See [Create a Ride](/help/create-a-ride), [Events](/help/events) and [Free and Pro](/help/free-vs-pro).
+- **Create Group Ride** asks what you're making: a **Group Ride** or an **Event**. **Group Ride** opens Create a Ride, and **Event** opens the event form. On Free the tile says how many rides you have left this month (**1 Left This Month**, or **None Left This Month**, which opens Pro), and Create a Ride and events show a **Pro** tag when your plan doesn't include them. See [Create a Ride](/help/create-a-ride), [Events](/help/events) and [Free and Pro](/help/free-vs-pro).
 
 **Create** is also at the top right of the **Rides** tab.
 

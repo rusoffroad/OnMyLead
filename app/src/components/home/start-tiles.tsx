@@ -43,7 +43,7 @@ export function StartTiles({
 }: { image: string | null; mapOn: boolean; quota: Quota | null; onCreate: () => void; compact?: boolean; activity?: ActivityId }) {
   // Solid like Solo Ride's blue circle: logo red, or the activity's own colour.
   const fill = activity ? activityInk(activity, currentScheme(), RED) : RED;
-  const createDetail = quota && quota.tone !== 'pro' && !quota.proOnly ? quota.text : t('Group ride or event');
+  const createDetail = quota && quota.tone !== 'pro' && !quota.proOnly ? quota.text : t('Or plan an event');
   return (
     <View style={styles.pair}>
       {mapOn ? (
@@ -62,14 +62,14 @@ export function StartTiles({
             <Icon name="go" size={19} color="#fff" strokeWidth={2.3} />
           </View>
           <View>
-            <Text style={[styles.title, styles.onMap]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{t('Solo Ride')}</Text>
+            <Text style={[styles.title, styles.onMap]} numberOfLines={2}>{t('Solo Ride')}</Text>
             <Text style={[styles.detail, styles.onMapDetail]} numberOfLines={1}>{t('Map, record, go offline')}</Text>
           </View>
         </Pressable>
       ) : null}
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${t('Create')}. ${t('Create a group ride or an event')}`}
+        accessibilityLabel={`${t('Create Group Ride')}. ${t('Create a group ride or an event')}`}
         onPress={onCreate}
         style={({ pressed }) => [styles.tile, styles.create, compact && styles.tileCompact, { borderColor: withAlpha(fill, 0.9), transform: [{ scale: pressed ? 0.98 : 1 }] }]}>
         {/* Same picture as Solo Ride (another part of it), tinted red, with a group on a route:
@@ -86,7 +86,7 @@ export function StartTiles({
         </View>
         <View>
           <View style={styles.titleRow}>
-            <Text style={[styles.title, styles.onMap]} numberOfLines={1}>{t('Create')}</Text>
+            <Text style={[styles.title, styles.onMap, { flexShrink: 1 }]} numberOfLines={2}>{t('Create Group Ride')}</Text>
             {quota?.proOnly ? <ProChip style={{ height: 18, alignSelf: 'center' }} /> : null}
           </View>
           <Text style={[styles.detail, styles.onMapDetail]} numberOfLines={1}>{createDetail}</Text>
@@ -173,7 +173,7 @@ const styles = themedStyles(() => ({
   create: { backgroundColor: '#160B12' },
   badge: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  title: { color: Colors.text, fontFamily: font(700, 'display'), fontSize: 26, lineHeight: 28 },
+  title: { color: Colors.text, fontFamily: font(700, 'display'), fontSize: 28, lineHeight: 29 },
   onMap: { color: '#fff', textShadowColor: 'rgba(0,0,0,0.7)', textShadowRadius: 6 },
   detail: { color: Colors.textSecondary, fontFamily: font(600), fontSize: 14, lineHeight: 19, marginTop: 2 },
   onMapDetail: { color: '#E6EBF1', textShadowColor: 'rgba(0,0,0,0.9)', textShadowRadius: 6 },
