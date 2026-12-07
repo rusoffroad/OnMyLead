@@ -154,6 +154,42 @@ export function MapMoreSheet({
   );
 }
 
+/**
+ * Tools, in Ride Mode (redesign stage 3): Full Map, Directions and Add Waypoint, which used to float
+ * over the map, plus Music. Pressing and holding the map still drops a waypoint.
+ */
+export function RideToolsSheet({
+  visible, onClose, onFullMap, onDirections, onAddWaypoint, onMusic,
+}: {
+  visible: boolean;
+  onClose: () => void;
+  onFullMap: () => void;
+  /** Shown when there's somewhere to go (the meeting point, a regroup point, the route). */
+  onDirections?: () => void;
+  /** Shown to riders who can add waypoints to this ride. */
+  onAddWaypoint?: () => void;
+  onMusic?: () => void;
+}) {
+  const then = (fn: () => void) => () => {
+    onClose();
+    setTimeout(fn, 150);
+  };
+  return (
+    <BottomSheet visible={visible} onClose={onClose} title={t('Tools')}>
+      <View style={{ gap: 10 }}>
+        <Row icon="expand" title={t('Full Map')} detail={t('Hide the buttons. EMERGENCY and the rider line stay. Tap Exit Full Map to bring them back')} onPress={then(onFullMap)} />
+        {onDirections ? (
+          <Row icon="turn" title={t('Directions')} detail={t('Directions in Apple Maps or Google Maps')} pro="directions" onPress={then(onDirections)} />
+        ) : null}
+        {onAddWaypoint ? (
+          <Row icon="pin" title={t('Add Waypoint')} detail={t('Drop one at your location. You can also press and hold the map')} pro="waypoints" onPress={then(onAddWaypoint)} />
+        ) : null}
+        {onMusic ? <Row icon="music" title={t('Music')} detail={t('Play, pause and skip without leaving the map')} onPress={then(onMusic)} /> : null}
+      </View>
+    </BottomSheet>
+  );
+}
+
 function Row({ icon, title, detail, pro, busy, onPress }: { icon: IconName; title: string; detail: string; pro?: FeatureKey; busy?: boolean; onPress: () => void }) {
   return (
     <Pressable

@@ -36,7 +36,7 @@ Every map in OnMyLead can fill your whole screen. **Full Map** tucks the top bar
 
 ## Turn On Full Map
 
-Tap **Full Map** at the right end of the panel's grab bar, at the top of the panel over the map. It's in the same place in:
+Tap **Full Map** at the right end of the panel's grab bar, at the top of the panel over the map (from 5.0, in Ride Mode it's under **Tools** in the same spot). It's in the same place in:
 
 - [Ride Mode](/help/ride-mode)
 - [Navigate](/help/navigation-mode)
@@ -58,7 +58,7 @@ In [Find a Ride](/help/find-a-ride), tap the **Full Map** button at the top of t
 Tap **Controls** in the bar at the bottom, or swipe the bar up.
 
 :::release 5.0
-In Map Mode the button says **Exit Full Map** instead of **Controls**. It's the big button at the left of the bar.
+In Map Mode and Ride Mode the button says **Exit Full Map** instead of **Controls**. It's the big button at the left of the bar.
 :::
 
 :::release 2.1
@@ -74,7 +74,8 @@ The bar keeps only what you shouldn't have to dig for:
 
 | Map | In the bar or on the map |
 | --- | --- |
-| Ride Mode | The rider line with every rider (on a Freeride, the group behind the leader), **EMERGENCY**, calls for help from other riders, **Center on Me**, **Follow Me**, and **Music** if you use [Music Controls](/help/music-controls) |
+| Ride Mode (5.0 and later) | The rider line with every rider, **EMERGENCY**, calls for help from other riders, **Exit Full Map**, and **Music** if you use [Music Controls](/help/music-controls). Map Settings, Center on Me, Follow Me and Tilt tuck away; the map keeps following you |
+| Ride Mode (before 5.0) | The rider line with every rider (on a Freeride, the group behind the leader), **EMERGENCY**, calls for help from other riders, **Center on Me**, **Follow Me**, and **Music** if you use [Music Controls](/help/music-controls) |
 | Navigate (before 5.0) | Your speed, the miles left on a trail you're following, or the length you're measuring, a red **Rec** while recording, **Undo** while measuring, **Center on Me** and **Follow Me** (not while measuring) |
 | Map Mode (5.0 and later) | Only the bar: **Exit Full Map**, your speed (or the miles left on a trail you're following, or the length you're measuring), a red **Rec** while recording, **Undo** while measuring, and a thin line showing how far along the trail you are. Map Settings, the weather, the search box, Center on Me and Follow Me are all tucked away, and the map keeps following you |
 | Draw a Route | The route's miles and **Undo**. Tapping the map still adds points |
@@ -89,7 +90,7 @@ In Ride Mode and Map Mode, a round **‹** button stays in the top-left corner o
 :::
 
 :::release 5.0
-In Ride Mode, a round **‹** button stays in the top-left corner of the map, with **Map Settings** just right of it. It exits Ride Mode the same as **‹ Exit** at the top. See [Leave Ride Mode](/help/ride-mode#leave-ride-mode). In Map Mode, tap **Exit Full Map** first, then **‹ Exit**. See [Leave Map Mode](/help/navigation-mode#leave-map-mode).
+In Ride Mode and Map Mode, Full Map tucks away every button on the map, including Map Settings and the round **‹**. Tap **Exit Full Map** first, then **‹ Exit**. See [Leave Ride Mode](/help/ride-mode#leave-ride-mode) and [Leave Map Mode](/help/navigation-mode#leave-map-mode). In Ride Mode, **EMERGENCY** and the rider line always stay.
 :::
 
 ## Phones, Tablets and the Website

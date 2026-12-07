@@ -4027,6 +4027,10 @@ const dict: Record<string, string> = {
   "Dish status and power planner": "Состояние антенны и планировщик питания",
   "Music": "Музыка",
   "Play, pause and skip without leaving the map": "Воспроизведение, пауза и переключение, не выходя из карты",
+  "Tools": "Инструменты",
+  "Full Map, Directions and Add Waypoint": "Полная Карта, Маршрут и Добавить Точку",
+  "Hide the buttons. EMERGENCY and the rider line stay. Tap Exit Full Map to bring them back": "Скрывает кнопки. ЭКСТРЕННО и линия райдеров остаются. Нажмите Выйти из Полной Карты, чтобы вернуть их",
+  "Drop one at your location. You can also press and hold the map": "Поставьте точку там, где вы. Можно также нажать и удерживать карту",
 };
 
 export default dict;

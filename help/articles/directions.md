@@ -50,7 +50,7 @@ The **Directions** card shows while the ride is scheduled or live. **Meeting Poi
 
 ## Get Directions in Ride Mode
 
-1. In Ride Mode, tap **Directions** just above the bottom panel, on the left.
+1. In Ride Mode, tap **Tools** at the top right of the bottom panel, then **Directions**. (Before 5.0, **Directions** sits just above the bottom panel, on the left.)
 2. Tap a row:
    - **Regroup Point:** where the leader asked everyone to meet up, when one is set.
    - **Meeting Point**

@@ -76,7 +76,7 @@ The live map fills the screen.
 
 - **Riders** sit in a list on the left with how fresh each rider's location is. Tap the arrow beside a rider to get directions to them. Tap **Hide**, or swipe the list to the left, to see more map; tap **Show Riders** to bring it back. The list starts open with the tablet sideways and folded with it upright.
 - **Your buttons** (the route strip, quick replies and status buttons) sit in a panel on the right. Swipe it down or tap **Hide** to fold it, just like on a phone. **Mechanical Issue** and **EMERGENCY** always stay on screen.
-- **Directions** and **Add Waypoint** sit just above the buttons panel.
+- **Directions** and **Add Waypoint** sit just above the buttons panel (from 5.0 they're under **Tools** at the top right of the panel, with **Full Map**).
 - The ride name, your sharing timer and any announcement stay at the top of the left side.
 
 :::release 2.0
@@ -104,7 +104,7 @@ Tap **⤢ Full Map** at the top of the buttons panel to hide the riders list, th
 :::
 
 :::release 2.0
-**Controls** in that bar brings everything back (or swipe the bar up). Navigate, Draw a Route, Waypoints and Find a Ride have **Full Map** too; on a tablet their bar sits in the bottom-left corner. See [Full Map](/help/full-map).
+**Controls** (from 5.0, **Exit Full Map**) in that bar brings everything back (or swipe the bar up). Navigate, Draw a Route, Waypoints and Find a Ride have **Full Map** too; on a tablet their bar sits in the bottom-left corner. See [Full Map](/help/full-map).
 :::
 
 ## The Ride Page

@@ -8,13 +8,13 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { DirectionsSheet } from '@/components/directions';
 import { FollowMeButton } from '@/components/follow-me-button';
-import { FullMapButton } from '@/components/full-map';
+import { RideToolsSheet } from '@/components/map-tool-bar';
 import { HoldButton } from '@/components/hold-button';
 import { GroupMap, type GroupMapHandle, type MapRider } from '@/components/group-map';
 import { Icon } from '@/components/icon';
 import { KeyboardLift, keyboardScroll } from '@/components/keyboard';
 import { BreakdownBadge } from '@/components/rider-status-badge';
-import { CORNER_EXIT_ROOM, CornerExitButton, ExitModeButton, ExitRideSheet, leaveModeScreen, useModeBackButton } from '@/components/exit-mode';
+import { ExitModeButton, ExitRideSheet, leaveModeScreen, useModeBackButton } from '@/components/exit-mode';
 import { LeaveRide } from '@/components/leave-ride';
 import { RiderList, RiderRows } from '@/components/rider-list';
 import { PanelActions, QuickRow, StatusSheet, tapFeel } from '@/components/ride-controls';
@@ -27,7 +27,6 @@ import { SharePicker } from '@/components/share-picker';
 import { SheetRoot, SheetScroll, SwipeSheet } from '@/components/swipe-sheet';
 import { CompassSpot } from '@/components/compass-spot';
 import { TrailMapOverlay } from '@/components/trail-map-overlay';
-import { WaypointBlaze } from '@/components/waypoint-blaze';
 import { WaypointSheet, type WaypointSheetTarget } from '@/components/waypoint-sheet';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui';
@@ -51,10 +50,10 @@ import { withAlpha } from '@/core/color';
 import { BUBBLE_PRESETS, computeBubble, type BubblePreset, type BubbleRider, type BubbleSettings } from '@/core/bubble';
 import { crashMessage, type CrashCause } from '@/core/crash-detect';
 import { rideDirections } from '@/core/directions';
-import { actionHalfWidth, CONTROL_GAP, CONTROL_H, CONTROL_SIDE, phoneControls } from '@/core/map-controls';
+import { CONTROL_GAP, CONTROL_H, CONTROL_SIDE, phoneControls } from '@/core/map-controls';
 import { riderFreshness, viewerOfflineSince } from '@/core/freshness';
 import { followCamActive, followMeStatus, followMeTap } from '@/core/follow-camera';
-import { RESTORE_LABEL, restoreA11yLabel, swipeRestores } from '@/core/full-map';
+import { restoreA11yLabel, swipeRestores } from '@/core/full-map';
 import { backPress, canEndRideHere, rideExitAsks } from '@/core/mode-exit';
 import { canPassLead, canRemoveRider, friendlyRoleError, removePrompt } from '@/core/roles';
 import { isVerticalSwipe } from '@/core/panel-swipe';
@@ -324,6 +323,8 @@ export default function RideMode() {
   const canShareWp = canShareWaypoints(me, mine, leaderIds);
   const [wpTarget, setWpTarget] = useState<WaypointSheetTarget>(null);
   const [directionsOpen, setDirectionsOpen] = useState(false);
+  // Tools (redesign stage 3): Full Map, Directions and Add Waypoint, which used to float over the map.
+  const [toolsOpen, setToolsOpen] = useState(false);
   // The exact meeting point, for directions; only riders on the ride get it back.
   const [meet, setMeet] = useState<{ lat: number; lng: number; label: string | null } | null>(null);
   const [panelH, setPanelH] = useState(0);
@@ -1042,30 +1043,24 @@ export default function RideMode() {
   // on Me and Music in the open map's bottom-right corner and Tilt in its bottom-left corner.
   // The website has a live map to move only with Mapbox; otherwise it has no Center on Me.
   const canLocate = (Platform.OS !== 'web' || trail.mapbox) && !!panelH;
-  const hasActions = directionRows.length > 0 || !!mine;
   const phoneGrid = phoneControls({
     screenH,
     screenW: layout.width,
     panelTop: panelBottom + panelH,
     ceiling: shownBannersBottom + Spacing.two,
-    actions: !fullMap && !!panelH && hasActions,
+    actions: false,
     locate: canLocate,
     tilt: tiltShown && !fullMap && canLocate,
     music: musicOn && !fullMap,
   });
-  const actionsBottom = tablet
-    ? (!fullMap && !!panelH && hasActions && screenH - panelBottom - panelH - CONTROL_GAP - CONTROL_H >= shownBannersBottom + Spacing.two
-      ? panelBottom + panelH + CONTROL_GAP : null)
-    : phoneGrid.actionsBottom;
-  const wpFabFits = actionsBottom != null;
-  const locateFits = tablet ? canLocate : phoneGrid.locateBottom != null;
+  // Full Map hides every button but the bar at the bottom (Chris 2026-12-07); the map keeps following.
+  const locateFits = !fullMap && (tablet ? canLocate : phoneGrid.locateBottom != null);
   const locateBottom = tablet ? panelBottom : phoneGrid.locateBottom ?? 0;
   const musicBottom = tablet ? panelBottom + CONTROL_H + CONTROL_GAP : phoneGrid.musicBottom ?? 0;
   const musicFits = musicOn && !fullMap && (tablet ? canLocate : phoneGrid.musicBottom != null);
   const tiltFits = tiltShown && !fullMap && (tablet ? canLocate : phoneGrid.tiltBottom != null);
   const tiltBottom = tablet ? panelBottom : phoneGrid.tiltBottom ?? 0;
   // Row 1's halves: across the panel's width on a tablet, the screen's on a phone.
-  const actionW = tablet ? Math.floor((panelW - CONTROL_GAP) / 2) : actionHalfWidth(layout.width);
   const controlsRight = tablet ? panelW + 2 * EDGE : CONTROL_SIDE;
   // The first framing of the group keeps it clear of the panels over the map.
   const sidebarOpen = sidebar.open;
@@ -1583,15 +1578,15 @@ export default function RideMode() {
         />
       </CompassSpot.Provider>
       {/* Full Map: Exit takes the top-left corner (3.1), with Map Settings just right of it. */}
-      {fullMap ? <CornerExitButton onPress={() => exitRide()} label={t('Exit Ride Mode')} top={cornerTop} left={insets.left + EDGE} /> : null}
       {/* Map Settings stays in the top-left corner of the map (on a tablet, just right of the riders column; in Full Map, right of Exit). */}
       <TrailMapOverlay
         trail={trail}
         controls
         bare={fullMap}
+        hideCorner={fullMap}
         hideOfflineTag={offlineSince != null && !fullMap}
         top={cornerTop}
-        left={tablet && !fullMap ? sideW + 2 * Spacing.two + EDGE - Spacing.two : fullMap ? insets.left + EDGE + CORNER_EXIT_ROOM : undefined}
+        left={tablet && !fullMap ? sideW + 2 * Spacing.two + EDGE - Spacing.two : undefined}
         cardTop={tablet || fullMap ? insets.top + 64 : insets.top + 118}
         cardWidth={tablet ? Math.min(360, layout.width - sideW - 3 * EDGE) : undefined}
         route={route.route?.points}
@@ -1791,38 +1786,6 @@ export default function RideMode() {
       </SafeAreaView>
       )}
 
-      {/* Row 1: Directions | Add Waypoint, two equal halves (each keeps its half when alone). */}
-      {directionRows.length > 0 && wpFabFits ? (
-        <Pressable
-          onPress={() => setDirectionsOpen(true)}
-          accessibilityRole="button"
-          accessibilityLabel={t('Directions in Apple Maps or Google Maps')}
-          style={({ pressed }) => [
-            styles.mapPill, styles.actionPill,
-            { bottom: actionsBottom!, width: actionW, left: tablet ? layout.width - EDGE - panelW : CONTROL_SIDE, opacity: pressed ? 0.8 : 1 },
-          ]}>
-          <Icon name="turn" size={22} color={Colors.sky} strokeWidth={2.1} />
-          <Text style={styles.mapPillText} numberOfLines={1}>{t('Directions')}</Text>
-          <ProTag feature="directions" style={styles.fabPro} />
-        </Pressable>
-      ) : null}
-
-      {mine && wpFabFits ? (
-        <Pressable
-          onPress={dropWaypointHere}
-          accessibilityRole="button"
-          accessibilityLabel={t('Add a waypoint at your location')}
-          accessibilityHint={t('You can also press and hold the map to drop one anywhere')}
-          style={({ pressed }) => [
-            styles.mapPill, styles.actionPill,
-            { bottom: actionsBottom!, width: actionW, right: tablet ? EDGE : CONTROL_SIDE, opacity: pressed ? 0.8 : 1 },
-          ]}>
-          <WaypointBlaze symbol="spot" shared={false} size={22} />
-          <Text style={styles.mapPillText} numberOfLines={1}>{t('Add Waypoint')}</Text>
-          <ProTag feature="waypoints" style={styles.fabPro} />
-        </Pressable>
-      ) : null}
-
       {/* Row 2: Follow Me and Center on Me on the right, Tilt on the left. */}
       {locateFits ? (
         <FollowMeButton
@@ -1919,7 +1882,16 @@ export default function RideMode() {
               style={styles.handle}>
               <View style={styles.handleBar} />
             </Pressable>
-            <FullMapButton onPress={enterFullMap} style={styles.fullMapBtn} />
+            <Pressable
+              onPress={() => setToolsOpen(true)}
+              accessibilityRole="button"
+              accessibilityLabel={t('Tools')}
+              accessibilityHint={t('Full Map, Directions and Add Waypoint')}
+              hitSlop={8}
+              style={({ pressed }) => [styles.typeBtn, styles.toolsBtn, { opacity: pressed ? 0.75 : 1 }]}>
+              <Icon name="more" size={16} color={Colors.text} strokeWidth={2.4} />
+              <Text style={styles.typeText}>{t('Tools')}</Text>
+            </Pressable>
             <Pressable
               onPress={() => setMessageOpen(true)}
               accessibilityRole="button"
@@ -2032,7 +2004,7 @@ export default function RideMode() {
               accessibilityHint={t('Brings back messages, status buttons and the ride. You can also swipe the bar up')}
               style={({ pressed }) => [styles.foldedShow, styles.fullMapBarBtn, { opacity: pressed ? 0.75 : 1 }]}>
               <Icon name="collapse" size={20} color={Colors.text} strokeWidth={2.4} />
-              <Text style={styles.foldedShowText}>{RESTORE_LABEL}</Text>
+              <Text style={styles.foldedShowText} numberOfLines={1}>{t('Exit Full Map')}</Text>
               {foldedCount ? (
                 <View style={styles.foldedBadge}>
                   <Text style={styles.foldedBadgeText}>{foldedCount}</Text>
@@ -2118,6 +2090,14 @@ export default function RideMode() {
       {musicOn ? <MusicSheet visible={musicOpen} tablet={tablet} onClose={() => setMusicOpen(false)} /> : null}
 
       <DirectionsSheet visible={directionsOpen} rows={directionRows} onClose={() => setDirectionsOpen(false)} />
+      <RideToolsSheet
+        visible={toolsOpen}
+        onClose={() => setToolsOpen(false)}
+        onFullMap={enterFullMap}
+        onDirections={directionRows.length > 0 ? () => setDirectionsOpen(true) : undefined}
+        onAddWaypoint={mine ? () => void dropWaypointHere() : undefined}
+        onMusic={musicOn && !musicFits ? () => setMusicOpen(true) : undefined}
+      />
       <ExitRideSheet
         visible={exitOpen}
         onClose={() => setExitOpen(false)}
@@ -2341,7 +2321,7 @@ const styles = themedStyles(() => ({
   handle: { alignItems: 'center', minHeight: 40, justifyContent: 'center', marginTop: -6 },
   fullGrab: { alignItems: 'center', paddingBottom: 6, marginTop: -4 },
   handleBar: { width: 38, height: 5, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.22)' },
-  fullMapBtn: { position: 'absolute', right: 0, top: -4 },
+  toolsBtn: { left: 'auto', right: 0 },
   // Mirrors Full Map on the left of the handle: Type a Message.
   // The same chip as Full Map (components/full-map), so the two read as a pair (3.1).
   typeBtn: {
@@ -2369,13 +2349,6 @@ const styles = themedStyles(() => ({
   announcementText: { color: Colors.text, fontFamily: font(700), fontSize: 16, lineHeight: 21 },
   statusText: { color: '#fff', fontFamily: font(700, 'display'), fontSize: 20, textAlign: 'center' },
   // Every floating map control (3.1): CONTROL_H tall, the same glass, edge and type (core/map-controls).
-  mapPill: {
-    position: 'absolute', flexDirection: 'row', alignItems: 'center', gap: 8, height: CONTROL_H, paddingLeft: 12, paddingRight: 16,
-    borderRadius: CONTROL_H / 2, ...GlassSurface,
-  },
-  actionPill: { justifyContent: 'center', paddingLeft: 10, paddingRight: 10 },
-  mapPillText: { flexShrink: 1, color: Colors.text, fontFamily: font(700, 'display'), fontSize: 17 },
-  fabPro: { marginLeft: 2 },
   mapRound: {
     position: 'absolute', width: CONTROL_H, height: CONTROL_H, borderRadius: CONTROL_H / 2,
     alignItems: 'center', justifyContent: 'center', ...GlassSurface,

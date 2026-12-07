@@ -4027,6 +4027,10 @@ const dict: Record<string, string> = {
   "Dish status and power planner": "안테나 상태 및 전력 플래너",
   "Music": "음악",
   "Play, pause and skip without leaving the map": "지도를 떠나지 않고 재생, 일시정지, 건너뛰기",
+  "Tools": "도구",
+  "Full Map, Directions and Add Waypoint": "전체 지도, 길찾기, 웨이포인트 추가",
+  "Hide the buttons. EMERGENCY and the rider line stay. Tap Exit Full Map to bring them back": "버튼을 숨깁니다. 긴급 버튼과 라이더 라인은 남습니다. 전체 지도 종료를 탭하면 다시 나타납니다",
+  "Drop one at your location. You can also press and hold the map": "현재 위치에 놓습니다. 지도를 길게 눌러도 됩니다",
 };
 
 export default dict;

@@ -218,12 +218,18 @@ From 3.0 the buttons are bigger, in two rows: **On My Way**, **Need a Minute** a
 Tap **Message** at the top left of the panel to type your own message to the group or send one of your saved quick replies. See [Type Your Own Message](/help/status-buttons).
 :::
 
+:::until 5.0
 Above the panel are two buttons: **Directions** (on the left) for Apple Maps or Google Maps, and **Add Waypoint** (on the right) to mark your spot. You can also press and hold anywhere on the map to drop a waypoint there.
+:::
+
+:::release 5.0
+From 5.0, **Tools** at the top right of the panel holds **Full Map**, **Directions** (Apple Maps or Google Maps) and **Add Waypoint** (marks your spot). They no longer float over the map, so more of the map shows. You can still press and hold anywhere on the map to drop a waypoint there.
+:::
 
 :::release 3.1
 On a phone, the buttons over the map line up in rows just above the panel, all the same height:
 
-- **Directions** and **Add Waypoint** side by side, each half the width of the screen.
+- **Directions** and **Add Waypoint** side by side, each half the width of the screen (before 5.0; from 5.0 they're in **Tools**).
 - The Tilt tile on the left, with **Follow Me** and **Center on Me** on the right.
 - **Music** (if you turned it on) above **Center on Me**.
 
@@ -364,7 +370,7 @@ On a tablet the map fills the screen. The **Riders** list sits on the left (tap 
 :::release 1.0.3
 ## Full Map
 
-Want the map and nothing else? Tap **⤢ Full Map** at the top of the bottom panel. The ride name, banners, map buttons and the riders list tuck away, and a slim bar at the bottom keeps:
+Want the map and nothing else? Tap **⤢ Full Map** at the top of the bottom panel (from 5.0: **Tools**, then **Full Map**, or a long swipe down on the panel). The ride name, banners, map buttons and the riders list tuck away, and a slim bar at the bottom keeps:
 
 - the route line with every rider's dot (when the ride has a route);
 - **EMERGENCY**, always one tap away;
@@ -378,7 +384,13 @@ The bar also has **Menus ▲**, with a badge counting any other alerts. Tap it t
 :::
 
 :::release 2.0
+:::until 5.0
 The bar also has **Controls**, with a badge counting any other alerts. Tap it, or swipe the bar up, to bring back the status buttons, quick replies and everything else. **Center on Me** and the **No Signal** tag stay on the map (from 2.0, **Follow Me** too), and tapping a trail line still shows its card. Your phone remembers Full Map, so Ride Mode opens the same way next time. Every other map works the same way: see [Full Map](/help/full-map).
+:::
+
+:::release 5.0
+The bar also has **Exit Full Map**, with a badge counting any other alerts. Tap it, or swipe the bar up, to bring back the status buttons, quick replies and everything else. Every other button on the map (Map Settings, **Center on Me**, **Follow Me**, the Tilt tile) tucks away too; the map keeps following you, and tapping a trail line still shows its card. Your phone remembers Full Map, so Ride Mode opens the same way next time. See [Full Map](/help/full-map).
+:::
 :::
 
 :::release 2.0
@@ -454,7 +466,7 @@ Leaving the screen doesn't stop sharing: your location keeps going to the group 
 :::
 
 :::release 3.1
-Tap **‹ Exit** at the top left. In [Full Map](/help/full-map), tap the round **‹** in the top-left corner. On an Android phone or tablet, the Back button does the same (in Full Map, the first Back brings the controls back). You go back to where you opened Ride Mode from, or to **Home** if you opened it from a notification, a link or the car screen.
+Tap **‹ Exit** at the top left. In [Full Map](/help/full-map) (before 5.0), tap the round **‹** in the top-left corner; from 5.0, tap **Exit Full Map** first. On an Android phone or tablet, the Back button does the same (in Full Map, the first Back brings the controls back). You go back to where you opened Ride Mode from, or to **Home** if you opened it from a notification, a link or the car screen.
 
 Exiting Ride Mode only closes the screen. You stay on the ride, and nothing changes for the rest of the group. Open Ride Mode again from Home or the ride page any time.
 

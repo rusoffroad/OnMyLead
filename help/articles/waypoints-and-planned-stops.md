@@ -82,7 +82,7 @@ Changed your mind? Swipe the sheet down, or tap **Cancel**, to close it without 
 To find a spot by name, tap **Search** at the top of the waypoints map and type a park, trailhead, town or address, such as "Hidden Falls Adventure Park". Pick a result and the map moves there and labels it. Then press and hold (or click) the map at that spot to drop the waypoint. Search only moves the map; nothing is added until you drop it. See [Search for a Place](/help/place-search).
 :::
 
-In Ride Mode, tap **Add Waypoint** to drop one where you are, or press and hold the map. See [Ride Mode](/help/ride-mode).
+In Ride Mode, tap **Tools**, then **Add Waypoint** (before 5.0, **Add Waypoint** sits just above the panel) to drop one where you are, or press and hold the map. See [Ride Mode](/help/ride-mode).
 
 :::release 2.1
 :::release 4.0

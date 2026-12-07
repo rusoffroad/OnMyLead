@@ -4027,6 +4027,10 @@ const dict: Record<string, string> = {
   "Dish status and power planner": "天线状态和电量规划",
   "Music": "音乐",
   "Play, pause and skip without leaving the map": "不离开地图即可播放、暂停和切歌",
+  "Tools": "工具",
+  "Full Map, Directions and Add Waypoint": "全屏地图、导航和添加路点",
+  "Hide the buttons. EMERGENCY and the rider line stay. Tap Exit Full Map to bring them back": "隐藏按钮。紧急按钮和骑手线保留。点击退出全屏地图即可恢复",
+  "Drop one at your location. You can also press and hold the map": "在你的位置放置一个。也可以长按地图",
 };
 
 export default dict;
