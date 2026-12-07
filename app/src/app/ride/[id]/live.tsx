@@ -650,6 +650,25 @@ export default function RideMode() {
     }
   }, [activeShare]);
 
+  // The organizer ended the ride while this screen was open (End Ride for Everyone on their phone,
+  // or the auto close): stop sending, say so once and leave Group Ride, the same way the organizer's
+  // own phone leaves it. Not when this phone ended it (endRide leaves by itself), and not when the
+  // screen opened on a ride that was already over.
+  const sawLive = useRef(false);
+  const endedHere = useRef(false);
+  useEffect(() => {
+    if (!ride) return;
+    if (!rideOver) {
+      sawLive.current = true;
+      return;
+    }
+    if (!sawLive.current || endedHere.current) return;
+    sawLive.current = false;
+    stopSendingLocation();
+    showNotice(t('Ride Over'), t('This ride has ended.'));
+    if (focusedRef.current) leaveModeScreen();
+  }, [ride, rideOver]);
+
   // Bluetooth Sharing (lib/nearby.ts): with no service, spots, taps and quick replies still pass
   // between nearby riders on this ride. Runs for joined riders while Ride Mode is open; a rider's
   // own spot goes out only while they are sharing with the ride.
@@ -1592,7 +1611,13 @@ export default function RideMode() {
   // the ride is over, and from Tools on the map (5.0). It changes the ride for the group, so it needs service (like a hand-off).
   const canEnd = canEndRideHere(ride, me, mine);
   const endRide = async () => {
-    await withTimeout(setRideStatus(id, 'ended'));
+    endedHere.current = true;
+    try {
+      await withTimeout(setRideStatus(id, 'ended'));
+    } catch (e) {
+      endedHere.current = false;
+      throw e;
+    }
     setShare(null);
     stopSendingLocation();
     setExitOpen(false);
