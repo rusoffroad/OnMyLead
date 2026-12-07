@@ -14,15 +14,18 @@
  * chose that. A layout saved before 5.0 (no `v`, or `v` below 2) gets Rides Near You switched on
  * once, just under Up Next; from then on the rider's own switch is kept (5.0 saves `v: 2`). Rides
  * Near You lists public rides only and never asks for location, so it shares nothing about anyone.
+ *
+ * Out Riding Now folded into Riding Status (Chris 2026-12-07, 5.0): it is no longer a Home section.
+ * Friends out riding show on the Riding Status row and in its sheet (components/home/availability),
+ * and in Social and Who's Riding. A saved 'out' is dropped like any unknown section.
  */
 
-export type HomeSection = 'out' | 'next' | 'group' | 'feed' | 'public' | 'places' | 'toolkit' | 'past';
+export type HomeSection = 'next' | 'group' | 'feed' | 'public' | 'places' | 'toolkit' | 'past';
 
 /** Every section, in the default order, with its title and whether it shows by default. */
 export const HOME_SECTIONS: { id: HomeSection; title: string; on: boolean }[] = [
   { id: 'next', title: 'Up Next', on: true },
   { id: 'public', title: 'Rides Near You', on: true },
-  { id: 'out', title: 'Out Riding Now', on: false },
   { id: 'group', title: 'Your Group', on: false },
   { id: 'feed', title: 'Feed', on: false },
   { id: 'places', title: 'Places to Ride', on: false },

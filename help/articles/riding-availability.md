@@ -6,12 +6,13 @@ order: 24
 release: "5.0"
 updated: 2026-12-07
 sources:
+  - app/src/app/(tabs)/index.tsx
   - app/src/components/home/availability.tsx
   - app/src/core/availability.ts
   - app/src/lib/availability.ts
   - supabase/migrations/20261207520000_riding_availability.sql
 related: [home-screen, friends, out-riding, report-and-block, privacy]
-keywords: [available, available to ride, availability, riding status, free to ride, looking for riders, who wants to ride, status, always on, until, weekend]
+keywords: [out riding now, friends riding now, where did out riding now go, available, available to ride, availability, riding status, free to ride, looking for riders, who wants to ride, status, always on, until, weekend]
 ---
 
 Free this weekend and looking for someone to ride with? Switch on **Available to Ride** and your friends see that you're up for a ride. It turns itself off at the day and time you pick, or you can leave it on all the time. It's free on every plan.
@@ -39,6 +40,12 @@ Tap the **Riding Status** row again. Pick another time and tap **Save**, or swit
 ## See Which Friends Are Available
 
 When friends are available, the row on Home says how many, like **2 Friends Available**. Tap the row: **Friends Available** at the bottom of the sheet lists each one with when they're free until. Tap a friend to open their profile, where you can **Message** them. A rider's profile shows **Available to Ride** under their name too, while it's on.
+
+## See Which Friends Are Out Riding Now
+
+When friends have switched on Out Riding, the row on Home says so, like **2 Friends Riding Now** (with a green dot). With friends riding and friends available, it shows both, like **2 Riding Now** and **3 Available**. Tap the row: **Out Riding Now** in the sheet lists each friend who's riding, with the spot they named (never where they are). Tap one, or **See All**, to open [Who's Riding](/help/out-riding). When nobody is out, it says **Nobody's Out Right Now**; tap it to switch on Out Riding yourself.
+
+This used to be the **Out Riding Now** section on Home.
 
 ## Who Sees It
 

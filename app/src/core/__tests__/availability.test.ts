@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   DEFAULT_UNTIL, friendsAvailableLabel, isAvailable, myStatusLine, parseAvailableRiders, parseMine, pickedProblem,
-  UNTIL_CHOICES, untilFor, untilLabel, availabilityNotSwitchedOn,
+  UNTIL_CHOICES, untilFor, untilLabel, availabilityNotSwitchedOn, rowCounts,
 } from '../availability';
 
 // Wednesday 2026-12-09, 10:00 AM local time.
@@ -63,6 +63,14 @@ describe('Riding Availability', () => {
     ], now.getTime());
     expect(rows.map((r) => r.name)).toEqual(['Cy', 'Ann']);
     expect(parseAvailableRiders('nope')).toEqual([]);
+  });
+
+  it('shows friends riding now and friends available on the row', () => {
+    expect(rowCounts(0, 0)).toEqual([]);
+    expect(rowCounts(3, 0).map((c) => c.text)).toEqual(['3 Friends Available']);
+    expect(rowCounts(0, 1).map((c) => c.text)).toEqual(['1 Friend Riding Now']);
+    expect(rowCounts(0, 2).map((c) => c.text)).toEqual(['2 Friends Riding Now']);
+    expect(rowCounts(3, 2)).toEqual([{ tone: 'out', text: '2 Riding Now' }, { tone: 'available', text: '3 Available' }]);
   });
 
   it('counts friends and spots a database without it', () => {

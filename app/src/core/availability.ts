@@ -133,6 +133,21 @@ export function friendsAvailableLabel(n: number): string | null {
   return n === 1 ? tc('1 Friend Available') : tc('{n} Friends Available', { n });
 }
 
+/**
+ * The small counts on the Home row: friends out riding now (Out Riding, folded in from the old Out
+ * Riding Now section, Chris 2026-12-07) and friends available. One count reads in full ("2 Friends
+ * Riding Now"); both together are short ("2 Riding Now", "3 Available") so they fit.
+ */
+export function rowCounts(available: number, out: number): { text: string; tone: 'out' | 'available' }[] {
+  const list: { text: string; tone: 'out' | 'available' }[] = [];
+  const both = available > 0 && out > 0;
+  if (out > 0) {
+    list.push({ tone: 'out', text: both ? tc('{n} Riding Now', { n: out }) : out === 1 ? tc('1 Friend Riding Now') : tc('{n} Friends Riding Now', { n: out }) });
+  }
+  if (available > 0) list.push({ tone: 'available', text: both ? tc('{n} Available', { n: available }) : friendsAvailableLabel(available)! });
+  return list;
+}
+
 /** The database doesn't have Riding Availability yet (before the server update). */
 export function availabilityNotSwitchedOn(message: string | null | undefined, code?: string | null): boolean {
   if (code === 'PGRST202' || code === '42883' || code === '42P01') return true;

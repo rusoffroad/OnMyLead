@@ -10,10 +10,11 @@ import { TimePicker } from '@/components/time-picker';
 import { Button, Choice, ErrorText } from '@/components/ui';
 import { Colors, font, themedStyles, TileSurface } from '@/constants/theme';
 import {
-  DEFAULT_UNTIL, friendsAvailableLabel, isAvailable, MAX_DAYS_AHEAD, myStatusLine, pickedProblem, UNTIL_CHOICES, untilFor,
+  DEFAULT_UNTIL, isAvailable, rowCounts, MAX_DAYS_AHEAD, myStatusLine, pickedProblem, UNTIL_CHOICES, untilFor,
   untilLabel, type AvailableRider, type MyAvailability, type UntilChoice,
 } from '@/core/availability';
 import { addDays, startOfDay } from '@/core/calendar';
+import type { FeedItem } from '@/core/feed';
 import { clockText, parseTime } from '@/core/time';
 import { availabilityOf, availableRiders, clearAvailability, myAvailability, setAvailability } from '@/lib/availability';
 import { t } from '@/lib/i18n';
@@ -24,11 +25,12 @@ const ON = Home.mint;
 
 /**
  * Riding Availability on Home (5.0, Chris 2026-12-07): one slim row under Solo Ride and Create. It
- * says whether I'm Available to Ride (and until when) and how many friends are; a tap opens the
- * sheet to switch it on until a time, or Always On, and to see who's available. Status only, never a
- * location. Free on every plan.
+ * says whether I'm Available to Ride (and until when), how many friends are out riding now and how
+ * many are available; a tap opens the sheet to switch it on until a time, or Always On, and to see
+ * who's out and who's available. Out Riding Now used to be its own Home section; Chris folded it in
+ * here (2026-12-07). Status only, never a location. Free on every plan.
  */
-export function AvailabilityRow({ userId }: { userId: string }) {
+export function AvailabilityRow({ userId, out }: { userId: string; out: FeedItem[] }) {
   const [mine, setMine] = useState<MyAvailability | null>(null);
   const [friends, setFriends] = useState<AvailableRider[]>([]);
   const [open, setOpen] = useState(false);
@@ -40,7 +42,8 @@ export function AvailabilityRow({ userId }: { userId: string }) {
   useFocusEffect(load);
 
   const on = isAvailable(mine);
-  const count = friendsAvailableLabel(friends.length);
+  const counts = rowCounts(friends.length, out.length);
+  const count = counts.map((c) => c.text).join(', ');
   return (
     <>
       <Pressable
@@ -53,9 +56,14 @@ export function AvailabilityRow({ userId }: { userId: string }) {
           <Text style={styles.title} numberOfLines={1}>{on ? t('Available to Ride') : t('Riding Status')}</Text>
           <Text style={styles.line} numberOfLines={2}>{myStatusLine(mine)}</Text>
         </View>
-        {count ? (
-          <View style={styles.count}>
-            <Text style={styles.countText} numberOfLines={1}>{count}</Text>
+        {counts.length ? (
+          <View style={{ gap: 4, alignItems: 'flex-end', flexShrink: 1 }}>
+            {counts.map((c) => (
+              <View key={c.tone} style={[styles.count, c.tone === 'out' && styles.countOut]}>
+                {c.tone === 'out' ? <View style={styles.liveDot} /> : null}
+                <Text style={styles.countText} numberOfLines={1}>{c.text}</Text>
+              </View>
+            ))}
           </View>
         ) : null}
         <Icon name="chevron" size={18} color={Colors.textSecondary} />
@@ -64,6 +72,7 @@ export function AvailabilityRow({ userId }: { userId: string }) {
         visible={open}
         mine={mine}
         friends={friends}
+        out={out}
         onClose={() => setOpen(false)}
         onSaved={(m) => {
           setMine(m);
@@ -74,13 +83,14 @@ export function AvailabilityRow({ userId }: { userId: string }) {
   );
 }
 
-/** Set Available to Ride: on or off, until when, and who else is available. */
+/** Set Available to Ride: on or off, until when, and who's out riding now or available. */
 export function AvailabilitySheet({
-  visible, mine, friends, onClose, onSaved,
+  visible, mine, friends, out, onClose, onSaved,
 }: {
   visible: boolean;
   mine: MyAvailability | null;
   friends: AvailableRider[];
+  out: FeedItem[];
   onClose: () => void;
   onSaved: (m: MyAvailability | null) => void;
 }) {
@@ -183,6 +193,59 @@ export function AvailabilitySheet({
         </>
       ) : null}
       <ErrorText error={error} />
+      {/* Out Riding Now (folded in from Home, Chris 2026-12-07): friends out riding, with the spot they named. */}
+      <View style={{ gap: 10 }}>
+        <View style={styles.sectionRow}>
+          <Text style={styles.section} accessibilityRole="header">{t('Out Riding Now')}</Text>
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel={t('Open Out Riding')}
+            hitSlop={8}
+            onPress={() => {
+              onClose();
+              router.push('/out-riding');
+            }}>
+            <Text style={styles.link}>{t('See All')}</Text>
+          </Pressable>
+        </View>
+        {out.length ? (
+          out.map((f) => (
+            <Pressable
+              key={f.actorId}
+              accessibilityRole="button"
+              accessibilityLabel={`${f.actorName}, ${f.title ? t('out riding at {spot}', { spot: f.title }) : t('Riding now')}`}
+              onPress={() => {
+                onClose();
+                router.push('/out-riding');
+              }}
+              style={({ pressed }) => [styles.friend, pressed && { opacity: 0.88 }]}>
+              <View>
+                <RiderPhoto userId={f.actorId} size={40} zoom={false} fallback={<Initial name={f.actorName} size={40} color={faceColor(f.actorId)} />} />
+                <View style={styles.photoDot} />
+              </View>
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text style={styles.title} numberOfLines={1}>{f.actorName}</Text>
+                <Text style={styles.line} numberOfLines={1}>{f.title ?? t('Riding now')}</Text>
+              </View>
+              <Icon name="chevron" size={18} color={Colors.textSecondary} />
+            </Pressable>
+          ))
+        ) : (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => {
+              onClose();
+              router.push('/out-riding');
+            }}
+            style={({ pressed }) => [styles.friend, pressed && { opacity: 0.88 }]}>
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={styles.title}>{t('Nobody’s Out Right Now')}</Text>
+              <Text style={styles.line} numberOfLines={2}>{t('Heading out? Let your friends know you’re riding.')}</Text>
+            </View>
+            <Icon name="chevron" size={18} color={Colors.textSecondary} />
+          </Pressable>
+        )}
+      </View>
       <View style={{ gap: 10 }}>
         <Text style={styles.section} accessibilityRole="header">{t('Friends Available')}</Text>
         {friends.length ? (
@@ -237,7 +300,12 @@ const styles = themedStyles(() => ({
   dot: { width: 14, height: 14, borderRadius: 7, borderWidth: 2 },
   title: { color: Colors.text, fontFamily: font(700), fontSize: 15.5, lineHeight: 20 },
   line: { color: Colors.textSecondary, fontFamily: font(500), fontSize: 13, lineHeight: 17 },
-  count: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5, backgroundColor: 'rgba(87,227,195,0.14)', flexShrink: 1 },
+  count: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, backgroundColor: 'rgba(87,227,195,0.14)', flexShrink: 1 },
+  countOut: { backgroundColor: 'rgba(87,227,195,0.24)' },
+  liveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: ON },
+  photoDot: { position: 'absolute', right: -1, bottom: -1, width: 12, height: 12, borderRadius: 6, backgroundColor: ON, borderWidth: 2, borderColor: Colors.backgroundElement },
+  sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 6 },
+  link: { color: Colors.sky, fontFamily: font(700), fontSize: 15 },
   countText: { color: ON, fontFamily: font(700), fontSize: 12.5 },
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   switchTitle: { color: Colors.text, fontFamily: font(700), fontSize: 17 },

@@ -4133,6 +4133,10 @@ const dict: Record<string, string> = {
   "Through Tomorrow": "Hasta mañana",
   "Through the Weekend": "Todo el fin de semana",
   "Pick a Date and Time": "Elegir fecha y hora",
+  "{n} Riding Now": "{n} rodando ahora",
+  "1 Friend Riding Now": "1 amigo rodando ahora",
+  "{n} Friends Riding Now": "{n} amigos rodando ahora",
+  "{n} Available": "{n} disponibles",
 };
 
 export default dict;

@@ -12,7 +12,6 @@ import { CustomizeHomeSheet } from '@/components/home/customize-home';
 import { EventsCard } from '@/components/home/events-card';
 import { HomeHero, ON_MAP, useHeroMap } from '@/components/home/hero';
 import { AvailabilityRow } from '@/components/home/availability';
-import { OutRidingNow } from '@/components/home/out-riding-now';
 import { HeadLink, Home, homeStyles, Initial, SectionHead } from '@/components/home/parts';
 import { RadiusChip, RadiusSheet } from '@/components/home/public-rides';
 import { PlacesCard } from '@/components/home/places-card';
@@ -399,7 +398,7 @@ export default function HomeScreen() {
         activity={activitiesOn ? activity : undefined}
       />
       {/* Riding Availability (5.0, Chris 2026-12-07): one slim row, set Available to Ride and see who else is. */}
-      {session && uid ? <AvailabilityRow userId={uid} /> : null}
+      {session && uid ? <AvailabilityRow userId={uid} out={feedOn && !feedOff ? (feed ?? []).filter((f) => f.kind === 'out') : []} /> : null}
       {nudgeAndLive}
       {!loading && !session ? (
         <Button title={t('Sign In or Create a Free Account')} kind="ghost" onPress={() => router.push('/sign-in?mode=create')} />
@@ -428,13 +427,6 @@ export default function HomeScreen() {
       {going.length && ROW_ACTION_HINT ? <Text style={[homeStyles.muted, { fontSize: 12 }]}>{ROW_ACTION_HINT}</Text> : null}
     </Block>
   );
-
-  const outItems = (feed ?? []).filter((f) => f.kind === 'out');
-  const outBlock = session && feedOn && feed != null && !feedOff ? (
-    <Block title={t('Out Riding Now')} right={<HeadLink title={t('See All')} onPress={() => router.push('/out-riding')} label={t('Open Out Riding')} />}>
-      <OutRidingNow out={outItems} />
-    </Block>
-  ) : null;
 
   const groupBlock = session && groups ? (
     <Block title={t('Your Group')} right={groups.length > 1 ? <HeadLink title={t('All {n}', { n: groups.length })} onPress={() => router.push('/groups')} /> : undefined}>
@@ -473,9 +465,7 @@ export default function HomeScreen() {
     <PlacesCard compact={compact} tight={head.tight} line={t(act.placesLine)} activity={activitiesOn ? activity : undefined} />
   ) : null;
 
-  // Out Riding Now has the friends who are out, so the feed under it doesn't repeat them.
-  const outShown = !!outBlock && shownSections(homeLayout).includes('out');
-  const feedShown = (feed ?? []).filter((f) => !(outShown && f.kind === 'out'));
+  const feedShown = feed ?? [];
   const feedBlock = session && feedOn ? (
     <Block
       title={t('Feed')}
@@ -562,7 +552,6 @@ export default function HomeScreen() {
   );
 
   const blocks: Record<HomeSection, ReactNode> = {
-    out: outBlock,
     next: session ? nextBlock : null,
     group: groupBlock,
     feed: feedBlock,
