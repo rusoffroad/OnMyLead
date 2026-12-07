@@ -1,8 +1,8 @@
 [
   {
     "version": "5.0",
-    "title": "Fixes From the First Big Group Ride",
-    "intro": "OnMyLead 5.0 fixes what riders ran into on the first big group ride.",
+    "title": "A Simpler OnMyLead, Built From the First Big Group Ride",
+    "intro": "OnMyLead 5.0 is built from what riders ran into on the first big group ride: a simpler Home, Solo Ride and Group Ride, a cleaner map, easier invites and codes, and a long list of fixes. Every feature is still there.",
     "whatsNew": "What's new in 5.0:\n\n\u2022 The leader's trackline turns faded and dashed once the last rider has passed, so doubling back never looks like the way ahead.\n\u2022 A simpler Home: Join a Ride, Solo Ride and Create up top. Map Mode is now Solo Ride and Ride Mode is now Group Ride.\n\u2022 A cleaner map: solid amber trails, blue dashed rider trails, pale roads.\n\u2022 The map keeps following you, with your dot centered even when you zoom.\n\u2022 Tap a rider's dot to get a trail route to them or pass the lead.",
     "apple": null,
     "google": null,
@@ -25,7 +25,14 @@
       {"kind": "fixed", "text": "You stay signed in. Bad signal, a Wi-Fi sign-in page or a busy network no longer signs you out of the app; only tapping Sign Out does."},
       {"kind": "fixed", "text": "Signing in with Apple, Google or Facebook no longer quietly leaves you with a second account. If that sign-in makes a new account, the app says so, so you can sign out and sign in the way you did before."},
       {"kind": "improved", "text": "Organizers can end the ride for everyone right from the Group Ride map: tap Tools, then End Ride for Everyone. It asks first, so a bump can't end the ride."},
-      {"kind": "new", "text": "Pass the lead without leaving Group Ride: whoever is leading taps another rider's dot on the map or the rider line and taps Make Leader. Their dot turns blue, the group follows them, and the organizer stays the organizer."}
+      {"kind": "new", "text": "Pass the lead without leaving Group Ride: whoever is leading taps another rider's dot on the map or the rider line and taps Make Leader. Their dot turns blue, the group follows them, and the organizer stays the organizer."},
+      {"kind": "new", "text": "Back to your ride in one tap: while your ride is live, a red Your Ride bar sits on top of the tab bar on every screen, even on a ride that runs all weekend. Tap it and you're back in Group Ride. Before the ride starts it shows the meeting time and opens the ride page."},
+      {"kind": "new", "text": "The leader can take a rider off the ride, so someone who went home without tapping Leave Ride no longer sits on the map as No Signal. Tap the red X next to them in the Riders list, or Remove From Ride on the ride page. It asks first, and they get a notification."},
+      {"kind": "improved", "text": "Bigger rider dots on the Group Ride map and the rider line, so you can pick out the leader, the tail gunner and everyone else at a glance."},
+      {"kind": "improved", "text": "Much easier on your battery during a ride: the screen only redraws when something changes, phones send their spot less often on straight stretches (still at every turn), and the saved ride track uploads only the new part."},
+      {"kind": "fixed", "text": "Crash Alert no longer goes off for a hard bump on a rough trail. It needs a harder, longer hit followed by a real stop, the I'm OK countdown gives you 60 seconds, and an alert still waiting for signal is taken back if you ride on."},
+      {"kind": "fixed", "text": "A ride no longer disappears from Home or gets stuck on Loading when the signal drops: Home keeps showing your rides, the ride page offers Try Again, and the app recovers by itself from a connection that stopped answering."},
+      {"kind": "fixed", "text": "Your saved ride track keeps recording on long rides: an upload that got stuck no longer holds up every later one."}
     ]
   },
   {

@@ -25,6 +25,8 @@ sources:
 related: [ride-mode, emergency-and-safety, ride-chat, notification-settings, leader-sweep-and-tail-gunner]
 keywords: [status, quick reply, need help, mechanical issue, flat tire, stuck, lost, need fuel, regroup, seen, receipts, cancel, on my way, running late, tablet, custom message, type a message, my quick replies]
 screenshots:
+  - file: live-5.webp
+    shows: app/src/app/ride/[id]/live.tsx
   - file: live.webp
     shows: app/src/app/ride/[id]/live.tsx
   - file: ride-message.webp
@@ -37,7 +39,13 @@ Ride Mode has big buttons so you can tell the group what's going on without typi
 From 4.0, **Message** is free on every plan: type your own one-line message to the group. Saving it as one of **My Quick Replies** is still part of Pro.
 :::
 
+:::until 5.0
 ![The status buttons in Ride Mode](/help/img/live.webp)
+:::
+
+:::release 5.0
+![The status buttons in Group Ride: On My Way, Need a Minute, All Good, Mechanical Issue, Need Help and More](/help/img/live-5.webp)
+:::
 
 :::warning
 Don't use your phone while you're moving. Pull over first, then tap.

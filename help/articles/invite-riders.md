@@ -21,6 +21,9 @@ sources:
   - supabase/migrations/20261017430000_riding_groups.sql
 related: [join-a-ride, qr-codes, riding-groups, create-a-ride, approvals-and-waitlist]
 keywords: [invite, share, send, text, sms, email, link, copy link, invite code, invite group, crew, friends, tablet]
+screenshots:
+  - file: invite-riders-5.webp
+    shows: app/src/components/invite-card.tsx
 ---
 
 Every ride has a link, an invite code and a QR code. Send any of them and your friends can open the ride and join.
@@ -33,6 +36,8 @@ Later, open the ride page and tap **Riders** to find the **Invite Riders** card.
 :::
 :::release 5.0
 Later, open the ride page and tap **Invite Riders**, right under **Start Group Ride**. Everything for inviting is in that one sheet: **Share Invite**, the code and QR code, **Invite Riders You Know** and **Invite a Group**. Riders on the ride also find the card under **Riders**.
+
+![The Invite Riders sheet: Share Invite, Text, Email, Copy Link, the QR code and code, and Invite Riders You Know](/help/img/invite-riders-5.webp)
 :::
 
 Anyone on a ride can share it, not just the organizer. On a public ride, anyone who can see the ride page can share it. On a private ride, only riders who have joined see the invite card.
