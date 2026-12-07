@@ -104,7 +104,7 @@ Your live location is never part of sync. It's only sent while you share it with
 ## Check or Sync Now
 
 1. Tap **You**.
-2. Under **Settings**, **Sync Across Devices** says when this device last synced.
+2. Under **Settings** (**App** from 5.0), **Sync Across Devices** says when this device last synced.
 3. Tap it to sync right away.
 
 Devices sync when you open the app, when you sign in, a moment after you change a setting or a trail, and when you tap **Sync Across Devices**. With no signal, your changes wait on the device and go up the next time you're connected.

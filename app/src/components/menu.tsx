@@ -1,17 +1,33 @@
-import { Children, Fragment, isValidElement, type ReactNode } from 'react';
+import { Children, createContext, Fragment, isValidElement, useContext, type ReactElement, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Colors, Radius, Spacing, themedStyles } from '@/constants/theme';
 import { Icon, type IconName } from './icon';
 import { ThemedText } from './themed-text';
 import { tx } from '@/lib/i18n';
+import { menuRowMatches } from '@/core/menu-search';
+
+/**
+ * What the rider typed in a menu's search box (the You tab, redesign stage 4). While it has words,
+ * every MenuGroup shows only its rows whose name, line or keywords match, and hides itself when
+ * none do. Rows that aren't MenuRows (a picker, a note) hide while searching.
+ */
+export const MenuSearch = createContext('');
 
 /**
  * One block of a menu: an optional heading over rows that share a surface, divided by hairlines.
  * Falsy children (a row switched off by a flag) are skipped, and an empty group draws nothing.
  */
 export function MenuGroup({ title, children }: { title?: string; children: ReactNode }) {
-  const rows = Children.toArray(children).filter(isValidElement);
+  const query = useContext(MenuSearch);
+  const all = Children.toArray(children).filter(isValidElement);
+  const rows = query.trim()
+    ? all.filter((row) => {
+      if ((row as ReactElement).type !== MenuRow) return false;
+      const p = (row as ReactElement<RowProps>).props;
+      return menuRowMatches(query, [tx(p.title), p.detail ? tx(p.detail) : '', p.keywords ?? '', title ? tx(title) : '']);
+    })
+    : all;
   if (!rows.length) return null;
   return (
     <View style={{ gap: Spacing.two }}>
@@ -33,9 +49,7 @@ export function MenuGroup({ title, children }: { title?: string; children: React
 }
 
 /** A menu row: a coloured icon tile, a name, what's in it now, and a chevron when it opens something. */
-export function MenuRow({
-  icon, color = Colors.textSecondary, title, detail, onPress, right, children,
-}: {
+type RowProps = {
   icon: IconName;
   color?: string;
   title: string;
@@ -44,7 +58,13 @@ export function MenuRow({
   right?: ReactNode;
   /** Shown under the row, inside it (e.g. a choice that edits the setting in place). */
   children?: ReactNode;
-}) {
+  /** Other words a rider might search for (the You tab's search box), e.g. "dark mode" for Appearance. */
+  keywords?: string;
+};
+
+export function MenuRow({
+  icon, color = Colors.textSecondary, title, detail, onPress, right, children,
+}: RowProps) {
   const body = (
     <>
       <View style={styles.row}>

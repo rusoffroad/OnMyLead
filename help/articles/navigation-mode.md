@@ -60,10 +60,10 @@ On the Free plan, the buttons that need Pro carry a small gold **Pro** tag, so y
 
 - On Home, tap the **Navigate** card.
 :::until 3.0
-- Or on the **You** tab, tap **Navigate** under **On the Trail**.
+- Or on the **You** tab, tap **Navigate** under **On the Trail** (**Maps** from 5.0).
 :::
 :::release 3.0
-- Or on **You** (your picture at the top of Home), tap **Navigate** under **On the Trail**.
+- Or on **You** (your picture at the top of Home), tap **Navigate** under **On the Trail** (**Maps** from 5.0).
 :::
 
 At the top of the map are three tabs: **Explore**, **Record** and **Measure**. Swipe the panel down to see more of the map, and up to bring it back.
@@ -80,10 +80,10 @@ On a Free account, the top of Map Mode shows your time left, like **Free Map Mod
 - On Home, tap **Open Map Mode** (or the little map) on the **Map Mode** card.
 - To map a trail that isn't marked anywhere, tap **Map a Custom Trail** on the same card. Map Mode opens on the **Draw** tab.
 :::until 3.0
-- Or on the **You** tab, tap **Map Mode** under **On the Trail**.
+- Or on the **You** tab, tap **Map Mode** under **On the Trail** (**Maps** from 5.0).
 :::
 :::release 3.0
-- Or on **You** (your picture at the top of Home), tap **Map Mode** under **On the Trail**.
+- Or on **You** (your picture at the top of Home), tap **Map Mode** under **On the Trail** (**Maps** from 5.0).
 :::
 
 :::release 3.0
@@ -398,10 +398,10 @@ When you follow a rider trail, the spots its mapper named show on the map with t
 ### Hide Rider Trails
 
 :::until 3.0
-On the **You** tab, under **On the Trail**, turn off **Rider Trails on Maps**. You can also turn off **Rider Trails** in the map's layers panel. They're on unless you turn them off.
+On the **You** tab, under **On the Trail** (**Maps** from 5.0), turn off **Rider Trails on Maps**. You can also turn off **Rider Trails** in the map's layers panel. They're on unless you turn them off.
 :::
 :::release 3.0
-On **You** (your picture at the top of Home), under **On the Trail**, turn off **Rider Trails on Maps**. You can also turn off **Rider Trails** in the map's layers panel. They're on unless you turn them off.
+On **You** (your picture at the top of Home), under **On the Trail** (**Maps** from 5.0), turn off **Rider Trails on Maps**. You can also turn off **Rider Trails** in the map's layers panel. They're on unless you turn them off.
 :::
 
 ## Rate a Rider Trail

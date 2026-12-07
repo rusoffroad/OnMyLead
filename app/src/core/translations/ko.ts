@@ -4102,6 +4102,13 @@ const dict: Record<string, string> = {
   "Your settings and Solo Ride trails follow you to every phone, tablet and the website. Your account and rides are on every device for free.": "설정과 솔로 라이드 트레일이 모든 휴대폰, 태블릿, 웹사이트에서 따라옵니다. 계정과 라이드는 모든 기기에서 무료입니다.",
   "See your group and send status taps from your car’s screen. Group Ride, status taps and EMERGENCY stay free on your phone.": "차 화면에서 그룹을 보고 상태를 보내세요. 그룹 라이드, 상태 버튼, 긴급 상황은 휴대폰에서 계속 무료예요.",
   "See the hills and canyons in 3D with contours and peaks in Group Ride and Solo Ride. The standard map stays free.": "그룹 라이드와 솔로 라이드에서 언덕과 협곡을 등고선과 봉우리가 있는 3D로 보세요. 기본 지도는 계속 무료입니다.",
+  "Search Settings": "설정 검색",
+  "Not Here? Search the Help Center": "여기 없나요? 도움말 센터에서 검색",
+  "Maps": "지도",
+  "Your Dot on the Map": "지도 위의 내 점",
+  "Riding": "라이딩",
+  "App": "앱",
+  "Plan and Privacy": "요금제 및 개인정보",
 };
 
 export default dict;

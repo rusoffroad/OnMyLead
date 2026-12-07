@@ -25,7 +25,7 @@ A family link is a web link you can text to someone at home. They open it in any
 :::release 3.0
 1. Tap **You** (your picture at the top of Home).
 :::
-2. Under **On the Trail**, tap **Share My Location**.
+2. Under **On the Trail** (**Riding** from 5.0), tap **Share My Location**.
 3. Turn on **Family Link**.
 :::until 1.0.2
 4. Under **For How Long**, pick how long to share. If you pick **Until I Turn It Off (Max 24 Hours)**, tap **Share** to confirm.

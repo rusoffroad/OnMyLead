@@ -190,6 +190,18 @@ Everything that isn't a ride:
 :::
 - **Sign Out** and **Delete Account** at the bottom.
 
+:::release 5.0
+From 5.0 the **You** tab has a **Search Settings** box at the top: type a word, like *dark* or *battery*, and only the matching rows show. If nothing fits, **Not Here? Search the Help Center** opens these guides. The rows are grouped as:
+
+- **Your Gear**: [Garage](/help/garage), [Trip Planner](/help/trip-planner) and [Starlink](/help/starlink).
+- **Maps**: **Solo Ride**, [Offline Maps](/help/offline-maps), **Rider Trails on Maps** and **Park Trails on Maps**.
+- **Your Dot on the Map**: **Follow Me on Maps**, **Dot Style**, **Dot Size**, **Keep Me Centered**, **Zoom Out at the Edge** and **Zoom In at Intersections**. See [Follow Me on the Map](/help/follow-me).
+- **Riding**: **Share My Location**, [Battery Saver](/help/battery-saver), [Tilt and Crash Alert](/help/tilt-and-crash-alert), **Voice**, **Music Controls**, [Bluetooth Sharing](/help/bluetooth-sharing) and **Radio Sharing** (when it's on).
+- **App**: **Appearance**, **Language**, [Notifications](/help/notification-settings), [Permissions](/help/permissions), **Directions** and [Sync Across Devices](/help/sync-across-devices).
+- **Plan and Privacy**: **Subscription**, **Invite Friends**, **Blocked Riders** and **Ad Measurement**.
+- **Account** and **Help** stay at the bottom.
+:::
+
 :::release 1.0.3
 Any sheet that slides up from the bottom of the screen, such as a new waypoint, a report or the Pro prompt, closes when you swipe it down. That works on iPhone, iPad, Android phones and tablets. On onmylead.com you can drag it down with the mouse, or click **Cancel** or **Close**.
 :::

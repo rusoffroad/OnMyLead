@@ -77,7 +77,7 @@ Directions along the route pass through up to 8 stops picked from the route, and
 :::release 3.0
 1. Tap **You** (your picture at the top of Home).
 :::
-2. Under **Settings**, tap **Directions**.
+2. Under **Settings** (**App** from 5.0), tap **Directions**.
 3. Pick **Ask Each Time**, **Apple Maps** or **Google Maps**.
 4. Tap **Done**.
 

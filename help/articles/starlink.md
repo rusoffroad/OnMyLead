@@ -33,7 +33,7 @@ From 4.0, the Starlink page is part of OnMyLead Pro. On Free, the Starlink row a
 :::release 3.0
 1. Go to **You** (your picture at the top of Home).
 :::
-2. Under **On the Trail**, tap **Starlink**.
+2. Under **On the Trail** (**Your Gear** from 5.0), tap **Starlink**.
 
 ## See Your Dish's Live Status
 

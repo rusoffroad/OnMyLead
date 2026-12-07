@@ -20,10 +20,10 @@ OnMyLead promo codes are Apple offer codes for OnMyLead Pro. You redeem them thr
 ## Redeem a Code in the App
 
 :::until 3.0
-1. On the **You** tab, under **Settings**, tap **Subscription**.
+1. On the **You** tab, under **Settings** (**Plan and Privacy** from 5.0), tap **Subscription**.
 :::
 :::release 3.0
-1. On **You** (your picture at the top of Home), under **Settings**, tap **Subscription**.
+1. On **You** (your picture at the top of Home), under **Settings** (**Plan and Privacy** from 5.0), tap **Subscription**.
 :::
 2. Tap **Redeem Promo Code**.
 3. Enter your code in Apple's window and follow the steps to confirm.
@@ -41,10 +41,10 @@ A 50% off code you earned by inviting a friend opens from **Invite Friends** wit
 On Android, OnMyLead promo codes are Google Play promo codes.
 
 :::until 3.0
-1. On the **You** tab, under **Settings**, tap **Subscription**.
+1. On the **You** tab, under **Settings** (**Plan and Privacy** from 5.0), tap **Subscription**.
 :::
 :::release 3.0
-1. On **You** (your picture at the top of Home), under **Settings**, tap **Subscription**.
+1. On **You** (your picture at the top of Home), under **Settings** (**Plan and Privacy** from 5.0), tap **Subscription**.
 :::
 2. Tap **Redeem Promo Code**. Google Play's **Redeem Code** page opens.
 3. Enter your code and follow the steps to confirm.

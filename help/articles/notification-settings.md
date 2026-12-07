@@ -36,7 +36,7 @@ You decide what OnMyLead tells you about. Every change saves as soon as you make
 :::release 3.0
 1. Go to **You** (your picture at the top of Home).
 :::
-2. Under **Settings**, tap **Notifications**. The line under it sums up your settings, like **Everything on** or **2 turned off**.
+2. Under **Settings** (**App** from 5.0), tap **Notifications**. The line under it sums up your settings, like **Everything on** or **2 turned off**.
 
 :::release 2.0
 :::until 3.0
