@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useState } from 'react';
 
 import { APP_FLAGS, flagOn, type AppFlag } from '@/core/app-settings';
-import { WELCOME_TOUR_DELAY_MS, WELCOME_TOUR_SYNC_KEY, welcomeTourKey, welcomeTourMode, type FlagCheck, type TourMode } from '@/core/welcome-tour';
+import { WELCOME_TOUR_DELAY_MS, WELCOME_TOUR_SYNC_KEY, WHATS_NEW_SYNC_KEY, welcomeTourKey, welcomeTourMode, whatsNewKey, type FlagCheck, type TourMode } from '@/core/welcome-tour';
 import { flagNow, refreshAppSettings, useAppSettings } from '@/lib/app-settings';
 import { useNeedsRiderAgreement } from '@/lib/rider-agreement';
 import { useSession } from '@/lib/session';
@@ -19,16 +19,32 @@ export function useTourFlags(): FlagCheck {
 export function markWelcomeTourSeen(uid: string) {
   AsyncStorage.setItem(welcomeTourKey(uid), '1').catch(() => {});
   setSyncedItem(WELCOME_TOUR_SYNC_KEY, uid).catch(() => {});
+  // The tour or this version's card covers this version's What's New too.
+  AsyncStorage.setItem(whatsNewKey(uid), '1').catch(() => {});
+  setSyncedItem(WHATS_NEW_SYNC_KEY, uid).catch(() => {});
 }
 
-async function seenBefore(uid: string): Promise<boolean> {
+/** One "shown" flag: this device's key, then the account's synced copy (holding the account id). */
+async function seenKey(uid: string, localKey: string, syncKey: string, synced: () => Promise<void>): Promise<boolean> {
   // Can't read it: treat it as seen, so a storage hiccup never makes it repeat.
-  if (await AsyncStorage.getItem(welcomeTourKey(uid)).catch(() => '1')) return true;
+  if (await AsyncStorage.getItem(localKey).catch(() => '1')) return true;
   // Pick up the account's copy first, so another device's "seen" counts.
-  await syncSettingsNow().catch(() => {});
+  await synced();
   // Holds the account id, so a rider who signs in after someone else on this phone still sees it.
-  const synced = await AsyncStorage.getItem(WELCOME_TOUR_SYNC_KEY).catch(() => uid);
-  return synced === uid;
+  const value = await AsyncStorage.getItem(syncKey).catch(() => uid);
+  return value === uid;
+}
+
+async function seenBefore(uid: string): Promise<{ seen: boolean; newsSeen: boolean }> {
+  let pulled = false;
+  const pull = async () => {
+    if (pulled) return;
+    pulled = true;
+    await syncSettingsNow().catch(() => {});
+  };
+  const seen = await seenKey(uid, welcomeTourKey(uid), WELCOME_TOUR_SYNC_KEY, pull);
+  const newsSeen = await seenKey(uid, whatsNewKey(uid), WHATS_NEW_SYNC_KEY, pull);
+  return { seen, newsSeen };
 }
 
 /**
@@ -50,7 +66,8 @@ export function useWelcomeTour(active: boolean): { mode: TourMode | null; checke
     let live = true;
     const timer = setTimeout(async () => {
       try {
-        if (await seenBefore(uid)) return setCheckedFor(uid);
+        const { seen, newsSeen } = await seenBefore(uid);
+        if (seen && newsSeen) return setCheckedFor(uid);
         // The owner's switch decides, so wait for the server's latest answer.
         await refreshAppSettings();
         if (!live) return;
@@ -58,7 +75,8 @@ export function useWelcomeTour(active: boolean): { mode: TourMode | null; checke
           signedIn: true,
           needsAgreement: false,
           enabled: flagNow('welcome_tour'),
-          seen: false,
+          seen,
+          newsSeen,
           accountCreatedAt: createdAt,
           now: Date.now(),
         });

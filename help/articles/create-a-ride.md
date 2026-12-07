@@ -264,7 +264,7 @@ Pro bought on Android through Google Play lifts the monthly limit the same way, 
 On Home, the **Create a Ride** card shows where you stand: **1 Left This Month** or **None Left This Month** on Free, and **Unlimited** on Pro or the trial. On Free, tap the label to see what Pro adds.
 
 :::release 5.0
-From 5.0, Home's tile is called **Create**: tap it and pick **Group Ride** (or **Event**). On Free the tile shows the same **1 Left This Month** or **None Left This Month**, and **Group Ride** carries the **Pro** tag on the plan where creating rides is Pro. **Create** is also at the top right of the **Rides** tab.
+From 5.0, Home's tile is called **Create Group Ride**: tap it and pick **Group Ride** (or **Event**). On Free the tile shows the same **1 Left This Month** or **None Left This Month**, and **Group Ride** carries the **Pro** tag on the plan where creating rides is Pro. **Create** is also at the top right of the **Rides** tab.
 :::
 :::
 

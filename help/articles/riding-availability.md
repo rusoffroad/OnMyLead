@@ -21,7 +21,7 @@ It's off until you switch it on, and it only says that you're available. It neve
 
 ## Switch It On
 
-1. On **Home**, tap **Riding Status** (the slim row under **Solo Ride** and **Create**).
+1. On **Home**, tap **Riding Status** (the slim row under **Solo Ride** and **Create Group Ride**).
 2. Switch on **Available to Ride**.
 3. Under **How Long**, pick when it turns off:
    - **Tonight**: 11:59 PM today.
@@ -57,4 +57,4 @@ Want riders out on the trail near you to see you right now instead? That's [Who'
 
 ## On a Tablet and the Website
 
-It's the same on iPhone, iPad, Android phones and tablets, and onmylead.com. On a tablet sideways, the **Riding Status** row is in the left column under **Solo Ride** and **Create**.
+It's the same on iPhone, iPad, Android phones and tablets, and onmylead.com. On a tablet sideways, the **Riding Status** row is in the left column under **Solo Ride** and **Create Group Ride**.

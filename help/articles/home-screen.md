@@ -170,13 +170,13 @@ The big red card. Type the invite code from the ride leader and tap **Join**. Yo
 Two tiles under Join a Ride:
 
 - **Solo Ride** opens Solo Ride, your own offroad map: trails, recording, Track Line, drawing a custom trail and offline maps. Nobody else sees where you are. The blue **Solo Ride** key in the middle of the tab bar opens it too. See [Navigate Offroad and Map Your Own Trails](/help/navigation-mode).
-- **Create** asks what you're making: a **Group Ride** or an **Event**. **Group Ride** opens Create a Ride, and **Event** opens the event form. On Free the tile says how many rides you have left this month (**1 Left This Month**, or **None Left This Month**, which opens Pro), and Create a Ride and events show a **Pro** tag when your plan doesn't include them. See [Create a Ride](/help/create-a-ride), [Events](/help/events) and [Free and Pro](/help/free-vs-pro).
+- **Create Group Ride** asks what you're making: a **Group Ride** or an **Event**. **Group Ride** opens Create a Ride, and **Event** opens the event form. On Free the tile says how many rides you have left this month (**1 Left This Month**, or **None Left This Month**, which opens Pro), and Create a Ride and events show a **Pro** tag when your plan doesn't include them. See [Create a Ride](/help/create-a-ride), [Events](/help/events) and [Free and Pro](/help/free-vs-pro).
 
 **Create** is also at the top right of the **Rides** tab.
 
 ## Riding Status
 
-Under **Solo Ride** and **Create**, a slim **Riding Status** row lets friends know you're free to ride. Tap it, switch on **Available to Ride**, pick how long, and tap **Save**. The row then shows **Available to Ride** and when it turns off. On the right it shows how many friends are out riding right now and how many are available (like **2 Friends Riding Now** or **3 Friends Available**). Tap the row to see them: **Out Riding Now** lists friends who are riding, with the spot they named (never where they are), and **See All** opens [Who's Riding](/help/out-riding). See [Show Friends You're Available to Ride](/help/riding-availability).
+Under **Solo Ride** and **Create Group Ride**, a slim **Riding Status** row lets friends know you're free to ride. Tap it, switch on **Available to Ride**, pick how long, and tap **Save**. The row then shows **Available to Ride** and when it turns off. On the right it shows how many friends are out riding right now and how many are available (like **2 Friends Riding Now** or **3 Friends Available**). Tap the row to see them: **Out Riding Now** lists friends who are riding, with the spot they named (never where they are), and **See All** opens [Who's Riding](/help/out-riding). See [Show Friends You're Available to Ride](/help/riding-availability).
 
 **Out Riding Now** used to be a section of its own on Home. From 5.0 it's in the Riding Status row instead, so it's no longer in **Customize Home**.
 
