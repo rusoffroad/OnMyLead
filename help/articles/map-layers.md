@@ -34,13 +34,21 @@ sources:
 related: [offline-maps, route-builder, ride-mode, find-a-ride, waypoints-and-planned-stops, park-trails]
 keywords: [map features, highways, freeways, paved roads, hiking trails, street legal, width limit, land boundaries, national forest, blm land, national park, state park, property lines, private property, parcels, pad-us, rider trails, user submitted trails, closed, closure, closed trail, seasonal closure, trail names, road names, labels, layers, topo, topographic, satellite, trails, forest service, mvum, blm, openstreetmap, osm, legal trails, vehicle access, ohv, utv, map type, tablet]
 screenshots:
+  - file: map-5.webp
+    shows: app/src/components/trail-tiles.tsx
   - file: map.webp
     shows: app/src/components/trail-tiles.tsx
 ---
 
 OnMyLead's maps can show public trails and roads over satellite imagery or a topo map. Tap a trail to see its name and which vehicles are allowed on it.
 
+:::until 5.0
 ![Trail lines and rider dots on the satellite map](/help/img/map.webp)
+:::
+
+:::release 5.0
+![Public trails in solid amber and rider trails in blue dashes on the satellite map](/help/img/map-5.webp)
+:::
 
 :::release 2.0
 Satellite, topo and the trails layer are Pro features. See [Free and Pro](/help/free-vs-pro). On a Free account, **Map Style** carries a **Pro** tag and the map shows the standard map.

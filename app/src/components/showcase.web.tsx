@@ -25,6 +25,11 @@ import { useSocialProviders } from '@/lib/session';
  */
 const TABLETS_LIVE = true;
 
+// 5.0 renamed Map Mode to Solo Ride and Ride Mode to Group Ride (Chris 2026-12-07). The site keeps
+// the names riders have in their app until 5.0 is live and SHOWCASE_REDESIGN_5 is on.
+const SOLO_NAME = SHOWCASE_REDESIGN_5 ? 'Solo Ride' : 'Map Mode';
+const GROUP_NAME = SHOWCASE_REDESIGN_5 ? 'Group Ride' : 'Ride Mode';
+
 type Route = '/sign-in' | '/ride/new' | '/terms' | '/rider-agreement' | '/privacy' | '/support' | '/contact';
 
 export function Showcase() {
@@ -104,7 +109,11 @@ export function Showcase() {
               new account gets {TRIAL_DAYS} days of Pro with no card.
               {proDealLive() ? <> <b>{PRO_DEAL.name}: Pro Annual is {PRO_DEAL.annual} for your first year, through {PRO_DEAL.endsText}.</b></> : null}
             </p>
-            {SHOWCASE_REDESIGN_3 ? (
+            {SHOWCASE_REDESIGN_5 ? (
+              <a className="hero-new" href="#new" onClick={jump('new')}>
+                <b>New in 5.0</b> Open the app. Start riding. A simpler Home, Solo Ride and Group Ride.
+              </a>
+            ) : SHOWCASE_REDESIGN_3 ? (
               <a className="hero-new" href="#new" onClick={jump('new')}>
                 <b>New</b> A whole new look, with Map Mode up front.
               </a>
@@ -116,7 +125,7 @@ export function Showcase() {
           </div>
           <div className="hero-phone">
             <figure className="phone">
-              <img src={`/showcase/${v3('group-map')}.webp`} alt="Ride Mode’s live group map: every rider’s dot along the trail on satellite imagery, the leader’s bigger blue dot out front, and the group spread under the rider line" width={786} height={1704} />
+              <img src={`/showcase/${SHOWCASE_REDESIGN_5 ? 'home-5' : v3('group-map')}.webp`} alt={SHOWCASE_REDESIGN_5 ? 'The 5.0 Home: Join a Ride with a three-word code, the Solo Ride and Create Group Ride tiles, Riding Status and the next ride' : 'Ride Mode’s live group map: every rider’s dot along the trail on satellite imagery, the leader’s bigger blue dot out front, and the group spread under the rider line'} width={786} height={1704} />
             </figure>
           </div>
         </div>
@@ -129,7 +138,7 @@ export function Showcase() {
 
       <PromoVideo />
 
-      {SHOWCASE_REDESIGN_3 ? <NewIn3 /> : <NewIn2 />}
+      {SHOWCASE_REDESIGN_5 ? <NewIn5 /> : SHOWCASE_REDESIGN_3 ? <NewIn3 /> : <NewIn2 />}
 
       <main>
         <section id="how" className="how" aria-labelledby="how-title">
@@ -151,7 +160,7 @@ export function Showcase() {
             <Step
               n={2}
               shot="find"
-              alt={SHOWCASE_REDESIGN_3 ? 'The Rides tab: Rides Near You with a place search, a map of Utah and the Home, Rides, Map Mode, Events and Social tabs' : 'Find a Ride with a place search, a map of Utah and the Rides, Find, Groups and You tabs'}
+              alt={SHOWCASE_REDESIGN_5 ? 'The Rides tab: Group Rides, Events and Places, Rides Near You with a place search and a map of Utah, and the Home, Rides, Solo Ride, Social and You tabs' : SHOWCASE_REDESIGN_3 ? 'The Rides tab: Rides Near You with a place search, a map of Utah and the Home, Rides, Map Mode, Events and Social tabs' : 'Find a Ride with a place search, a map of Utah and the Rides, Find, Groups and You tabs'}
               title="Bring Your Crew"
               text="Send the ride by link, text, email or its QR code. Friends see a preview before they make an account, and riders can find public rides near them, by state, or near a park or trailhead they search for."
               points={['Riding Groups invite your whole crew in one tap and have their own group chat', 'Follow This Leader to hear about their next public ride', 'Exact meeting spot only shows to riders who join']}
@@ -159,9 +168,9 @@ export function Showcase() {
             <Step
               n={3}
               shot="live"
-              alt="Ride Mode showing every rider in running order on the route line, a Full Map button, a separated rider alert and big status buttons"
+              alt={SHOWCASE_REDESIGN_5 ? 'Group Ride: the leader line with every rider in running order and the group spread, a separated rider alert with Navigate and Regroup, Message and Tools, the status buttons, Regroup Here and EMERGENCY' : 'Ride Mode showing every rider in running order on the route line, a Full Map button, a separated rider alert and big status buttons'}
               title="Ride Together"
-              text="Ride Mode puts the group on one screen. Every rider’s dot sits on the route line in running order, so the leader sees everyone from the front to the rear. On a Freeride with no mapped route, the line shows the group behind the leader and how spread out it is. On the map, a small arrow on each moving rider’s dot, yours included, shows which way they’re heading, and Ride Bubble warns everyone when someone drops back or stops moving. Riders glide smoothly between updates, and the controls sit in one clean panel: three quick replies, More for every status, and EMERGENCY always one tap away."
+              text={`${GROUP_NAME} puts the group on one screen. Every rider’s dot sits on the route line in running order, so the leader sees everyone from the front to the rear. On a Freeride with no mapped route, the line shows the group behind the leader and how spread out it is. On the map, a small arrow on each moving rider’s dot, yours included, shows which way they’re heading, and Ride Bubble warns everyone when someone drops back or stops moving. Riders glide smoothly between updates, and the controls sit in one clean panel: three quick replies, More for every status, and EMERGENCY always one tap away.${SHOWCASE_REDESIGN_5 ? ' Directions, Add Waypoint, Full Map and End Ride for Everyone wait under Tools, so the map stays clear.' : ''}`}
               points={['Glove-sized buttons for On My Way, Flat Tire, Need Fuel and Regroup', 'Every tap notifies the group, shows who got it, and cancels in one tap', 'Type your own message to the group when the buttons don’t cover it, and save the ones you send often', 'Full Map on every map gives you the whole screen (tap it or swipe the panel down), with EMERGENCY one tap away and a swipe up to bring the buttons back', SHOWCASE_KEEP_CENTERED ? 'Follow Me keeps your dot in the middle of the map as you ride, even when you pinch to zoom: drag to look around and it picks back up by itself once you ride on' : 'Follow Me keeps the map moving with you as you ride: drag to look around, one tap to follow again', ...(SHOWCASE_INTERSECTION_ZOOM ? ['Every rider’s dot has the arrow built in, the leader in blue and the tail gunner in violet, and the map can zoom in at intersections so you see the turn, then back out (turn it on in Map Settings)'] : []), ...(SHOWCASE_LEADER_TRACKLINE ? [SHOWCASE_TRACKLINE_CLEARS ? 'A line in the leader’s blue shows exactly where the leader went, and once the last rider in line has passed, that part turns faded and dashed, so doubling back never looks like the way ahead but the leader can still follow it back out' : 'A line in the leader’s blue shows exactly where the leader went, and when they cross back over it or double back, the older pass fades so the fresh line stands out'] : []), ...(SHOWCASE_PASS_LEAD ? ['Leader needs a break? Tap another rider’s dot on the map or the rider line and make them the leader, and the whole group sees it at once'] : []), ...(SHOWCASE_NAVIGATE_TO_RIDER ? ['Tap any rider’s dot to get a way to them along the trails, with the miles and minutes left. It won’t send you down a trail rated Hard just because it’s shorter: when the hard way saves real time, you pick between the Easier Route and the Faster Route'] : []), ...(SHOWCASE_SPREAD_RULER ? ['A measuring line under the rider line shows how far the last rider is behind the leader, with ticks every round step, even over Bluetooth with no service'] : [])]}
             />
             <Step
@@ -214,7 +223,7 @@ export function Showcase() {
               <li>Drawing a route, waypoints and importing a GPX track are Pro. Freeride rides are free.</li>
             </ul>
             <a className="btn btn-red" href="/ride/new" onClick={go('/ride/new')}>Create a Ride on the Web</a>
-            <p className="plan-small">You’ll sign in first, then go straight to Create a Ride. Ride Mode and live tracking stay in the app on your phone or tablet.</p>
+            <p className="plan-small">You’ll sign in first, then go straight to Create a Ride. {GROUP_NAME} and live tracking stay in the app on your phone or tablet.</p>
           </div>
           <figure className="browser">
             <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>onmylead.com</span></div>
@@ -225,14 +234,14 @@ export function Showcase() {
         {TABLETS_LIVE ? (
           <section id="tablet" className="tablet-band" aria-labelledby="tablet-title">
             <figure className="tablet-frame">
-              <img src="/showcase/tablet-ride-mode.webp" alt="Ride Mode on a tablet held sideways: the riders down the left, the live map and route in the middle, and the status buttons on the right" loading="lazy" width={1600} height={1200} />
+              <img src="/showcase/tablet-ride-mode.webp" alt={`${GROUP_NAME} on a tablet held sideways: the riders down the left, the live map and route in the middle, and the status buttons on the right`} loading="lazy" width={1600} height={1200} />
             </figure>
             <div className="plan-copy">
               <h2 id="tablet-title" className="section-title">The Whole Ride on One Screen</h2>
               <p>
                 On an iPad or an Android tablet the map fills the screen. Every rider sits in a list down the side with how fresh their
                 spot is, and your buttons stay on the other side, so the leader sees the group, the route and the controls at once.
-                Tablets are part of Pro; joining a ride and Ride Mode work free on any device.
+                Tablets are part of Pro; joining a ride and {GROUP_NAME} work free on any device.
               </p>
               <ul className="ticks">
                 <li>Hold it upright or sideways; the layout follows</li>
@@ -283,15 +292,15 @@ export function Showcase() {
 
         <section className="qr" aria-labelledby="nav-title">
           <figure className="phone qr-phone">
-            <img src={`/showcase/${v3('navigate')}.webp`} alt="Map Mode on a phone: a satellite trail map with a rider-mapped trail in mint dots, the Explore, Record and Draw tabs, and speed with elevation, heading, trip miles and moving time" loading="lazy" width={786} height={1704} />
+            <img src={`/showcase/${v5('navigate')}.webp`} alt={SHOWCASE_REDESIGN_5 ? 'Solo Ride on a phone: search at the top, the Solo tag and Make It a Group Ride, amber public trails and blue dashed rider trails on satellite, speed, elevation, heading, trip and moving time, and My Trails, Draw, Offline, Record and More along the bottom' : 'Map Mode on a phone: a satellite trail map with a rider-mapped trail in mint dots, the Explore, Record and Draw tabs, and speed with elevation, heading, trip miles and moving time'} loading="lazy" width={786} height={1704} />
           </figure>
           <div className="qr-copy">
-            <h2 id="nav-title" className="section-title">Map Mode When It’s Just You</h2>
+            <h2 id="nav-title" className="section-title">{SOLO_NAME} When It’s Just You</h2>
             <p>
-              Not every ride is a group ride. Map Mode is your offroad map for the rest, one tap from any screen: every trail and road with your speed,
+              Not every ride is a group ride. {SOLO_NAME} is your offroad map for the rest, one tap from any screen: every trail and road with your speed,
               elevation, heading, trip miles and moving time, a recorder that draws your line as you ride, and Map a Custom Trail to draw one that isn’t marked
               anywhere. Track Line shows exactly where you’ve been, a new colour each day. Keep your trails private, or share
-              them with every rider.
+              them with every rider.{SHOWCASE_REDESIGN_5 ? ' My Trails, Draw, Offline, Record and More sit in one row along the bottom, and Full Map hides every button but a slim bar with your speed and Exit Full Map.' : ''}
             </p>
             <ul className="ticks">
               <li>Shared trails carry a name, a difficulty, the vehicles that fit, photos and named spots like ledges and crossings</li>
@@ -300,7 +309,7 @@ export function Showcase() {
               <li>Turn any trail into a group ride’s route in one tap</li>
               <li>Sign in on your iPhone, iPad, Android phone or tablet and your trails and settings are there, backed up privately to your account</li>
             </ul>
-            <p className="qr-small">Map Mode is free for {SHOWCASE_PRO_PLAN_4 ? FREE_MAP_HOURS_4 : FREE_MAP_HOURS} hours a month (never counted on a group ride) and unlimited with Pro. Drawing, recording, saving, rating, Track Line, named spots, sharing and group rides on your trails are Pro. Shared trails show in full, and Hide My Start leaves off the first and last 200 meters of a recording that starts at home.</p>
+            <p className="qr-small">{SOLO_NAME} is free for {SHOWCASE_PRO_PLAN_4 ? FREE_MAP_HOURS_4 : FREE_MAP_HOURS} hours a month (never counted on a group ride) and unlimited with Pro. Drawing, recording, saving, rating, Track Line, named spots, sharing and group rides on your trails are Pro. Shared trails show in full, and Hide My Start leaves off the first and last 200 meters of a recording that starts at home.</p>
           </div>
         </section>
       </main>
@@ -323,13 +332,13 @@ export function Showcase() {
                 <li><b>Offroad Park Trails.</b> The trails of Hidden Falls, Katemcy Rocks, Hollister Hills, Hungry Valley, Ocotillo Wells, Interlake, SMORR and about fifty more parks and OHV areas, drawn on every map in the park’s own levels: green for 1 and 2, blue 3, white 4, red 5, with the park’s name from far out and trail names up close. Tap one for its level and length.</li>
               ) : null}
               {SHOWCASE_IMPORT_WAYPOINTS ? (
-                <li><b>Import Waypoints.</b> Bring your camps, fuel stops and trailheads with you. Export them from another map app as a GPX, KML or KMZ file (apps like onX, Gaia GPS and Google Earth all make them), open the file in OnMyLead, and they land on your map with a symbol for each. Keep them to yourself in Map Mode or put them on a ride for the whole group. Included with Pro.</li>
+                <li><b>Import Waypoints.</b> Bring your camps, fuel stops and trailheads with you. Export them from another map app as a GPX, KML or KMZ file (apps like onX, Gaia GPS and Google Earth all make them), open the file in OnMyLead, and they land on your map with a symbol for each. Keep them to yourself in {SOLO_NAME} or put them on a ride for the whole group. Included with Pro.</li>
               ) : null}
               {SHOWCASE_WEATHER ? (
-                <li><b>Weather Radar and Forecast.</b> Turn on Weather Radar (Pro) in Map Settings to see rain and snow moving over the map in Ride Mode and Map Mode, from NOAA radar, fresh every 5 minutes. The free forecast button shows the temperature where you are; tap it for the next 12 hours, 7 days and any National Weather Service alerts, kept on your phone for when signal drops.</li>
+                <li><b>Weather Radar and Forecast.</b> Turn on Weather Radar (Pro) in Map Settings to see rain and snow moving over the map in {GROUP_NAME} and {SOLO_NAME}, from NOAA radar, fresh every 5 minutes. The free forecast button shows the temperature where you are; tap it for the next 12 hours, 7 days and any National Weather Service alerts, kept on your phone for when signal drops.</li>
               ) : null}
               {SHOWCASE_3D_TERRAIN ? (
-                <li><b>3D Terrain.</b> Pick it in Map Settings in Ride Mode and Map Mode to see satellite on the real shape of the ridges and canyons, with contour lines and peak heights in feet. Tilt and turn it, and save it in Offline Maps for no-signal riding.</li>
+                <li><b>3D Terrain.</b> Pick it in Map Settings in {GROUP_NAME} and {SOLO_NAME} to see satellite on the real shape of the ridges and canyons, with contour lines and peak heights in feet. Tilt and turn it, and save it in Offline Maps for no-signal riding.</li>
               ) : null}
               <li><b>Will It Fit?</b> Tap a trail to see its width limit: 50 inch Forest Service trails, and widths riders add to any public trail. Add your machine’s width in the Garage and the card tells you if it fits.</li>
               <li><b>Routes That Follow the Trail.</b> Tap a few points and the route runs along the trail between them, worked out on your phone, even with no signal in an area you’ve downloaded.</li>
@@ -340,7 +349,7 @@ export function Showcase() {
             </ul>
           </div>
           <figure className="signal-map">
-            <img src="/showcase/map.webp" alt="Satellite trail map with numbered trails and riders, one marked as last seen two minutes ago" loading="lazy" width={1000} height={1498} />
+            <img src={`/showcase/${v5('map')}.webp`} alt={SHOWCASE_REDESIGN_5 ? 'Solo Ride in Full Map: public trails in solid amber, rider trails in blue dashes and the trail names along the lines on satellite, with only Exit Full Map and your speed at the bottom' : 'Satellite trail map with numbered trails and riders, one marked as last seen two minutes ago'} loading="lazy" width={1000} height={1498} />
           </figure>
         </div>
       </section>
@@ -358,29 +367,29 @@ export function Showcase() {
               <Feature title="Dark, Light or Your Own Theme">Ride in the dark Night Navy look, switch to Light for bright sun, or let it match your phone. Pick Night Navy, Carbon true black, Desert or Forest. Color Blind Mode swaps rider status, trail and Track Line colors for ones color blind riders can tell apart, with a symbol on every rider who needs a look.</Feature>
               <Feature title="In Your Language">OnMyLead speaks English, Español, Português, Français, Deutsch, Italiano, Русский, 中文, 日本語, 한국어, हिन्दी and Bahasa Indonesia. It starts in your phone’s language, and the flag at the top of Home switches it any time, on every device you sign in on.</Feature>
               <Feature title="Status Taps You Can Trust">Tap On My Way or Need Fuel and everyone on the ride gets a notification. A light comes on for each rider who has it, and Cancel takes it back with a follow-up so nobody turns around for nothing.</Feature>
-              <Feature title="Every Notification in One Place">Missed a ping or swiped it away? Tap the bell on the Rides tab to see the last 30 days, with rider alerts in red so they stand out. Open one, swipe it away, or Clear All, and your phone’s own list clears too.</Feature>
+              <Feature title="Every Notification in One Place">Missed a ping or swiped it away? Tap the bell {SHOWCASE_REDESIGN_5 ? 'at the top of Home' : 'on the Rides tab'} to see the last 30 days, with rider alerts in red so they stand out. Open one, swipe it away, or Clear All, and your phone’s own list clears too.</Feature>
               <Feature title="Ride Day Weather and Daylight">Every upcoming ride shows the meet day’s forecast, with a heads-up for storms, high wind or heat, and a daylight bar that tells you if the group gets back after dark.</Feature>
               {SHOWCASE_BACK_TO_RIDE ? (
-                <Feature title="Back to Your Ride in One Tap">Checked the weather or answered a friend mid-ride? A red Your Ride bar sits on top of the tab bar on every screen for as long as your ride is live, even one that runs all weekend. One tap and you’re back in Ride Mode. Before the ride starts it shows the meeting time and opens the ride page.</Feature>
+                <Feature title="Back to Your Ride in One Tap">Checked the weather or answered a friend mid-ride? A red Your Ride bar sits on top of the tab bar on every screen for as long as your ride is live, even one that runs all weekend. One tap and you’re back in {GROUP_NAME}. Before the ride starts it shows the meeting time and opens the ride page.</Feature>
               ) : null}
               {SHOWCASE_RIDE_INVITES ? (
                 <Feature title="Invites Nobody Misses">Getting your crew into a private ride takes one button. Tap Invite Riders on the ride page to send the link and code with any app, show the QR code, or tick friends and riders you’ve ridden with and tap Send. They get a notification and a You’re Invited banner in the app, and join with one tap.</Feature>
               ) : null}
               {SHOWCASE_EASY_LEAVE ? (
-                <Feature title="Leave Any Time">Plans changed? Leave Ride sits right under the ride’s name, next to You’re Going, and under Exit in Ride Mode. It stops your location sharing for that ride and opens your spot to the waitlist. Organizers hand the ride to another rider and go, instead of cancelling it on everyone.{SHOWCASE_END_RIDE_IN_MODE ? (SHOWCASE_REDESIGN_5 ? ' Ride over? The organizer ends it for everyone from Exit, or from Tools right on the map.' : ' Ride over? The organizer ends it for everyone from the same Exit button.') : ''}{SHOWCASE_REMOVE_RIDER ? ' Someone went home without leaving? The leader takes them off the ride, so the map only shows who’s still riding.' : ''} It always asks first.</Feature>
+                <Feature title="Leave Any Time">Plans changed? Leave Ride sits right under the ride’s name, next to You’re Going, and under Exit in {GROUP_NAME}. It stops your location sharing for that ride and opens your spot to the waitlist. Organizers hand the ride to another rider and go, instead of cancelling it on everyone.{SHOWCASE_END_RIDE_IN_MODE ? (SHOWCASE_REDESIGN_5 ? ' Ride over? The organizer ends it for everyone from Exit, or from Tools right on the map.' : ' Ride over? The organizer ends it for everyone from the same Exit button.') : ''}{SHOWCASE_REMOVE_RIDER ? ' Someone went home without leaving? The leader takes them off the ride, so the map only shows who’s still riding.' : ''} It always asks first.</Feature>
               ) : (
-                <Feature title="Leave Any Time">Leave Ride is one tap away on every ride page and in Ride Mode, and it stops your location sharing for that ride. Organizers hand the ride to another rider and go, instead of cancelling it on everyone. Or swipe a ride left in your list. It always asks first.</Feature>
+                <Feature title="Leave Any Time">Leave Ride is one tap away on every ride page and in {GROUP_NAME}, and it stops your location sharing for that ride. Organizers hand the ride to another rider and go, instead of cancelling it on everyone. Or swipe a ride left in your list. It always asks first.</Feature>
               )}
-              <Feature title="Your Music, Without Leaving the Map">Tap the Music button in Ride Mode to pause, skip a song or turn it up, with buttons big enough for gloves. On Android it works with Spotify, YouTube Music, Pandora and the rest; on iPhone and iPad with Apple Music, plus the volume of any app. Don’t want it? Hide it.</Feature>
-              <Feature title="CarPlay">Plug your iPhone into a CarPlay truck or Jeep and your ride is on the car screen: big buttons for OK, Stopped, Need Fuel, Mechanical Issue and Need Help, your group, Regroup Here for the leader, and EMERGENCY. When a rider falls behind or needs help, it pops up on the dash. Riding solo, Map Mode shows your speed, elevation, heading and the trail you’re following. Coming next: the map on the car screen, with your trails and roads (pick them with Layers), the ride route, your group’s dots and turn-by-turn for the trail ahead, plus ride messages and group chats read out loud with a tap and one-tap replies. CarPlay comes with Pro.</Feature>
+              <Feature title="Your Music, Without Leaving the Map">Tap the Music button in {GROUP_NAME} to pause, skip a song or turn it up, with buttons big enough for gloves. On Android it works with Spotify, YouTube Music, Pandora and the rest; on iPhone and iPad with Apple Music, plus the volume of any app. Don’t want it? Hide it.</Feature>
+              <Feature title="CarPlay">Plug your iPhone into a CarPlay truck or Jeep and your ride is on the car screen: big buttons for OK, Stopped, Need Fuel, Mechanical Issue and Need Help, your group, Regroup Here for the leader, and EMERGENCY. When a rider falls behind or needs help, it pops up on the dash. Riding solo, it shows your speed, elevation, heading and the trail you’re following. The map is on the car screen too, with your trails and roads, the ride route, your group’s dots and turn-by-turn for the trail ahead, and ride messages and group chats are read out loud with one-tap replies. CarPlay comes with Pro.</Feature>
               <Feature title="Edit Ride Details">Plans change. The organizer changes the name, day, time, meeting point or any detail from the ride page, on the phone or at onmylead.com. Everyone on the ride is told about a new time or meeting spot, and the ride page shows what changed.</Feature>
               {SHOWCASE_PLACES_TO_RIDE ? (
-                <Feature title="Places to Ride, New in 4.0">Find somewhere new to ride, right from Home. Off-road parks, national forests, OHV areas, trails and motocross tracks show as pins around you. Each place has its own page: address, phone, hours, fees, its trails by level, reviews and photos from OnMyLead riders, directions, Create a Ride Here and Open in Map Mode to look over the terrain. Save the ones you like to Favorite Places.</Feature>
+                <Feature title="Places to Ride, New in 4.0">Find somewhere new to ride, right from Home. Off-road parks, national forests, OHV areas, trails and motocross tracks show as pins around you. Each place has its own page: address, phone, hours, fees, its trails by level, reviews and photos from OnMyLead riders, directions, Create a Ride Here and Open in {SOLO_NAME} to look over the terrain. Save the ones you like to Favorite Places.</Feature>
               ) : (
                 <Feature title="Scout: Places to Ride">Find a new place to ride. Scout, on the Find tab, shows off-road parks, OHV areas, trail systems, trailheads and motocross tracks around you, 250 miles out to start and anywhere from 10 to 1,000 on the slider. Each place has directions, the public rides coming up there and Create a Ride Here. Places come from the Forest Service, BLM and OpenStreetMap, and riders suggest the ones we’re missing.</Feature>
               )}
               {SHOWCASE_ACTIVITIES ? (
-                <Feature title="Offroad, Motorcycle, Road Trip and Snowmobile, New in 4.0">One app for every way you ride. Tap the activity button on Home to switch, and OnMyLead changes color so you always know where you are. Each activity gets its own Ride Mode buttons, like Belt Broke and Warming Up on a sled or Food Stop on a road trip, and shows the rides, events and places for it. Your friends and groups come with you, EMERGENCY stays red and reaches everyone nearby, and Pro covers them all.</Feature>
+                <Feature title="Offroad, Motorcycle, Road Trip and Snowmobile, New in 4.0">One app for every way you ride. Tap the activity button on Home to switch, and OnMyLead changes color so you always know where you are. Each activity gets its own {GROUP_NAME} buttons, like Belt Broke and Warming Up on a sled or Food Stop on a road trip, and shows the rides, events and places for it. Your friends and groups come with you, EMERGENCY stays red and reaches everyone nearby, and Pro covers them all.</Feature>
               ) : null}
               {SHOWCASE_ACTIVITIES ? (
                 <Feature title="A Map for Every Activity, New in 4.0">Switch to Snowmobile and the map shows where there’s snow on the ground today, sled trails, avalanche danger and snow depth stations, with snow falling when it’s snowing. Motorcycle marks the twistiest paved roads around you, and Road Trip shows scenic byways and campgrounds. Places to Ride finds snowmobile areas, scenic drives and campgrounds for your activity.</Feature>
@@ -393,7 +402,7 @@ export function Showcase() {
               <Feature title="Ride Summary and Ride Card">After the ride, see the miles and the group’s totals, then share a ride card.</Feature>
               <Feature title="Badges and Ranks">Earn Bronze, Silver and Gold badges for leading rides, riding tail gunner, riding with your crew and racking up miles, plus the trails you share and rate. Your levels add up to a rank from Rookie to Legend, and they’re earned from real GPS tracks, so nobody can fake one. Riders who represent OnMyLead wear the blue Brand Ambassador badge.</Feature>
               <Feature title="Badge Leaderboard">See where you rank against riders everywhere, in your country or in your state, by the badge levels you’ve earned. Pick where you ride from, or switch off Show Me to stay off the board. It only ever shows your state or country, never where you are.</Feature>
-              <Feature title="Out Riding">At a park for the weekend? Switch on Out Riding to see which riders you know are out near you, or anyone nearby who chose the same, and message them. Riders see roughly how far away you are, never where, and it turns itself off.</Feature>
+              <Feature title="Out Riding">At a park for the weekend? Switch on Out Riding to see which riders you know are out near you, or anyone nearby who chose the same, and message them. Riders see roughly how far away you are, never where, and it turns itself off.{SHOWCASE_RIDING_STATUS ? ' Find it in Riding Status on Home.' : ''}</Feature>
               {SHOWCASE_RIDING_STATUS ? <Feature title="Available to Ride">Free this weekend? Set Available to Ride on Home and your friends see you’re up for a ride, until a day and time you pick or all the time. See which friends are free too. It never shows where you are.</Feature> : null}
               <Feature title="Your Feed">See what your friends, the leaders you follow and your riding groups have been riding, the badges they earned and the trails they shared, right on Home. Pick whose posts you see and who sees yours, from friends only to nobody.</Feature>
               <Feature title="Social: Like, Comment and Post">Like any ride, badge, trail or post in your Feed, and open Social to see all your friends’ activity and every comment. Pro riders post ride reports and photos to their profile, comment, and share their rides and badges to Facebook, Instagram or X with one tap. Tap anyone’s picture to see it full size.{SHOWCASE_COMMENT_REPLIES ? ' Like any comment, reply to keep the conversation going, and see friends’ photos right in your Feed.' : ''} Your location never goes in a post or a share.</Feature>
@@ -404,8 +413,8 @@ export function Showcase() {
               ) : null}
               {SHOWCASE_REDESIGN_3 ? (
                 <>
-                  <Feature title="Ride Solo, Then Bring the Group">Map Mode is your own offroad map, and a Solo tag says nobody else sees where you are. When it’s worth sharing, Pro riders tap Make It a Group Ride: the trail you’re following or just recorded becomes the route, where you are becomes the meeting point, and your friends join with a code.</Feature>
-                  <Feature title="A Home That’s Yours">Home opens on a satellite map of your area with Map Mode first, then Join a Ride, Start a Ride and Events. Pick which sections show under them, like Out Riding Now, Up Next, Your Group and your Feed, and put them in your order. Your layout follows you to your phone, tablet and onmylead.com.</Feature>
+                  <Feature title="Ride Solo, Then Bring the Group">{SOLO_NAME} is your own offroad map, and a Solo tag says nobody else sees where you are. When it’s worth sharing, Pro riders tap Make It a Group Ride: the trail you’re following or just recorded becomes the route, where you are becomes the meeting point, and your friends join with a code.</Feature>
+                  <Feature title="A Home That’s Yours">{SHOWCASE_REDESIGN_5 ? 'Under Join a Ride, Solo Ride and Create Group Ride, pick which sections show, like Up Next, Rides Near You, Your Group, Places to Ride and your Feed, and put them in your order.' : 'Home opens on a satellite map of your area with Map Mode first, then Join a Ride, Start a Ride and Events. Pick which sections show under them, like Out Riding Now, Up Next, Your Group and your Feed, and put them in your order.'} Your layout follows you to your phone, tablet and onmylead.com.</Feature>
                 </>
               ) : null}
               {SHOWCASE_PHOTO_CROP ? (
@@ -415,7 +424,7 @@ export function Showcase() {
               <Feature title="Starlink Page">Plan power for your dish on the trail: watts, battery and solar, plus live status when you’re on its network.{SHOWCASE_REDESIGN_3 ? ' On its Wi-Fi, Home shows a Starlink card with speed, latency, sky blocked and how many devices are connected.' : ''}</Feature>
               <Feature title="Gear from RUS Offroad">Suggestions for what to bring, from the people who build the parts.</Feature>
               <Feature title="Your Location Is Never Public">Share with your ride or with people you pick, for 15 minutes to 8 hours, until an end date up to a year out, or until you turn it off, and stop with one tap. Strangers see a rounded area; the exact meeting spot is only for riders who join.</Feature>
-              <Feature title="Tilt Meter and Crash Alert">See your roll and pitch over the map, with a full tilt meter whose axle and wheels lean as you do. Zero it for your mount, set your own limits and get a buzz before a steep side hill, or switch it off with one tap. In Ride Mode, a hard hit or a rollover starts an I’m OK countdown, and if you don’t answer, your group gets an EMERGENCY alert with your location. It works with no signal and sends once you reconnect. It never calls 911.</Feature>
+              <Feature title="Tilt Meter and Crash Alert">See your roll and pitch over the map, with a full tilt meter whose axle and wheels lean as you do. Zero it for your mount, set your own limits and get a buzz before a steep side hill, or switch it off with one tap. In {GROUP_NAME}, a hard hit or a rollover starts an I’m OK countdown, and if you don’t answer, your group gets an EMERGENCY alert with your location. It works with no signal and sends once you reconnect. It never calls 911.</Feature>
               <Feature title="Emergency, Never by Accident">Hold Alert My Group and a bar fills while it says Keep Holding, so you know it’s working. Let go early and nothing is sent. When it goes out, every rider on the ride is told, even in quiet hours.{SHOWCASE_EMERGENCY_SIREN ? ' Their phones sound a loud siren until they silence it, including riders in Bluetooth range when there’s no service, so nobody misses it over the engine.' : ''}</Feature>
               <Feature title="Update Heads-Ups">When a fix is out, an Update Available card says so on the home screen, and if your version has a known problem, About This Version tells you what to do until the fix arrives.</Feature>
               <Feature title="Report or Block Any Rider">Press and hold a message, tap a rider, or use Report a Rider on the You tab to report harassment or threats. The OnMyLead team reads the messages you report and can suspend or ban riders who break the rules. A blocked rider’s messages disappear for you, and nobody is told who reported or blocked them.</Feature>
@@ -588,7 +597,7 @@ function PromoVideo() {
         <div className="watch-copy">
           <h2 id="watch-title" className="section-title">See It on the Trail</h2>
           <p>
-            The crew rolls out, Ride Mode keeps everyone on one screen, one tap tells the group you are on your way, and
+            The crew rolls out, {GROUP_NAME} keeps everyone on one screen, one tap tells the group you are on your way, and
             a quick poll settles lunch. Then everyone rides home together.
           </p>
         </div>
@@ -606,7 +615,7 @@ function PromoVideo() {
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             onClick={toggle}
-            aria-label="OnMyLead promo film: a group of side-by-sides at sunset, Ride Mode and ride chat on a phone mounted in the cab, and the OnMyLead logo"
+            aria-label={`OnMyLead promo film: a group of side-by-sides at sunset, ${GROUP_NAME} and ride chat on a phone mounted in the cab, and the OnMyLead logo`}
           />
           <button type="button" className={playing ? 'film-play hide' : 'film-play'} onClick={toggle} aria-label={playing ? 'Pause the film' : 'Play the film'}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
@@ -627,7 +636,7 @@ function Step({ n, shot, alt, title, text, points }: { n: number; shot: string; 
   return (
     <li className="step">
       <figure className="phone">
-        <img src={`/showcase/${v3(shot)}.webp`} alt={alt} loading="lazy" width={786} height={1704} />
+        <img src={`/showcase/${v5(shot)}.webp`} alt={alt} loading="lazy" width={786} height={1704} />
       </figure>
       <div className="step-copy">
         <span className="step-n" aria-hidden="true">{n}</span>
@@ -648,6 +657,49 @@ function Step({ n, shot, alt, title, text, points }: { n: number; shot: string; 
  */
 const FRESH_3 = new Set(['group-map', 'find', 'live', 'navigate', 'vehicle', ...(SHOWCASE_QUICK_CREATE ? ['create'] : [])]);
 const v3 = (name: string) => (SHOWCASE_REDESIGN_3 && FRESH_3.has(name) ? `${name}-3` : name);
+
+/**
+ * The 5.0 screens (website-5.0 shoot from the 5.0 web build with sample riders) replace the older
+ * ones once 5.0 is live: `name-5.webp` sits beside them until SHOWCASE_REDESIGN_5 is on.
+ */
+const FRESH_5 = new Set(['find', 'live', 'navigate', 'waypoints', 'map']);
+const v5 = (name: string) => (SHOWCASE_REDESIGN_5 && FRESH_5.has(name) ? `${name}-5` : v3(name));
+
+// The headline features of OnMyLead 5.0 (the redesign after the first big group ride), each with
+// the real screen from the 5.0 web build with sample riders (website-5.0 shoot). Pro features say so.
+const NEW_IN_5 = [
+  { shot: 'new5-home', title: 'Open the App. Start Riding.', text: 'Home leads with Join a Ride, Solo Ride and Create Group Ride. Codes are three easy words now, like RED FOX TRAIL.', alt: 'The 5.0 Home: Join a Ride with a three-word code, the Solo Ride and Create Group Ride tiles, Riding Status and Up Next' },
+  { shot: 'new5-solo', title: 'Solo Ride', text: 'Map Mode has a new name and a cleaner map: public trails in solid amber, rider trails in blue dashes, and every tool in one row along the bottom.', alt: 'Solo Ride: search at the top, amber public trails and blue dashed rider trails on satellite, and My Trails, Draw, Offline, Record and More along the bottom' },
+  { shot: 'new5-full', title: 'Full Map', text: 'Every button out of the way. Just the trail, your speed and a big Exit Full Map.', alt: 'Solo Ride in Full Map: only the map, the trail names, your speed and Exit Full Map' },
+  { shot: 'new5-group', title: 'Group Ride', text: 'Ride Mode is now Group Ride, with more map. The map follows you and keeps your dot centered, even as you zoom.', alt: 'Group Ride: the leader line, a separated rider alert with Navigate and Regroup, the status buttons, Regroup Here and EMERGENCY' },
+  { shot: 'new5-tools', title: 'Tools When You Need Them', text: 'Directions, Add Waypoint, Full Map and End Ride for Everyone, tucked under one Tools button.', alt: 'The Tools sheet in Group Ride: Full Map, Directions, Add Waypoint and End Ride for Everyone' },
+  { shot: 'new5-lead', title: SHOWCASE_NAVIGATE_TO_RIDER ? 'Pass the Lead or Ride to Them' : 'Pass the Lead', text: SHOWCASE_NAVIGATE_TO_RIDER ? 'Tap a rider’s dot to make them the leader, or get a way to them along the trails (Pro, and free when a rider needs help or is separated).' : 'Leader needs a break? Tap another rider’s dot and tap Make Leader. The whole group sees it at once.', alt: 'Make Tank the Leader? with Make Leader, Navigate to Tank and Cancel, over Group Ride' },
+  { shot: 'new5-invite', title: 'Invite Riders', text: 'One button on the ride page: share the link and code, show the QR code, or pick riders you know. They get a You’re Invited banner.', alt: 'The Invite Riders sheet: Share Invite, Text, Email, Copy Link, the QR code, the code RED-FOX-TRAIL and Invite Riders You Know' },
+  { shot: 'new5-rides', title: 'One Rides Tab', text: 'Group rides, events and Places to Ride in one place, near you or by state.', alt: 'The Rides tab: Group Rides, Events and Places, Near Me and By State, a place search and a map of Utah with 4 rides' },
+  { shot: 'new5-you', title: 'Search Settings', text: 'The You tab is its own tab now, grouped into sections, with a search box that finds any setting.', alt: 'The You tab: your name and rank, Search Settings, and Your Gear with Garage, Trip Planner and Starlink' },
+];
+
+function NewIn5() {
+  return (
+    <section id="new" className="new2" aria-labelledby="new-title">
+      <div className="new2-inner">
+        <h2 id="new-title" className="section-title">New in OnMyLead 5.0</h2>
+        <p className="section-lede">Built from what riders told us on the first big group ride: easier to find your way around, and nothing taken out.</p>
+        <ul className="new2-grid">
+          {NEW_IN_5.map((f) => (
+            <li key={f.shot} className="new2-card">
+              <figure className="phone">
+                <img src={`/showcase/${f.shot}.webp`} alt={f.alt} loading="lazy" width={786} height={1596} />
+              </figure>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
 // The headline features of OnMyLead 3.0, each with the real screen. Pro features say so.
 const NEW_IN_3 = [
@@ -737,7 +789,7 @@ const NS_RIDERS = [
 const NS_FACTS = [
   { title: 'See Each Other', text: 'Riders near you keep moving on your map, marked Via Bluetooth, while you share your location with the ride.' },
   { title: 'Taps and EMERGENCY', text: 'Flat Tire, Need Fuel or EMERGENCY reaches nearby riders at once. EMERGENCY always goes first, and your card shows who got it and who saw it.' },
-  { title: 'Messages, Read Out Loud', text: 'Quick replies and the messages you type in Ride Mode reach nearby riders whole, in any language, and their phones read them out.' },
+  { title: 'Messages, Read Out Loud', text: `Quick replies and the messages you type in ${GROUP_NAME} reach nearby riders whole, in any language, and their phones read them out.` },
   { title: 'Passed Down the Line', text: 'Each phone passes on what it hears, up to six phones, so the back of the group reaches the front. The first phone to get a bar sends it all to OnMyLead.' },
 ];
 
@@ -835,14 +887,14 @@ const FREE_4 = [
   'Live Tracking, EMERGENCY, Need Help, Crash Alert and Ride Bubble',
   'Mechanical Issue and Family Tracking Links',
   'Ride Chat, Group Chat, Messages and Poll Voting',
-  `Map Mode: ${FREE_MAP_HOURS_4} Hours a Month`,
+  `${SOLO_NAME}: ${FREE_MAP_HOURS_4} Hours a Month`,
   'Friends, Badges, the Feed and Events',
   'Forecast and Weather Alerts Where You Are',
   'Garage: 1 Machine',
   'Ride History: Last 5 Rides',
 ];
 const PRO_4 = [
-  'Create Unlimited Rides and Unlimited Map Mode',
+  `Create Unlimited Rides and Unlimited ${SOLO_NAME}`,
   'iPad, Android Tablets and the Website',
   'Draw Routes, Waypoints and Directions',
   'Import Waypoints From Other Map Apps',
@@ -871,14 +923,14 @@ const FREE_BEFORE_4 = [
   'Live Tracking, SOS, Crash Alert and Ride Bubble',
   'Mechanical Issue and Family Tracking Links',
   'Ride Chat',
-  `Map Mode: ${FREE_MAP_HOURS} Hours a Month`,
+  `${SOLO_NAME}: ${FREE_MAP_HOURS} Hours a Month`,
   'Social Feed: See, Like and Read Comments',
   'Badges, Events and Friends',
   'Ride History: Last 5 Rides',
   ...(SHOWCASE_WEATHER ? ['Forecast and Weather Alerts Where You Are'] : []),
 ];
 const PRO_BEFORE_4 = [
-  'Unlimited Rides and Unlimited Map Mode',
+  `Unlimited Rides and Unlimited ${SOLO_NAME}`,
   'iPad, Android Tablets and the Website',
   'Draw Routes, Waypoints and Directions',
   'Satellite, Topo and Trail Map Layers',

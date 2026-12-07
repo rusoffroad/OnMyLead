@@ -55,6 +55,8 @@ sources:
 related: [location-sharing, status-buttons, ride-bubble, ride-chat, directions, offline-maps, follow-me]
 keywords: [follow me, map follows me, my arrow, full map, full screen, hide menus, rider order, running order, front and rear, center on me, my location, recenter, live map, group map, tracking, live tracking, rider dots, last seen, no signal, follow the group, screen stays on]
 screenshots:
+  - file: live-5.webp
+    shows: app/src/app/ride/[id]/live.tsx
   - file: live.webp
     shows: app/src/app/ride/[id]/live.tsx
 ---
@@ -65,7 +67,13 @@ screenshots:
 
 Ride Mode is the screen you use on the trail. It puts the whole group on one map, shows how fresh each rider's position is, places everyone along the route, and gives you big one-tap buttons for telling the group what's going on. Ride Mode is free on every plan.
 
+:::until 5.0
 ![Ride Mode with the route strip and status buttons](/help/img/live.webp)
+:::
+
+:::release 5.0
+![Group Ride with the rider line, a separated rider alert, the status buttons, Regroup Here and EMERGENCY](/help/img/live-5.webp)
+:::
 
 ## Open Ride Mode
 
