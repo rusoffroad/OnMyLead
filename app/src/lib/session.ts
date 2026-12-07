@@ -1,7 +1,7 @@
 import type { Session } from '@supabase/supabase-js';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useMemo, useState } from 'react';
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 
 import { APP_AUTH_CALLBACK, APP_RESET_PASSWORD, socialProviders, type AuthLink, type SocialProvider } from '@/core/auth-link';
 import { useFlag } from './app-settings';
@@ -17,12 +17,28 @@ export function useSession() {
 
   useEffect(() => {
     if (!isBackendConfigured) return;
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setLoading(false);
-    });
+    let live = true;
+    // Reads the saved sign-in. If the phone couldn't read it (an iPhone that started the app in
+    // the background before it was first unlocked can't open app files yet), it reads again each
+    // time the app comes to the front, so a saved sign-in is never shown as signed out.
+    const load = () =>
+      supabase.auth
+        .getSession()
+        .then(({ data }) => {
+          if (live && data.session) setSession(data.session);
+        })
+        .catch(() => {})
+        .finally(() => live && setLoading(false));
+    load();
     const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s));
-    return () => data.subscription.unsubscribe();
+    const appState = Platform.OS === 'web' ? null : AppState.addEventListener('change', (st) => {
+      if (st === 'active') load();
+    });
+    return () => {
+      live = false;
+      data.subscription.unsubscribe();
+      appState?.remove();
+    };
   }, []);
 
   return { session, loading };

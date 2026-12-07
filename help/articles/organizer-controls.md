@@ -7,6 +7,8 @@ release: "1.0"
 updated: 2026-12-07
 sources:
   - app/src/components/rider-list.tsx
+  - app/src/components/map-tool-bar.tsx
+  - app/src/components/exit-mode.tsx
   - supabase/migrations/20261206700000_remove_ride_member.sql
   - supabase/migrations/20261204100000_auto_close_idle_rides.sql
   - app/src/app/ride/[id]/edit.tsx
@@ -58,6 +60,10 @@ When everyone is off the trail:
 
 :::release 3.2
 You can also end it from [Ride Mode](/help/ride-mode): tap **‹ Exit** at the top left, then **End Ride for Everyone** under **Ride over?**, and confirm with **End Ride**. Ride Mode closes. This needs service.
+:::
+
+:::release 5.0
+Or, right from the Group Ride map: tap **Tools** on the panel, then **End Ride for Everyone** (in red at the bottom), and confirm with **End Ride**. Co-organizers see it too; riders don't.
 :::
 
 Ending the ride stops everyone's location sharing for this ride. Riders then see their ride summary on the ride page. See [Ride Summary and Ride Again](/help/ride-summary-and-ride-again).

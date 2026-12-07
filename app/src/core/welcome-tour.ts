@@ -115,7 +115,7 @@ export const TOUR_CARDS: TourCard[] = [
     id: 'outRiding',
     image: 'outRiding',
     title: 'Find Riders Out Near You',
-    body: 'Turn on Out Riding to see friends and nearby riders who are out right now, and message them. Only a rough distance is shown, never your exact spot.',
+    body: 'Turn on Out Riding to see friends and nearby riders who are out right now, and message them. Riding Status on Home shows who is riding or free. Only a rough distance is shown, never your exact spot.',
   },
   {
     id: 'places',

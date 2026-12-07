@@ -14,7 +14,7 @@ import { GroupMap, type GroupMapHandle, type MapRider } from '@/components/group
 import { Icon } from '@/components/icon';
 import { KeyboardLift, keyboardScroll } from '@/components/keyboard';
 import { BreakdownBadge } from '@/components/rider-status-badge';
-import { ExitModeButton, ExitRideSheet, leaveModeScreen, useModeBackButton } from '@/components/exit-mode';
+import { confirmEndRide, ExitModeButton, ExitRideSheet, leaveModeScreen, useModeBackButton } from '@/components/exit-mode';
 import { LeaveRide } from '@/components/leave-ride';
 import { RiderList, RiderRows } from '@/components/rider-list';
 import { PanelActions, QuickRow, StatusSheet, tapFeel } from '@/components/ride-controls';
@@ -906,8 +906,9 @@ export default function RideMode() {
   if (trailLeaderId && trailLeaderId !== trailLeader) setTrailLeader(trailLeaderId);
   const trailLeaderAt = trailLeaderId ? spotOf(trailLeaderId) : null;
   const leaderTrail = useLeaderTrail(id, trailLeaderId, trailLeaderAt, keepsTrail);
-  // By default the line clears once the last rider in line has passed it, so coming back over
-  // ground the ride already covered shows no old line; the leader can keep it all for the ride.
+  // By default the part the last rider in line has passed is drawn as an old line (faded, dashed),
+  // so coming back over ground the ride already covered never looks like the way ahead, and the
+  // leader can still follow it back out; the leader can keep it all bright for the ride.
   const keepTrackline = tracklineMode(ride) === 'keep';
   const [trailTail] = useState(() => new TrailTail());
   // Worked out again when a spot or the trail changes, not on every tick of the screen's clock (a
@@ -1531,7 +1532,7 @@ export default function RideMode() {
   // rider stays on the ride. The sheet asks whether the group keeps seeing them while sharing, and
   // offers Leave Ride to anyone who can leave (the Exit button is where riders look for it).
   // The organizer (and co-organizers) can end a live ride for everyone from the same sheet, when
-  // the ride is over. It changes the ride for the group, so it needs service (like a hand-off).
+  // the ride is over, and from Tools on the map (5.0). It changes the ride for the group, so it needs service (like a hand-off).
   const canEnd = canEndRideHere(ride, me, mine);
   const endRide = async () => {
     await withTimeout(setRideStatus(id, 'ended'));
@@ -1886,7 +1887,7 @@ export default function RideMode() {
               onPress={() => setToolsOpen(true)}
               accessibilityRole="button"
               accessibilityLabel={t('Tools')}
-              accessibilityHint={t('Full Map, Directions and Add Waypoint')}
+              accessibilityHint={canEnd ? t('Full Map, Directions, Add Waypoint and End Ride for Everyone') : t('Full Map, Directions and Add Waypoint')}
               hitSlop={8}
               style={({ pressed }) => [styles.typeBtn, styles.toolsBtn, { opacity: pressed ? 0.75 : 1 }]}>
               <Icon name="more" size={16} color={Colors.text} strokeWidth={2.4} />
@@ -2097,6 +2098,7 @@ export default function RideMode() {
         onDirections={directionRows.length > 0 ? () => setDirectionsOpen(true) : undefined}
         onAddWaypoint={mine ? () => void dropWaypointHere() : undefined}
         onMusic={musicOn && !musicFits ? () => setMusicOpen(true) : undefined}
+        onEndRide={canEnd ? () => void confirmEndRide(ride?.name ?? t('Ride'), endRide) : undefined}
       />
       <ExitRideSheet
         visible={exitOpen}
