@@ -80,5 +80,6 @@ psql -q -v ON_ERROR_STOP=1 -d "$db" -f "$here/auth_stub.sql" "${@}" \
   -f "$here/merge_accounts_test.sql" \
   -f "$here/easy_ride_codes_test.sql" \
   -f "$here/ride_invites_test.sql" \
-  -f "$here/pass_lead_test.sql"
+  -f "$here/pass_lead_test.sql" \
+  -f "$here/ride_members_profile_link_test.sql"
 bash "$here/concurrency_test.sh" "$db"
