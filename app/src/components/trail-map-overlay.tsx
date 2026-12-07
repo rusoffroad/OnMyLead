@@ -60,7 +60,7 @@ const WEB = Platform.OS === 'web';
  * website draws the same layers with Leaflet but can't save maps).
  */
 export function TrailMapOverlay({
-  trail, top = 12, left, cardTop, bottom = 12, route, ride, lookupHint = 'Tap a line to see who can ride it.', cardWidth, onFollow, ridden, bare = false, controls = false, trackline, hideOfflineTag = false,
+  trail, top = 12, left, cardTop, bottom = 12, route, ride, lookupHint = 'Tap a line to see who can ride it.', cardWidth, onFollow, ridden, bare = false, controls = false, trackline, hideOfflineTag = false, hideCorner = false, side = 'left',
 }: {
   trail: TrailMap;
   /** Where the Map Settings button sits: its top edge. */
@@ -87,6 +87,10 @@ export function TrailMapOverlay({
   trackline?: TracklineSwitch;
   /** Ride Mode already says No Service in its own banner: leave out the No Signal tag so the two don't stack. */
   hideOfflineTag?: boolean;
+  /** Full Map in Map Mode: tuck the Map Settings and weather corner away too (only the bottom bar stays). */
+  hideCorner?: boolean;
+  /** Which top corner holds Map Settings. Map Mode on a phone puts it top right, clear of its search bar. */
+  side?: 'left' | 'right';
 }) {
   const insets = useSafeAreaInsets();
   const [open, setOpen] = useState(false);
@@ -110,8 +114,14 @@ export function TrailMapOverlay({
 
   return (
     <>
-      <View pointerEvents="box-none" style={[styles.corner, { top, left: left ?? insets.left + 12 }]}>
-        <View pointerEvents="box-none" style={styles.cornerRow}>
+      {hideCorner ? null : (
+      <View
+        pointerEvents="box-none"
+        style={[
+          styles.corner,
+          side === 'right' ? { top, right: insets.right + 12, alignItems: 'flex-end' } : { top, left: left ?? insets.left + 12 },
+        ]}>
+        <View pointerEvents="box-none" style={[styles.cornerRow, side === 'right' && { flexDirection: 'row-reverse' }]}>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={tr('Map Settings')}
@@ -133,6 +143,7 @@ export function TrailMapOverlay({
           </View>
         ) : null}
       </View>
+      )}
       <MapSettingsSheet
         visible={open}
         onClose={closeSheet}

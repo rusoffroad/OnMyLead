@@ -4016,6 +4016,17 @@ const dict: Record<string, string> = {
   "Passing the lead from Ride Mode isn’t switched on yet.": "ライドモードからリードを渡す機能はまだオンになっていません。",
   "They’re already leading.": "すでにリードしています。",
   "Only the leader can pass the lead.": "リードを渡せるのはリーダーだけです。",
+  "Search Trails and Places": "トレイルと場所を検索",
+  "Solo": "ソロ",
+  "Trail Progress": "トレイルの進み具合",
+  "Offline": "オフライン",
+  "Record. Recording now": "記録。記録中",
+  "Done with {title}": "{title}を終了",
+  "Hide the buttons. Tap Exit Full Map at the bottom to bring them back": "ボタンを隠します。下の全画面マップを終了をタップすると戻ります",
+  "Parks, trail systems and riding areas near you": "近くの公園、トレイル網、走行エリア",
+  "Dish status and power planner": "アンテナの状態と電力プランナー",
+  "Music": "音楽",
+  "Play, pause and skip without leaving the map": "地図を離れずに再生、一時停止、スキップ",
 };
 
 export default dict;

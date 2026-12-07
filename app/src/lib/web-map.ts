@@ -32,6 +32,8 @@ const css = () => `
 @media (max-width: 899px) { .omlmap.oml-full .leaflet-top { margin-top: 70px; } }
 /* Full-screen maps carry the Map Layers button top right; the zoom buttons sit under it. */
 .omlmap.oml-full .leaflet-top.leaflet-right { margin-top: 118px; }
+/* Map Mode on a phone-size window: Map Settings sits top right under the Solo row, so the zoom buttons go under it. */
+@media (max-width: 899px) { .omlmap.oml-nav .leaflet-top.leaflet-right { margin-top: 166px; } }
 .oml-pin { position: relative; width: 30px; height: 30px; }
 .oml-pin i { position: absolute; left: 6px; top: 6px; width: 12px; height: 12px; border-radius: 50%; border: 3px solid ${Colors.background}; }
 .oml-pin b { position: absolute; inset: 0; border-radius: 50%; background: ${Colors.accent}; opacity: .3; }

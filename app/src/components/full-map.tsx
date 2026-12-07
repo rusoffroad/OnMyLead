@@ -37,7 +37,7 @@ export function FullMapButton({ onPress, style }: { onPress: () => void; style?:
  * the bottom.
  */
 export function FullMapBar({
-  onRestore, waiting = 0, children, wide = false, credit,
+  onRestore, waiting = 0, children, wide = false, credit, restoreLabel = RESTORE_LABEL, progress = null,
 }: {
   onRestore: () => void;
   waiting?: number;
@@ -45,6 +45,10 @@ export function FullMapBar({
   wide?: boolean;
   /** Map data credit that must stay visible (OpenStreetMap when its trails are drawn). */
   credit?: string | null;
+  /** The button's words. Map Mode says Exit Full Map. */
+  restoreLabel?: string;
+  /** 0 to 1: how far along the followed trail or route the rider is, drawn as a thin bar. */
+  progress?: number | null;
 }) {
   const insets = useSafeAreaInsets();
   const swipe = useMemo(
@@ -73,7 +77,7 @@ export function FullMapBar({
           hitSlop={6}
           style={({ pressed }) => [styles.restore, pressed && { opacity: 0.8 }]}>
           <Icon name="collapse" size={18} color={Colors.text} strokeWidth={2.4} />
-          <Text style={styles.restoreText}>{RESTORE_LABEL}</Text>
+          <Text style={styles.restoreText} numberOfLines={1}>{restoreLabel}</Text>
           {waiting ? (
             <View style={styles.badge}>
               <Text style={styles.badgeText}>{waiting}</Text>
@@ -81,6 +85,16 @@ export function FullMapBar({
           ) : null}
         </Pressable>
         {children ? <View style={styles.extra}>{children}</View> : null}
+        {progress != null ? (
+          <View
+            style={styles.track}
+            accessible
+            accessibilityRole="progressbar"
+            accessibilityLabel={t('Trail Progress')}
+            accessibilityValue={{ min: 0, max: 100, now: Math.round(Math.min(1, Math.max(0, progress)) * 100) }}>
+            <View style={[styles.trackFill, { width: `${Math.round(Math.min(1, Math.max(0, progress)) * 100)}%` }]} />
+          </View>
+        ) : null}
       </View>
       {credit && Platform.OS !== 'web' ? <Text style={styles.credit} numberOfLines={1}>{credit}</Text> : null}
     </View>
@@ -133,6 +147,8 @@ const styles = themedStyles(() => ({
   restoreText: { color: Colors.text, fontFamily: font(700, 'display'), fontSize: 18 },
   badge: { minWidth: 22, height: 22, borderRadius: 11, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center', backgroundColor: RideColors.yellow },
   badgeText: { color: '#1A1100', fontFamily: font(800), fontSize: 13 },
+  track: { position: 'absolute', left: 14, right: 14, bottom: 3, height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.18)', overflow: 'hidden' },
+  trackFill: { height: 4, borderRadius: 2, backgroundColor: RideColors.yellow },
   extra: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 10 },
   credit: { marginTop: 4, color: Colors.text, fontFamily: font(500), fontSize: 10, textAlign: 'center', opacity: 0.75, textShadowColor: 'rgba(0,0,0,0.8)', textShadowRadius: 3 },
   readout: { flexShrink: 1, color: Colors.text, fontFamily: font(800, 'display'), fontSize: 24 },

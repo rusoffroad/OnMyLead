@@ -306,7 +306,7 @@ function FlatNavMap({
 
   return (
     <View style={StyleSheet.absoluteFill}>
-      <div ref={el} className="omlmap oml-full" style={{ position: 'absolute', inset: 0, zIndex: 0 }} />
+      <div ref={el} className="omlmap oml-full oml-nav" style={{ position: 'absolute', inset: 0, zIndex: 0 }} />
     </View>
   );
 }

@@ -4,16 +4,17 @@ import * as Haptics from 'expo-haptics';
 import * as Location from 'expo-location';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, Platform, Pressable, Switch, Text, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Animated, Platform, Pressable, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 
 import { CUSTOM_TRAIL_INTRO_KEY, CustomTrailIntro } from '@/components/custom-trail-intro';
-import { CORNER_EXIT_ROOM, CornerExitButton, ExitModeButton, leaveModeScreen, useModeBackButton } from '@/components/exit-mode';
+import { ExitModeButton, leaveModeScreen, useModeBackButton } from '@/components/exit-mode';
 import { BarChip, BarReadout, FullMapBar } from '@/components/full-map';
 import { ObstacleSheet } from '@/components/obstacle-sheet';
 import { Icon } from '@/components/icon';
 import { MapSearch } from '@/components/map-search';
+import { MapMoreSheet, MapToolBar, ToolHead, type MapTool } from '@/components/map-tool-bar';
 import { NavMap, RECORD_INK, type NavMapHandle } from '@/components/nav-map';
 import { PanelHandle } from '@/components/panel-handle';
 import { CompassSpot } from '@/components/compass-spot';
@@ -39,7 +40,7 @@ import {
   DEFAULT_TRAIL_RULES, trackStats, unseenHidden, type LocalTrail, type PublicTrail, type TrailRules,
 } from '@/core/nav-trails';
 import { newObstacleId, nextName, type Obstacle, type ObstacleKind } from '@/core/obstacles';
-import { dayLines, TRACK_DAY_COLORS, TRACK_LINE_SWITCH_KEY } from '@/core/track-line';
+import { dayLines, TRACK_LINE_SWITCH_KEY } from '@/core/track-line';
 import {
   addTripFix, dashHeading, EMPTY_TRIP, headingReadout, movingReadout, parseTrip, TRIP_STORAGE_KEY, type TripMeter,
 } from '@/core/trip-meter';
@@ -142,6 +143,8 @@ export default function NavMode() {
   const fold = usePanelFold('nav.panelOpen.v1', true, wide ? 'up' : 'down', true, fullMap.enter);
   const open = fold.open;
   const [mode, setMode] = useState<Mode>('explore');
+  // More on the tool bar (5.0): Import Waypoints, Track Line, Places to Ride, Starlink, Music, Full Map.
+  const [moreOpen, setMoreOpen] = useState(false);
   const { trails: local } = useLocalTrails();
 
   // --- Waypoints: press and hold the map to drop one --------------------------------
@@ -689,6 +692,25 @@ export default function NavMode() {
     return [speed != null ? String(Math.round(speed * MPS_TO_MPH)) : '–', 'mph'];
   })();
 
+  // The tool bar (5.0): My Trails and Offline open their screens, More its sheet; Record and Draw
+  // open in the panel above the bar (tap again, or Done, to go back to the map).
+  const tapTool = (tool: MapTool) => {
+    if (tool === 'trails') router.push('/nav/trails');
+    else if (tool === 'offline') router.push('/maps');
+    else if (tool === 'more') setMoreOpen(true);
+    else {
+      const m: Mode = tool === 'record' ? 'record' : 'measure';
+      if (mode === m) setMode('explore');
+      else changeMode(m);
+      fold.setOpen(true);
+    }
+  };
+  // Full Map's progress bar: how much of the followed trail is behind you.
+  const followLen = useMemo(() => (followed ? lineLengthM(followed.points) : 0), [followed]);
+  const fullProgress = followed && progress?.onTrail && progress.remainingM != null && followLen > 0
+    ? Math.min(1, Math.max(0, 1 - progress.remainingM / followLen))
+    : null;
+
   // Map Settings (top left) and the compass (top right) sit level, just under the top bar, or at
   // the top in Full Map (core/map-corner). On a wide tablet the bar is the panel column, so they're at the top.
   const cornerTop = full ? insets.top + 12 : wide ? insets.top + 20 : insets.top + 108; // under the top bar and the Solo tag
@@ -732,14 +754,16 @@ export default function NavMode() {
           onLongPressMap={mode === 'measure' ? undefined : openNewWaypoint}
         />
       </CompassSpot.Provider>
-      {/* Full Map: Exit takes the top-left corner (3.1), with Map Settings just right of it. */}
-      {full ? <CornerExitButton onPress={() => void leave()} label={tr('Exit Map Mode')} top={cornerTop} left={insets.left + 12} /> : null}
+      {/* Full Map (5.0, Chris 2026-12-07): nothing on the map but the bar at the bottom, which has
+          Exit Full Map. Back (Android) and a swipe up on the bar also bring the buttons back. */}
       <TrailMapOverlay
         trail={trail}
         controls
         bare={full}
+        hideCorner={full}
+        side={wide ? 'left' : 'right'}
         top={cornerTop}
-        left={wide && !full ? PANEL_W + 32 : full ? insets.left + 12 + CORNER_EXIT_ROOM : undefined}
+        left={wide ? PANEL_W + 32 : undefined}
         cardTop={full ? insets.top + 64 : wide ? insets.top + 118 : undefined}
         bottom={wide ? 12 : open ? 330 : 170}
         cardWidth={wide || floating ? 380 : undefined}
@@ -749,7 +773,7 @@ export default function NavMode() {
       />
 
       {full ? (
-        <FullMapBar onRestore={fullMap.exit} wide={wide || floating}>
+        <FullMapBar onRestore={fullMap.exit} wide={wide || floating} restoreLabel={tr('Exit Full Map')} progress={fullProgress}>
           {rec && !rec.paused ? (
             <View style={styles.barRec} accessible accessibilityLabel={tr('Recording')}>
               <View style={styles.recDot} />
@@ -776,31 +800,30 @@ export default function NavMode() {
         ) : (
           <View style={styles.topRow}>
             <ExitModeButton onPress={() => void leave()} label={tr('Exit Map Mode')} />
-            <Text style={[styles.topText, styles.flex]} numberOfLines={1} accessibilityRole="header">{tr('Map Mode')}</Text>
-            <Pressable onPress={() => router.push('/nav/trails')} accessibilityRole="button" hitSlop={8} style={({ pressed }) => [styles.chip, pressed && { opacity: 0.8 }]}>
-              <Text style={styles.chipText}>{tr('My Trails{v}', { v: local.length ? ` ${local.length}` : '' })}</Text>
-            </Pressable>
             <Pressable
               onPress={() => setSearching(looking.current ?? me)}
-              accessibilityRole="button"
+              accessibilityRole="search"
               accessibilityLabel={tr('Search the Map for a Place')}
-              hitSlop={8}
-              style={({ pressed }) => [styles.chip, pressed && { opacity: 0.8 }]}>
-              <Icon name="search" size={17} color={Colors.text} />
+              style={({ pressed }) => [styles.searchPill, pressed && { opacity: 0.85 }]}>
+              <Icon name="search" size={19} color={Colors.textSecondary} />
+              <Text style={styles.searchText} numberOfLines={1}>{tr('Search Trails and Places')}</Text>
             </Pressable>
           </View>
         )}
         {searching === false ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={tr('Solo. Only you see this map. Tap to learn more')}
-            onPress={() => showNotice(tr('Riding Solo'), tr('Map Mode is just you: nobody sees where you are. To ride with others, tap Make It a Group Ride and invite them with a code.'))}
-            style={({ pressed }) => [styles.solo, pressed && { opacity: 0.85 }]}>
-            <Icon name="person" size={15} color={Colors.text} strokeWidth={2.2} />
-            <Text style={styles.soloText}>{tr('Solo. Only you see this')}</Text>
-            {rec && !rec.paused ? <View style={[styles.recDot, { marginLeft: 4 }]} /> : null}
-            {rec && !rec.paused ? <Text style={styles.soloText}>{tr('Recording')}</Text> : null}
-          </Pressable>
+          <View style={styles.soloRow}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={tr('Solo. Only you see this map. Tap to learn more')}
+              onPress={() => showNotice(tr('Riding Solo'), tr('Map Mode is just you: nobody sees where you are. To ride with others, tap Make It a Group Ride and invite them with a code.'))}
+              style={({ pressed }) => [styles.solo, pressed && { opacity: 0.85 }]}>
+              <View style={styles.soloDot} />
+              <Text style={styles.soloText} accessibilityRole="header">{tr('Solo')}</Text>
+              {rec && !rec.paused ? <View style={[styles.recDot, { marginLeft: 4 }]} /> : null}
+              {rec && !rec.paused ? <Text style={styles.soloText}>{tr('Recording')}</Text> : null}
+            </Pressable>
+            <GroupRidePill detail={tr(groupRideDetail({ recording: !!rec && rec.points.length >= 2, following: followed?.name ?? null }))} onPress={makeGroupRide} />
+          </View>
         ) : null}
         {hidden && searching === false ? (
           <View style={styles.notice} accessibilityRole="alert">
@@ -820,15 +843,15 @@ export default function NavMode() {
       </SafeAreaView>
       )}
 
-      {me && mode !== 'measure' && locateFits ? (
+      {!full && me && mode !== 'measure' && locateFits ? (
         <FollowMeButton status={followStatus} onPress={tapFollowMe} compact={full} style={[locatePos, { right: locatePos.right + 56 }]} />
       ) : null}
-      {musicOn && musicFits ? (
+      {!full && musicOn && musicFits ? (
         <MusicButton onPress={() => setMusicOpen(true)} style={[styles.music, { bottom: musicBottom }]} />
       ) : null}
       {musicOn ? <MusicSheet visible={musicOpen} tablet={wide} onClose={() => setMusicOpen(false)} /> : null}
 
-      {me && locateFits ? (
+      {!full && me && locateFits ? (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={tr('Center on me')}
@@ -849,10 +872,11 @@ export default function NavMode() {
           const h = wide || floating ? undefined : e.nativeEvent.layout.height;
           setPanelH((old) => (old === h ? old : h));
         }}
-        style={[styles.panel, wide && [styles.panelWide, { top: Math.max(88, insets.top + 72) }], floating && styles.panelFloating, { transform: [{ translateY: fold.drag }] }]}>
+        style={[styles.panel, wide && [styles.panelWide, { top: Math.max(146, insets.top + 130) }], floating && styles.panelFloating, { transform: [{ translateY: fold.drag }] }]}>
         <SafeAreaView edges={wide || floating ? [] : ['bottom']} style={[styles.panelInner, !open && { gap: 6 }]}>
           <PanelHandle open={open} onToggle={() => fold.setOpen(!open)} what="Navigation Tools" fromTop={wide} onFullMap={fullMap.enter} />
-          <ModeTabs mode={mode} onChange={changeMode} recording={!!rec} />
+          {mode === 'record' ? <ToolHead title={tr('Record')} onDone={() => setMode('explore')} /> : null}
+          {mode === 'measure' ? <ToolHead title={tr('Draw')} onDone={() => setMode('explore')} /> : null}
           {mapTimeText ? (
             <Text style={styles.mapTime} accessibilityLiveRegion="polite" onPress={() => showProGate({ kind: 'pro_required', feature: 'map_mode' })}>
               {tr('Free Map Mode: {mapTimeText}', { mapTimeText })}
@@ -873,13 +897,6 @@ export default function NavMode() {
               rateable={rateable}
               onRate={() => followed?.publicTrail && trail.pick(followed.publicTrail)}
               onStop={() => setFollowed(null)}
-              onMyTrails={() => router.push('/nav/trails')}
-              onImportWaypoints={wpImport.offered ? wpImport.pick : undefined}
-              importing={wpImport.busy}
-              trackOn={trackOn}
-              onTrack={switchTrack}
-              onClearTrack={clearTrack}
-              hasTrack={Object.keys(trackDays).length > 0}
             />
           ) : mode === 'record' ? (
             <RecordPanel
@@ -915,13 +932,30 @@ export default function NavMode() {
               onMark={() => (marking || requirePro('trail_spots')) && setMarking(!marking)}
             />
           )}
-          {open && mode !== 'measure' ? (
-            <GroupRideCard detail={tr(groupRideDetail({ recording: !!rec && rec.points.length >= 2, following: followed?.name ?? null }))} onPress={makeGroupRide} />
-          ) : null}
+          <MapToolBar
+            active={mode === 'record' ? 'record' : mode === 'measure' ? 'draw' : null}
+            recording={!!rec && !rec.paused}
+            myTrails={local.length}
+            onPress={tapTool}
+          />
         </SafeAreaView>
       </Animated.View>
       )}
 
+      <MapMoreSheet
+        visible={moreOpen}
+        onClose={() => setMoreOpen(false)}
+        onImportWaypoints={wpImport.offered ? wpImport.pick : undefined}
+        importing={wpImport.busy}
+        trackOn={trackOn}
+        onTrack={switchTrack}
+        onClearTrack={clearTrack}
+        hasTrack={Object.keys(trackDays).length > 0}
+        onPlaces={() => router.push('/places')}
+        onStarlink={() => router.push('/starlink')}
+        onMusic={musicOn ? () => setMusicOpen(true) : undefined}
+        onFullMap={fullMap.enter}
+      />
       <CustomTrailIntro
         visible={intro}
         rules={rules}
@@ -981,53 +1015,18 @@ export default function NavMode() {
   );
 }
 
-/** Make It a Group Ride: the blue card at the bottom of Map Mode's panel (Pro; Free riders see the Pro tag). */
-function GroupRideCard({ detail, onPress }: { detail: string; onPress: () => void }) {
+/** Make It a Group Ride: the blue pill beside Solo at the top of the map (5.0; Pro, Free riders see the Pro tag). */
+function GroupRidePill({ detail, onPress }: { detail: string; onPress: () => void }) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`${tr('Make It a Group Ride')}. ${detail}`}
       onPress={onPress}
       style={({ pressed }) => [styles.groupRide, pressed && { opacity: 0.9 }]}>
-      <View style={styles.groupRideIcon}>
-        <Icon name="people" size={20} color="#fff" strokeWidth={2.2} />
-      </View>
-      <View style={{ flex: 1, minWidth: 0 }}>
-        <Text style={styles.groupRideTitle} numberOfLines={1}>{tr('Make It a Group Ride')}</Text>
-        <Text style={styles.groupRideText} numberOfLines={2}>{detail}</Text>
-      </View>
-      <ProTag feature="trail_rides" />
+      <Icon name="people" size={18} color="#fff" strokeWidth={2.2} />
+      <Text style={styles.groupRideTitle} numberOfLines={1}>{tr('Make It a Group Ride')}</Text>
+      <ProTag feature="trail_rides" style={{ alignSelf: 'auto' }} />
     </Pressable>
-  );
-}
-
-function ModeTabs({ mode, onChange, recording }: { mode: Mode; onChange: (m: Mode) => void; recording: boolean }) {
-  const tabs: { value: Mode; label: string }[] = [
-    { value: 'explore', label: tr('Explore') },
-    { value: 'record', label: tr('Record') },
-    { value: 'measure', label: tr('Draw') },
-  ];
-  return (
-    <View style={styles.tabs} accessibilityRole="tablist">
-      {tabs.map((t) => {
-        const on = t.value === mode;
-        return (
-          <Pressable
-            key={t.value}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: on }}
-            onPress={() => {
-              if (!on) Haptics.selectionAsync();
-              onChange(t.value);
-            }}
-            style={[styles.tab, on && styles.tabOn]}>
-            {t.value === 'record' && recording ? <View style={styles.recDot} /> : null}
-            <Text style={[styles.tabText, on && { color: Colors.text }]}>{tr(t.label)}</Text>
-            {t.value === 'measure' ? <ProTag feature="custom_trails" style={{ marginLeft: 6 }} /> : null}
-          </Pressable>
-        );
-      })}
-    </View>
   );
 }
 
@@ -1045,7 +1044,7 @@ function Gauge({ value, unit, label, big, small, inCell }: { value: string; unit
 }
 
 function ExplorePanel({
-  open, followed, progress, speed, altitude, heading, trip, onResetTrip, noLocation, rateable, onRate, onStop, onMyTrails, onImportWaypoints, importing, trackOn, onTrack, onClearTrack, hasTrack,
+  open, followed, progress, speed, altitude, heading, trip, onResetTrip, noLocation, rateable, onRate, onStop,
 }: {
   open: boolean;
   followed: Followed | null;
@@ -1059,17 +1058,7 @@ function ExplorePanel({
   rateable: boolean;
   onRate: () => void;
   onStop: () => void;
-  onMyTrails: () => void;
-  /** Import Waypoints; left out when the owner switched it off. */
-  onImportWaypoints?: () => void;
-  importing?: boolean;
-  trackOn: boolean;
-  onTrack: (on: boolean) => void;
-  onClearTrack: () => void;
-  hasTrack: boolean;
 }) {
-  // The sentence around the colored words, split so the words can sit wherever the language puts them.
-  const mintHint = tr('{mint} are trails other riders mapped and shared.', { mint: '\u0000' }).split('\u0000');
   const mph = speed != null ? String(Math.round(speed * MPS_TO_MPH)) : '–';
   const elev = altitude != null ? feet(altitude)!.replace(' ft', '') : '–';
   const [hdg, deg] = headingReadout(heading);
@@ -1123,70 +1112,13 @@ function ExplorePanel({
         </View>
       </View>
       {tiltOn ? <LiveTiltTile bar settings={tiltSettings} /> : null}
-      {open ? (
-        noLocation ? (
-          <Text style={styles.hint}>{tr('Location is off for OnMyLead, so the map can’t show where you are. Turn it on in Settings to record and follow trails.')}</Text>
-        ) : rateable ? (
-          <Pressable accessibilityRole="button" onPress={onRate} style={({ pressed }) => [styles.rateCta, pressed && { opacity: 0.85 }]}>
-            <Text style={styles.rateText}>{tr('You’ve Ridden This Trail. Rate It')}</Text>
-          </Pressable>
-        ) : !followed ? (
-          <View style={{ gap: 10 }}>
-            <Text style={styles.hint}>
-              {tr('Tap any line to see what it is.')}{' '}
-              {mintHint[0]}<Text style={{ color: RIDER_TRAIL_INK }}>{tr('Blue dashed lines')}</Text>{mintHint[1]}
-            </Text>
-            <Pressable accessibilityRole="button" onPress={onMyTrails} style={({ pressed }) => [styles.wideBtn, pressed && { opacity: 0.85 }]}>
-              <Text style={styles.wideBtnText}>{tr('My Trails')}</Text>
-              <Icon name="chevron" size={18} color={Colors.textSecondary} />
-            </Pressable>
-            {onImportWaypoints ? (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityHint={tr('Bring in waypoints from a GPX, KML or KMZ file')}
-                disabled={importing}
-                onPress={onImportWaypoints}
-                style={({ pressed }) => [styles.wideBtn, (pressed || importing) && { opacity: 0.85 }]}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 }}>
-                  <Text style={styles.wideBtnText} numberOfLines={1}>{tr('Import Waypoints')}</Text>
-                  <ProTag feature="waypoints" style={{ alignSelf: 'auto' }} />
-                </View>
-                {importing ? <ActivityIndicator color={Colors.textSecondary} /> : <Icon name="chevron" size={18} color={Colors.textSecondary} />}
-              </Pressable>
-            ) : null}
-          </View>
-        ) : null
-      ) : null}
-      {open ? (
-        <View style={styles.track}>
-          <Icon name="trackLine" size={22} color={trackOn ? TRACK_DAY_COLORS[0] : Colors.textSecondary} />
-          <View style={{ flex: 1, gap: 3 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <Text style={styles.wideBtnText}>{tr('Track Line')}</Text>
-              <ProTag feature="track_line" style={{ alignSelf: 'auto' }} />
-            </View>
-            <View style={styles.days}>
-              {(['Today', 'Yesterday', 'Older'] as const).map((label, i) => (
-                <View key={label} style={styles.day}>
-                  <View style={[styles.dayLine, { backgroundColor: TRACK_DAY_COLORS[i] }]} />
-                  <Text style={styles.dayText}>{tr(label)}</Text>
-                </View>
-              ))}
-              {hasTrack ? (
-                <Pressable accessibilityRole="button" accessibilityLabel={tr('Clear Track Line')} hitSlop={8} onPress={onClearTrack}>
-                  <Text style={[styles.dayText, { color: Colors.sky }]}>{tr('Clear')}</Text>
-                </Pressable>
-              ) : null}
-            </View>
-          </View>
-          <Switch
-            value={trackOn}
-            onValueChange={onTrack}
-            accessibilityLabel={tr('Track Line. Draws where you\'ve been, a new colour each day. Kept on this phone only')}
-            trackColor={{ true: Colors.sky, false: Colors.backgroundSelected }}
-            thumbColor="#fff"
-          />
-        </View>
+      {/* My Trails, Import Waypoints and Track Line moved to the tool bar and More (5.0). */}
+      {noLocation && open ? (
+        <Text style={styles.hint}>{tr('Location is off for OnMyLead, so the map can’t show where you are. Turn it on in Settings to record and follow trails.')}</Text>
+      ) : rateable ? (
+        <Pressable accessibilityRole="button" onPress={onRate} style={({ pressed }) => [styles.rateCta, pressed && { opacity: 0.85 }]}>
+          <Text style={styles.rateText}>{tr('You’ve Ridden This Trail. Rate It')}</Text>
+        </Pressable>
       ) : null}
     </>
   );
@@ -1357,18 +1289,20 @@ const styles = themedStyles(() => ({
   topWide: { right: 'auto', width: PANEL_W + Spacing.two * 2, padding: 20, paddingBottom: 0 },
   topRow: { flexDirection: 'row', alignItems: 'center', gap: 8, ...GlassSurface, borderRadius: 20, paddingLeft: 8, paddingRight: 14, minHeight: 50 },
   topText: { color: Colors.text, fontSize: 20, fontFamily: font(700, 'display') },
+  searchPill: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 40, paddingHorizontal: 12, borderRadius: Radius.pill, backgroundColor: Glass.tile, borderWidth: 1, borderColor: Glass.edge },
+  searchText: { flexShrink: 1, color: Colors.textSecondary, fontFamily: font(600), fontSize: 16 },
+  soloRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
+  soloDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: MAP_BLUE },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 34, paddingHorizontal: 12, borderRadius: Radius.pill, backgroundColor: Glass.tile, borderWidth: 1, borderColor: Glass.edge },
   chipText: { color: Colors.text, fontFamily: font(700), fontSize: 15 },
   // "Solo. Only you see this": Map Mode is just you (3.0).
-  solo: { flexDirection: 'row', alignItems: 'center', gap: 7, alignSelf: 'flex-start', height: 34, paddingHorizontal: 12, borderRadius: Radius.pill, ...GlassSurface },
-  soloText: { color: Colors.text, fontFamily: font(600), fontSize: 13.5 },
+  solo: { flexDirection: 'row', alignItems: 'center', gap: 7, height: 34, paddingHorizontal: 12, borderRadius: Radius.pill, ...GlassSurface },
+  soloText: { color: Colors.text, fontFamily: font(700), fontSize: 15 },
   groupRide: {
-    flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 16, padding: 12, backgroundColor: MAP_BLUE,
+    flexDirection: 'row', alignItems: 'center', gap: 8, height: 34, paddingHorizontal: 14, borderRadius: Radius.pill, backgroundColor: MAP_BLUE,
     boxShadow: 'inset 0px 1px 0px rgba(255, 255, 255, 0.2)',
   },
-  groupRideIcon: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.16)' },
-  groupRideTitle: { color: '#fff', fontFamily: font(700), fontSize: 16 },
-  groupRideText: { color: 'rgba(255,255,255,0.85)', fontFamily: font(500), fontSize: 12.5, lineHeight: 16 },
+  groupRideTitle: { color: '#fff', fontFamily: font(700, 'display'), fontSize: 16 },
   notice: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: Radius.card, ...glass, borderColor: RIDER_TRAIL_INK },
   noticeTitle: { color: Colors.text, fontFamily: font(700), fontSize: 15 },
   noticeText: { color: Colors.textSecondary, fontFamily: font(500), fontSize: 13, lineHeight: 18 },

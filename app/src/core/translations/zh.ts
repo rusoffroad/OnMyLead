@@ -4016,6 +4016,17 @@ const dict: Record<string, string> = {
   "Passing the lead from Ride Mode isn’t switched on yet.": "从骑行模式移交带队功能尚未开启。",
   "They’re already leading.": "对方已经在带队了。",
   "Only the leader can pass the lead.": "只有领队可以移交带队。",
+  "Search Trails and Places": "搜索路线和地点",
+  "Solo": "单人",
+  "Trail Progress": "路线进度",
+  "Offline": "离线",
+  "Record. Recording now": "记录。正在记录",
+  "Done with {title}": "完成{title}",
+  "Hide the buttons. Tap Exit Full Map at the bottom to bring them back": "隐藏按钮。点击底部的退出全屏地图即可恢复",
+  "Parks, trail systems and riding areas near you": "附近的公园、路线网络和骑行区域",
+  "Dish status and power planner": "天线状态和电量规划",
+  "Music": "音乐",
+  "Play, pause and skip without leaving the map": "不离开地图即可播放、暂停和切歌",
 };
 
 export default dict;

@@ -57,6 +57,10 @@ In [Find a Ride](/help/find-a-ride), tap the **Full Map** button at the top of t
 
 Tap **Controls** in the bar at the bottom, or swipe the bar up.
 
+:::release 5.0
+In Map Mode the button says **Exit Full Map** instead of **Controls**. It's the big button at the left of the bar.
+:::
+
 :::release 2.1
 The bar has a small grab handle on top as a reminder that it swipes up.
 :::
@@ -71,14 +75,21 @@ The bar keeps only what you shouldn't have to dig for:
 | Map | In the bar or on the map |
 | --- | --- |
 | Ride Mode | The rider line with every rider (on a Freeride, the group behind the leader), **EMERGENCY**, calls for help from other riders, **Center on Me**, **Follow Me**, and **Music** if you use [Music Controls](/help/music-controls) |
-| Navigate | Your speed, the miles left on a trail you're following, or the length you're measuring, a red **Rec** while recording, **Undo** while measuring, **Center on Me** and **Follow Me** (not while measuring) |
+| Navigate (before 5.0) | Your speed, the miles left on a trail you're following, or the length you're measuring, a red **Rec** while recording, **Undo** while measuring, **Center on Me** and **Follow Me** (not while measuring) |
+| Map Mode (5.0 and later) | Only the bar: **Exit Full Map**, your speed (or the miles left on a trail you're following, or the length you're measuring), a red **Rec** while recording, **Undo** while measuring, and a thin line showing how far along the trail you are. Map Settings, the weather, the search box, Center on Me and Follow Me are all tucked away, and the map keeps following you |
 | Draw a Route | The route's miles and **Undo**. Tapping the map still adds points |
 | Waypoints | Just the map and its pins. Press and hold the map to drop a waypoint |
 
 On every map, the **No Signal** tag stays when you have no service, and tapping a trail line still shows its card.
 
 :::release 3.1
+:::until 5.0
 In Ride Mode and Map Mode, a round **‹** button stays in the top-left corner of the map, with **Map Settings** just right of it. It exits the screen the same as **‹ Exit** at the top. See [Leave Ride Mode](/help/ride-mode#leave-ride-mode) and [Leave Map Mode](/help/navigation-mode#leave-map-mode).
+:::
+:::
+
+:::release 5.0
+In Ride Mode, a round **‹** button stays in the top-left corner of the map, with **Map Settings** just right of it. It exits Ride Mode the same as **‹ Exit** at the top. See [Leave Ride Mode](/help/ride-mode#leave-ride-mode). In Map Mode, tap **Exit Full Map** first, then **‹ Exit**. See [Leave Map Mode](/help/navigation-mode#leave-map-mode).
 :::
 
 ## Phones, Tablets and the Website

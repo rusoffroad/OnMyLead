@@ -4,8 +4,9 @@ summary: Use Map Mode (called Navigate before 2.0) as your offroad map, map your
 category: routes-maps
 order: 15
 release: "1.0.3"
-updated: 2026-12-06
+updated: 2026-12-07
 sources:
+  - app/src/components/map-tool-bar.tsx
   - app/src/components/home/start-tiles.tsx
   - app/src/core/leg-router.ts
   - app/src/core/mode-exit.ts
@@ -97,18 +98,41 @@ From 5.0 the Map Mode card on Home is the **Ride Solo** tile under **Join a Ride
 ## Leave Map Mode
 
 :::release 3.1
-Tap **‹ Exit** at the top left, beside the **Map Mode** title. In [Full Map](/help/full-map), tap the round **‹** in the top-left corner. On an Android phone or tablet, the Back button does the same: the first Back closes Full Map or the search box if one is open. You go back to where you opened Map Mode from, or to **Home** if you opened it from the car screen or a link.
+Tap **‹ Exit** at the top left, beside the **Map Mode** title. In [Full Map](/help/full-map) (before 5.0), tap the round **‹** in the top-left corner; from 5.0, tap **Exit Full Map** first. On an Android phone or tablet, the Back button does the same: the first Back closes Full Map or the search box if one is open. You go back to where you opened Map Mode from, or to **Home** if you opened it from the car screen or a link.
 
 If you're recording a trail, Exit asks first. **Pause and Exit** pauses the recording and saves it on your phone; the next time you open Map Mode it's there, paused, so tap **Resume** to carry on or save it. **Stay in Map Mode** keeps recording. A paused recording, or following a trail, exits straight away.
 :::
 
+:::until 5.0
 At the bottom of the map are three tabs: **Explore**, **Record** and **Draw**. Swipe the panel down to see more of the map, and up to bring it back.
+:::
+
+:::release 5.0
+At the top are **‹ Exit** and the search box (**Search Trails and Places**). Under them, a **Solo** tag says you're riding on your own, and **Make It a Group Ride** turns this ride into a group ride. The round **Map Settings** button is in the top-right corner on a phone, and just right of the panel on a tablet.
+
+The panel at the bottom shows your speed, elevation, trip and moving time. Under it is one row of buttons:
+
+- **My Trails**: every trail on this phone.
+- **Draw**: draw a trail by tapping along it. Tap **Done** to go back.
+- **Offline**: download maps for places with no signal.
+- **Record**: record where you ride. Tap **Done** to go back; the recording keeps going.
+- **More**: **Full Map**, **Import Waypoints**, the **Track Line** switch, **Places to Ride**, **Starlink**, and **Music** when Music Controls are on.
+
+Swipe the panel down to see more of the map, and up to bring it back.
+:::
+
 
 Map Mode opens on where you are, close enough to see the trails. If your phone is still finding your location (say, right after you turn it on), the map moves to you as soon as it does, unless you've already moved the map yourself.
 :::
 
 :::release 2.0
+:::until 5.0
 For the whole screen, tap **Full Map** on the panel's grab bar. A slim bar keeps your speed (or the miles left on a trail you're following, or the length you're measuring, with **Undo**), a red **Rec** while you record, and **Center on Me** stays. Tap **Controls**, or swipe the bar up, to bring everything back. See [Full Map](/help/full-map).
+:::
+:::
+
+:::release 5.0
+For the whole screen, tap **Full Map** on the panel's grab bar, or **More** then **Full Map**. Every button goes away. Only a slim bar stays at the bottom with your speed (or the miles left on a trail you're following, or the length you're measuring, with **Undo**), a red **Rec** while you record, and a thin line showing how far along the trail you are. Tap **Exit Full Map**, or swipe the bar up, to bring everything back. See [Full Map](/help/full-map).
 :::
 
 :::tip
@@ -129,8 +153,14 @@ On a tablet, the panel sits beside the map in landscape, and floats over the cor
 **Explore** shows your speed big on the left, with the map centered on you. Use the round **Map Settings** button for **Satellite** or **Topo** and trail lines (see [Map Layers and Trails](/help/map-layers)), the search box to jump to a place, and the round **Center on Me** button to center on you again. Tap any line to see what it is.
 :::
 
+:::release 5.0
+**More** at the bottom of Map Mode has **Import Waypoints**, which brings in the pins you saved in another map app from a GPX, KML or KMZ file. It needs Pro. See [Import Waypoints From Another App](/help/import-waypoints).
+:::
+
 :::release 4.0
+:::until 5.0
 Under **My Trails** on the Explore tab, **Import Waypoints** brings in the pins you saved in another map app from a GPX, KML or KMZ file. It needs Pro. See [Import Waypoints From Another App](/help/import-waypoints).
+:::
 :::
 
 :::release 2.0
@@ -206,7 +236,7 @@ Press and hold the map to drop a waypoint there (right-click on onmylead.com). T
 Track Line is a Pro feature. See [Free and Pro](/help/free-vs-pro). On a Free account, the **Track Line** switch carries a **Pro** tag.
 :::
 
-1. Turn on **Track Line** on Home's **Map Mode** card, or at the bottom of the **Explore** tab.
+1. Turn on **Track Line** in Map Mode: tap **More** at the bottom (before 5.0, it's at the bottom of the **Explore** tab).
 2. Ride. Your line is drawn on the map while Map Mode is open, and also while you share your location on a group ride.
 3. To delete every day of it, tap **Clear** next to the colors, then **Clear**.
 
@@ -275,7 +305,7 @@ The first time you open it, **How Custom Trails Work** explains how custom trail
 
 ## My Trails
 
-Tap **My Trails** in Explore (or the trail chip on the map) to see every trail on this phone: ones you recorded, drew, or saved from other riders. Tap a trail to open it.
+Tap **My Trails** at the bottom of Map Mode (before 5.0, in Explore) to see every trail on this phone: ones you recorded, drew, or saved from other riders. Tap a trail to open it.
 
 On a trail you can:
 
