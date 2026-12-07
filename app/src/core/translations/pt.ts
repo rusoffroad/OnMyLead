@@ -4016,6 +4016,17 @@ const dict: Record<string, string> = {
   "Passing the lead from Ride Mode isn’t switched on yet.": "Passar a liderança pelo Modo Passeio ainda não está ativado.",
   "They’re already leading.": "Já está liderando.",
   "Only the leader can pass the lead.": "Só o líder pode passar a liderança.",
+  "Search Trails and Places": "Buscar Trilhas e Lugares",
+  "Solo": "Solo",
+  "Trail Progress": "Progresso da Trilha",
+  "Offline": "Offline",
+  "Record. Recording now": "Gravar. Gravando agora",
+  "Done with {title}": "Concluído com {title}",
+  "Hide the buttons. Tap Exit Full Map at the bottom to bring them back": "Oculta os botões. Toque em Sair do Mapa Inteiro embaixo para trazê-los de volta",
+  "Parks, trail systems and riding areas near you": "Parques, redes de trilhas e áreas para pilotar perto de você",
+  "Dish status and power planner": "Status da antena e planejador de energia",
+  "Music": "Música",
+  "Play, pause and skip without leaving the map": "Toque, pause e pule sem sair do mapa",
 };
 
 export default dict;

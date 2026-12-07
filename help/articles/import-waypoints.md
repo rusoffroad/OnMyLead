@@ -4,7 +4,7 @@ summary: Bring your pins over from another map app with a GPX, KML or KMZ file. 
 category: routes-maps
 order: 32
 release: "4.0"
-updated: 2026-11-19
+updated: 2026-12-07
 sources:
   - app/src/core/waypoint-import.ts
   - app/src/core/open-file.ts
@@ -39,7 +39,7 @@ There are two ways. Use whichever is easier.
 **From inside OnMyLead.**
 
 1. Open **Map Mode**.
-2. On the **Explore** tab, tap **Import Waypoints** (under **My Trails**).
+2. Tap **More** at the bottom, then **Import Waypoints** (before 5.0: on the **Explore** tab, under **My Trails**).
 3. Pick the file.
 
 To put them on a group ride instead, open the ride, open **Waypoints**, and tap **Import Waypoints** there.

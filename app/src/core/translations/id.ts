@@ -4016,6 +4016,17 @@ const dict: Record<string, string> = {
   "Passing the lead from Ride Mode isn’t switched on yet.": "Menyerahkan posisi leader dari Mode Riding belum diaktifkan.",
   "They’re already leading.": "Mereka sudah memimpin.",
   "Only the leader can pass the lead.": "Hanya leader yang bisa menyerahkan posisi leader.",
+  "Search Trails and Places": "Cari Jalur dan Tempat",
+  "Solo": "Solo",
+  "Trail Progress": "Kemajuan Jalur",
+  "Offline": "Offline",
+  "Record. Recording now": "Rekam. Sedang merekam",
+  "Done with {title}": "Selesai dengan {title}",
+  "Hide the buttons. Tap Exit Full Map at the bottom to bring them back": "Menyembunyikan tombol. Ketuk Keluar dari Peta Penuh di bawah untuk memunculkannya lagi",
+  "Parks, trail systems and riding areas near you": "Taman, jaringan jalur, dan area berkendara di dekat Anda",
+  "Dish status and power planner": "Status parabola dan perencana daya",
+  "Music": "Musik",
+  "Play, pause and skip without leaving the map": "Putar, jeda, dan lewati tanpa meninggalkan peta",
 };
 
 export default dict;

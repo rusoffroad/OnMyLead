@@ -4,7 +4,7 @@ summary: Switch between satellite and topo, pick which roads, trails and land bo
 category: routes-maps
 order: 50
 release: "1.0"
-updated: 2026-12-06
+updated: 2026-12-07
 sources:
   - app/src/hooks/use-dot-size.ts
   - app/src/components/trail-map-overlay.tsx
@@ -57,6 +57,10 @@ The round **Map Settings** button (a two-slider icon) is in the top-left corner 
 
 :::release 3.1
 In Full Map on Ride Mode and Map Mode, the round **‹** (Exit) takes the top-left corner and **Map Settings** sits just right of it.
+
+:::release 5.0
+From 5.0, Map Mode on a phone puts **Map Settings** in the top-right corner, under the search box, and Full Map in Map Mode tucks it away with every other button. Tap **Exit Full Map** to get it back.
+:::
 :::
 :::
 
