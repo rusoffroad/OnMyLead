@@ -10,6 +10,7 @@
  */
 import { SOON_AFTER_MS } from './current-ride';
 import { togetherLabel } from './groups';
+import { FALLBACK_RIDE_NAME, shownName } from './profile';
 import { tc } from './i18n';
 
 type RideLike = { id: string; invite_code: string; name: string; meet_at: string; status: string; organizer_id?: string | null };
@@ -93,9 +94,10 @@ export function sendInvitesLabel(count: number): string {
 
 /**
  * Who the picker offers: friends first, then riders you've ridden with, each person once, minus
- * anyone already on the ride or invited. Sorted as given within each list.
+ * anyone already on the ride or invited. Riders who never picked a ride name (shown as "Rider")
+ * go last, so the list doesn't open on a wall of "Rider" (Chris testing 5.0, 2026-12-07).
  */
-export type InviteCandidate = { id: string; name: string; note: string };
+export type InviteCandidate = { id: string; name: string; note: string; named: boolean };
 export function inviteCandidates(
   friends: readonly { id: string; name: string }[],
   mates: readonly { id: string; name: string; ridesTogether: number }[],
@@ -105,15 +107,20 @@ export function inviteCandidates(
   const seen = new Set<string>(onRide);
   if (me) seen.add(me);
   const out: InviteCandidate[] = [];
-  for (const f of friends) {
-    if (seen.has(f.id)) continue;
-    seen.add(f.id);
-    out.push({ id: f.id, name: f.name, note: tc('Friend') });
-  }
-  for (const m of mates) {
-    if (seen.has(m.id)) continue;
-    seen.add(m.id);
-    out.push({ id: m.id, name: m.name, note: togetherLabel(m.ridesTogether) });
-  }
-  return out;
+  const add = (id: string, raw: string, note: string) => {
+    if (seen.has(id)) return;
+    seen.add(id);
+    const name = shownName(raw);
+    out.push({ id, name, note, named: name !== FALLBACK_RIDE_NAME });
+  };
+  for (const f of friends) add(f.id, f.name, tc('Friend'));
+  for (const m of mates) add(m.id, m.name, togetherLabel(m.ridesTogether));
+  return [...out.filter((c) => c.named), ...out.filter((c) => !c.named)];
+}
+
+/** The picker's search: names containing what was typed, ignoring case and accents. */
+export function matchesSearch(name: string, query: string): boolean {
+  const fold = (v: string) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const q = fold(query);
+  return !q || fold(name).includes(q);
 }
