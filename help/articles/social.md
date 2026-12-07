@@ -4,7 +4,7 @@ summary: See what your friends are up to, like and comment on rides, badges and 
 category: groups
 order: 27
 release: "2.0"
-updated: 2026-11-19
+updated: 2026-12-07
 sources:
   - app/src/app/(tabs)/social-tab.tsx
   - app/src/app/social/index.tsx
@@ -85,6 +85,10 @@ A post's photo shows in its own shape, from tall (4:5) to wide (16:9), in your p
 Tap a rider's name anywhere in Social to open their profile: their picture, the **PRO** tag if they have OnMyLead Pro, when they joined, their rides, miles and badges, and their posts, rides, badges and trails, newest first. Tap the picture to see it full size.
 
 From a profile you can **Message** a friend, **Add Friend**, or **Report** them. You see a rider's activity only if their **Who Sees Your Activity** setting allows it.
+
+:::release 5.0
+When a friend (or a rider you've ridden with) has switched on **Available to Ride**, their profile shows a green **Available to Ride** tag under their name with when it turns off. See [Show Friends You're Available to Ride](/help/riding-availability).
+:::
 
 :::until 4.0
 OnMyLead's founder has an **OnMyLead Founder** tag beside their name on posts, comments and their profile.

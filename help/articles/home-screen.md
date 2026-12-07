@@ -32,7 +32,7 @@ sources:
   - app/src/app/(tabs)/_layout.tsx
   - supabase/migrations/20261102300000_home_feed.sql
 related: [scout, join-a-ride, create-a-ride, find-a-ride, navigation-mode, riding-groups, friends, follow-leaders, badges-and-ranks, use-onmylead-on-a-tablet]
-keywords: [create button, group ride or event, you tab, events tab moved, where did events go, where did places to ride go, where are my badges, back to my ride, get back to my ride, your ride bar, return to ride mode, places to ride, create a ride, one screen, home, starlink card, starlink on home, customize home, reorder home, hide sections, out riding now, up next, ride solo, home screen, rides tab, main screen, feed, activity, customize feed, who sees my activity, toolkit, public rides near me, distance, radius, 500 miles, rides left, unlimited, your group]
+keywords: [where did out riding now go, riding status, available to ride, availability, create button, group ride or event, you tab, events tab moved, where did events go, where did places to ride go, where are my badges, back to my ride, get back to my ride, your ride bar, return to ride mode, places to ride, create a ride, one screen, home, starlink card, starlink on home, customize home, reorder home, hide sections, out riding now, up next, ride solo, home screen, rides tab, main screen, feed, activity, customize feed, who sees my activity, toolkit, public rides near me, distance, radius, 500 miles, rides left, unlimited, your group]
 ---
 
 :::release 3.0
@@ -174,6 +174,12 @@ Two tiles under Join a Ride:
 
 **Create** is also at the top right of the **Rides** tab.
 
+## Riding Status
+
+Under **Solo Ride** and **Create**, a slim **Riding Status** row lets friends know you're free to ride. Tap it, switch on **Available to Ride**, pick how long, and tap **Save**. The row then shows **Available to Ride** and when it turns off. On the right it shows how many friends are out riding right now and how many are available (like **2 Friends Riding Now** or **3 Friends Available**). Tap the row to see them: **Out Riding Now** lists friends who are riding, with the spot they named (never where they are), and **See All** opens [Who's Riding](/help/out-riding). See [Show Friends You're Available to Ride](/help/riding-availability).
+
+**Out Riding Now** used to be a section of its own on Home. From 5.0 it's in the Riding Status row instead, so it's no longer in **Customize Home**.
+
 ## Starlink
 
 When your phone or tablet is on a Starlink's Wi-Fi, a **Starlink** card shows under the tiles with whether the dish is **Online**, **Down** and **Up** speeds, **Latency**, **Sky Blocked**, and how many devices are connected. Tap it to open the [Starlink page](/help/starlink). When no Starlink is connected, the card isn't there.
@@ -193,16 +199,15 @@ These show by default:
 
 Swipe a ride in Up Next left to delete it (if you organize it) or leave it. On onmylead.com, click **Delete** or **Leave** at the end of the row. The app always asks first.
 
-Everything else Home used to show is still there for you to turn on in **Customize Home**, and each one also has its own place in the app:
+Everything else Home used to show is still there for you to turn on in **Customize Home** (except **Out Riding Now**, which is now in the Riding Status row), and each one also has its own place in the app:
 
-- **Out Riding Now**: friends who are out riding right now, with the spot they named (never where they are). Also in **Social** and [Who's Riding](/help/out-riding).
 - **Your Group**: your riding group with the newest chat message, with **Group Chat** and **Plan a Group Ride**. Also in **Social**, under **Riding Groups**.
 - **Feed**: what your friends, riders you follow and your riding groups have been up to, with **Customize** and **Open Social**. Also in **Social**. See [Like, Comment and Post in Social](/help/social).
 - **Places to Ride**: off-road parks, forests, OHV areas, trails and tracks near you. Also in the **Rides** tab, under **Places to Ride**. See [Find Places to Ride With Scout](/help/scout).
 - **Your Toolkit**: shortcuts to **Who's Riding**, **Friends & Social**, **Garage**, **Trip Planner**, **Offline Maps**, **Starlink**, **Battery Saver** and **Share Location**. Also in **You**.
 - **Past Rides**: rides that ended. Free shows your last few; see [Free and Pro](/help/free-vs-pro).
 
-If you had already set up your own Home before this update, it stays the way you set it.
+If you had already set up your own Home before this update, it stays the way you set it, with one change: **Rides Near You** is switched on (before 5.0 it was off unless you turned it on). Don't want it? Turn it off in **Customize Home** and it stays off.
 
 In your first month, Home asks once, under your sections: **How Did You Find OnMyLead?** Tap where you heard about us, or **Not Now**, and it won't ask again. Your answer is only counted, never shown to other riders.
 
