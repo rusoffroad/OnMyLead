@@ -65,6 +65,10 @@ You can also get directions from other places in Ride Mode:
 - Open the **Riders** list and tap **Navigate**, or **Go to Last Seen** for a rider whose position is old.
 - Tap a waypoint on the map. See [Waypoints and Planned Stops](/help/waypoints-and-planned-stops).
 
+:::release 5.0
+Off road, to get to another rider on your ride, tap their dot in Group Ride and tap **Navigate to {Name}**. That draws a way to them along the trails on the OnMyLead map instead of opening a maps app. See [Navigate to a Rider](/help/navigate-to-a-rider).
+:::
+
 :::note
 Directions along the route pass through up to 8 stops picked from the route, and the maps app keeps to roads it knows between them. Off-road parts of the route may differ, so follow the OnMyLead map there.
 :::

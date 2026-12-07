@@ -240,6 +240,9 @@ Free accounts get 5 hours of Map Mode every calendar month (UTC time). Pro has n
 - **Draw Ride Routes:** draw the route for your ride on the map, snapped to trails and roads. Freeride rides and following the leader's route stay free. See [Draw a Route](/help/route-builder).
 - **Waypoints and Planned Stops:** drop waypoints and plan stops with symbols for fuel, camp, hazards and more. Seeing the leader's waypoints on a ride stays free. See [Waypoints and Planned Stops](/help/waypoints-and-planned-stops).
 - **Directions:** hand any spot to Apple Maps or Google Maps for turn-by-turn directions. Directions to a rider who needs help stay free. See [Get Directions in Apple Maps or Google Maps](/help/directions).
+:::release 5.0
+- **Navigate to a Rider:** a way to another rider on your ride along the trails, drawn on the map. It goes with Directions, so it's free to a rider who needs help or is separated from the group. See [Navigate to a Rider](/help/navigate-to-a-rider).
+:::
 - **Map Layers:** switch between satellite, topo and the trails layer with trail names and closures. The standard map stays free. See [Map Layers and Trails](/help/map-layers).
 :::
 
