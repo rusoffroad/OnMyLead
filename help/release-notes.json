@@ -3,7 +3,7 @@
     "version": "5.0",
     "title": "Fixes From the First Big Group Ride",
     "intro": "OnMyLead 5.0 fixes what riders ran into on the first big group ride.",
-    "whatsNew": "What's new in 5.0:\n\n\u2022 The leader's trackline clears once the last rider has passed, so doubling back never shows an old line. Keep it all ride in Map Settings.\n\u2022 A simpler Home: Join a Ride, Solo Ride and Create up top. Map Mode is now Solo Ride and Ride Mode is now Group Ride.\n\u2022 A cleaner map: solid amber trails, blue dashed rider trails, pale roads.\n\u2022 The map keeps following you, with your dot centered even when you zoom.\n\u2022 Tap a rider's dot to get a trail route to them or pass the lead.",
+    "whatsNew": "What's new in 5.0:\n\n\u2022 The leader's trackline turns faded and dashed once the last rider has passed, so doubling back never looks like the way ahead.\n\u2022 A simpler Home: Join a Ride, Solo Ride and Create up top. Map Mode is now Solo Ride and Ride Mode is now Group Ride.\n\u2022 A cleaner map: solid amber trails, blue dashed rider trails, pale roads.\n\u2022 The map keeps following you, with your dot centered even when you zoom.\n\u2022 Tap a rider's dot to get a trail route to them or pass the lead.",
     "apple": null,
     "google": null,
     "notes": [
@@ -17,7 +17,7 @@
       {"kind": "improved", "text": "The tabs are now Home, Rides, Solo Ride, Social and You. Rides has group rides, events and Places to Ride in one place, and You is its own tab."},
       {"kind": "improved", "text": "Inviting riders to a private ride is one button: tap Invite Riders on the ride page to share the link and code, show the QR code, or pick friends and riders you've ridden with and tap Send."},
       {"kind": "new", "text": "When someone invites you to a ride, a You're Invited card sits at the top of Home and a bar sits over the tab bar everywhere else. Tap Join and you're in."},
-      {"kind": "improved", "text": "The Leader Trackline clears once the last rider in line has passed it, so coming back over ground the ride already covered shows no old line. In Map Settings the leader picks Disappearing (the default) or Permanent for the ride."},
+      {"kind": "improved", "text": "The Leader Trackline turns faded and dashed once the last rider in line has passed it. It stays on the map so the leader can follow it back out, but coming back over ground the ride already covered never looks like the way ahead. In Map Settings the leader picks Faded (the default) or Bright for the ride."},
       {"kind": "improved", "text": "Ride codes are easy now. A new ride gets three plain words, like RED-FOX-TRAIL, instead of random letters and numbers, and you can type a code any way: capitals or not, with spaces or without. Codes from older rides still work."},
       {"kind": "improved", "text": "The map keeps following you: your dot stays in the middle as you ride, even when you pinch to zoom in or out. Dragging the map still lets you look around, and it picks back up by itself once you leave it alone and ride on. Prefer the old way? Turn off Keep Me Centered in Map Settings."},
       {"kind": "fixed", "text": "You stay signed in. Bad signal, a Wi-Fi sign-in page or a busy network no longer signs you out of the app; only tapping Sign Out does."},
