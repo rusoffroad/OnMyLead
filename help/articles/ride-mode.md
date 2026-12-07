@@ -142,7 +142,7 @@ A blue line follows behind the leader, showing exactly where they rode. When the
 :::
 
 :::release 5.0
-A blue line follows behind the leader, showing exactly where they rode. It clears once the last rider in line has passed, so coming back over ground the ride already covered shows no old line. The leader can keep the whole line for the ride instead, or turn it off. See [Follow the Leader's Trackline](/help/leader-trackline).
+A blue line follows behind the leader, showing exactly where they rode. Once the last rider in line has passed a part of it, that part turns faded and dashed, so coming back over ground the ride already covered never looks like the way ahead, and the leader can still follow it back out. The leader can keep the whole line bright instead, or turn it off. See [Follow the Leader's Trackline](/help/leader-trackline).
 :::
 :::
 

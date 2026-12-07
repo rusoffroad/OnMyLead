@@ -4,6 +4,7 @@ import { addEntry, formatLog, requestLine, type LogEntry, type LogKind } from '@
 import { rememberScreen } from '@/core/contact';
 import { isNoAnswer, nextRoute, START_ROUTE, type FetchRoute } from '@/core/stuck-connection';
 import { requestTimeoutMs } from '@/core/request-timeout';
+import { guardRefreshAnswer, isRefreshRequest } from '@/core/session-refresh';
 
 /**
  * The in-memory activity log a bug report carries (see core/app-log.ts for what it keeps and what
@@ -89,13 +90,13 @@ export const loggedFetch: typeof fetch = async (input, init) => {
   const controller = cap != null ? new AbortController() : null;
   const timer = controller && cap != null ? setTimeout(() => controller.abort(), cap) : null;
   const viaAlternate = route.useAlternate && alternateFetch != null;
+  let res: Response;
   try {
-    const res = viaAlternate
+    res = viaAlternate
       ? ((await alternateFetch!(url, { ...(init as object), signal: controller?.signal ?? init?.signal ?? undefined } as never)) as unknown as Response)
       : await fetch(input, controller ? { ...init, signal: controller.signal } : init);
     if (!res.ok) logEvent('request', requestLine(method, url, res.status));
     noteOutcome('answer');
-    return res;
   } catch (e) {
     // An abort from our own cap reads as a timeout, which the outbox treats as no answer.
     const err = controller?.signal.aborted ? new Error('Network request timed out') : e;
@@ -105,6 +106,19 @@ export const loggedFetch: typeof fetch = async (input, init) => {
   } finally {
     if (timer) clearTimeout(timer);
   }
+  // A failed token refresh signs the rider out only when the server says the session is gone
+  // (core/session-refresh.ts); any other failure is thrown as no answer and retried.
+  if (!res.ok && isRefreshRequest(url)) {
+    try {
+      const final = await guardRefreshAnswer(url, res);
+      logEvent('app', 'Sign-in ended by the server');
+      return final;
+    } catch (e) {
+      logEvent('request', `Sign-in refresh: ${(e as Error).message}`);
+      throw e;
+    }
+  }
+  return res;
 };
 
 /**

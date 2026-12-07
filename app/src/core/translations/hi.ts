@@ -3971,12 +3971,7 @@ const dict: Record<string, string> = {
   "The organizer can’t be removed.": "आयोजक को हटाया नहीं जा सकता।",
   "They’re already off the ride.": "वे पहले ही राइड से हट चुके हैं।",
   "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "पूरी ट्रैकलाइन रखना अभी उपलब्ध नहीं है। यह अगले सर्वर अपडेट के साथ काम करेगा।",
-  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "हर राइडर के नक्शे पर दिखाता है कि आपने कहाँ से अगुवाई की। कतार का आखिरी राइडर गुज़रते ही यह मिट जाती है।",
   "Trackline Behind the Group": "ग्रुप के पीछे की ट्रैकलाइन",
-  "The whole line stays on the map for the ride.": "पूरी लाइन राइड भर नक्शे पर रहती है।",
-  "Clears behind the last rider, so old passes don’t confuse anyone.": "आखिरी राइडर के पीछे मिट जाती है, ताकि पुराने रास्ते किसी को उलझाएँ नहीं।",
-  "Disappearing": "मिटने वाली",
-  "Permanent": "स्थायी",
   "Create a group ride or an event": "ग्रुप राइड या इवेंट बनाएं",
   "Places": "जगहें",
   "{name} is live. Back to Your Ride": "{name} लाइव है। अपनी राइड पर लौटें",
@@ -4137,6 +4132,11 @@ const dict: Record<string, string> = {
   "1 Friend Riding Now": "1 दोस्त अभी राइड पर",
   "{n} Friends Riding Now": "{n} दोस्त अभी राइड पर",
   "{n} Available": "{n} उपलब्ध",
+  "Shows where you’ve led on every rider’s map. It fades once the last rider in line has passed.": "हर राइडर के नक्शे पर दिखाता है कि आपने कहाँ से अगुवाई की। कतार का आखिरी राइडर गुज़रते ही यह फीकी हो जाती है।",
+  "The whole line stays bright for the ride.": "पूरी लाइन राइड भर चमकदार रहती है।",
+  "Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.": "आखिरी राइडर के गुज़रते ही फीकी और डैश वाली हो जाती है, ताकि आगे का रास्ता न लगे, फिर भी आप उसके सहारे वापस जा सकें।",
+  "Faded": "फीकी",
+  "Bright": "चमकदार",
 };
 
 export default dict;

@@ -91,8 +91,8 @@ export const SHOWCASE_INTERSECTION_ZOOM: boolean = true;
  */
 export const SHOWCASE_LEADER_TRACKLINE: boolean = true;
 /**
- * The Leader Trackline line says it clears behind the last rider (Disappearing, the default) or
- * stays for the ride (Permanent). Off until the app version with it (5.0) is live in the stores.
+ * The Leader Trackline line says it fades behind the last rider (Faded, the default) or stays
+ * bright for the ride (Bright). Off until the app version with it (5.0) is live in the stores.
  */
 export const SHOWCASE_TRACKLINE_CLEARS: boolean = false;
 /**

@@ -3971,12 +3971,7 @@ const dict: Record<string, string> = {
   "The organizer can’t be removed.": "No se puede quitar al organizador.",
   "They’re already off the ride.": "Ya no está en la ruta.",
   "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "Mantener toda la línea del líder aún no está disponible. Funcionará con la próxima actualización del servidor.",
-  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "Muestra por dónde has guiado en el mapa de cada piloto. Se borra cuando el último del grupo ha pasado.",
   "Trackline Behind the Group": "Línea detrás del grupo",
-  "The whole line stays on the map for the ride.": "Toda la línea se queda en el mapa durante la ruta.",
-  "Clears behind the last rider, so old passes don’t confuse anyone.": "Se borra detrás del último piloto, para que las pasadas antiguas no confundan a nadie.",
-  "Disappearing": "Se borra",
-  "Permanent": "Permanente",
   "Create a group ride or an event": "Crea una ruta en grupo o un evento",
   "Places": "Lugares",
   "{name} is live. Back to Your Ride": "{name} está en marcha. Vuelve a tu ruta",
@@ -4137,6 +4132,11 @@ const dict: Record<string, string> = {
   "1 Friend Riding Now": "1 amigo rodando ahora",
   "{n} Friends Riding Now": "{n} amigos rodando ahora",
   "{n} Available": "{n} disponibles",
+  "Shows where you’ve led on every rider’s map. It fades once the last rider in line has passed.": "Muestra por dónde has guiado en el mapa de cada piloto. Se atenúa cuando el último del grupo ha pasado.",
+  "The whole line stays bright for the ride.": "Toda la línea se mantiene brillante durante la ruta.",
+  "Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.": "Se vuelve tenue y discontinua cuando pasa el último piloto, así nunca parece el camino a seguir, pero puedes volver por ella.",
+  "Faded": "Tenue",
+  "Bright": "Brillante",
 };
 
 export default dict;

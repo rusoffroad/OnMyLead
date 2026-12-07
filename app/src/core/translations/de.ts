@@ -3971,12 +3971,7 @@ const dict: Record<string, string> = {
   "The organizer can’t be removed.": "Der Organisator kann nicht entfernt werden.",
   "They’re already off the ride.": "Sie sind schon nicht mehr bei der Ausfahrt.",
   "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "Die ganze Spur zu behalten ist noch nicht verfügbar. Es funktioniert mit dem nächsten Server-Update.",
-  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "Zeigt auf der Karte jedes Fahrers, wo du geführt hast. Sie verschwindet, sobald der Letzte in der Reihe vorbei ist.",
   "Trackline Behind the Group": "Spur hinter der Gruppe",
-  "The whole line stays on the map for the ride.": "Die ganze Spur bleibt während der Tour auf der Karte.",
-  "Clears behind the last rider, so old passes don’t confuse anyone.": "Verschwindet hinter dem letzten Fahrer, damit alte Durchfahrten niemanden verwirren.",
-  "Disappearing": "Verschwindend",
-  "Permanent": "Dauerhaft",
   "Create a group ride or an event": "Gruppentour oder Event erstellen",
   "Places": "Orte",
   "{name} is live. Back to Your Ride": "{name} läuft. Zurück zu deiner Tour",
@@ -4137,6 +4132,11 @@ const dict: Record<string, string> = {
   "1 Friend Riding Now": "1 Freund fährt gerade",
   "{n} Friends Riding Now": "{n} Freunde fahren gerade",
   "{n} Available": "{n} verfügbar",
+  "Shows where you’ve led on every rider’s map. It fades once the last rider in line has passed.": "Zeigt auf der Karte jedes Fahrers, wo du geführt hast. Sie verblasst, sobald der Letzte in der Reihe vorbei ist.",
+  "The whole line stays bright for the ride.": "Die ganze Spur bleibt während der Tour kräftig.",
+  "Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.": "Wird blass und gestrichelt, sobald der letzte Fahrer vorbei ist. So sieht sie nie wie der Weg nach vorn aus, und du kannst ihr trotzdem zurück folgen.",
+  "Faded": "Verblasst",
+  "Bright": "Kräftig",
 };
 
 export default dict;

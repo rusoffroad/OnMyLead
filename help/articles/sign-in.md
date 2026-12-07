@@ -22,6 +22,7 @@ sources:
   - app/src/app/(tabs)/profile.tsx
   - app/src/components/ui.tsx
   - app/src/core/duplicate-accounts.ts
+  - app/src/core/session-refresh.ts
 related: [getting-started, ride-name-and-profile, delete-account, troubleshooting]
 keywords: [two accounts, duplicate account, hide my email, new account, log in, login, sign up, register, password, show password, hide password, forgot password, reset, magic link, email link, apple, google, facebook, sign out, log out, tablet]
 ---
@@ -133,6 +134,10 @@ If you see **Your Email Is Confirmed** and a request to sign in again, the link 
 2. Scroll down and tap **Sign Out**.
 
 This signs you out on this device only. If you're also signed in on another device or the website, you stay signed in there, and any location you're sharing from that device keeps going.
+
+:::release 5.0
+Once you sign in, you stay signed in until you tap **Sign Out**, even when you have no service or bad signal for days. The app only asks you to sign in again if your account is deleted or suspended, or you delete and reinstall the app.
+:::
 
 ## If Something Goes Wrong
 

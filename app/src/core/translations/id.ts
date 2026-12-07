@@ -3971,12 +3971,7 @@ const dict: Record<string, string> = {
   "The organizer can’t be removed.": "Penyelenggara tidak bisa dikeluarkan.",
   "They’re already off the ride.": "Dia sudah tidak ikut ride ini.",
   "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "Menyimpan seluruh jejak belum tersedia. Akan berfungsi dengan pembaruan server berikutnya.",
-  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "Menunjukkan jalur yang Anda pimpin di peta setiap pengendara. Hilang setelah pengendara terakhir lewat.",
   "Trackline Behind the Group": "Jejak di Belakang Grup",
-  "The whole line stays on the map for the ride.": "Seluruh jejak tetap di peta selama perjalanan.",
-  "Clears behind the last rider, so old passes don’t confuse anyone.": "Hilang di belakang pengendara terakhir, agar jejak lama tidak membingungkan siapa pun.",
-  "Disappearing": "Menghilang",
-  "Permanent": "Permanen",
   "Create a group ride or an event": "Buat riding grup atau acara",
   "Places": "Tempat",
   "{name} is live. Back to Your Ride": "{name} sedang berlangsung. Kembali ke riding-mu",
@@ -4137,6 +4132,11 @@ const dict: Record<string, string> = {
   "1 Friend Riding Now": "1 Teman Sedang Riding",
   "{n} Friends Riding Now": "{n} Teman Sedang Riding",
   "{n} Available": "{n} Siap",
+  "Shows where you’ve led on every rider’s map. It fades once the last rider in line has passed.": "Menunjukkan jalur yang Anda pimpin di peta setiap pengendara. Memudar setelah pengendara terakhir lewat.",
+  "The whole line stays bright for the ride.": "Seluruh jejak tetap terang selama perjalanan.",
+  "Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.": "Menjadi pudar dan putus-putus setelah pengendara terakhir lewat, jadi tidak tampak seperti jalan di depan, tetapi tetap bisa Anda ikuti untuk kembali.",
+  "Faded": "Pudar",
+  "Bright": "Terang",
 };
 
 export default dict;

@@ -3971,12 +3971,7 @@ const dict: Record<string, string> = {
   "The organizer can’t be removed.": "L’organisateur ne peut pas être retiré.",
   "They’re already off the ride.": "Il n’est déjà plus dans la sortie.",
   "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "Garder toute la trace n’est pas encore disponible. Cela fonctionnera avec la prochaine mise à jour du serveur.",
-  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "Montre où vous avez mené sur la carte de chaque pilote. Elle s’efface dès que le dernier du groupe est passé.",
   "Trackline Behind the Group": "Trace derrière le groupe",
-  "The whole line stays on the map for the ride.": "Toute la trace reste sur la carte pendant la sortie.",
-  "Clears behind the last rider, so old passes don’t confuse anyone.": "S’efface derrière le dernier pilote, pour que les anciens passages ne trompent personne.",
-  "Disappearing": "Éphémère",
-  "Permanent": "Permanente",
   "Create a group ride or an event": "Créer une balade de groupe ou un événement",
   "Places": "Lieux",
   "{name} is live. Back to Your Ride": "{name} est en cours. Retour à votre balade",
@@ -4137,6 +4132,11 @@ const dict: Record<string, string> = {
   "1 Friend Riding Now": "1 ami roule",
   "{n} Friends Riding Now": "{n} amis roulent",
   "{n} Available": "{n} dispo",
+  "Shows where you’ve led on every rider’s map. It fades once the last rider in line has passed.": "Montre où vous avez mené sur la carte de chaque pilote. Elle s’estompe dès que le dernier du groupe est passé.",
+  "The whole line stays bright for the ride.": "Toute la trace reste vive pendant la sortie.",
+  "Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.": "Devient pâle et en pointillés une fois le dernier pilote passé : elle ne ressemble jamais à la route à suivre, mais vous pouvez la reprendre pour revenir.",
+  "Faded": "Estompée",
+  "Bright": "Vive",
 };
 
 export default dict;

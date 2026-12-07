@@ -3971,12 +3971,7 @@ const dict: Record<string, string> = {
   "The organizer can’t be removed.": "주최자는 뺄 수 없습니다.",
   "They’re already off the ride.": "이미 라이드에서 빠졌습니다.",
   "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "전체 트랙라인 유지는 아직 사용할 수 없습니다. 다음 서버 업데이트부터 작동합니다.",
-  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "모든 라이더의 지도에 당신이 이끈 길을 보여 줍니다. 마지막 라이더가 지나가면 사라집니다.",
   "Trackline Behind the Group": "그룹 뒤 트랙라인",
-  "The whole line stays on the map for the ride.": "전체 라인이 라이딩 내내 지도에 남습니다.",
-  "Clears behind the last rider, so old passes don’t confuse anyone.": "마지막 라이더 뒤에서 사라지므로 예전 경로로 헷갈리지 않습니다.",
-  "Disappearing": "사라짐",
-  "Permanent": "유지",
   "Create a group ride or an event": "그룹 라이드나 이벤트 만들기",
   "Places": "장소",
   "{name} is live. Back to Your Ride": "{name} 진행 중. 내 라이드로 돌아가기",
@@ -4137,6 +4132,11 @@ const dict: Record<string, string> = {
   "1 Friend Riding Now": "친구 1명 라이딩 중",
   "{n} Friends Riding Now": "친구 {n}명 라이딩 중",
   "{n} Available": "{n}명 가능",
+  "Shows where you’ve led on every rider’s map. It fades once the last rider in line has passed.": "모든 라이더의 지도에 당신이 이끈 길을 보여 줍니다. 마지막 라이더가 지나가면 흐려집니다.",
+  "The whole line stays bright for the ride.": "전체 라인이 라이딩 내내 선명하게 남습니다.",
+  "Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.": "마지막 라이더가 지나가면 흐린 점선이 되어 앞길로 헷갈리지 않지만, 되돌아갈 때는 따라갈 수 있습니다.",
+  "Faded": "흐리게",
+  "Bright": "선명하게",
 };
 
 export default dict;

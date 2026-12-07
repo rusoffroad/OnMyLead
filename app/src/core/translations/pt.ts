@@ -3971,12 +3971,7 @@ const dict: Record<string, string> = {
   "The organizer can’t be removed.": "O organizador não pode ser removido.",
   "They’re already off the ride.": "A pessoa já saiu do passeio.",
   "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "Manter a trilha inteira ainda não está disponível. Vai funcionar com a próxima atualização do servidor.",
-  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "Mostra por onde você guiou no mapa de cada piloto. Ela some quando o último da fila passa.",
   "Trackline Behind the Group": "Trilha atrás do grupo",
-  "The whole line stays on the map for the ride.": "A trilha inteira fica no mapa durante o passeio.",
-  "Clears behind the last rider, so old passes don’t confuse anyone.": "Some atrás do último piloto, para que passagens antigas não confundam ninguém.",
-  "Disappearing": "Some",
-  "Permanent": "Permanente",
   "Create a group ride or an event": "Crie um passeio em grupo ou um evento",
   "Places": "Lugares",
   "{name} is live. Back to Your Ride": "{name} está ao vivo. Volte ao seu passeio",
@@ -4137,6 +4132,11 @@ const dict: Record<string, string> = {
   "1 Friend Riding Now": "1 amigo rodando agora",
   "{n} Friends Riding Now": "{n} amigos rodando agora",
   "{n} Available": "{n} disponíveis",
+  "Shows where you’ve led on every rider’s map. It fades once the last rider in line has passed.": "Mostra por onde você guiou no mapa de cada piloto. Ela esmaece quando o último da fila passa.",
+  "The whole line stays bright for the ride.": "A trilha inteira fica brilhante durante o passeio.",
+  "Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.": "Fica apagada e tracejada quando o último piloto passa, para nunca parecer o caminho à frente, mas você ainda pode segui-la de volta.",
+  "Faded": "Apagada",
+  "Bright": "Brilhante",
 };
 
 export default dict;
