@@ -315,6 +315,7 @@ Every rider who is sharing has a dot on the leader line, strung out in running o
 - Tap a dot to see who it is and their place, such as "Mia · 3rd of 6 · 0.4 mi behind the leader".
 :::release 5.0
 - If you're leading (or you're the organizer or a co-organizer), tapping another rider's dot here or on the map also asks **Make {Name} the Leader?** Tap **Make Leader** to pass them the lead, or **Cancel**. See [Pass the Lead in Group Ride](/help/leader-sweep-and-tail-gunner#pass-the-lead-in-ride-mode).
+- Tapping another rider's dot here or on the map also offers **Navigate to {Name}**: a way to them along the trails, with an easier and a faster choice when a trail is rated Hard. See [Navigate to a Rider](/help/navigate-to-a-rider).
 :::
 - Riders who aren't sharing their location aren't on the line.
 - With a big group, the dots get smaller to fit the line.

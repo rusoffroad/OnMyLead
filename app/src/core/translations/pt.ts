@@ -4111,6 +4111,20 @@ const dict: Record<string, string> = {
   "Plan and Privacy": "Plano e Privacidade",
   "Full Map, Directions, Add Waypoint and End Ride for Everyone": "Mapa Inteiro, Rotas, Adicionar Ponto e Encerrar o passeio para todos",
   "Ride over? Ends it for the whole group and closes Group Ride. Asks first": "Passeio acabou? Encerra para o grupo todo e fecha o Passeio em grupo. Pergunta antes",
+  "Finding a Way Along the Trails…": "Procurando um caminho pelas trilhas…",
+  "No Trail or Road Found Between You. Straight Line Shown.": "Nenhuma trilha ou estrada entre vocês. Mostrando a linha reta.",
+  "No Trail Difficulty Ratings Here. Check the Trail Before You Ride It.": "Não há níveis de dificuldade de trilhas aqui. Confira a trilha antes de seguir por ela.",
+  "Avoids Trails Rated Hard": "Evita trilhas classificadas como difíceis",
+  "{name} Stopped Sharing. Heading to Their Last Spot.": "{name} parou de compartilhar. Indo para o último ponto.",
+  "{name} Last Seen {ago}. Heading to That Spot.": "{name} visto por último {ago}. Indo para esse ponto.",
+  "You’re With {name}": "Você está com {name}",
+  "To {name}": "Até {name}",
+  "Updating…": "Atualizando…",
+  "Stop Navigating to {name}": "Parar de navegar até {name}",
+  "Easier Route": "Rota Mais Fácil",
+  "Faster Route": "Rota Mais Rápida",
+  "Uses {mi} mi of Hard or Extreme Trail": "Usa {mi} mi de trilha difícil ou extrema",
+  "Uses {mi} mi of Hard Trail": "Usa {mi} mi de trilha difícil",
 };
 
 export default dict;

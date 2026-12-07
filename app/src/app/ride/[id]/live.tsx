@@ -119,6 +119,10 @@ import { ProTag } from '@/components/pro-tag';
 import { t } from '@/lib/i18n';
 import { useScreenUsage } from '@/lib/usage';
 import { PassLeadSheet } from '@/components/pass-lead-sheet';
+import { RiderRouteCard } from '@/components/rider-route-card';
+import { useRiderRoute } from '@/hooks/use-rider-route';
+import { ARRIVED_M, wayAhead } from '@/core/rider-route';
+import { distanceM } from '@/core/geo';
 import { SheetModal } from '@/components/sheet-modal';
 import { activityOf } from '@/core/activities';
 import { useActivity } from '@/lib/activity';
@@ -246,7 +250,8 @@ export default function RideMode() {
   const [now, setNow] = useState(() => Date.now());
   const [sosOpen, setSosOpen] = useState(false);
   const [ridersOpen, setRidersOpen] = useState(false);
-  // Pass the lead: the rider whose dot the leader tapped, while the confirm sheet is up.
+  // The rider whose dot was tapped, while their sheet is up: Navigate to them, and for the leader
+  // (or an organizer) Make Leader.
   const [leadTo, setLeadTo] = useState<string | null>(null);
   const [leadBusy, setLeadBusy] = useState(false);
   // Exit Ride Mode while sharing asks whether to keep sharing (core/mode-exit).
@@ -847,6 +852,38 @@ export default function RideMode() {
     };
   });
 
+  // Navigate to a Rider (5.0, Chris 2026-12-07): the way to a rider whose dot was tapped, along the
+  // trails, kept up to date as they move (hooks/use-rider-route). Only riders on this map.
+  const navMe = myFix ?? (me && positions[me] ? { lat: positions[me].lat, lng: positions[me].lng } : null);
+  const mapSpotOf = (riderId: string) => {
+    const r = mapRiders.find((x) => x.id === riderId);
+    return r && r.lat != null && r.lng != null ? { lat: r.lat, lng: r.lng } : null;
+  };
+  const riderRoute = useRiderRoute({
+    spotOf: mapSpotOf,
+    me: navMe,
+    activity: ride ? activityOf(ride) : null,
+    offline: viewerOfflineSince(lastHeardAt, now) != null,
+    saver: batteryMode === 'saver',
+    now,
+  });
+  const navTarget = riderRoute.target;
+  const navTargetFresh = mapRiders.find((x) => x.id === riderRoute.targetId)?.freshness ?? null;
+  const navArrived = !!(navTarget && navMe && distanceM(navTarget, navMe) <= ARRIVED_M);
+  const navWay = riderRoute.choice?.options.find((o) => o.kind === riderRoute.picked) ?? riderRoute.choice?.options[0] ?? null;
+  const navGuide = useMemo(
+    () => (navWay && !navArrived ? { points: wayAhead(navWay.points, navMe), straight: navWay.kind === 'straight' } : null),
+    // navMe changes with every fix; the way ahead only needs to follow it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [navWay, navArrived, navMe?.lat, navMe?.lng],
+  );
+  // The rider left the ride, or the ride ended: nothing to navigate to.
+  const navGone = !!riderRoute.targetId && (rideOver || !joined.some((m) => m.user_id === riderRoute.targetId));
+  const stopNav = riderRoute.stop;
+  useEffect(() => {
+    if (navGone) stopNav();
+  }, [navGone, stopNav]);
+
   const placed = useMemo(() => {
     if (!route.route) return [];
     const riders = joined.map((m) => {
@@ -1002,7 +1039,7 @@ export default function RideMode() {
       : activeShare
         ? t('No Service. Riders Show Where They Were Last Seen, and Yours Sends When Service Returns.')
         : t('No Service. Riders Show Where They Were Last Seen.')) + (bluetoothOffered && !bluetoothMine ? ` ${t('Bluetooth Sharing Is Off.')}` : '');
-  const hasBanners = !!precise.problem || offlineSince != null || !!(activeShare && shareOpen) || !!regroup || !!announcement;
+  const hasBanners = !!riderRoute.targetId || !!precise.problem || offlineSince != null || !!(activeShare && shareOpen) || !!regroup || !!announcement;
   // Each value below comes from measurements that don't depend on it, so nothing feeds back.
   // On a tablet the banners sit in the sidebar, beside the panel rather than above it.
   const panelTop = tablet ? insets.top + TABLET_PANEL_TOP : topRowBottom;
@@ -1507,10 +1544,25 @@ export default function RideMode() {
   // Pass the lead (5.0, Chris): whoever leads, or an organizer, taps a rider's dot on the map or the
   // rider line and confirms in a sheet (components/pass-lead-sheet). The confirm stops a stray tap
   // while riding; for everyone else a tap does what it always did. Like a hand-off it needs service.
+  //
+  // Navigate to a Rider (5.0): any rider's dot opens the same sheet with Navigate to [Name], for
+  // every rider on the ride. Your own dot still only opens when you can take the lead back.
+  const canNavigateTo = (riderId: string) => {
+    if (riderId === me || rideOver) return false;
+    const r = mapRiders.find((x) => x.id === riderId);
+    return !!r && r.lat != null && r.lng != null;
+  };
   const pressRider = (riderId: string) => {
-    // Your own dot only asks when you organize and someone else leads: it takes the lead back.
-    if (!canPassLead(members, ride?.organizer_id, me, riderId, rideOver)) return;
+    if (!canPassLead(members, ride?.organizer_id, me, riderId, rideOver) && !canNavigateTo(riderId)) return;
     setLeadTo(riderId);
+  };
+  // Free to a rider who asked for help or got separated, like every other Navigate to them; else
+  // it's Directions (Pro), like handing a rider's spot to a maps app.
+  const riderInNeed = (riderId: string) => isActiveCall(statuses[riderId], now) || separations.some((r) => r.riderId === riderId);
+  const navigateToRider = (riderId: string) => {
+    if (!riderInNeed(riderId) && !requirePro('directions')) return;
+    setLeadTo(null);
+    riderRoute.start(riderId);
   };
   const passLead = async () => {
     if (!leadTo) return;
@@ -1563,6 +1615,7 @@ export default function RideMode() {
           waypoints={wp.waypoints}
           onPressWaypoint={(w) => setWpTarget({ type: 'view', waypoint: w })}
           onPressRider={pressRider}
+          guide={navGuide}
           onLongPressMap={mine ? openNewWaypoint : undefined}
           edgePadding={fitPadding}
           fallback={meet}
@@ -1642,6 +1695,19 @@ export default function RideMode() {
             contentContainerStyle={{ gap: 6, paddingHorizontal: tablet ? 0 : 54 }}
             onContentSizeChange={(_w, h) => setBannersH(Math.round(h))}
             showsVerticalScrollIndicator={false}>
+          {riderRoute.targetId ? (
+            <RiderRouteCard
+              name={nameOf(riderRoute.targetId)}
+              busy={riderRoute.busy}
+              choice={riderRoute.choice}
+              picked={riderRoute.picked}
+              freshness={navTargetFresh}
+              me={navMe}
+              arrived={navArrived}
+              onPick={riderRoute.pick}
+              onStop={riderRoute.stop}
+            />
+          ) : null}
           {precise.problem ? (
             <Pressable
               onPress={() => void precise.fix()}
@@ -2131,7 +2197,10 @@ export default function RideMode() {
       />
 
       <PassLeadSheet
-        rider={leadTo ? { id: leadTo, name: nameOf(leadTo) } : null}
+        rider={leadTo ? { id: leadTo, name: nameOf(leadTo), detail: mapRiders.find((r) => r.id === leadTo)?.detail } : null}
+        canLead={!!leadTo && canPassLead(members, ride?.organizer_id, me, leadTo, rideOver)}
+        onNavigate={leadTo && canNavigateTo(leadTo) ? () => navigateToRider(leadTo) : undefined}
+        navigateFree={!!leadTo && riderInNeed(leadTo)}
         toOrganizer={leadTo === ride?.organizer_id}
         busy={leadBusy}
         tablet={tablet}
