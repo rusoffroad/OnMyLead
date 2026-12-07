@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { inviteCandidates, inviteKicker, moreInvitesLine, rideInvites, ridersInvitedLine, sendInvitesLabel } from '../ride-invites';
+import { inviteCandidates, inviteKicker, matchesSearch, moreInvitesLine, rideInvites, ridersInvitedLine, sendInvitesLabel } from '../ride-invites';
 
 const NOW = Date.parse('2026-12-10T15:00:00Z');
 const ride = (id: string, status: string, meet: string, extra: object = {}) => ({
@@ -66,8 +66,26 @@ describe('who Invite Riders You Know offers', () => {
       'me',
     );
     expect(list).toEqual([
-      { id: 'f1', name: 'Finn', note: 'Friend' },
-      { id: 'm1', name: 'Mo', note: '1 Ride Together' },
+      { id: 'f1', name: 'Finn', note: 'Friend', named: true },
+      { id: 'm1', name: 'Mo', note: '1 Ride Together', named: true },
     ]);
+  });
+
+  it('puts riders with no ride name last, so the list never opens on "Rider"', () => {
+    const list = inviteCandidates(
+      [{ id: 'u1', name: 'Rider' }, { id: 'u2', name: '' }, { id: 'f1', name: 'Finn' }],
+      [{ id: 'm1', name: 'Mo', ridesTogether: 2 }],
+      new Set(),
+      'me',
+    );
+    expect(list.map((c) => c.id)).toEqual(['f1', 'm1', 'u1', 'u2']);
+    expect(list[3]).toMatchObject({ name: 'Rider', named: false });
+  });
+
+  it('searches names ignoring case and accents', () => {
+    expect(matchesSearch('José Ramírez', 'jose')).toBe(true);
+    expect(matchesSearch('Dusty', 'DUS')).toBe(true);
+    expect(matchesSearch('Dusty', 'mia')).toBe(false);
+    expect(matchesSearch('Dusty', '  ')).toBe(true);
   });
 });

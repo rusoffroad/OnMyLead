@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { Colors, Radius, themedStyles } from '@/constants/theme';
-import { inviteCandidates, ridersInvitedLine, sendInvitesLabel } from '@/core/ride-invites';
+import { TextBox } from '@/components/keyboard';
+
+import { Colors, font, Radius, themedStyles } from '@/constants/theme';
+import { inviteCandidates, matchesSearch, ridersInvitedLine, sendInvitesLabel } from '@/core/ride-invites';
 import { useFriends } from '@/lib/friends';
 import { inviteRidersToRide, rideMates } from '@/lib/groups';
 import { t } from '@/lib/i18n';
@@ -26,6 +28,7 @@ export function RiderInvite({ rideId, onRide }: { rideId: string; onRide: string
   const [mates, setMates] = useState<RideMate[] | null>(null);
   const [picked, setPicked] = useState<string[]>([]);
   const [all, setAll] = useState(false);
+  const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState<string[]>([]);
   const [done, setDone] = useState<string | null>(null);
@@ -46,7 +49,9 @@ export function RiderInvite({ rideId, onRide }: { rideId: string; onRide: string
   );
   if (mates === null && !friends.loaded) return null;
 
-  const shown = all ? list : list.slice(0, FIRST);
+  // A long list (a founder is friends with everyone) gets a search box; typing searches all of it.
+  const found = q.trim() ? list.filter((c) => matchesSearch(c.name, q)) : list;
+  const shown = all || q.trim() ? found : found.slice(0, FIRST);
   const send = async () => {
     setBusy(true);
     setError(null);
@@ -71,6 +76,12 @@ export function RiderInvite({ rideId, onRide }: { rideId: string; onRide: string
         </ThemedText>
       ) : (
         <>
+          {list.length > FIRST ? (
+            <View style={styles.search}>
+              <Icon name="search" size={18} color={Colors.textSecondary} />
+              <TextBox value={q} onChangeText={setQ} placeholder={t('Search by name')} placeholderTextColor={Colors.textSecondary} style={styles.searchInput} autoCorrect={false} />
+            </View>
+          ) : null}
           <View style={styles.list}>
             {shown.map((m, i) => {
               const on = picked.includes(m.id);
@@ -94,7 +105,7 @@ export function RiderInvite({ rideId, onRide }: { rideId: string; onRide: string
               );
             })}
           </View>
-          {list.length > FIRST ? (
+          {list.length > FIRST && !q.trim() ? (
             <Button title={all ? t('Show Less') : t('Show All {n}', { n: list.length })} kind="ghost" style={{ minHeight: 44 }} onPress={() => setAll(!all)} />
           ) : null}
           <Button title={sendInvitesLabel(picked.length)} disabled={!picked.length} loading={busy} onPress={send} />
@@ -107,6 +118,8 @@ export function RiderInvite({ rideId, onRide }: { rideId: string; onRide: string
 }
 
 const styles = themedStyles(() => ({
+  search: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: Colors.backgroundSelected, borderRadius: Radius.control, paddingHorizontal: 12 },
+  searchInput: { flex: 1, color: Colors.text, fontFamily: font(500), fontSize: 16, paddingVertical: 10 },
   list: { backgroundColor: Colors.backgroundSelected, borderRadius: Radius.control, overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 8, minHeight: 56 },
   rule: { borderTopWidth: 1, borderTopColor: Colors.border },

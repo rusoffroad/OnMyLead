@@ -84,4 +84,17 @@ do $$ begin
     raise exception 'RI10: an invited rider could not join by the ride''s id'; end if;
 end $$;
 
+-- RI11. my_friends lists riders with a ride name first; a blank name ('Rider') goes last.
+update profiles set display_name = '' where id = '00000000-0000-0000-0000-0000000af006';
+select as_user('00000000-0000-0000-0000-0000000af001');
+set role authenticated;
+do $$ declare names text[]; begin
+  select array_agg(display_name) into names from my_friends();
+  -- (Another test's founder befriends every new rider, so more names can come first.)
+  if names[array_length(names, 1)] <> 'Rider' or array_position(names, 'Fran Friend') is null
+     or array_position(names, 'Rider') <> array_length(names, 1) then
+    raise exception 'RI11: expected named friends first, got %', names; end if;
+end $$;
+reset role;
+
 do $$ begin raise notice 'ride_invites_test passed'; end $$;
