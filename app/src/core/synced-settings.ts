@@ -42,6 +42,7 @@ export const SYNCED_SETTINGS: Record<string, string> = {
   'map.followMe.v1': 'Follow Me on live maps',
   'map.intersectionZoom.v1': 'Zoom In at Intersections on live maps',
   'map.edgeZoomOut.v1': 'Zoom Out at the Edge on live maps',
+  'map.keepCentered.v1': 'Keep Me Centered on live maps',
   'map.dotSize.v1': 'Dot Size on live maps',
   'map.dotStyle.v1': 'Dot Style on live maps',
   'nav.trackLineOn.v1': 'The Track Line switch (the line itself stays on the device)',

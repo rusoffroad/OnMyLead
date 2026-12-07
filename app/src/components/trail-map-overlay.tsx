@@ -33,6 +33,7 @@ import { useLayout } from '@/hooks/use-layout';
 import { withAlpha } from '@/core/color';
 import { useFollowMePref } from '@/hooks/use-follow-me';
 import { useEdgeZoomPref } from '@/hooks/use-edge-zoom';
+import { useKeepCenteredPref } from '@/hooks/use-keep-centered';
 import { useDotSizePref, useDotStylePref } from '@/hooks/use-dot-size';
 import { DOT_SIZE_NAME, DOT_SIZES } from '@/core/dot-size';
 import { DEFAULT_DOT_STYLE, DOT_STYLE_INK, DOT_STYLE_NAME, DOT_STYLES } from '@/core/own-dot-art';
@@ -466,10 +467,12 @@ function MapButtons({ trail }: { trail: TrailMap }) {
   const musicFlag = useFlag('music_controls');
   const [followMe, setFollowMe] = useFollowMePref();
   const [edgeZoom, setEdgeZoom] = useEdgeZoomPref();
+  const [keepCentered, setKeepCentered] = useKeepCenteredPref();
   const [junctions, setJunctions] = useIntersectionZoomPref();
   const following: SwitchRowItem[] = [
     { key: 'follow', name: 'Follow Me', detail: 'The map moves to keep your dot on screen as you ride.', on: followMe, set: setFollowMe },
-    { key: 'edge', name: 'Zoom Out at the Edge', detail: 'The first time your dot nears the edge, the map zooms out one step. The next time it centers on you and follows.', on: edgeZoom, set: setEdgeZoom, off: !followMe },
+    { key: 'centered', name: 'Keep Me Centered', detail: 'Your dot stays in the middle of the map as you ride, even when you zoom in or out.', on: keepCentered, set: setKeepCentered, off: !followMe },
+    { key: 'edge', name: 'Zoom Out at the Edge', detail: 'The first time your dot nears the edge, the map zooms out one step. The next time it centers on you and follows.', on: edgeZoom, set: setEdgeZoom, off: !followMe || keepCentered },
     ...(trail.mapbox ? [{ key: 'junctions', name: 'Zoom In at Intersections', detail: 'Closes in on a road or trail junction as you reach it so you can see which way to go, then zooms back out.', on: junctions, set: setJunctions, off: !followMe }] : []),
   ];
   const buttons: SwitchRowItem[] = [

@@ -56,7 +56,7 @@ import { riderFreshness, viewerOfflineSince } from '@/core/freshness';
 import { followCamActive, followMeStatus, followMeTap } from '@/core/follow-camera';
 import { RESTORE_LABEL, restoreA11yLabel, swipeRestores } from '@/core/full-map';
 import { backPress, canEndRideHere, rideExitAsks } from '@/core/mode-exit';
-import { canRemoveRider, friendlyRoleError, removePrompt } from '@/core/roles';
+import { canPassLead, canRemoveRider, friendlyRoleError, removePrompt } from '@/core/roles';
 import { isVerticalSwipe } from '@/core/panel-swipe';
 import { heldHeading } from '@/core/heading';
 import { LIVE_BATCH_MS, positionsFilter, rosterKey, shouldBackupPoll } from '@/core/live-costs';
@@ -90,7 +90,7 @@ import { useTiltFeed } from '@/hooks/use-tilt';
 import { useTrailMap } from '@/hooks/use-trail-map';
 import {
   activeRegroup, dropRegroup, getMembers, getPositions, getPrivateDetails, getRide, getRideRoute, myActiveShares, myVehicles,
-  removeRider, setLeaderTrackline, setLeaderTracklineMode, setRideStatus, startLocationShare, stopLocationShare, type ActiveShare, type VehicleWithCost,
+  passRideLead, removeRider, setLeaderTrackline, setLeaderTracklineMode, setRideStatus, startLocationShare, stopLocationShare, type ActiveShare, type VehicleWithCost,
 } from '@/lib/api';
 import { useBatteryMode } from '@/lib/battery';
 import { clearCarPlay, onCarPlayAction, showRideOnCarPlay } from '@/lib/carplay';
@@ -119,6 +119,7 @@ import { ProTag } from '@/components/pro-tag';
 
 import { t } from '@/lib/i18n';
 import { useScreenUsage } from '@/lib/usage';
+import { PassLeadSheet } from '@/components/pass-lead-sheet';
 import { SheetModal } from '@/components/sheet-modal';
 import { activityOf } from '@/core/activities';
 import { useActivity } from '@/lib/activity';
@@ -246,6 +247,9 @@ export default function RideMode() {
   const [now, setNow] = useState(() => Date.now());
   const [sosOpen, setSosOpen] = useState(false);
   const [ridersOpen, setRidersOpen] = useState(false);
+  // Pass the lead: the rider whose dot the leader tapped, while the confirm sheet is up.
+  const [leadTo, setLeadTo] = useState<string | null>(null);
+  const [leadBusy, setLeadBusy] = useState(false);
   // Exit Ride Mode while sharing asks whether to keep sharing (core/mode-exit).
   const [exitOpen, setExitOpen] = useState(false);
   const focusedRef = useRef(true);
@@ -301,6 +305,19 @@ export default function RideMode() {
     showNotice(t('You’re Off This Ride'), t('The ride’s leader took you off {name}. You can join again from the ride page.', { name: ride?.name ?? t('the ride') }));
     router.replace('/');
   }, [mine, members, me, ride?.name]);
+
+  // The lead came to this rider (passed from Ride Mode or the roster, 5.0): say so once, with a buzz,
+  // so nobody leads without knowing it. Not on opening Ride Mode as the leader.
+  const iLead = !!me && leaderIds.includes(me);
+  const ledBefore = useRef<boolean | null>(null);
+  useEffect(() => {
+    if (!me || !members.length) return;
+    const before = ledBefore.current;
+    ledBefore.current = iLead;
+    if (before !== false || !iLead || ride?.status !== 'live') return;
+    if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    showNotice(t('You’re Leading Now'), t('Your dot is blue and at the front of the rider line, and messages to the leader come to you.'));
+  }, [iLead, me, members.length, ride?.status]);
 
   // Waypoints: the leader's shared ones and this rider's own. Press and hold the map to drop one.
   const wp = useRideWaypoints(id, !!mine);
@@ -1191,9 +1208,10 @@ export default function RideMode() {
   const openMapInset = tablet
     ? { top: insets.top + EDGE, right: panelW + 2 * EDGE, bottom: panelBottom, left: sidebar.open ? sideW + 2 * EDGE : 0 }
     : { top: shownBannersBottom, right: 0, bottom: panelBottom + panelH, left: 0 };
-  // Follow Me (core/follow-camera): the map keeps this rider's dot in the open map as they ride.
-  // Dragging the map pauses it; Center on Me or the Follow Me button picks it back up.
-  const follow = useFollowMe();
+  // Follow Me (core/follow-camera): the map keeps this rider's dot in the middle of the open map as
+  // they ride, through pinches and turns. Dragging the map pauses it; Center on Me, the Follow Me
+  // button, or leaving the map alone while riding on (5.0) picks it back up.
+  const follow = useFollowMe(myFix);
   const following = followCamActive(follow.cam, { recording: false, following: false, nearTrail: false, followMe: follow.on });
   const followStatus = followMeStatus(follow.on, follow.cam);
   function tapFollowMe() {
@@ -1491,6 +1509,29 @@ export default function RideMode() {
       showNotice(t('Couldn’t Remove Rider'), rideActionError(friendlyRoleError(e instanceof Error ? e.message : '')));
     }
   };
+  // Pass the lead (5.0, Chris): whoever leads, or an organizer, taps a rider's dot on the map or the
+  // rider line and confirms in a sheet (components/pass-lead-sheet). The confirm stops a stray tap
+  // while riding; for everyone else a tap does what it always did. Like a hand-off it needs service.
+  const pressRider = (riderId: string) => {
+    // Your own dot only asks when you organize and someone else leads: it takes the lead back.
+    if (!canPassLead(members, ride?.organizer_id, me, riderId, rideOver)) return;
+    setLeadTo(riderId);
+  };
+  const passLead = async () => {
+    if (!leadTo) return;
+    setLeadBusy(true);
+    try {
+      await withTimeout(passRideLead(id, leadTo));
+      if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      setLeadTo(null);
+      await refresh();
+    } catch (e) {
+      setLeadTo(null);
+      showNotice(t('Couldn’t Pass the Lead'), rideActionError(friendlyRoleError(e instanceof Error ? e.message : '')));
+    } finally {
+      setLeadBusy(false);
+    }
+  };
   // Exit (top left, the Full Map bar, Android back, the car screen) only leaves this screen: the
   // rider stays on the ride. The sheet asks whether the group keeps seeing them while sharing, and
   // offers Leave Ride to anyone who can leave (the Exit button is where riders look for it).
@@ -1526,6 +1567,7 @@ export default function RideMode() {
           trail={trail}
           waypoints={wp.waypoints}
           onPressWaypoint={(w) => setWpTarget({ type: 'view', waypoint: w })}
+          onPressRider={pressRider}
           onLongPressMap={mine ? openNewWaypoint : undefined}
           edgePadding={fitPadding}
           fallback={meet}
@@ -1534,6 +1576,7 @@ export default function RideMode() {
             setMapMoved(true);
             follow.camEvent('pan');
           }}
+          onUserZoom={follow.touched}
           follow={following ? { inset: openMapInset } : null}
           myFix={myFix}
           locationEveryMs={batteryMode === 'best' ? 1000 : BATTERY_PLANS[batteryMode].fixEveryMs}
@@ -1860,6 +1903,7 @@ export default function RideMode() {
             range={route.route ? rangeNote : null}
             compact={stripCompact}
             freeride={route.route ? null : freerideStrip}
+            onPressRider={pressRider}
           />
           </View>
         ) : null}
@@ -2103,6 +2147,15 @@ export default function RideMode() {
         footer={leaveButton}
         canRemove={canRemove}
         onRemove={removeFromRide}
+      />
+
+      <PassLeadSheet
+        rider={leadTo ? { id: leadTo, name: nameOf(leadTo) } : null}
+        toOrganizer={leadTo === ride?.organizer_id}
+        busy={leadBusy}
+        tablet={tablet}
+        onConfirm={passLead}
+        onClose={() => setLeadTo(null)}
       />
 
       <WaypointSheet

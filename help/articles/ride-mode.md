@@ -4,11 +4,12 @@ summary: The live group map for ride day. See every rider, who is live and who w
 category: ride-mode
 order: 10
 release: "1.0"
-updated: 2026-12-06
+updated: 2026-12-07
 sources:
   - app/src/core/current-ride.ts
   - app/src/components/your-ride-bar.tsx
   - supabase/migrations/20261206700000_remove_ride_member.sql
+  - supabase/migrations/20261207300000_pass_ride_lead.sql
   - app/src/core/offline-ride.ts
   - app/src/lib/ride-cache.ts
   - app/src/core/map-controls.ts
@@ -179,7 +180,12 @@ From 2.1 your dot moves through the middle of the map; near an edge the map zoom
 :::
 :::
 :::release 3.1
+:::until 5.0
 From 2.1 your dot moves through the middle of the map; near an edge the map zooms out one step, and the next time it centers on your dot and moves with you so you're always on screen. Turn on **Zoom In at Intersections** in **You** (your picture at the top of Home) or Map Settings and the map zooms in as you come up on a junction so you see the turn, then zooms back out. It's off unless you turn it on. See [Follow Me on the Map](/help/follow-me).
+:::
+:::
+:::release 5.0
+From 5.0 the map keeps your dot in the middle as you ride (**Keep Me Centered**, on unless you turn it off in Map Settings). Pinch or double-tap to zoom and it keeps following at your new zoom; only dragging the map pauses it, and it picks back up by itself once you leave the map alone and ride on. Turn on **Zoom In at Intersections** in **You** (your picture at the top of Home) or Map Settings and the map zooms in as you come up on a junction so you see the turn, then zooms back out. See [Follow Me on the Map](/help/follow-me).
 :::
 :::
 
@@ -294,6 +300,9 @@ Every rider who is sharing has a dot on the leader line, strung out in running o
 - **L** in blue is the leader, **S** in purple is the tail gunner, and the red **You** dot is you. Other riders show their initial.
 - A hollow dot is a rider off the route. A grey dashed dot is where a rider was last seen.
 - Tap a dot to see who it is and their place, such as "Mia · 3rd of 6 · 0.4 mi behind the leader".
+:::release 5.0
+- If you're leading (or you're the organizer or a co-organizer), tapping another rider's dot here or on the map also asks **Make {Name} the Leader?** Tap **Make Leader** to pass them the lead, or **Cancel**. See [Pass the Lead in Ride Mode](/help/leader-sweep-and-tail-gunner#pass-the-lead-in-ride-mode).
+:::
 - Riders who aren't sharing their location aren't on the line.
 - With a big group, the dots get smaller to fit the line.
 

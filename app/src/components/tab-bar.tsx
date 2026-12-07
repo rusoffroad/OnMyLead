@@ -6,6 +6,7 @@ import { Platform, Pressable, Text, View } from 'react-native';
 import { MAP_BLUE } from '@/components/home/map-mode-card';
 import { Colors, font, themedStyles } from '@/constants/theme';
 import { Icon, type IconName } from './icon';
+import { InviteStrip, InviteTile } from './invite-bar';
 import { YourRideStrip, YourRideTile } from './your-ride-bar';
 import { refreshCurrentRide, useCurrentRide } from '@/lib/current-ride';
 import { t as tr } from '@/lib/i18n';
@@ -112,9 +113,22 @@ export function TabBar({
         return map && route.name === mapAfter ? [tab, <MapKey key="map-mode" rail={rail} />] : tab;
       })}
       {rail && ride ? <YourRideTile ride={ride} /> : null}
+      {/* You're Invited (2026-12-06): an invitation to answer, when there's no ride to get back to. */}
+      {rail && !ride && signedIn ? <InviteTile /> : null}
     </View>
   );
-  if (rail || !ride) return bar;
+  if (rail) return bar;
+  // Home has the full You're Invited card, so the strip shows on the other tabs.
+  const onHome = state.routes[state.index]?.name === 'index';
+  if (!ride) {
+    if (!signedIn || onHome) return bar;
+    return (
+      <View>
+        <InviteStrip gap={map && !!mapAfter} />
+        {bar}
+      </View>
+    );
+  }
   return (
     <View>
       <YourRideStrip ride={ride} gap={map && !!mapAfter} />

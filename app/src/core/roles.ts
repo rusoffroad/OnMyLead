@@ -88,6 +88,41 @@ export function canRemoveRider(
   return target.role === 'rider' || target.role === 'sweep';
 }
 
+/**
+ * Whether `me` can pass the lead to `targetId` from Ride Mode by tapping their dot (pass_ride_lead
+ * in the database has the final say). Whoever leads now can, and so can the organizer and
+ * co-organizers at any time. Only the lead moves: the organizer stays the organizer. Never to
+ * someone who already leads alone, someone who hasn't joined, or once the ride is over.
+ */
+export function canPassLead(
+  members: Member[],
+  organizerId: string | null | undefined,
+  me: string | null | undefined,
+  targetId: string,
+  rideOver = false,
+): boolean {
+  if (!me || rideOver) return false;
+  const joined = (id: string) => members.find((m) => m.user_id === id && m.status === 'joined');
+  if (!joined(targetId) && targetId !== organizerId) return false;
+  const leaders = rideLeaderIds(members, organizerId);
+  const mine = joined(me);
+  const manager = organizerId === me || mine?.role === 'co_organizer';
+  if (!leaders.includes(me) && !manager) return false;
+  // Handing the lead to the one rider who already has it changes nothing.
+  return !(leaders.length === 1 && leaders[0] === targetId);
+}
+
+/** The confirmation before passing the lead, so a stray tap on a dot while riding can't do it. */
+export function passLeadPrompt(name: string, toOrganizer: boolean): { title: string; message: string; confirm: string } {
+  return {
+    title: tc('Make {name} the Leader?', { name }),
+    message: toOrganizer
+      ? tc('{name} leads again from here: their dot turns blue and moves to the front of the rider line, and messages to the leader go to them.', { name })
+      : tc('{name} leads from here: their dot turns blue and moves to the front of the rider line, and messages to the leader go to them. The organizer stays the organizer.', { name }),
+    confirm: 'Make Leader',
+  };
+}
+
 /** The confirmation before taking a rider off the ride. */
 export function removePrompt(name: string): { title: string; message: string; confirm: string } {
   return {
@@ -117,6 +152,11 @@ export function friendlyRoleError(message: string): string {
   if (/hand_off_ride|set_tail_gunner/.test(message) && /could not find|schema cache|does not exist/i.test(message)) {
     return tc('Handing off the ride and picking a tail gunner aren’t switched on yet.');
   }
+  if (/pass_ride_lead/.test(message) && /could not find|schema cache|does not exist/i.test(message)) {
+    return tc('Passing the lead from Ride Mode isn’t switched on yet.');
+  }
+  if (/already lead/i.test(message)) return tc('They’re already leading.');
+  if (/only the leader can pass/i.test(message)) return tc('Only the leader can pass the lead.');
   if (/joined the ride first/i.test(message)) return tc('They need to join the ride first.');
   if (/ride is over/i.test(message)) return tc('This ride is over, so roles can’t change.');
   if (/only the leader/i.test(message)) return tc('Only the leader can do that.');

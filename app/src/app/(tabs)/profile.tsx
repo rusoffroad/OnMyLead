@@ -40,6 +40,7 @@ import { PARK_TRAILS_KEY, RIDER_TRAILS_KEY } from '@/hooks/use-trail-map';
 import { useRememberedToggle } from '@/hooks/use-remembered-toggle';
 import { useFollowMePref } from '@/hooks/use-follow-me';
 import { useEdgeZoomPref } from '@/hooks/use-edge-zoom';
+import { useKeepCenteredPref } from '@/hooks/use-keep-centered';
 import { DotSizeChoice, DotStyleChoice } from '@/components/trail-map-overlay';
 import { useIntersectionZoomPref } from '@/hooks/use-intersection-zoom';
 import { RIDER_TRAIL_INK } from '@/core/nav-trails';
@@ -101,6 +102,7 @@ export default function You() {
   const [followMe, setFollowMe] = useFollowMePref();
   const [intersectionZoom, setIntersectionZoom] = useIntersectionZoomPref();
   const [edgeZoom, setEdgeZoom] = useEdgeZoomPref();
+  const [keepCentered, setKeepCentered] = useKeepCenteredPref();
   useEffect(() => {
     loadTrails();
   }, []);
@@ -258,11 +260,28 @@ export default function You() {
         <MenuRow
           icon="locate"
           color={Colors.sky}
+          title={t('Keep Me Centered')}
+          detail={keepCentered ? t('Your dot stays in the middle of the map, even as you zoom') : t('Off. Your dot moves freely until it nears the edge')}
+          right={
+            <Switch
+              value={keepCentered}
+              onValueChange={setKeepCentered}
+              trackColor={{ true: Colors.sky, false: Colors.backgroundSelected }}
+              thumbColor="#FFFFFF"
+              {...({ activeThumbColor: '#FFFFFF' } as object)}
+              accessibilityLabel={t('Keep Me Centered')}
+            />
+          }
+        />
+        <MenuRow
+          icon="locate"
+          color={Colors.sky}
           title={t('Zoom Out at the Edge')}
-          detail={edgeZoom ? t('While following you, the map zooms out once as your dot nears the edge, then slides along') : t('Off. The map slides along without zooming out')}
+          detail={keepCentered ? t('Works when Keep Me Centered is off') : edgeZoom ? t('While following you, the map zooms out once as your dot nears the edge, then slides along') : t('Off. The map slides along without zooming out')}
           right={
             <Switch
               value={edgeZoom}
+              disabled={keepCentered}
               onValueChange={setEdgeZoom}
               trackColor={{ true: Colors.sky, false: Colors.backgroundSelected }}
               thumbColor="#FFFFFF"

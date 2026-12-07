@@ -14,6 +14,8 @@ import { stopNumber, stopTimeLabel, type Waypoint } from '@/core/waypoints';
 import type { TrailMap } from '@/hooks/use-trail-map';
 import { track } from '@/lib/analytics';
 import { useFollowCamera } from './use-follow-camera';
+import type { MapGesture } from './mapbox-map-types';
+import { useKeepCenteredPref } from '@/hooks/use-keep-centered';
 import { MapboxMap, MapboxMarker, type MapLine, type MapboxMapHandle } from './mapbox-map';
 import { StopPin, WaypointPin } from './waypoint-blaze';
 
@@ -31,7 +33,7 @@ const FOLLOW_MS = followCamDurationMs(1000);
  * which one draws.
  */
 export function NavMapboxMap({
-  trail, recorded, following, measure, measureTaps, measuring, onMeasure, center, found, onCenter, padding, followMe, onUserMove,
+  trail, recorded, following, measure, measureTaps, measuring, onMeasure, center, found, onCenter, padding, followMe, onUserMove, onUserZoom,
   trackLines, obstacles, onObstacle, waypoints, onPressWaypoint, onLongPressMap, ref,
 }: {
   trail: TrailMap;
@@ -47,6 +49,8 @@ export function NavMapboxMap({
   padding?: [number, number, number, number];
   followMe?: LatLng | null;
   onUserMove?: () => void;
+  /** The rider pinched, double-tapped or turned the map (the Mapbox maps; Follow Me keeps going, 5.0). */
+  onUserZoom?: () => void;
   /** The flat maps draw the rider's arrow from this; the Mapbox map draws your dot (with its arrow) itself. */
   meHeading?: number | null;
   meFixAt?: number | null;
@@ -119,6 +123,17 @@ export function NavMapboxMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [followMe]);
 
+  // A drag pauses Follow Me (the screen decides); a pinch, double tap or turn keeps following, and
+  // with Keep Me Centered puts the dot straight back in the middle at the new zoom (5.0).
+  const [keepCentered] = useKeepCenteredPref();
+  const userGesture = (g: MapGesture) => {
+    if (g === 'drag') return onUserMove?.();
+    onUserZoom?.();
+    if (!keepCentered || !followMe) return;
+    followed.current = followMe;
+    cam.start(followMe, inset);
+  };
+
   useEffect(() => {
     if (!found) return;
     const b = found.bounds;
@@ -145,7 +160,7 @@ export function NavMapboxMap({
       lines={lines}
       onPress={(p) => (measuring ? onMeasure(p, snapRadiusM(mpp.current)) : trail.identifyAt(p.lat, p.lng))}
       onLongPress={(p) => (onLongPressMap ? onLongPressMap(p) : trail.identifyAt(p.lat, p.lng))}
-      onUserMove={onUserMove}
+      onUserGesture={userGesture}
       scaleBar
       onReady={() => setReady(true)}
       onOwnFix={(f) => {

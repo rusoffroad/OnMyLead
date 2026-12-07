@@ -23,7 +23,8 @@ const LABEL_W = 190;
  * to the far left edge and the tail gunner pinned to the far right edge (core/route-order
  * convoyLayout). Everyone else sits between them by how far behind the leader they are, as near
  * that spot as they can without hiding a neighbor, so a bunched-up group reads as a string of
- * dots rather than one blob. Tap a dot for the rider's name and place. Under the line a
+ * dots rather than one blob. Tap a dot for the rider's name and place (the leader can then make
+ * that rider the leader, 5.0). Under the line a
  * dimension line (core/route-order spreadRuler) gives the distance from the leader to whoever is
  * furthest back, with a tick every round step, so the spacing has a scale. Below that, one
  * centered sentence says where this rider is. (Chris, 2026-11-05: no miles-done header.)
@@ -32,8 +33,10 @@ const LABEL_W = 190;
  * (core/freeride).
  */
 export function RouteStrip({
-  riders, meId, summary, nameOf, offline, range, compact, lastSeenIds, freeride,
+  riders, meId, summary, nameOf, offline, range, compact, lastSeenIds, freeride, onPressRider,
 }: {
+  /** Also called when a dot is tapped (after its name shows): Ride Mode offers the leader Make Leader. */
+  onPressRider?: (id: string) => void;
   /** A Freeride: no route, so the line is the group behind the leader. */
   freeride?: { summary: FreerideSummary; waiting: boolean } | null;
   /** Riders whose spot is only where they were last seen: drawn hollow and grey, never as live. */
@@ -97,7 +100,10 @@ export function RouteStrip({
           return (
             <Pressable
               key={r.id}
-              onPress={() => setPicked((p) => (p === r.id ? null : r.id))}
+              onPress={() => {
+                setPicked((p) => (p === r.id ? null : r.id));
+                onPressRider?.(r.id);
+              }}
               hitSlop={4}
               accessibilityRole="button"
               accessibilityLabel={`${describe(r)}${lastSeen ? tr(', last seen here') : ''}`}

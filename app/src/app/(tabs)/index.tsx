@@ -21,6 +21,8 @@ import { StarlinkHomeCard } from '@/components/home/starlink-card';
 import { SnowNearYouCard } from '@/components/home/snow-card';
 import { Toolkit } from '@/components/home/toolkit';
 import { Icon } from '@/components/icon';
+import { InvitedCard } from '@/components/invite-bar';
+import { rideInvites } from '@/core/ride-invites';
 import { InboxBell } from '@/components/inbox-bell';
 import { InvitePromo } from '@/components/invite-promo';
 import { WelcomeTour } from '@/components/welcome-tour';
@@ -45,6 +47,7 @@ import type { GroupChatSummary } from '@/core/group-chat';
 import { createQuota, firstName, greeting, homeHeader, parseRadius, RADIUS_STORAGE_KEY, toolkitFor } from '@/core/home';
 import { historySplit } from '@/core/pro';
 import { rowActionFor } from '@/core/row-swipe';
+import { joinCode } from '@/core/share-code';
 import { useLayout } from '@/hooks/use-layout';
 import { useTheme } from '@/hooks/use-theme';
 import { deleteRide, discoverPublicRides, getMembers, leaveRide, myRideName, myRides, publicRidesNear } from '@/lib/api';
@@ -279,7 +282,8 @@ export default function HomeScreen() {
   const others = nearby.filter((r) => !mineIds.has(r.id));
   const openCode = () => {
     if (code.trim().length < 4) return;
-    router.push(`/r/${code.trim().toUpperCase()}`);
+    // Forgiving: "red fox trail" opens RED-FOX-TRAIL (core/share-code.ts joinCode).
+    router.push(`/r/${encodeURIComponent(joinCode(code))}`);
   };
 
   // The group card shows the group with the newest chat, else the first one (yours first).
@@ -382,6 +386,8 @@ export default function HomeScreen() {
   const actions = (
     <View style={{ gap: head.tight ? 8 : compact ? 10 : 12, marginTop: -head.overlap }}>
       {liveHero}
+      {/* You're Invited (2026-12-06): invitations lead Home, one tap to Join or No Thanks. */}
+      {session ? <InvitedCard /> : null}
       <JoinHero code={code} onCode={setCode} onOpen={openCode} compact={compact} tight={head.tight} activity={activitiesOn ? activity : undefined} />
       <StartTiles
         image={heroUrl}
@@ -405,8 +411,9 @@ export default function HomeScreen() {
       right={going.length > 1 ? (
         <HeadLink title={moreRides ? t('Show Less') : t('All {n}', { n: going.length })} onPress={() => setMoreRides(!moreRides)} label={moreRides ? t('Show only your next ride') : t('Show all {n} of your rides', { n: going.length })} />
       ) : undefined}>
-      {invites.length ? (
-        <RowGroup>{invites.map((m) => swipeRow(m, <RideRow ride={m.rides} note={t('You’re invited. Tap to join')} />))}</RowGroup>
+      {/* The You're Invited card at the top has every invitation; stale ones past it still list here. */}
+      {invites.some((m) => !rideInvites(mine).some((i) => i.rideId === m.ride_id)) ? (
+        <RowGroup>{invites.filter((m) => !rideInvites(mine).some((i) => i.rideId === m.ride_id)).map((m) => swipeRow(m, <RideRow ride={m.rides} note={t('You’re invited. Tap to join')} />))}</RowGroup>
       ) : null}
       {going.length ? (
         <RowGroup>

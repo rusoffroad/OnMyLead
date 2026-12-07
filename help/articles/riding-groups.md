@@ -4,7 +4,7 @@ summary: Save the people you ride with as a group, invite friends with a link, a
 category: groups
 order: 10
 release: "1.0"
-updated: 2026-12-05
+updated: 2026-12-06
 sources:
   - app/src/core/pro.ts
   - app/src/app/(tabs)/groups.tsx
@@ -122,8 +122,16 @@ From the group:
 
 From the ride:
 
+:::until 5.0
 1. Open the ride and go to **Riders**.
 2. Under **Invite a Group**, tap **Invite All** next to the group.
+:::
+:::release 5.0
+1. Open the ride and tap **Invite Riders**.
+2. Under **Invite a Group**, tap **Invite All** next to the group.
+
+To invite only some of the group, tick them under **Invite Riders You Know** instead. See [Invite Riders](/help/invite-riders).
+:::
 
 :::release 2.0
 Or plan a new ride for the group: on Home, tap **Plan a Group Ride** on the **Your Group** card. The new ride has that group ticked under **Your Riding Groups**, so everyone is invited when you create it.

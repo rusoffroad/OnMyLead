@@ -21,7 +21,8 @@ import { LAND_FADE_IN, TRAIL_INK } from '@/core/trails';
 import { RADAR_MAX_Z, RADAR_OPACITY, RADAR_TILE_SIZE } from '@/core/weather';
 import type { TrailMap } from '@/hooks/use-trail-map';
 import { MAPBOX_TOKEN, mapboxBuilt } from '@/lib/terrain';
-import type { MapFill, MapIdle, MapLine, MapboxMapHandle, MapboxOwnFix } from './mapbox-map-types';
+import type { MapFill, MapGesture, MapIdle, MapLine, MapboxMapHandle, MapboxOwnFix } from './mapbox-map-types';
+import { GESTURE_END_MS, gestureKind, type GestureCam } from '@/core/follow-camera';
 import { ownFixMoving } from '@/core/heading';
 import { useHasCompass } from '@/lib/compass';
 import { dotScale } from '@/core/dot-size';
@@ -83,7 +84,7 @@ const TERRAIN_STYLE_JSON = { version: 8, sources: TERRAIN_SOURCES, layers: terra
  * picture, for a preview inside a page.
  */
 export function MapboxMap({
-  trail, look, tilt, rotate = true, compass = true, scaleBar = false, interactive = true, initial, lines, fills, onPress, onLongPress, onUserMove, onReady, onCamera, onOwnFix, onIdle,
+  trail, look, tilt, rotate = true, compass = true, scaleBar = false, interactive = true, initial, lines, fills, onPress, onLongPress, onUserMove, onUserGesture, onReady, onCamera, onOwnFix, onIdle,
   children, ref,
 }: {
   trail: TrailMap;
@@ -105,6 +106,11 @@ export function MapboxMap({
   onLongPress?: (p: LatLng) => void;
   /** The rider dragged, pinched, turned or tilted the map. */
   onUserMove?: () => void;
+  /**
+   * The rider's touch on the map has finished: a sideways `drag`, or a `zoom` (pinch, double tap,
+   * turn or tilt). Follow Me pauses only for a drag (5.0).
+   */
+  onUserGesture?: (g: MapGesture) => void;
   onReady?: () => void;
   /** The camera's turn from north, for heading arrows on pins. */
   onCamera?: (c: { heading: number }) => void;
@@ -132,6 +138,18 @@ export function MapboxMap({
   const autoMove = (ms: number) => {
     autoUntil.current = Math.max(autoUntil.current, Date.now() + ms + 200);
   };
+  // The rider's touch in progress: where the camera was when it began, and where it is now. It ends
+  // GESTURE_END_MS after the camera last moved, and is then told apart as a drag or a zoom.
+  const lastCam = useRef<GestureCam | null>(null);
+  const gesture = useRef<{ from: GestureCam; to: GestureCam } | null>(null);
+  const gestureEnd = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const userGesture = useRef(onUserGesture);
+  useEffect(() => {
+    userGesture.current = onUserGesture;
+  }, [onUserGesture]);
+  useEffect(() => () => {
+    if (gestureEnd.current) clearTimeout(gestureEnd.current);
+  }, []);
   // Tells your own dot whether you're moving; the dot keeps that state itself, so a change
   // re-draws only the dot, not the whole map.
   const puckMoving = useRef<((moving: boolean, fixAtMs?: number) => void) | null>(null);
@@ -219,6 +237,7 @@ export function MapboxMap({
         return [];
       }
     },
+    gesturing: () => gesture.current != null,
   }), []);
 
   // Trail names, closures and rider trails load as soon as the camera rests (SETTLE_MS), rather
@@ -249,7 +268,24 @@ export function MapboxMap({
     if (shown === 'terrain') setExaggeration(Math.round(terrainExaggeration(p.pitch ?? 0) * 10) / 10);
     // Only the rider's own drag, pinch or turn counts; the app's own camera moves (Follow Me, a fit)
     // can report a gesture on some phones, which paused Follow Me after its first move.
-    if (s.gestures?.isGestureActive && (Date.now() - movedAt.current < 1000 || Date.now() > autoUntil.current)) onUserMove?.();
+    const userTouch = !!s.gestures?.isGestureActive && (Date.now() - movedAt.current < 1000 || Date.now() > autoUntil.current);
+    if (userTouch) onUserMove?.();
+    // Follow the touch (and the glide after it) to its end, then tell a drag from a zoom.
+    const now: GestureCam = { center, zoom: z, heading: p.heading ?? 0, pitch: p.pitch ?? 0 };
+    if (userTouch && !gesture.current) gesture.current = { from: lastCam.current ?? now, to: now };
+    else if (gesture.current) gesture.current.to = now;
+    lastCam.current = now;
+    if (gesture.current) {
+      if (gestureEnd.current) clearTimeout(gestureEnd.current);
+      gestureEnd.current = setTimeout(() => {
+        gestureEnd.current = null;
+        const g = gesture.current;
+        gesture.current = null;
+        if (!g) return;
+        const kind = gestureKind(g.from, g.to, metersPerPointAt(g.to.center.lat, g.to.zoom));
+        if (kind !== 'none') userGesture.current?.(kind);
+      }, GESTURE_END_MS);
+    }
   }, [onCamera, onUserMove, shown, trail]);
 
   // Twisty Roads (Motorcycle): the paved roads Mapbox has loaded, scored on the phone each time the map rests.

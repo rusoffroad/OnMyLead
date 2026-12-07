@@ -156,7 +156,13 @@ export function regionMoved(a: Bounds, b: Bounds) {
 /** "Join my private ride ..." text used for the share sheet, text messages and email. */
 export function inviteMessage(ride: { name: string; invite_code: string; visibility: string }, link: string | null) {
   const what = ride.visibility === 'private' ? 'my private ride' : 'my ride';
-  return [`Join ${what} "${ride.name}" on OnMyLead.`, link ? `Open: ${link}` : null, `Invite code: ${ride.invite_code}`]
+  // Two ways in, spelled out (Chris after Hidden Falls, 2026-12-06: sharing a private ride was
+  // confusing): tap the link, or type the code under Join a Ride in the app.
+  return [
+    `Join ${what} "${ride.name}" on OnMyLead.`,
+    link ? `Tap to open it: ${link}` : null,
+    `Or open OnMyLead, tap Join a Ride and type the code: ${ride.invite_code}`,
+  ]
     .filter(Boolean)
     .join('\n');
 }

@@ -17,6 +17,7 @@ import type { PollVote } from '@/core/polls';
 import type { JoinPolicy, MemberStatus } from '@/core/joining';
 import type { AreaId, VehicleKind } from '@/core/garage';
 import { cleanRideName } from '@/core/profile';
+import { joinCode } from '@/core/share-code';
 import { fromStored, toStored, type RideRoute } from '@/core/route';
 import { isEmptyPatch, type RidePatch } from '@/core/ride-edit';
 import { bytesToHex, FAMILY_LINK_TOKEN_BYTES, startShare, type ShareScope } from '@/core/sharing';
@@ -149,10 +150,11 @@ export async function editRide(rideId: string, patch: RidePatch): Promise<void> 
 export async function getRide(idOrCode: string): Promise<Ride | null> {
   const isUuid = /^[0-9a-f-]{36}$/i.test(idOrCode);
   const q = supabase.from('rides').select('*');
-  const res = isUuid ? await q.eq('id', idOrCode).maybeSingle() : await q.eq('invite_code', idOrCode.trim().toUpperCase()).maybeSingle();
+  const res = isUuid ? await q.eq('id', idOrCode).maybeSingle() : await q.eq('invite_code', joinCode(idOrCode)).maybeSingle();
   const ride = unwrap<Ride | null>(res);
   if (ride || isUuid) return ride;
   // Private rides are hidden from everyone but their riders; the invite code opens a preview.
+  // The preview also matches a code typed loosely (redfoxtrail, 7F3A 9C2I) and returns the real one.
   const preview = await supabase.rpc('ride_preview', { p_code: idOrCode });
   if (preview.error) return null; // preview function not deployed yet
   return ((preview.data as Ride[] | null) ?? [])[0] ?? null;
@@ -342,6 +344,15 @@ export async function setMemberRole(rideId: string, userId: string, role: 'leade
 export async function handOffRide(rideId: string, toUserId: string) {
   unwrap(await supabase.rpc('hand_off_ride', { p_ride: rideId, p_to: toUserId }));
   track('ride_handed_off', { ride_id: rideId });
+}
+
+/**
+ * Pass just the lead to another joined rider (Ride Mode: tap their dot). The organizer stays the
+ * organizer; passing it to the organizer means they lead again. Leader-only chat follows the lead.
+ */
+export async function passRideLead(rideId: string, toUserId: string) {
+  unwrap(await supabase.rpc('pass_ride_lead', { p_ride: rideId, p_to: toUserId }));
+  track('ride_lead_passed', { ride_id: rideId });
 }
 
 /** The leader (or an organizer) turns the Leader Trackline on or off for everyone on the ride. */

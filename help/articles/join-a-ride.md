@@ -4,8 +4,14 @@ summary: Join with an invite link, a QR code or a code, or from Find. Learn what
 category: joining
 order: 20
 release: "1.0"
-updated: 2026-12-06
+updated: 2026-12-07
 sources:
+  - app/src/lib/current-ride.ts
+  - app/src/core/ride-invites.ts
+  - app/src/components/invite-bar.tsx
+  - app/src/core/share-code.ts
+  - app/src/components/home/ride-actions.tsx
+  - supabase/migrations/20261206970000_easy_ride_codes.sql
   - app/src/core/offline-ride.ts
   - app/src/lib/outbox.ts
   - app/src/components/events/part-of-event.tsx
@@ -45,24 +51,26 @@ If you aren't signed in, the button says **Sign In to Join**. See [Sign In](/hel
 :::release 3.0
 1. On the **Home** tab, tap **Join a Ride**.
 :::
-2. Type the invite code, for example 7F3A9C21.
+2. Type the invite code, for example RED-FOX-TRAIL.
 3. Tap **Open**.
 4. On the ride page, tap **Join Ride**.
 :::
 
 :::release 2.0
 :::until 3.0
-1. On the **Rides** tab, type the invite code in the **Join a Ride** card at the top, for example 7F3A9C21.
+1. On the **Rides** tab, type the invite code in the **Join a Ride** card at the top, for example RED-FOX-TRAIL.
 :::
 :::release 3.0
-1. On the **Home** tab, type the invite code in the **Join a Ride** card at the top, for example 7F3A9C21.
+1. On the **Home** tab, type the invite code in the **Join a Ride** card at the top, for example RED-FOX-TRAIL.
 :::
 2. Tap **Join**.
 3. On the ride page, tap **Join Ride**.
 :::
 
+A new ride's code is three words, like RED-FOX-TRAIL. Type it any way you like: capital or small letters, and spaces, dashes or nothing between the words (red fox trail and redfoxtrail open the same ride). Older rides keep their letters-and-numbers code, like 7F3A9C21, and it still works; an O typed for a 0 or an I or L typed for a 1 is fine.
+
 :::release 1.0.3
-Some organizers pick their own code, like MOAB-2026. Type it with the dashes. Capital or small letters both work.
+Some organizers pick their own code, like MOAB-2026. Spaces or dashes between its words both work.
 :::
 
 ## Join With a QR Code
@@ -80,11 +88,21 @@ Public rides are listed on the **Rides** tab. Open one and tap **Join Ride**. Se
 
 ## Join From a Group Invite
 
+:::release 5.0
+When an organizer invites you (one by one or with your riding group), you get a notification, and the invitation is hard to miss in the app:
+
+- **Home**: a **You're Invited** card at the top says who invited you, the ride and when it meets. Tap **Join** to join right away, or **No Thanks** to turn it down. With more than one invitation, tap **+1 More Invite** to see the rest.
+- **Every other tab (iPhone and Android phones)**: a blue **You're Invited** bar sits on top of the tab bar, with a red **Join** button. Tap the bar to open the ride first. If you're on a live ride, or one that meets soon, the **Your Ride** bar shows there instead.
+- **iPad, Android tablets and onmylead.com**: with the rail down the left edge, a **You're Invited** tile sits at the bottom of the rail, with **Join**.
+
+Once you join, the ride page opens with the meeting spot and the group.
+:::
+
 :::until 3.0
 When someone invites your riding group, you get a notification and the ride shows under **Ride Invites** on the **Rides** tab.
 :::
 :::release 3.0
-When someone invites your riding group, you get a notification and the ride shows under **Ride Invites** on the **Home** tab.
+When someone invites your riding group, you get a notification and the ride shows on the **Home** tab.
 :::
 
 1. Tap the ride.

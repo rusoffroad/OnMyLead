@@ -6,6 +6,7 @@ order: 15
 release: "2.0"
 updated: 2026-12-06
 sources:
+  - app/src/components/invite-bar.tsx
   - app/src/lib/current-ride.ts
   - app/src/core/current-ride.ts
   - app/src/components/your-ride-bar.tsx
@@ -59,7 +60,7 @@ Tap **Open Map Mode**, or the blue round **Map Mode** key in the middle of the t
 
 ## Join a Ride
 
-The big red card. Type the invite code from the ride leader and tap **Join**. You can also open a ride's link, or scan its QR code with your phone's camera (the QR button on the card explains how). Joining is **Unlimited** on every plan. See [Join a Ride](/help/join-a-ride).
+The big red card. Type the invite code from the ride leader, like RED-FOX-TRAIL (spaces and small letters are fine), and tap **Join**. You can also open a ride's link, or scan its QR code with your phone's camera (the QR button on the card explains how). Joining is **Unlimited** on every plan. See [Join a Ride](/help/join-a-ride).
 
 ## Start a Ride and Events
 
@@ -187,7 +188,7 @@ In Snowmobile, a **Snow Near You** card shows the snow where you are and today's
 
 These show by default:
 
-- **Up Next**: ride invites from your riding groups, your next ride (tap **All** to see every ride you're on), and your next event, or the next public event near you.
+- **Up Next**: your next ride (tap **All** to see every ride you're on), and your next event, or the next public event near you. Ride invitations are in the **You're Invited** card at the top of Home.
 - **Rides Near You**: the three nearest public rides coming up. Tap the distance chip (**Within 500 mi** at first) to pick **50 mi**, **100 mi**, **250 mi**, **500 mi**, **1,000 mi** or **Anywhere**. **See All** opens the **Rides** tab with every ride, event and place. Signed out, this is the section Home shows.
 
 Swipe a ride in Up Next left to delete it (if you organize it) or leave it. On onmylead.com, click **Delete** or **Leave** at the end of the row. The app always asks first.
@@ -229,6 +230,12 @@ While you're on a live ride, a **Your Ride** bar sits right on top of the tab ba
 Before the ride starts, the bar shows up 2 hours before the meeting time, in blue, with **Meets in 25 Min** (or **Meeting Now**) and **Open Ride**, which opens the ride page for directions, chat and, for organizers, **Start Ride Mode**. If the ride never starts, the bar goes away 12 hours after the meeting time.
 
 The bar goes away when the ride ends, or when you leave the ride. Ride requests, waitlists and invitations don't show it, only rides you've joined. On a tablet sideways (and on a big window on onmylead.com) it's a **Your Ride** tile at the bottom of the rail down the left edge.
+
+## You're Invited
+
+When an organizer invites you to a ride, a **You're Invited** card sits at the top of Home, above **Join a Ride**: who invited you, the ride's name and when it meets, with **Join** and **No Thanks**. Tap the card to open the ride first. With more than one invitation, tap **+1 More Invite** to see the rest.
+
+On the other tabs, a blue **You're Invited** bar sits on top of the tab bar with a red **Join** button (the **Your Ride** bar takes its place while you're on a live ride or one that meets soon). On a tablet sideways and on a big window on onmylead.com, it's a **You're Invited** tile at the bottom of the rail. See [Join a Ride](/help/join-a-ride).
 
 ## Your App Version
 
@@ -278,7 +285,7 @@ Once, a few seconds after Home opens, it tells you about **Invite Friends, Both 
 
 ## Join, Create and Find
 
-- **Join a Ride**, the big red card: type the invite code from the ride leader and tap **Join**. You can also open a ride's link or scan its QR code with your phone's camera. Joining is **Unlimited** on every plan. See [Join a Ride](/help/join-a-ride).
+- **Join a Ride**, the big red card: type the invite code from the ride leader, like RED-FOX-TRAIL (spaces and small letters are fine), and tap **Join**. You can also open a ride's link or scan its QR code with your phone's camera. Joining is **Unlimited** on every plan. See [Join a Ride](/help/join-a-ride).
 - **Create a Ride**, the dark card with the red flag under Join: the label says how many rides you have left this month on Free (**1 Left This Month**, or **None Left This Month**), or **Unlimited** on Pro and during the trial. Tap the label on Free to see what Pro adds. See [Create a Ride](/help/create-a-ride) and [Free and Pro](/help/free-vs-pro).
 - **Find a Ride**: opens the map of public rides. The label shows how many are coming up near you, like **12 Within 500 mi**. See [Find a Ride](/help/find-a-ride).
 
