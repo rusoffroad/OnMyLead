@@ -229,6 +229,13 @@ export const SHOWCASE_REMOVE_RIDER: boolean = false;
 export const SHOWCASE_PASS_LEAD: boolean = false;
 
 /**
+ * Navigate to a Rider in Group Ride (Chris 2026-12-07): tap a rider's dot, get a way to them along
+ * the trails, with an Easier Route and a Faster Route when a trail is rated Hard. Off until 5.0 is
+ * live in both stores; then flip on (help is a release 5.0 article).
+ */
+export const SHOWCASE_NAVIGATE_TO_RIDER: boolean = false;
+
+/**
  * Riding Availability on Home (Chris 2026-12-07): Available to Ride until a time you pick or Always
  * On, seen by friends and riders you know. Off until 5.0 is live in both stores; then flip on (help
  * text is in :::release 5.0 blocks).

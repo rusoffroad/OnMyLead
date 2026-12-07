@@ -4137,6 +4137,20 @@ const dict: Record<string, string> = {
   "Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.": "आखिरी राइडर के गुज़रते ही फीकी और डैश वाली हो जाती है, ताकि आगे का रास्ता न लगे, फिर भी आप उसके सहारे वापस जा सकें।",
   "Faded": "फीकी",
   "Bright": "चमकदार",
+  "Finding a Way Along the Trails…": "ट्रेल पर रास्ता खोजा जा रहा है…",
+  "No Trail or Road Found Between You. Straight Line Shown.": "आपके बीच कोई ट्रेल या सड़क नहीं मिली। सीधी रेखा दिखाई गई है।",
+  "No Trail Difficulty Ratings Here. Check the Trail Before You Ride It.": "यहाँ ट्रेल की कठिनाई रेटिंग नहीं है। चलाने से पहले ट्रेल जाँच लें।",
+  "Avoids Trails Rated Hard": "कठिन रेटिंग वाले ट्रेल से बचता है",
+  "{name} Stopped Sharing. Heading to Their Last Spot.": "{name} ने शेयर करना बंद किया। उनकी आखिरी जगह की ओर।",
+  "{name} Last Seen {ago}. Heading to That Spot.": "{name} आखिरी बार देखा {ago}। उस जगह की ओर।",
+  "You’re With {name}": "आप {name} के साथ हैं",
+  "To {name}": "{name} तक",
+  "Updating…": "अपडेट हो रहा है…",
+  "Stop Navigating to {name}": "{name} तक नेविगेशन रोकें",
+  "Easier Route": "आसान रास्ता",
+  "Faster Route": "तेज़ रास्ता",
+  "Uses {mi} mi of Hard or Extreme Trail": "{mi} mi कठिन या बेहद कठिन ट्रेल शामिल",
+  "Uses {mi} mi of Hard Trail": "{mi} mi कठिन ट्रेल शामिल",
 };
 
 export default dict;

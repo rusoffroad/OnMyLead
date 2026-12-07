@@ -4137,6 +4137,20 @@ const dict: Record<string, string> = {
   "Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.": "마지막 라이더가 지나가면 흐린 점선이 되어 앞길로 헷갈리지 않지만, 되돌아갈 때는 따라갈 수 있습니다.",
   "Faded": "흐리게",
   "Bright": "선명하게",
+  "Finding a Way Along the Trails…": "트레일을 따라 길을 찾는 중…",
+  "No Trail or Road Found Between You. Straight Line Shown.": "두 사람 사이에 트레일이나 도로가 없습니다. 직선을 표시합니다.",
+  "No Trail Difficulty Ratings Here. Check the Trail Before You Ride It.": "이 지역에는 트레일 난이도 정보가 없습니다. 달리기 전에 트레일을 확인하세요.",
+  "Avoids Trails Rated Hard": "어려움 등급 트레일을 피합니다",
+  "{name} Stopped Sharing. Heading to Their Last Spot.": "{name}님이 공유를 멈췄습니다. 마지막 위치로 안내합니다.",
+  "{name} Last Seen {ago}. Heading to That Spot.": "{name} 마지막 확인 {ago}. 그 위치로 안내합니다.",
+  "You’re With {name}": "{name}님과 만났습니다",
+  "To {name}": "{name}에게",
+  "Updating…": "업데이트 중…",
+  "Stop Navigating to {name}": "{name} 길 안내 중지",
+  "Easier Route": "더 쉬운 경로",
+  "Faster Route": "더 빠른 경로",
+  "Uses {mi} mi of Hard or Extreme Trail": "어려움 또는 익스트림 트레일 {mi} mi 포함",
+  "Uses {mi} mi of Hard Trail": "어려움 트레일 {mi} mi 포함",
 };
 
 export default dict;

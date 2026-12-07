@@ -4137,6 +4137,20 @@ const dict: Record<string, string> = {
   "Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.": "Menjadi pudar dan putus-putus setelah pengendara terakhir lewat, jadi tidak tampak seperti jalan di depan, tetapi tetap bisa Anda ikuti untuk kembali.",
   "Faded": "Pudar",
   "Bright": "Terang",
+  "Finding a Way Along the Trails…": "Mencari jalan lewat jalur…",
+  "No Trail or Road Found Between You. Straight Line Shown.": "Tidak ada jalur atau jalan di antara kalian. Garis lurus ditampilkan.",
+  "No Trail Difficulty Ratings Here. Check the Trail Before You Ride It.": "Belum ada peringkat kesulitan jalur di sini. Periksa jalurnya sebelum dilewati.",
+  "Avoids Trails Rated Hard": "Menghindari jalur berperingkat Sulit",
+  "{name} Stopped Sharing. Heading to Their Last Spot.": "{name} berhenti berbagi. Menuju lokasi terakhirnya.",
+  "{name} Last Seen {ago}. Heading to That Spot.": "{name} terakhir terlihat {ago}. Menuju lokasi itu.",
+  "You’re With {name}": "Kamu bersama {name}",
+  "To {name}": "Ke {name}",
+  "Updating…": "Memperbarui…",
+  "Stop Navigating to {name}": "Berhenti navigasi ke {name}",
+  "Easier Route": "Rute Lebih Mudah",
+  "Faster Route": "Rute Lebih Cepat",
+  "Uses {mi} mi of Hard or Extreme Trail": "Melewati {mi} mi jalur Sulit atau Ekstrem",
+  "Uses {mi} mi of Hard Trail": "Melewati {mi} mi jalur Sulit",
 };
 
 export default dict;

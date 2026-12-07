@@ -4137,6 +4137,20 @@ const dict: Record<string, string> = {
   "Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.": "Становится бледным и пунктирным, когда проедет последний участник: он не похож на путь вперёд, но по нему можно вернуться.",
   "Faded": "Бледный",
   "Bright": "Яркий",
+  "Finding a Way Along the Trails…": "Ищем путь по трассам…",
+  "No Trail or Road Found Between You. Straight Line Shown.": "Между вами не найдено трасс или дорог. Показана прямая линия.",
+  "No Trail Difficulty Ratings Here. Check the Trail Before You Ride It.": "Здесь у трасс нет оценок сложности. Проверьте трассу, прежде чем ехать.",
+  "Avoids Trails Rated Hard": "Обходит трассы со сложностью «Сложная»",
+  "{name} Stopped Sharing. Heading to Their Last Spot.": "{name} больше не делится местом. Путь к последней точке.",
+  "{name} Last Seen {ago}. Heading to That Spot.": "{name}: последний раз {ago}. Путь к этой точке.",
+  "You’re With {name}": "Вы рядом с {name}",
+  "To {name}": "К {name}",
+  "Updating…": "Обновление…",
+  "Stop Navigating to {name}": "Остановить путь к {name}",
+  "Easier Route": "Путь проще",
+  "Faster Route": "Путь быстрее",
+  "Uses {mi} mi of Hard or Extreme Trail": "{mi} mi по сложной или экстремальной трассе",
+  "Uses {mi} mi of Hard Trail": "{mi} mi по сложной трассе",
 };
 
 export default dict;

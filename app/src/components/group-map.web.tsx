@@ -6,6 +6,7 @@ import type { LatLng } from '@/core/geo';
 import type { TracklinePieces } from '@/core/leader-trackline';
 import type { Waypoint } from '@/core/waypoints';
 import type { TrailMap } from '@/hooks/use-trail-map';
+import type { GuideLine } from './guide-line';
 import type { GroupMapHandle, MapRider } from './group-map-types';
 import { GroupMapboxMap } from './group-mapbox-map';
 import { BreakdownBadge } from './rider-status-badge';
@@ -36,6 +37,8 @@ function SketchGroupMap({
 }: {
   riders: MapRider[];
   route?: { lat: number; lng: number }[] | null;
+  /** Navigate to a Rider needs the live map: the sketch has no tappable dots (parity exception). */
+  guide?: GuideLine | null;
   /** The Leader Trackline needs the live map; the sketch shows the route only. */
   trackline?: TracklinePieces | null;
   regroup: { lat: number; lng: number; label: string | null } | null;

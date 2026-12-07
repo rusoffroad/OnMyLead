@@ -4137,6 +4137,20 @@ const dict: Record<string, string> = {
   "Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.": "Diventa sbiadita e tratteggiata quando passa l’ultimo pilota: non sembra mai la strada da seguire, ma puoi seguirla per tornare indietro.",
   "Faded": "Sbiadita",
   "Bright": "Brillante",
+  "Finding a Way Along the Trails…": "Cerco una strada lungo i sentieri…",
+  "No Trail or Road Found Between You. Straight Line Shown.": "Nessun sentiero o strada tra voi. Mostrata la linea retta.",
+  "No Trail Difficulty Ratings Here. Check the Trail Before You Ride It.": "Qui i sentieri non hanno livelli di difficoltà. Controlla il sentiero prima di percorrerlo.",
+  "Avoids Trails Rated Hard": "Evita i sentieri classificati difficili",
+  "{name} Stopped Sharing. Heading to Their Last Spot.": "{name} ha smesso di condividere. Verso l’ultima posizione.",
+  "{name} Last Seen {ago}. Heading to That Spot.": "{name} visto l’ultima volta {ago}. Verso quella posizione.",
+  "You’re With {name}": "Sei con {name}",
+  "To {name}": "Verso {name}",
+  "Updating…": "Aggiornamento…",
+  "Stop Navigating to {name}": "Interrompi la navigazione verso {name}",
+  "Easier Route": "Percorso più facile",
+  "Faster Route": "Percorso più veloce",
+  "Uses {mi} mi of Hard or Extreme Trail": "Usa {mi} mi di sentiero difficile o estremo",
+  "Uses {mi} mi of Hard Trail": "Usa {mi} mi di sentiero difficile",
 };
 
 export default dict;

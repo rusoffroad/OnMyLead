@@ -12,6 +12,7 @@ import { cameraCenterFor, fitInset, isFarOut, openMapCenter, rideViewCorners } f
 import { stopNumber, stopTimeLabel, type Waypoint } from '@/core/waypoints';
 import { symbolLabel, waypointSymbol } from '@/core/waypoint-symbols';
 import type { TrailMap } from '@/hooks/use-trail-map';
+import type { GuideLine } from './guide-line';
 import type { GroupMapHandle, MapRider } from './group-map-types';
 import { fallbackFollowStep } from './fallback-follow';
 import { TracklinePolylines } from './leader-trackline';
@@ -19,7 +20,7 @@ import { GroupMapboxMap } from './group-mapbox-map';
 import { OwnHeadingMarker, useOwnLocation } from './own-heading';
 import { MAP_FIXES_FOLLOW_PLAN } from '@/lib/battery';
 import { RiderMarker } from './rider-marker';
-import { RouteEnds, RouteLine } from './route-overlay';
+import { GuidePolyline, RouteEnds, RouteLine } from './route-overlay';
 import { TrailTiles } from './trail-tiles';
 import { StopPin, WaypointPin } from './waypoint-blaze';
 import { t } from '@/lib/i18n';
@@ -65,11 +66,13 @@ export function GroupMap(props: GroupMapProps) {
  */
 function FlatGroupMap({
   riders, regroup, route, trackline, meId, onPressRider, trail, waypoints, onPressWaypoint, onLongPressMap, edgePadding = FIT_PADDING, fallback,
-  onReady, onUserMove, follow, locationEveryMs = 1000, ref,
+  onReady, onUserMove, follow, locationEveryMs = 1000, guide, ref,
 }: {
   riders: MapRider[];
   /** This phone's rider: iOS already draws them as the location dot, so no second pin. */
   meId?: string;
+  /** Navigate to a Rider (5.0): the way to the rider being navigated to. */
+  guide?: GuideLine | null;
   /** The ride's planned route, drawn under the riders. */
   route?: LatLng[] | null;
   /** Leader Trackline: where the leader has been, the newest pass bright (null: off). */
@@ -262,6 +265,7 @@ function FlatGroupMap({
         </>
       ) : null}
       <TracklinePolylines trackline={trackline} />
+      {guide && guide.points.length > 1 ? <GuidePolyline guide={guide} /> : null}
       {waypoints?.map((w) => (
         <Marker
           key={`w-${w.id}`}

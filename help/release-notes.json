@@ -3,10 +3,11 @@
     "version": "5.0",
     "title": "Fixes From the First Big Group Ride",
     "intro": "OnMyLead 5.0 fixes what riders ran into on the first big group ride.",
-    "whatsNew": "What's new in 5.0:\n\n\u2022 The leader's trackline turns faded and dashed once the last rider has passed, so doubling back never looks like the way ahead.\n\u2022 A simpler Home: Join a Ride, Solo Ride and Create up top. Map Mode is now Solo Ride and Ride Mode is now Group Ride.\n\u2022 A cleaner map: solid amber trails, blue dashed rider trails, pale roads.\n\u2022 The map keeps following you, with your dot centered even when you zoom.\n\u2022 The leader can pass the lead by tapping a rider's dot.",
+    "whatsNew": "What's new in 5.0:\n\n\u2022 The leader's trackline turns faded and dashed once the last rider has passed, so doubling back never looks like the way ahead.\n\u2022 A simpler Home: Join a Ride, Solo Ride and Create up top. Map Mode is now Solo Ride and Ride Mode is now Group Ride.\n\u2022 A cleaner map: solid amber trails, blue dashed rider trails, pale roads.\n\u2022 The map keeps following you, with your dot centered even when you zoom.\n\u2022 Tap a rider's dot to get a trail route to them or pass the lead.",
     "apple": null,
     "google": null,
     "notes": [
+      {"kind": "new", "text": "Navigate to a rider: tap another rider's dot in Group Ride and tap Navigate to get a way to them along the trails, drawn on the map with the miles and minutes left. It keeps up as they move. It won't send you down a trail rated Hard just because it's shorter: when the hard way saves real time you get an Easier Route and a Faster Route, each with its time, and you pick."},
       {"kind": "new", "text": "Riding Status on Home: switch on Available to Ride so your friends know you're free to ride, until tonight, the weekend, a day and time you pick, or Always On. The same row shows which friends are out riding right now (Out Riding Now moved here from its own Home section) and which are available. It never shows where you are."},
       {"kind": "improved", "text": "Rides Near You is switched on on Home for everyone, even if you set up your own Home before. You can still turn it off in Customize Home."},
       {"kind": "new", "text": "Find any setting fast: the You tab has a Search Settings box, and its rows are grouped into Your Gear, Maps, Your Dot on the Map, Riding, App, and Plan and Privacy. Nothing was removed."},

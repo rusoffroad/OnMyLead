@@ -10,6 +10,7 @@ import { stopNumber, stopTimeLabel, type Waypoint } from '@/core/waypoints';
 import type { TrailMap } from '@/hooks/use-trail-map';
 import { track } from '@/lib/analytics';
 import type { TracklinePieces } from '@/core/leader-trackline';
+import { guideMapLine, type GuideLine } from './guide-line';
 import type { GroupMapHandle, MapRider } from './group-map-types';
 import { tracklineMapLines } from './leader-trackline-ink';
 import { useFollowCamera, type FollowFix } from './use-follow-camera';
@@ -33,11 +34,13 @@ const NATIVE_QUIET_MS = 4000;
  */
 export function GroupMapboxMap({
   riders, regroup, route, trackline, meId, onPressRider, trail, waypoints, onPressWaypoint, onLongPressMap, edgePadding, fallback,
-  onReady, onUserMove, onUserZoom, follow, locationEveryMs = 1000, myFix, ref,
+  onReady, onUserMove, onUserZoom, follow, locationEveryMs = 1000, myFix, guide, ref,
 }: {
   riders: MapRider[];
   meId?: string;
   route?: LatLng[] | null;
+  /** Navigate to a Rider (5.0): the way to the rider being navigated to, over everything else. */
+  guide?: GuideLine | null;
   trackline?: TracklinePieces | null;
   regroup: { lat: number; lng: number; label: string | null } | null;
   onPressRider?: (id: string) => void;
@@ -166,8 +169,9 @@ export function GroupMapboxMap({
     () => [
       ...(route && route.length > 1 ? [{ id: 'route', points: route, color: Colors.accent, width: 5, casing: Colors.background, casingWidth: 9 }] : []),
       ...tracklineMapLines(trackline),
+      ...(guide && guide.points.length > 1 ? [guideMapLine(guide)] : []),
     ],
-    [route, trackline],
+    [route, trackline, guide],
   );
   const pressRider = useRef(onPressRider);
   useEffect(() => {

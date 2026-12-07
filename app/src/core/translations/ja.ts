@@ -4137,6 +4137,20 @@ const dict: Record<string, string> = {
   "Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.": "最後のライダーが通過すると薄い点線になります。進む道と間違えず、戻るときにはたどれます。",
   "Faded": "薄く",
   "Bright": "濃く",
+  "Finding a Way Along the Trails…": "トレイル沿いのルートを検索中…",
+  "No Trail or Road Found Between You. Straight Line Shown.": "二人の間にトレイルや道路が見つかりません。直線を表示しています。",
+  "No Trail Difficulty Ratings Here. Check the Trail Before You Ride It.": "この地域にはトレイルの難易度情報がありません。走る前にトレイルを確認してください。",
+  "Avoids Trails Rated Hard": "上級のトレイルを避けます",
+  "{name} Stopped Sharing. Heading to Their Last Spot.": "{name} の共有が止まりました。最後の地点へ向かいます。",
+  "{name} Last Seen {ago}. Heading to That Spot.": "{name} 最終確認 {ago}。その地点へ向かいます。",
+  "You’re With {name}": "{name} と合流しました",
+  "To {name}": "{name} へ",
+  "Updating…": "更新中…",
+  "Stop Navigating to {name}": "{name} へのナビを終了",
+  "Easier Route": "やさしいルート",
+  "Faster Route": "速いルート",
+  "Uses {mi} mi of Hard or Extreme Trail": "上級・エクストリームのトレイルを {mi} mi 通ります",
+  "Uses {mi} mi of Hard Trail": "上級トレイルを {mi} mi 通ります",
 };
 
 export default dict;
