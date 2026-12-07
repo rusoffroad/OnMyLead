@@ -295,7 +295,7 @@ export function Showcase() {
             </p>
             <ul className="ticks">
               <li>Shared trails carry a name, a difficulty, the vehicles that fit, photos and named spots like ledges and crossings</li>
-              <li>Rider trails show as mint dots, so you always know who mapped what</li>
+              <li>{SHOWCASE_REDESIGN_5 ? 'Public trails are solid amber and rider trails blue dashes, so you always know who mapped what' : 'Rider trails show as mint dots, so you always know who mapped what'}</li>
               <li>Riders rate each trail’s quality and accuracy, and bad lines drop off the map</li>
               <li>Turn any trail into a group ride’s route in one tap</li>
               <li>Sign in on your iPhone, iPad, Android phone or tablet and your trails and settings are there, backed up privately to your account</li>

@@ -209,7 +209,7 @@ export default function You() {
           icon="map"
           color={RIDER_TRAIL_INK}
           title={t('Rider Trails on Maps')}
-          detail={riderTrails ? t('Showing trails riders mapped and shared, as mint dotted lines') : t('Hidden. Only agency and OpenStreetMap trails show')}
+          detail={riderTrails ? t('Showing trails riders mapped and shared, as blue dashed lines') : t('Hidden. Only agency and OpenStreetMap trails show')}
           right={
             <Switch
               value={riderTrails}

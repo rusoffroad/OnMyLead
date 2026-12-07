@@ -1,3 +1,4 @@
+import { RIDER_TRAIL_EDGE, RIDER_TRAIL_INK } from './nav-trails';
 import { TRAIL_INK } from './trails';
 
 /**
@@ -6,10 +7,12 @@ import { TRAIL_INK } from './trails';
  * the rider's other devices; every map (Mapbox on iPhone, iPad, Android and the website, and the
  * flat fallback maps) reads them from here, so a switch means the same thing everywhere.
  *
- * Each feature has its own look, drawn the same way in the panel's key and on the map:
- * paved public roads are blue (highways heavier), dirt roads white, street-legal-only roads
- * lavender, off-road trails amber dashes, width-limited trails orange short dashes, hiking trails
- * thin pink dash-dots, closures red dashes, and land is a light tint with a solid edge.
+ * Each feature has its own look, drawn the same way in the panel's key and on the map (5.0
+ * redesign): roads are thin and whitish (highways white and a little heavier, paved roads pale grey,
+ * dirt roads pale sand) so trails stand out,
+ * street-legal-only roads lavender, off-road trails solid amber, width-limited trails orange short
+ * dashes, hiking trails thin pink dash-dots, closures red dashes, rider trails logo blue dashes with
+ * a white edge, and land is a light tint with a solid edge.
  *
  * Everything is free public data: OpenStreetMap (roads, tracks, paths), the Forest Service and
  * BLM (routes and trails), USGS PAD-US (who manages public land) and, in Texas, the state's
@@ -52,6 +55,8 @@ export type FeatureInk = {
   dash?: number[];
   /** Navy casing under the line, so it reads on satellite photos. */
   casing?: boolean;
+  /** A casing color other than navy (rider trails have a white edge). */
+  edge?: string;
   /** Land: the tint inside the edge (0 to 1). */
   fill?: number;
 };
@@ -68,15 +73,15 @@ export type MapFeature = {
 };
 
 export const FEATURE_INK = {
-  highway: '#3B8CFF',
-  road: '#8FC3FF',
+  highway: '#FFFFFF',
+  road: '#DCE4EE',
   dirtRoad: TRAIL_INK.road,
   streetLegal: '#B9A3FF',
   trail: TRAIL_INK.trail,
   narrow: '#FF7A1A',
   hiking: '#FF5CCB',
   closed: TRAIL_INK.closed,
-  rider: '#57E3C3',
+  rider: RIDER_TRAIL_INK,
   /** Park trails are colored by the park's level (core/park-trails); this is the level 1-2 green, for the key. */
   park: '#3CC36B',
   nationalForest: '#2FB36B',
@@ -89,15 +94,15 @@ export const FEATURE_INK = {
 export const MAP_FEATURES: MapFeature[] = [
   {
     id: 'highways', group: 'roads', name: 'Highways and Freeways', detail: 'Interstates, freeways and major highways.',
-    ink: { color: FEATURE_INK.highway, width: 4.5, casing: true }, on: true,
+    ink: { color: FEATURE_INK.highway, width: 3.4, casing: true }, on: true,
   },
   {
     id: 'roads', group: 'roads', name: 'Paved Public Roads', detail: 'State, county and town roads.',
-    ink: { color: FEATURE_INK.road, width: 3, casing: true }, on: true,
+    ink: { color: FEATURE_INK.road, width: 2.2, casing: true }, on: true,
   },
   {
     id: 'dirtRoads', group: 'roads', name: 'Dirt Roads', detail: 'Forest Service, BLM and county dirt roads.',
-    ink: { color: FEATURE_INK.dirtRoad, width: 2.6, casing: true }, on: true,
+    ink: { color: FEATURE_INK.dirtRoad, width: 2, casing: true }, on: true,
   },
   {
     id: 'streetLegal', group: 'roads', name: 'Street-Legal Only', detail: 'Forest roads open only to plated, highway-legal vehicles.',
@@ -105,7 +110,7 @@ export const MAP_FEATURES: MapFeature[] = [
   },
   {
     id: 'offroad', group: 'trails', name: 'Off-Road Trails', detail: 'Motorized trails and dirt tracks, with names.',
-    ink: { color: FEATURE_INK.trail, width: 3.2, dash: [9, 5], casing: true }, on: true,
+    ink: { color: FEATURE_INK.trail, width: 3.6, casing: true }, on: true,
   },
   {
     id: 'narrow', group: 'trails', name: 'Width-Limited Trails', detail: 'Open only to vehicles 50" or narrower, or to dirt bikes.',
@@ -121,7 +126,7 @@ export const MAP_FEATURES: MapFeature[] = [
   },
   {
     id: 'riderTrails', group: 'trails', name: 'Rider Trails', detail: 'Trails OnMyLead riders mapped and shared.',
-    ink: { color: FEATURE_INK.rider, width: 4, dash: [0.1, 6], casing: true }, on: true,
+    ink: { color: FEATURE_INK.rider, width: 4, dash: [8, 5], casing: true, edge: RIDER_TRAIL_EDGE }, on: true,
   },
   {
     id: 'parkTrails', group: 'trails', name: 'Park Trails', detail: 'The trails of offroad parks, in the park’s own levels (1 easiest to 5 hardest) where it rates them. From OpenStreetMap; check the park’s posted map.',
@@ -274,11 +279,23 @@ const CLOSE = 13;
 const trailNameLayout = { 'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-size': 12, 'text-font': ['DIN Pro Bold', 'Arial Unicode MS Bold'], 'text-max-angle': 30, 'symbol-spacing': 320 };
 const trailNamePaint = { 'text-color': '#FFFFFF', 'text-halo-color': 'rgba(10,22,38,0.92)', 'text-halo-width': 1.6 };
 
-export function osmFeatureLayers(): OsmLayer[] {
-  const hw = FEATURE_BY_ID.highways.ink;
-  const rd = FEATURE_BY_ID.roads.ink;
-  const dirt = FEATURE_BY_ID.dirtRoads.ink;
-  const trail = FEATURE_BY_ID.offroad.ink;
+/**
+ * CarPlay is frozen (Chris): the car map keeps the pre-5.0 look for these lines (blue roads, white
+ * dirt roads, amber trail dashes) until Chris says it should change too.
+ */
+const CAR_INK: Partial<Record<MapFeatureId, FeatureInk>> = {
+  highways: { color: '#3B8CFF', width: 4.5, casing: true },
+  roads: { color: '#8FC3FF', width: 3, casing: true },
+  dirtRoads: { color: '#F6F8FB', width: 2.6, casing: true },
+  offroad: { color: '#FFC43D', width: 3.2, dash: [9, 5], casing: true },
+};
+
+export function osmFeatureLayers({ car = false }: { car?: boolean } = {}): OsmLayer[] {
+  const inkOf = (id: MapFeatureId) => (car && CAR_INK[id]) || FEATURE_BY_ID[id].ink;
+  const hw = inkOf('highways');
+  const rd = inkOf('roads');
+  const dirt = inkOf('dirtRoads');
+  const trail = inkOf('offroad');
   const hike = FEATURE_BY_ID.hiking.ink;
   const closed = FEATURE_BY_ID.closed.ink;
   const paved = ['all', cls('primary', 'secondary', 'tertiary', 'minor'), notUnpaved];
@@ -293,7 +310,7 @@ export function osmFeatureLayers(): OsmLayer[] {
     { id: 'oml-osm-highway-case', feature: 'highways', type: 'line', sourceLayer: 'transportation', filter: cls('motorway', 'trunk'), minzoom: 5, layout: lineLayout, paint: { 'line-color': CASING, 'line-width': widthByZoom(hw.width + 3.5) } },
     { id: 'oml-osm-highway', feature: 'highways', type: 'line', sourceLayer: 'transportation', filter: cls('motorway', 'trunk'), minzoom: 5, layout: lineLayout, paint: { 'line-color': hw.color, 'line-width': widthByZoom(hw.width) } },
     { id: 'oml-osm-case', feature: 'offroad', type: 'line', sourceLayer: 'transportation', filter: ['all', cls('track'), openAccess], minzoom: CLOSE, layout: lineLayout, paint: { 'line-color': CASING, 'line-width': trail.width + 3.3 } },
-    { id: 'oml-osm-open', feature: 'offroad', type: 'line', sourceLayer: 'transportation', filter: ['all', cls('track'), openAccess], minzoom: CLOSE, layout: dashLayout, paint: { 'line-color': trail.color, 'line-width': trail.width, 'line-dasharray': dashFor(trail) } },
+    { id: 'oml-osm-open', feature: 'offroad', type: 'line', sourceLayer: 'transportation', filter: ['all', cls('track'), openAccess], minzoom: CLOSE, layout: trail.dash ? dashLayout : lineLayout, paint: { 'line-color': trail.color, 'line-width': trail.width, ...(trail.dash ? { 'line-dasharray': dashFor(trail) } : {}) } },
     { id: 'oml-osm-closed-case', feature: 'closed', type: 'line', sourceLayer: 'transportation', filter: ['all', cls('track'), closedAccess], minzoom: CLOSE, layout: lineLayout, paint: { 'line-color': CASING, 'line-width': closed.width + 3.3 } },
     { id: 'oml-osm-closed', feature: 'closed', type: 'line', sourceLayer: 'transportation', filter: ['all', cls('track'), closedAccess], minzoom: CLOSE, layout: dashLayout, paint: { 'line-color': closed.color, 'line-width': closed.width, 'line-dasharray': dashFor(closed) } },
     // Trail names follow their own switch: track names with Off-Road, path names with Hiking.
@@ -308,7 +325,7 @@ export function osmFeatureLayers(): OsmLayer[] {
     {
       id: 'oml-osm-road-names', feature: 'roads', type: 'symbol', sourceLayer: 'transportation_name', filter: cls('motorway', 'trunk', 'primary', 'secondary', 'tertiary'), minzoom: 11,
       layout: { 'symbol-placement': 'line', 'text-field': ['coalesce', ['get', 'ref'], ['get', 'name']], 'text-size': 11, 'text-font': ['DIN Pro Medium', 'Arial Unicode MS Regular'], 'text-max-angle': 30, 'symbol-spacing': 420 },
-      paint: { 'text-color': '#DCEBFF', 'text-halo-color': 'rgba(10,22,38,0.92)', 'text-halo-width': 1.4 },
+      paint: { 'text-color': car ? '#DCEBFF' : '#FFFFFF', 'text-halo-color': 'rgba(10,22,38,0.92)', 'text-halo-width': 1.4 },
     },
   ];
 }

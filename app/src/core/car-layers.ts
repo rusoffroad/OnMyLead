@@ -25,7 +25,7 @@ import {
  * app, and the car). With no signal only the saved squares can show, and downloads save every
  * trail layer, so `offline` asks for the full set.
  */
-export function agencyLayersFor(features: FeatureChoices, offline = false): AgencyLayer[] {
+export function agencyLayersFor(features: FeatureChoices, offline = false, car = false): AgencyLayer[] {
   const on = (Object.keys(features) as MapFeatureId[]).filter((id) => features[id]);
   const trailLayers = TRAIL_SOURCE_IDS.flatMap((id: TrailSourceId) => {
     const tags = sourceFeatures(TRAIL_SOURCES[id]);
@@ -35,7 +35,7 @@ export function agencyLayersFor(features: FeatureChoices, offline = false): Agen
     return [{
       id,
       key: all ? id : `${id}-${featureKey(shown as MapFeatureId[])}`,
-      template: trailTileTemplate(TRAIL_SOURCES[id], all ? undefined : shown),
+      template: trailTileTemplate(TRAIL_SOURCES[id], all ? undefined : shown, car),
       minZ: TRAILS_MIN_Z,
       attribution: TRAIL_SOURCES[id].attribution,
       land: false,
@@ -71,8 +71,9 @@ const OSM_SOURCE = `${CAR_LAYER_PREFIX}osm`;
  * OpenStreetMap roads, tracks and names (the same order as the phone's Mapbox map).
  */
 export function carTrails(features: FeatureChoices): CarTrails {
-  const agencies = agencyLayersFor(features);
-  const osm = osmFeatureLayers().filter((l) => features[l.feature]);
+  // The car keeps the pre-5.0 trail and road look: CarPlay is frozen (carLook, osmFeatureLayers car).
+  const agencies = agencyLayersFor(features, false, true);
+  const osm = osmFeatureLayers({ car: true }).filter((l) => features[l.feature]);
   const sources: CarStyleSource[] = agencies.map((a) => ({
     id: `${CAR_LAYER_PREFIX}${a.key}`,
     type: 'raster',

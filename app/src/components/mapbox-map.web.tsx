@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { Colors } from '@/constants/theme';
 import { isLatLng, type LatLng } from '@/core/geo';
 import { JUNCTION_QUERY_FILTER, junctionLines } from '@/core/intersections';
-import { RIDER_TRAIL_INK } from '@/core/nav-trails';
+import { RIDER_TRAIL_EDGE, RIDER_TRAIL_INK } from '@/core/nav-trails';
 import { parkPieces, parkSummaryLine, PARK_NAMES_MIN_Z } from '@/core/park-trails';
 import {
   AGENCY_TILE_SIZE, cameraPadding, EMPTY_LINES, fitCorners, flatLook, linesGeoJSON, lookPitch, mapboxAgencyTemplate, mapboxStyleFor, metersPerPointAt,
@@ -43,8 +43,9 @@ function loadGl(): Promise<GL> {
   return glLoad;
 }
 
-const OPEN_DASH = [9 / 3.2, 5 / 3.2];
 const CLOSED_DASH = [5 / 3.2, 5 / 3.2];
+/** Rider trails: logo blue dashes (in line widths) on a white edge (5.0). */
+const RIDER_DASH = [8 / 4, 5 / 4];
 const HIKE = FEATURE_BY_ID.hiking.ink;
 const HIKE_DASH = (HIKE.dash ?? []).map((d) => Math.max(0.1, d / HIKE.width));
 const OSM_LAYERS = osmFeatureLayers();
@@ -76,15 +77,15 @@ function addLayers(m: MapboxMap_, look: MapLook) {
   }
   m.addSource('oml-tracks', { type: 'geojson', data: EMPTY_LINES });
   m.addLayer({ id: 'oml-tracks-hike', type: 'line', source: 'oml-tracks', filter: ['==', ['get', 'path'], true], paint: { 'line-color': HIKE.color, 'line-width': HIKE.width, 'line-dasharray': HIKE_DASH } });
-  m.addLayer({ id: 'oml-tracks-case', type: 'line', source: 'oml-tracks', filter: ['!=', ['get', 'path'], true], layout: { 'line-join': 'round' }, paint: { 'line-color': TRAIL_INK.casing, 'line-width': 6.5 } });
-  m.addLayer({ id: 'oml-tracks-open', type: 'line', source: 'oml-tracks', filter: ['all', ['!=', ['get', 'closed'], true], ['!=', ['get', 'path'], true]], paint: { 'line-color': TRAIL_INK.trail, 'line-width': 3.2, 'line-dasharray': OPEN_DASH } });
+  m.addLayer({ id: 'oml-tracks-case', type: 'line', source: 'oml-tracks', filter: ['!=', ['get', 'path'], true], layout: { 'line-join': 'round' }, paint: { 'line-color': TRAIL_INK.casing, 'line-width': 7 } });
+  m.addLayer({ id: 'oml-tracks-open', type: 'line', source: 'oml-tracks', filter: ['all', ['!=', ['get', 'closed'], true], ['!=', ['get', 'path'], true]], layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': TRAIL_INK.trail, 'line-width': 3.6 } });
   m.addLayer({ id: 'oml-tracks-closed', type: 'line', source: 'oml-tracks', filter: ['all', ['==', ['get', 'closed'], true], ['!=', ['get', 'path'], true]], paint: { 'line-color': TRAIL_INK.closed, 'line-width': 3.2, 'line-dasharray': CLOSED_DASH } });
   m.addSource('oml-closures', { type: 'geojson', data: EMPTY_LINES });
   m.addLayer({ id: 'oml-closures-case', type: 'line', source: 'oml-closures', layout: { 'line-join': 'round' }, paint: { 'line-color': TRAIL_INK.casing, 'line-width': 6.5 } });
   m.addLayer({ id: 'oml-closures-line', type: 'line', source: 'oml-closures', paint: { 'line-color': TRAIL_INK.closed, 'line-width': 3.2, 'line-dasharray': CLOSED_DASH } });
   m.addSource('oml-rider-trails', { type: 'geojson', data: EMPTY_LINES });
-  m.addLayer({ id: 'oml-rider-trails-case', type: 'line', source: 'oml-rider-trails', layout: { 'line-join': 'round' }, paint: { 'line-color': TRAIL_INK.casing, 'line-width': 7 } });
-  m.addLayer({ id: 'oml-rider-trails-dots', type: 'line', source: 'oml-rider-trails', layout: { 'line-cap': 'round' }, paint: { 'line-color': RIDER_TRAIL_INK, 'line-width': 4, 'line-dasharray': [0.25, 2] } });
+  m.addLayer({ id: 'oml-rider-trails-case', type: 'line', source: 'oml-rider-trails', layout: { 'line-join': 'round' }, paint: { 'line-color': RIDER_TRAIL_EDGE, 'line-width': 6.5 } });
+  m.addLayer({ id: 'oml-rider-trails-dots', type: 'line', source: 'oml-rider-trails', paint: { 'line-color': RIDER_TRAIL_INK, 'line-width': 4, 'line-dasharray': RIDER_DASH } });
   m.addSource('oml-park-trails', { type: 'geojson', data: EMPTY_LINES });
   m.addLayer({ id: 'oml-park-trails-case', type: 'line', source: 'oml-park-trails', layout: { 'line-join': 'round' }, paint: { 'line-color': TRAIL_INK.casing, 'line-width': ['case', ['get', 'road'], 5.2, 7] } });
   m.addLayer({

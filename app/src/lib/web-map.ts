@@ -5,7 +5,7 @@ import L from 'leaflet';
 import { Colors, Glass, RideColors } from '@/constants/theme';
 import type { LatLng } from '@/core/geo';
 import { FEATURE_BY_ID, type AgencyLayer } from '@/core/map-features';
-import { RIDER_TRAIL_INK } from '@/core/nav-trails';
+import { RIDER_TRAIL_EDGE, RIDER_TRAIL_INK } from '@/core/nav-trails';
 import { parkSummaryLine, PARK_NAMES_MIN_Z, type ParkLabel, type ParkPiece, type ParkSummary } from '@/core/park-trails';
 import { OSM_ATTRIBUTION, type OsmTrail, type TrailLabel } from '@/core/osm-trails';
 import {
@@ -119,11 +119,11 @@ export function drawRoute(g: L.LayerGroup, points: LatLng[], ends = true) {
   end(points[points.length - 1], Colors.text, true, 'Finish');
 }
 
-/** Navy casing, then the line: amber dashes for trails, red dashes (barricade tape) for closed ones. */
+/** Navy casing, then the line: solid amber for trails (5.0), red dashes (barricade tape) for closed ones. */
 function casedLine(g: L.LayerGroup, part: LatLng[], closed: boolean) {
   const line = part.map(ll);
-  L.polyline(line, { color: TRAIL_INK.casing, weight: 6.5, interactive: false }).addTo(g);
-  L.polyline(line, { color: closed ? TRAIL_INK.closed : TRAIL_INK.trail, weight: 3.2, dashArray: closed ? '5 5' : '9 5', interactive: false }).addTo(g);
+  L.polyline(line, { color: TRAIL_INK.casing, weight: closed ? 6.5 : 7, interactive: false }).addTo(g);
+  L.polyline(line, { color: closed ? TRAIL_INK.closed : TRAIL_INK.trail, weight: closed ? 3.2 : 3.6, dashArray: closed ? '5 5' : undefined, interactive: false }).addTo(g);
 }
 
 /** OpenStreetMap trails, like the phone's trail layer. */
@@ -182,7 +182,7 @@ export type TrailLayerState = {
   osmLines: OsmTrail[];
   closedLines: ClosedLine[];
   labels: TrailLabel[];
-  /** Trails riders mapped and shared (Map Mode), drawn mint and dotted; their own toggle. */
+  /** Trails riders mapped and shared (Map Mode), drawn in blue dashes; their own toggle. */
   riderLines?: LatLng[][];
   /** Offroad park trails in the park's level colors (core/park-trails), with their names and the parks' names. */
   parkPieces?: ParkPiece[];
@@ -209,12 +209,12 @@ export function drawParkTrails(g: L.LayerGroup, pieces: ParkPiece[], labels: Par
   }
 }
 
-/** Rider trails: navy casing, then mint dots, so they never pass for an agency trail. */
+/** Rider trails: a white edge, then logo blue dashes (5.0), so they never pass for an agency trail. */
 export function drawRiderTrails(g: L.LayerGroup, lines: LatLng[][]) {
   for (const part of lines) {
     const line = part.map(ll);
-    L.polyline(line, { color: TRAIL_INK.casing, weight: 7, interactive: false }).addTo(g);
-    L.polyline(line, { color: RIDER_TRAIL_INK, weight: 4, dashArray: '1 8', lineCap: 'round', interactive: false }).addTo(g);
+    L.polyline(line, { color: RIDER_TRAIL_EDGE, weight: 6.5, interactive: false }).addTo(g);
+    L.polyline(line, { color: RIDER_TRAIL_INK, weight: 4, dashArray: '8 5', lineCap: 'butt', interactive: false }).addTo(g);
   }
 }
 

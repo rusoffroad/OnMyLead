@@ -4,7 +4,7 @@ summary: See rain and snow on the radar over the map in Ride Mode and Map Mode, 
 category: routes-maps
 order: 52
 release: "4.0"
-updated: 2026-12-06
+updated: 2026-12-07
 sources:
   - app/src/components/map-weather.tsx
   - app/src/core/weather.ts

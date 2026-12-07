@@ -559,8 +559,13 @@ export function mappedBy(t: Pick<PublicTrail, 'mapper' | 'createdAt'>): string {
 
 // --- Rider trails on every map ---------------------------------------------------
 
-/** Rider trails are drawn mint and dotted, so they never pass for an agency or OpenStreetMap trail. */
-export const RIDER_TRAIL_INK = '#57E3C3';
+/**
+ * Rider trails are drawn in logo blue dashes with a white edge (5.0 redesign; mint dots before), so
+ * they never pass for an agency or OpenStreetMap trail, which are solid amber.
+ */
+export const RIDER_TRAIL_INK = '#3B86F7';
+/** The white edge under a rider trail's dashes. */
+export const RIDER_TRAIL_EDGE = '#FFFFFF';
 /** Rider trails load once the map is in this far (about 40 miles across a phone). */
 export const RIDER_TRAILS_MIN_Z = 10;
 
