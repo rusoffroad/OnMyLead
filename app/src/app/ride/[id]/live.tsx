@@ -214,6 +214,8 @@ export default function RideMode() {
   // screen and never cover each other. When room is short the route strip goes compact, then the
   // alert cards scroll, then the banners scroll; the status buttons always stay whole.
   const [topRowBottom, setTopRowBottom] = useState(0);
+  // Bottom of the open Sharing bar inside the banners (phones), so the map chips sit below it.
+  const [shareBarBottom, setShareBarBottom] = useState(0);
   const [bannersH, setBannersH] = useState(0);
   const [alertsH, setAlertsH] = useState(0);
   const [stripH, setStripH] = useState(0);
@@ -648,6 +650,25 @@ export default function RideMode() {
     }
   }, [activeShare]);
 
+  // The organizer ended the ride while this screen was open (End Ride for Everyone on their phone,
+  // or the auto close): stop sending, say so once and leave Group Ride, the same way the organizer's
+  // own phone leaves it. Not when this phone ended it (endRide leaves by itself), and not when the
+  // screen opened on a ride that was already over.
+  const sawLive = useRef(false);
+  const endedHere = useRef(false);
+  useEffect(() => {
+    if (!ride) return;
+    if (!rideOver) {
+      sawLive.current = true;
+      return;
+    }
+    if (!sawLive.current || endedHere.current) return;
+    sawLive.current = false;
+    stopSendingLocation();
+    showNotice(t('Ride Over'), t('This ride has ended.'));
+    if (focusedRef.current) leaveModeScreen();
+  }, [ride, rideOver]);
+
   // Bluetooth Sharing (lib/nearby.ts): with no service, spots, taps and quick replies still pass
   // between nearby riders on this ride. Runs for joined riders while Ride Mode is open; a rider's
   // own spot goes out only while they are sharing with the ride.
@@ -1063,7 +1084,10 @@ export default function RideMode() {
       : undefined;
   // Map Settings (top left) and the compass (top right) sit level, just under the top bar, or at
   // the top in Full Map (core/map-corner). On a tablet the bar is the riders column, so they're at the top.
-  const cornerTop = tablet || fullMap ? insets.top + EDGE : insets.top + 66;
+  // 5.0 test pass: with the Sharing bar open, Map Settings, the weather chip, the radar legend and
+  // the compass covered its words, so on a phone they drop below the bar (and the banners above it).
+  const shareBarDrop = !tablet && !fullMap && activeShare && shareOpen && shareBarBottom > 0 ? shareBarBottom + 6 : 0;
+  const cornerTop = tablet || fullMap ? insets.top + EDGE : insets.top + 66 + shareBarDrop;
   const compassSpot = { top: cornerTop };
   const shownBannersBottom = fullMap ? insets.top : tablet ? panelTop : topRowBottom + (hasBanners ? 6 + Math.min(bannersH, bannersMax ?? bannersH) : 0);
   const directionRows = rideDirections({
@@ -1587,7 +1611,13 @@ export default function RideMode() {
   // the ride is over, and from Tools on the map (5.0). It changes the ride for the group, so it needs service (like a hand-off).
   const canEnd = canEndRideHere(ride, me, mine);
   const endRide = async () => {
-    await withTimeout(setRideStatus(id, 'ended'));
+    endedHere.current = true;
+    try {
+      await withTimeout(setRideStatus(id, 'ended'));
+    } catch (e) {
+      endedHere.current = false;
+      throw e;
+    }
     setShare(null);
     stopSendingLocation();
     setExitOpen(false);
@@ -1641,7 +1671,7 @@ export default function RideMode() {
         hideOfflineTag={offlineSince != null && !fullMap}
         top={cornerTop}
         left={tablet && !fullMap ? sideW + 2 * Spacing.two + EDGE - Spacing.two : undefined}
-        cardTop={tablet || fullMap ? insets.top + 64 : insets.top + 118}
+        cardTop={tablet || fullMap ? insets.top + 64 : insets.top + 118 + shareBarDrop}
         cardWidth={tablet ? Math.min(360, layout.width - sideW - 3 * EDGE) : undefined}
         route={route.route?.points}
         ride={ride}
@@ -1764,7 +1794,12 @@ export default function RideMode() {
             </View>
           ) : null}
           {activeShare && shareOpen ? (
-            <View style={styles.shareBanner}>
+            <View
+              style={styles.shareBanner}
+              onLayout={(e) => {
+                const b = Math.round(e.nativeEvent.layout.y + e.nativeEvent.layout.height);
+                setShareBarBottom((old) => (old === b ? old : b));
+              }}>
               <Text style={[styles.shareText, { flex: 1, textAlign: 'left' }]}>{t('Sharing, {v}{v2}', { v: formatRemaining(shareLeft), v2: batteryBannerTag(batteryMode) })}</Text>
               <Pressable onPress={endShare} hitSlop={8} accessibilityRole="button" style={styles.shareAction}>
                 <Text style={styles.shareActionText}>{t('Stop')}</Text>

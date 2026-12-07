@@ -503,6 +503,8 @@ When you aren't sharing, **‹ Exit** still asks once, so the way off the ride i
 
 :::release 5.0
 You can also end it without leaving the map: tap **Tools** on the panel, then **End Ride for Everyone** at the bottom.
+
+Everyone else who has Group Ride open sees **Ride Over** and Group Ride closes on their phone too, so nobody is left on the map of an ended ride.
 :::
 
 :::release 2.0
