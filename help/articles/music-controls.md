@@ -4,7 +4,7 @@ summary: Play, pause, skip songs and change the volume of the music on your phon
 category: ride-mode
 order: 45
 release: "2.0"
-updated: 2026-11-15
+updated: 2026-12-07
 sources:
   - app/src/components/music-controls.tsx
   - app/src/core/music.ts
@@ -27,7 +27,7 @@ Music controls are a Pro feature. See [Free and Pro](/help/free-vs-pro). On a Fr
 2. The Music sheet shows what's playing and which app it's in, with big **Previous Song**, **Play** or **Pause** and **Next Song** buttons, and the volume with **−** and **+**.
 3. Swipe the sheet down or tap **Close** to go back to the map.
 
-In [Full Map](/help/full-map), the Music button sits in the bar at the bottom, between **Controls** and **EMERGENCY**.
+In [Full Map](/help/full-map), the Music button sits in the bar at the bottom, between **Controls** (from 5.0, **Exit Full Map**) and **EMERGENCY**.
 
 The buttons are big enough to use with gloves on, but pull over before you look at your phone.
 

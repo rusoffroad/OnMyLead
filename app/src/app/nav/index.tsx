@@ -714,7 +714,8 @@ export default function NavMode() {
   // Map Settings (top left) and the compass (top right) sit level, just under the top bar, or at
   // the top in Full Map (core/map-corner). On a wide tablet the bar is the panel column, so they're at the top.
   const cornerTop = full ? insets.top + 12 : wide ? insets.top + 20 : insets.top + 108; // under the top bar and the Solo tag
-  const compassSpot = { top: cornerTop };
+  // On a phone Map Settings sits top right (stage 2b), so the compass goes just under it (and under the No Signal tag).
+  const compassSpot = wide || full ? { top: cornerTop } : { top: cornerTop + 54 + (trail.offline ? 48 : 0) };
   // On a short phone screen with the panel open there may be no room between the top corner and
   // the panel: hide a button rather than draw it over the top bar.
   const musicFits = full || wide || winH - musicBottom - 48 >= cornerTop + 56;

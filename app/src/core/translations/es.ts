@@ -4027,6 +4027,10 @@ const dict: Record<string, string> = {
   "Dish status and power planner": "Estado de la antena y planificador de energía",
   "Music": "Música",
   "Play, pause and skip without leaving the map": "Reproduce, pausa y salta sin salir del mapa",
+  "Tools": "Herramientas",
+  "Full Map, Directions and Add Waypoint": "Mapa Completo, Indicaciones y Añadir Punto",
+  "Hide the buttons. EMERGENCY and the rider line stay. Tap Exit Full Map to bring them back": "Oculta los botones. EMERGENCIA y la línea de pilotos se quedan. Toca Salir de Mapa Completo para volver a mostrarlos",
+  "Drop one at your location. You can also press and hold the map": "Suelta uno donde estás. También puedes mantener pulsado el mapa",
 };
 
 export default dict;

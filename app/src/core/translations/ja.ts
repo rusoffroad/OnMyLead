@@ -4027,6 +4027,10 @@ const dict: Record<string, string> = {
   "Dish status and power planner": "アンテナの状態と電力プランナー",
   "Music": "音楽",
   "Play, pause and skip without leaving the map": "地図を離れずに再生、一時停止、スキップ",
+  "Tools": "ツール",
+  "Full Map, Directions and Add Waypoint": "全画面マップ、経路案内、ウェイポイント追加",
+  "Hide the buttons. EMERGENCY and the rider line stay. Tap Exit Full Map to bring them back": "ボタンを隠します。緊急ボタンとライダーラインは残ります。全画面マップを終了をタップすると戻ります",
+  "Drop one at your location. You can also press and hold the map": "現在地に置きます。地図を長押ししても置けます",
 };
 
 export default dict;

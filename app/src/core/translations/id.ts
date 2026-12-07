@@ -4027,6 +4027,10 @@ const dict: Record<string, string> = {
   "Dish status and power planner": "Status parabola dan perencana daya",
   "Music": "Musik",
   "Play, pause and skip without leaving the map": "Putar, jeda, dan lewati tanpa meninggalkan peta",
+  "Tools": "Alat",
+  "Full Map, Directions and Add Waypoint": "Peta Penuh, Petunjuk Arah, dan Tambah Titik",
+  "Hide the buttons. EMERGENCY and the rider line stay. Tap Exit Full Map to bring them back": "Menyembunyikan tombol. DARURAT dan garis pengendara tetap ada. Ketuk Keluar dari Peta Penuh untuk memunculkannya lagi",
+  "Drop one at your location. You can also press and hold the map": "Taruh satu di lokasi Anda. Anda juga bisa menekan lama peta",
 };
 
 export default dict;
