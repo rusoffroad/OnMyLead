@@ -51,7 +51,7 @@ export function AvailabilityRow({ userId }: { userId: string }) {
         <View style={[styles.dot, { backgroundColor: on ? ON : 'transparent', borderColor: on ? ON : Colors.textSecondary }]} />
         <View style={{ flex: 1, minWidth: 0 }}>
           <Text style={styles.title} numberOfLines={1}>{on ? t('Available to Ride') : t('Riding Status')}</Text>
-          <Text style={styles.line} numberOfLines={1}>{myStatusLine(mine)}</Text>
+          <Text style={styles.line} numberOfLines={2}>{myStatusLine(mine)}</Text>
         </View>
         {count ? (
           <View style={styles.count}>
