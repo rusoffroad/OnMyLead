@@ -7,6 +7,8 @@
     "apple": null,
     "google": null,
     "notes": [
+      {"kind": "new", "text": "Riding Status on Home: switch on Available to Ride so your friends know you're free to ride, until tonight, the weekend, a day and time you pick, or Always On. See which friends are available too. It never shows where you are."},
+      {"kind": "improved", "text": "Rides Near You is switched on on Home for everyone, even if you set up your own Home before. You can still turn it off in Customize Home."},
       {"kind": "new", "text": "Find any setting fast: the You tab has a Search Settings box, and its rows are grouped into Your Gear, Maps, Your Dot on the Map, Riding, App, and Plan and Privacy. Nothing was removed."},
       {"kind": "improved", "text": "New names that say what you are doing: Map Mode is now Solo Ride, and Ride Mode is now Group Ride. Everything works the same."},
       {"kind": "improved", "text": "A simpler Home built around what you open the app for: Join a Ride, Ride Solo and Create (one button for a group ride or an event), then your next ride and rides near you. Everything else is still there, in Customize Home and the tabs."},

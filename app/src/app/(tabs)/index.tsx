@@ -11,6 +11,7 @@ import { GroupCard, NoGroupCard } from '@/components/home/group-card';
 import { CustomizeHomeSheet } from '@/components/home/customize-home';
 import { EventsCard } from '@/components/home/events-card';
 import { HomeHero, ON_MAP, useHeroMap } from '@/components/home/hero';
+import { AvailabilityRow } from '@/components/home/availability';
 import { OutRidingNow } from '@/components/home/out-riding-now';
 import { HeadLink, Home, homeStyles, Initial, SectionHead } from '@/components/home/parts';
 import { RadiusChip, RadiusSheet } from '@/components/home/public-rides';
@@ -397,6 +398,8 @@ export default function HomeScreen() {
         compact={compact}
         activity={activitiesOn ? activity : undefined}
       />
+      {/* Riding Availability (5.0, Chris 2026-12-07): one slim row, set Available to Ride and see who else is. */}
+      {session && uid ? <AvailabilityRow userId={uid} /> : null}
       {nudgeAndLive}
       {!loading && !session ? (
         <Button title={t('Sign In or Create a Free Account')} kind="ghost" onPress={() => router.push('/sign-in?mode=create')} />

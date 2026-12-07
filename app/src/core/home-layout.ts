@@ -8,6 +8,12 @@
  * still here, off by default: Out Riding Now, Your Group and Feed (also in Social), Places to Ride
  * (also in the Rides tab), Your Toolkit (also in You) and Past Rides. A rider who saved their own
  * layout keeps it; sections new to them are added switched off.
+ *
+ * Rides Near You on by default (Chris 2026-12-07, 5.0): before 5.0 it was off by default ("Public
+ * Rides Near You"), so every layout saved before 5.0 had it hidden whether or not the rider ever
+ * chose that. A layout saved before 5.0 (no `v`, or `v` below 2) gets Rides Near You switched on
+ * once, just under Up Next; from then on the rider's own switch is kept (5.0 saves `v: 2`). Rides
+ * Near You lists public rides only and never asks for location, so it shares nothing about anyone.
  */
 
 export type HomeSection = 'out' | 'next' | 'group' | 'feed' | 'public' | 'places' | 'toolkit' | 'past';
@@ -25,6 +31,9 @@ export const HOME_SECTIONS: { id: HomeSection; title: string; on: boolean }[] = 
 ];
 
 export const HOME_LAYOUT_KEY = 'home.layout.v1';
+
+/** Layouts saved by 5.0 and later carry this; older ones get Rides Near You switched on once. */
+export const HOME_LAYOUT_VERSION = 2;
 
 /** The rider's sections in their order; `hidden` are the ones switched off. */
 export type HomeLayout = { order: HomeSection[]; hidden: HomeSection[] };
@@ -51,12 +60,21 @@ export function parseHomeLayout(raw: unknown): HomeLayout {
     }
   }
   if (!v || typeof v !== 'object') return DEFAULT_HOME_LAYOUT;
-  const o = v as { order?: unknown; hidden?: unknown };
+  const o = v as { order?: unknown; hidden?: unknown; v?: unknown };
   if (!Array.isArray(o.order)) return DEFAULT_HOME_LAYOUT;
   const order: HomeSection[] = [];
   for (const id of o.order) if (isSection(id) && !order.includes(id)) order.push(id);
   const saved = new Set(order);
   const hidden = new Set(Array.isArray(o.hidden) ? o.hidden.filter(isSection) : []);
+  // Saved before 5.0: Rides Near You was off by default then, so switch it on once, under Up Next.
+  if ((typeof o.v === 'number' ? o.v : 1) < HOME_LAYOUT_VERSION && hidden.has('public')) {
+    hidden.delete('public');
+    const at = order.indexOf('public');
+    if (at >= 0 && order.includes('next')) {
+      order.splice(at, 1);
+      order.splice(order.indexOf('next') + 1, 0, 'public');
+    }
+  }
   IDS.forEach((id, i) => {
     if (saved.has(id)) return;
     // Put it after the section that comes before it by default (or first).
@@ -67,7 +85,7 @@ export function parseHomeLayout(raw: unknown): HomeLayout {
   return { order, hidden: order.filter((id) => hidden.has(id)) };
 }
 
-export const serializeHomeLayout = (l: HomeLayout) => JSON.stringify({ order: l.order, hidden: l.hidden });
+export const serializeHomeLayout = (l: HomeLayout) => JSON.stringify({ order: l.order, hidden: l.hidden, v: HOME_LAYOUT_VERSION });
 
 /** The sections that show, in order. */
 export const shownSections = (l: HomeLayout) => l.order.filter((id) => !l.hidden.includes(id));

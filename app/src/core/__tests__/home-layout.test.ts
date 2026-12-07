@@ -50,9 +50,22 @@ describe('Customize Home', () => {
 
   it('keeps a rider’s own saved layout, adding the new sections switched off', () => {
     // A 3.0-era layout: Out Riding Now, Up Next, Your Group and Feed shown, the rest hidden.
-    const l = parseHomeLayout({ order: ['out', 'next', 'group', 'feed', 'public', 'past'], hidden: ['public', 'past'] });
+    const l = parseHomeLayout({ order: ['out', 'next', 'group', 'feed', 'public', 'past'], hidden: ['public', 'past'], v: 2 });
     expect(shownSections(l)).toEqual(['out', 'next', 'group', 'feed']);
     expect(l.hidden).toEqual(expect.arrayContaining(['places', 'toolkit']));
+  });
+
+  it('switches Rides Near You on once for a layout saved before 5.0 (Chris 2026-12-07)', () => {
+    // Saved before 5.0, when Rides Near You was off by default: it comes on, just under Up Next.
+    const old = parseHomeLayout({ order: ['out', 'next', 'group', 'feed', 'public', 'past'], hidden: ['public', 'past'] });
+    expect(shownSections(old)).toEqual(['out', 'next', 'public', 'group', 'feed']);
+    expect(old.hidden).toEqual(expect.arrayContaining(['past', 'places', 'toolkit']));
+    // Saved by 5.0 with it switched off: the rider's choice stays.
+    const off = toggleSection(DEFAULT_HOME_LAYOUT, 'public', false);
+    expect(shownSections(parseHomeLayout(serializeHomeLayout(off)))).toEqual(['next']);
+    // A rider who moved it somewhere else and kept it on keeps their order.
+    const moved = parseHomeLayout({ order: ['feed', 'public', 'next'], hidden: [] });
+    expect(moved.order.filter((id) => ['feed', 'public', 'next'].includes(id))).toEqual(['feed', 'public', 'next']);
   });
 
   it('follows the account across devices', () => {
