@@ -4109,8 +4109,18 @@ const dict: Record<string, string> = {
   "Riding": "En Balade",
   "App": "App",
   "Plan and Privacy": "Abonnement et Confidentialité",
-  "Create Group Ride": "Créer une Sortie de Groupe",
+  "Create Group Ride": "Créer une Balade de Groupe",
   "Or plan an event": "Ou planifie un événement",
+  "Got a code from your ride leader? Type its three words or scan the QR. Leading the ride? Tap Create Group Ride on Home and share your code.": "Un code de ton chef de balade ? Tape ses trois mots ou scanne le QR. Tu mènes la balade ? Touche Créer une Balade de Groupe sur l'Accueil et partage ton code.",
+  "Tap Solo Ride for trails, speed, elevation, recording and offline maps. Map Features show what matters for your activity. Turn any trail into a group ride when friends want in.": "Touche Balade en Solo pour les sentiers, la vitesse, l'altitude, l'enregistrement et les cartes hors ligne. Les Éléments de la Carte montrent ce qui compte pour ton activité. Transforme un sentier en balade de groupe quand tes amis veulent venir.",
+  "Parks, forests and trails near you with rider reviews, plus rallies, poker runs and ride weekends. Both are in the Rides tab.": "Parcs, forêts et sentiers près de toi avec avis de riders, plus rallyes, poker runs et week-ends de balade. Tout est dans l'onglet Balades.",
+  "A Simpler Home": "Un Accueil Plus Simple",
+  "Join a Ride, Solo Ride and Create Group Ride up top. Everything else is still in the tabs.": "Rejoindre une Balade, Balade en Solo et Créer une Balade de Groupe en haut. Le reste est toujours dans les onglets.",
+  "New Names": "Nouveaux Noms",
+  "Map Mode is now Solo Ride. Ride Mode is now Group Ride.": "Le Mode Carte s'appelle Balade en Solo. Le Mode Balade s'appelle Balade de Groupe.",
+  "One Rides Tab": "Un Seul Onglet Balades",
+  "Group rides, events and Places to Ride in one place.": "Balades de groupe, événements et Lieux où Rouler au même endroit.",
+  "Find any setting fast at the top of the You tab.": "Trouve vite n'importe quel réglage en haut de l'onglet Toi.",
 };
 
 export default dict;

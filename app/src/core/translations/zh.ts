@@ -4109,8 +4109,18 @@ const dict: Record<string, string> = {
   "Riding": "骑行",
   "App": "应用",
   "Plan and Privacy": "订阅与隐私",
-  "Create Group Ride": "创建团体骑行",
+  "Create Group Ride": "创建群组骑行",
   "Or plan an event": "或策划一个活动",
+  "Got a code from your ride leader? Type its three words or scan the QR. Leading the ride? Tap Create Group Ride on Home and share your code.": "收到领队的代码？输入三个单词或扫描二维码。你来带队？在首页点“创建群组骑行”并分享代码。",
+  "Tap Solo Ride for trails, speed, elevation, recording and offline maps. Map Features show what matters for your activity. Turn any trail into a group ride when friends want in.": "点“独自骑行”查看路线、速度、海拔、记录和离线地图。地图要素显示与你的活动相关的内容。朋友想加入时，把任意路线变成群组骑行。",
+  "Parks, forests and trails near you with rider reviews, plus rallies, poker runs and ride weekends. Both are in the Rides tab.": "附近的公园、森林和路线及骑手评价，还有拉力、扑克跑和骑行周末。都在“骑行”标签中。",
+  "A Simpler Home": "更简单的首页",
+  "Join a Ride, Solo Ride and Create Group Ride up top. Everything else is still in the tabs.": "加入骑行、独自骑行和创建群组骑行在最上方。其他功能仍在各标签中。",
+  "New Names": "新名称",
+  "Map Mode is now Solo Ride. Ride Mode is now Group Ride.": "地图模式现在叫独自骑行。骑行模式现在叫群组骑行。",
+  "One Rides Tab": "一个骑行标签",
+  "Group rides, events and Places to Ride in one place.": "群组骑行、活动和骑行地点集中在一处。",
+  "Find any setting fast at the top of the You tab.": "在“你”标签顶部快速找到任何设置。",
 };
 
 export default dict;

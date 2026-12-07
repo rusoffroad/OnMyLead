@@ -4109,8 +4109,18 @@ const dict: Record<string, string> = {
   "Riding": "Berkendara",
   "App": "Aplikasi",
   "Plan and Privacy": "Paket dan Privasi",
-  "Create Group Ride": "Buat Perjalanan Grup",
+  "Create Group Ride": "Buat Riding Grup",
   "Or plan an event": "Atau rencanakan acara",
+  "Got a code from your ride leader? Type its three words or scan the QR. Leading the ride? Tap Create Group Ride on Home and share your code.": "Dapat kode dari pemimpin riding? Ketik tiga katanya atau pindai QR. Memimpin riding? Ketuk Buat Riding Grup di Beranda dan bagikan kodemu.",
+  "Tap Solo Ride for trails, speed, elevation, recording and offline maps. Map Features show what matters for your activity. Turn any trail into a group ride when friends want in.": "Ketuk Riding Solo untuk jalur, kecepatan, ketinggian, rekaman, dan peta offline. Fitur Peta menampilkan yang penting untuk aktivitasmu. Jadikan jalur apa pun riding grup saat teman ingin ikut.",
+  "Parks, forests and trails near you with rider reviews, plus rallies, poker runs and ride weekends. Both are in the Rides tab.": "Taman, hutan, dan jalur di dekatmu dengan ulasan, plus reli, poker run, dan akhir pekan berkendara. Semuanya di tab Riding.",
+  "A Simpler Home": "Beranda Lebih Sederhana",
+  "Join a Ride, Solo Ride and Create Group Ride up top. Everything else is still in the tabs.": "Gabung Riding, Riding Solo, dan Buat Riding Grup di atas. Sisanya tetap di tab.",
+  "New Names": "Nama Baru",
+  "Map Mode is now Solo Ride. Ride Mode is now Group Ride.": "Mode Peta sekarang Riding Solo. Mode Riding sekarang Riding Grup.",
+  "One Rides Tab": "Satu Tab Riding",
+  "Group rides, events and Places to Ride in one place.": "Riding grup, acara, dan Tempat Berkendara di satu tempat.",
+  "Find any setting fast at the top of the You tab.": "Temukan pengaturan apa pun dengan cepat di atas tab Kamu.",
 };
 
 export default dict;

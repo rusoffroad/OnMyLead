@@ -4111,6 +4111,16 @@ const dict: Record<string, string> = {
   "Plan and Privacy": "Подписка и Конфиденциальность",
   "Create Group Ride": "Создать Групповую Поездку",
   "Or plan an event": "Или запланируйте событие",
+  "Got a code from your ride leader? Type its three words or scan the QR. Leading the ride? Tap Create Group Ride on Home and share your code.": "Есть код от лидера? Введите три слова или отсканируйте QR. Ведёте поездку? Нажмите «Создать Групповую Поездку» на Главной и поделитесь кодом.",
+  "Tap Solo Ride for trails, speed, elevation, recording and offline maps. Map Features show what matters for your activity. Turn any trail into a group ride when friends want in.": "Нажмите «Соло-поездка»: тропы, скорость, высота, запись и офлайн-карты. Элементы карты показывают важное для вашего занятия. Превратите любую тропу в групповую поездку, когда друзья захотят с вами.",
+  "Parks, forests and trails near you with rider reviews, plus rallies, poker runs and ride weekends. Both are in the Rides tab.": "Парки, леса и тропы рядом с отзывами райдеров, а ещё ралли, покер-раны и выезды на выходные. Всё во вкладке «Поездки».",
+  "A Simpler Home": "Главная Проще",
+  "Join a Ride, Solo Ride and Create Group Ride up top. Everything else is still in the tabs.": "Присоединиться, Соло-поездка и Создать Групповую Поездку наверху. Всё остальное по-прежнему во вкладках.",
+  "New Names": "Новые Названия",
+  "Map Mode is now Solo Ride. Ride Mode is now Group Ride.": "Режим Карты теперь Соло-поездка. Режим Поездки теперь Групповая Поездка.",
+  "One Rides Tab": "Одна Вкладка Поездок",
+  "Group rides, events and Places to Ride in one place.": "Групповые поездки, события и Места для Катания в одном месте.",
+  "Find any setting fast at the top of the You tab.": "Быстро найдите любую настройку вверху вкладки «Вы».",
 };
 
 export default dict;

@@ -4111,6 +4111,16 @@ const dict: Record<string, string> = {
   "Plan and Privacy": "요금제 및 개인정보",
   "Create Group Ride": "그룹 라이드 만들기",
   "Or plan an event": "또는 이벤트 계획",
+  "Got a code from your ride leader? Type its three words or scan the QR. Leading the ride? Tap Create Group Ride on Home and share your code.": "리더에게 코드를 받았나요? 세 단어를 입력하거나 QR을 스캔하세요. 라이드를 이끈다면 홈에서 그룹 라이드 만들기를 누르고 코드를 공유하세요.",
+  "Tap Solo Ride for trails, speed, elevation, recording and offline maps. Map Features show what matters for your activity. Turn any trail into a group ride when friends want in.": "솔로 라이드를 눌러 트레일, 속도, 고도, 기록, 오프라인 지도를 보세요. 지도 기능은 활동에 맞는 정보를 보여줍니다. 친구가 함께하고 싶다면 어떤 트레일이든 그룹 라이드로 바꾸세요.",
+  "Parks, forests and trails near you with rider reviews, plus rallies, poker runs and ride weekends. Both are in the Rides tab.": "주변 공원, 숲, 트레일과 라이더 리뷰, 그리고 랠리, 포커 런, 라이드 주말까지. 모두 라이드 탭에 있습니다.",
+  "A Simpler Home": "더 간단한 홈",
+  "Join a Ride, Solo Ride and Create Group Ride up top. Everything else is still in the tabs.": "라이드 참여, 솔로 라이드, 그룹 라이드 만들기가 맨 위에. 나머지는 그대로 탭에 있습니다.",
+  "New Names": "새 이름",
+  "Map Mode is now Solo Ride. Ride Mode is now Group Ride.": "지도 모드는 이제 솔로 라이드입니다. 라이드 모드는 이제 그룹 라이드입니다.",
+  "One Rides Tab": "하나의 라이드 탭",
+  "Group rides, events and Places to Ride in one place.": "그룹 라이드, 이벤트, 라이딩 장소를 한곳에서.",
+  "Find any setting fast at the top of the You tab.": "나 탭 맨 위에서 원하는 설정을 빠르게 찾으세요.",
 };
 
 export default dict;

@@ -4109,8 +4109,18 @@ const dict: Record<string, string> = {
   "Riding": "Rodando",
   "App": "App",
   "Plan and Privacy": "Plan y Privacidad",
-  "Create Group Ride": "Crear Rodada en Grupo",
+  "Create Group Ride": "Crear Ruta en Grupo",
   "Or plan an event": "O planea un evento",
+  "Got a code from your ride leader? Type its three words or scan the QR. Leading the ride? Tap Create Group Ride on Home and share your code.": "¿Tienes un código de tu líder? Escribe sus tres palabras o escanea el QR. ¿Lideras la ruta? Toca Crear Ruta en Grupo en Inicio y comparte tu código.",
+  "Tap Solo Ride for trails, speed, elevation, recording and offline maps. Map Features show what matters for your activity. Turn any trail into a group ride when friends want in.": "Toca Ruta en Solitario para senderos, velocidad, elevación, grabación y mapas sin conexión. Las Funciones del Mapa muestran lo que importa para tu actividad. Convierte cualquier sendero en una ruta en grupo cuando tus amigos quieran unirse.",
+  "Parks, forests and trails near you with rider reviews, plus rallies, poker runs and ride weekends. Both are in the Rides tab.": "Parques, bosques y senderos cerca de ti con reseñas de riders, además de rallies, poker runs y fines de semana de ruta. Todo está en la pestaña Rutas.",
+  "A Simpler Home": "Un Inicio Más Simple",
+  "Join a Ride, Solo Ride and Create Group Ride up top. Everything else is still in the tabs.": "Unirse a una Ruta, Ruta en Solitario y Crear Ruta en Grupo arriba. Todo lo demás sigue en las pestañas.",
+  "New Names": "Nombres Nuevos",
+  "Map Mode is now Solo Ride. Ride Mode is now Group Ride.": "Modo Mapa ahora es Ruta en Solitario. Modo Ruta ahora es Ruta en Grupo.",
+  "One Rides Tab": "Una Pestaña de Rutas",
+  "Group rides, events and Places to Ride in one place.": "Rutas en grupo, eventos y Lugares para Rodar en un solo lugar.",
+  "Find any setting fast at the top of the You tab.": "Encuentra cualquier ajuste rápido arriba en la pestaña Tú.",
 };
 
 export default dict;

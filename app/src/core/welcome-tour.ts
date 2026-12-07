@@ -23,7 +23,14 @@ export const WELCOME_TOUR_DELAY_MS = 800;
 /** An account this young gets the whole tour; an older one had the app before and gets What's New. */
 export const NEW_ACCOUNT_MS = 2 * 24 * 60 * 60 * 1000;
 /** The version the What's New card describes. */
-export const WHATS_NEW_VERSION = '4.0';
+export const WHATS_NEW_VERSION = '5.0';
+/**
+ * Synced: the What's New card for this version was shown (5.0). Its own key, so a rider who saw the
+ * tour or the 4.0 card still gets the 5.0 one once. Taking the tour as a new account marks it too.
+ */
+export const WHATS_NEW_SYNC_KEY = 'tour.whatsnew.5.0';
+/** On this device, per account. */
+export const whatsNewKey = (uid: string) => `onmylead.whatsNew.${WHATS_NEW_VERSION}.${uid}`;
 
 export type TourImage = 'welcome' | 'join' | 'live' | 'status' | 'bluetooth' | 'mapMode' | 'weather' | 'outRiding' | 'places' | 'social' | 'badges' | 'starlink';
 
@@ -65,8 +72,8 @@ export const TOUR_CARDS: TourCard[] = [
     id: 'join',
     image: 'join',
     title: 'Join or Create a Ride',
-    body: 'Got a code from your ride leader? Type it in or scan the QR. Leading the ride? Create a Ride and share your code.',
-    proWithPlan4: 'Create a Ride',
+    body: 'Got a code from your ride leader? Type its three words or scan the QR. Leading the ride? Tap Create Group Ride on Home and share your code.',
+    proWithPlan4: 'Create Group Ride',
   },
   {
     id: 'live',
@@ -92,7 +99,7 @@ export const TOUR_CARDS: TourCard[] = [
     id: 'mapMode',
     image: 'mapMode',
     title: 'Solo Ride',
-    body: 'Trails, speed, elevation, recording and offline maps. Map Features show what matters for your activity. Turn any trail into a group ride when friends want in.',
+    body: 'Tap Solo Ride for trails, speed, elevation, recording and offline maps. Map Features show what matters for your activity. Turn any trail into a group ride when friends want in.',
     flags: ['nav_mode'],
   },
   {
@@ -114,7 +121,7 @@ export const TOUR_CARDS: TourCard[] = [
     id: 'places',
     image: 'places',
     title: 'Places to Ride and Events',
-    body: 'Parks, forests and trails near you with rider reviews. Rallies, poker runs and ride weekends in Events.',
+    body: 'Parks, forests and trails near you with rider reviews, plus rallies, poker runs and ride weekends. Both are in the Rides tab.',
     isNew: true,
     proWithPlan4: 'Places to Ride',
     flags: ['scout'],
@@ -144,12 +151,12 @@ export const TOUR_CARDS: TourCard[] = [
 
 export type WhatsNewItem = { title: string; body: string; color: string; flags?: string[] };
 
-/** The What's New card for riders who had the app before 4.0. */
+/** The What's New card for riders who had the app before 5.0 (the redesign). Nothing was removed. */
 export const WHATS_NEW: WhatsNewItem[] = [
-  { title: 'Activities', body: 'Offroad, Motorcycle, Road Trip and Snowmobile. Switch at the top of Home.', color: '#7CC4FF', flags: ['activities'] },
-  { title: 'Places to Ride', body: 'Parks, forests and trails near you, with rider reviews.', color: '#E5262E', flags: ['scout'] },
-  { title: 'Weather', body: 'Forecast and alerts where you are. Weather Radar on your map with Pro.', color: '#34C759', flags: ['weather_forecast', 'weather_radar'] },
-  { title: 'Route Time', body: 'Enter your average speed to see an estimated time.', color: '#3B86F7', flags: ['route_eta'] },
+  { title: 'A Simpler Home', body: 'Join a Ride, Solo Ride and Create Group Ride up top. Everything else is still in the tabs.', color: '#E5262E' },
+  { title: 'New Names', body: 'Map Mode is now Solo Ride. Ride Mode is now Group Ride.', color: '#3B86F7' },
+  { title: 'One Rides Tab', body: 'Group rides, events and Places to Ride in one place.', color: '#FFB020' },
+  { title: 'Search Settings', body: 'Find any setting fast at the top of the You tab.', color: '#34C759' },
 ];
 
 /** Is a server flag on? Flags this build doesn't know are off. */
@@ -180,6 +187,11 @@ export type TourState = {
   enabled: boolean;
   /** Seen on this device, or on another of the rider's devices. */
   seen: boolean;
+  /**
+   * This version's What's New was shown (5.0). Left out, it counts as shown, so only `seen` decides.
+   * A rider who already saw the tour or an older card still gets this version's card once.
+   */
+  newsSeen?: boolean;
   /** When the account was made (ISO), or null when unknown. */
   accountCreatedAt: string | null;
   now: number;
@@ -191,8 +203,10 @@ export type TourState = {
  * gets the short card and can still take the tour.
  */
 export function welcomeTourMode(s: TourState): TourMode | null {
-  if (!s.signedIn || s.needsAgreement || !s.enabled || s.seen) return null;
+  if (!s.signedIn || s.needsAgreement || !s.enabled) return null;
   const made = s.accountCreatedAt ? Date.parse(s.accountCreatedAt) : NaN;
-  if (Number.isNaN(made)) return 'news';
-  return s.now - made < NEW_ACCOUNT_MS ? 'tour' : 'news';
+  const isNew = !Number.isNaN(made) && s.now - made < NEW_ACCOUNT_MS;
+  if (!s.seen) return isNew ? 'tour' : 'news';
+  // Saw the tour or an older card: this version's What's New once, never for a brand new account.
+  return !isNew && s.newsSeen === false ? 'news' : null;
 }

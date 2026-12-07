@@ -4111,6 +4111,16 @@ const dict: Record<string, string> = {
   "Plan and Privacy": "Piano e Privacy",
   "Create Group Ride": "Crea Uscita di Gruppo",
   "Or plan an event": "O pianifica un evento",
+  "Got a code from your ride leader? Type its three words or scan the QR. Leading the ride? Tap Create Group Ride on Home and share your code.": "Hai un codice dal capogruppo? Scrivi le sue tre parole o scansiona il QR. Guidi tu? Tocca Crea Uscita di Gruppo nella Home e condividi il codice.",
+  "Tap Solo Ride for trails, speed, elevation, recording and offline maps. Map Features show what matters for your activity. Turn any trail into a group ride when friends want in.": "Tocca Uscita in Solitaria per sentieri, velocità, altitudine, registrazione e mappe offline. Gli Elementi della Mappa mostrano ciò che conta per la tua attività. Trasforma un sentiero in un'uscita di gruppo quando gli amici vogliono unirsi.",
+  "Parks, forests and trails near you with rider reviews, plus rallies, poker runs and ride weekends. Both are in the Rides tab.": "Parchi, foreste e sentieri vicino a te con recensioni, più raduni, poker run e weekend in sella. Tutto nella scheda Uscite.",
+  "A Simpler Home": "Una Home Più Semplice",
+  "Join a Ride, Solo Ride and Create Group Ride up top. Everything else is still in the tabs.": "Unisciti a un'Uscita, Uscita in Solitaria e Crea Uscita di Gruppo in alto. Il resto è sempre nelle schede.",
+  "New Names": "Nuovi Nomi",
+  "Map Mode is now Solo Ride. Ride Mode is now Group Ride.": "Modalità Mappa ora è Uscita in Solitaria. Modalità Uscita ora è Uscita di Gruppo.",
+  "One Rides Tab": "Una Sola Scheda Uscite",
+  "Group rides, events and Places to Ride in one place.": "Uscite di gruppo, eventi e Posti dove Guidare in un unico posto.",
+  "Find any setting fast at the top of the You tab.": "Trova subito qualsiasi impostazione in cima alla scheda Tu.",
 };
 
 export default dict;

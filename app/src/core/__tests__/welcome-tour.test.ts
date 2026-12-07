@@ -91,8 +91,9 @@ describe('which cards show', () => {
   });
 
   it('lists only the new things that are switched on', () => {
-    expect(whatsNewItems(allOn).map((i) => i.title)).toEqual(['Activities', 'Places to Ride', 'Weather', 'Route Time']);
-    expect(whatsNewItems(allOff)).toEqual([]);
+    // 5.0 (the redesign): every item is on every build.
+    expect(whatsNewItems(allOn).map((i) => i.title)).toEqual(['A Simpler Home', 'New Names', 'One Rides Tab', 'Search Settings']);
+    expect(whatsNewItems(allOff).map((i) => i.title)).toEqual(['A Simpler Home', 'New Names', 'One Rides Tab', 'Search Settings']);
   });
 });
 
@@ -111,5 +112,21 @@ describe('tour words', () => {
       expect(c.title.length).toBeLessThanOrEqual(28);
       expect(c.body.length).toBeLessThanOrEqual(200);
     }
+  });
+});
+
+describe('What’s New in 5.0', () => {
+  const base5: TourState = { signedIn: true, needsAgreement: false, enabled: true, seen: true, newsSeen: false, accountCreatedAt: '2026-10-01T00:00:00Z', now: Date.parse('2026-12-10T00:00:00Z') };
+  it('shows once to a rider who already saw the tour or the 4.0 card', () => {
+    expect(welcomeTourMode(base5)).toBe('news');
+    expect(welcomeTourMode({ ...base5, accountCreatedAt: null })).toBe('news');
+    expect(welcomeTourMode({ ...base5, newsSeen: true })).toBeNull();
+  });
+  it('never shows to a brand new account that already took the tour', () => {
+    expect(welcomeTourMode({ ...base5, accountCreatedAt: '2026-12-09T12:00:00Z' })).toBeNull();
+  });
+  it('keeps the old rules when newsSeen is not known', () => {
+    expect(welcomeTourMode({ ...base5, newsSeen: undefined })).toBeNull();
+    expect(welcomeTourMode({ ...base5, enabled: false })).toBeNull();
   });
 });

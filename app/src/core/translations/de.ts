@@ -4109,8 +4109,18 @@ const dict: Record<string, string> = {
   "Riding": "Unterwegs",
   "App": "App",
   "Plan and Privacy": "Abo und Datenschutz",
-  "Create Group Ride": "Gruppenfahrt Erstellen",
+  "Create Group Ride": "Gruppentour Erstellen",
   "Or plan an event": "Oder plane ein Event",
+  "Got a code from your ride leader? Type its three words or scan the QR. Leading the ride? Tap Create Group Ride on Home and share your code.": "Code vom Tourleiter? Gib die drei Wörter ein oder scanne den QR. Du führst die Tour? Tippe auf Start auf Gruppentour Erstellen und teile deinen Code.",
+  "Tap Solo Ride for trails, speed, elevation, recording and offline maps. Map Features show what matters for your activity. Turn any trail into a group ride when friends want in.": "Tippe auf Solotour für Trails, Tempo, Höhe, Aufzeichnung und Offline-Karten. Kartenelemente zeigen, was für deine Aktivität zählt. Mach aus jedem Trail eine Gruppentour, wenn Freunde mitwollen.",
+  "Parks, forests and trails near you with rider reviews, plus rallies, poker runs and ride weekends. Both are in the Rides tab.": "Parks, Wälder und Trails in deiner Nähe mit Bewertungen, dazu Rallyes, Poker Runs und Tourwochenenden. Alles im Tab Touren.",
+  "A Simpler Home": "Ein Einfacherer Start",
+  "Join a Ride, Solo Ride and Create Group Ride up top. Everything else is still in the tabs.": "Tour Beitreten, Solotour und Gruppentour Erstellen ganz oben. Alles andere ist weiter in den Tabs.",
+  "New Names": "Neue Namen",
+  "Map Mode is now Solo Ride. Ride Mode is now Group Ride.": "Kartenmodus heißt jetzt Solotour. Tourmodus heißt jetzt Gruppentour.",
+  "One Rides Tab": "Ein Tab für Touren",
+  "Group rides, events and Places to Ride in one place.": "Gruppentouren, Events und Orte zum Fahren an einem Ort.",
+  "Find any setting fast at the top of the You tab.": "Finde jede Einstellung schnell oben im Tab Du.",
 };
 
 export default dict;

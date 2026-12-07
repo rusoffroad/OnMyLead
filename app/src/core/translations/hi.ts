@@ -4111,6 +4111,16 @@ const dict: Record<string, string> = {
   "Plan and Privacy": "प्लान और गोपनीयता",
   "Create Group Ride": "ग्रुप राइड बनाएं",
   "Or plan an event": "या कोई इवेंट प्लान करें",
+  "Got a code from your ride leader? Type its three words or scan the QR. Leading the ride? Tap Create Group Ride on Home and share your code.": "राइड लीडर से कोड मिला? उसके तीन शब्द लिखें या QR स्कैन करें। राइड लीड कर रहे हैं? होम पर ग्रुप राइड बनाएं टैप करें और अपना कोड शेयर करें।",
+  "Tap Solo Ride for trails, speed, elevation, recording and offline maps. Map Features show what matters for your activity. Turn any trail into a group ride when friends want in.": "ट्रेल, स्पीड, ऊंचाई, रिकॉर्डिंग और ऑफलाइन मैप के लिए सोलो राइड टैप करें। मैप फीचर्स आपकी एक्टिविटी के लिए ज़रूरी चीज़ें दिखाते हैं। दोस्त जुड़ना चाहें तो किसी भी ट्रेल को ग्रुप राइड बनाएं।",
+  "Parks, forests and trails near you with rider reviews, plus rallies, poker runs and ride weekends. Both are in the Rides tab.": "आपके पास के पार्क, जंगल और ट्रेल राइडर रिव्यू के साथ, और रैली, पोकर रन व राइड वीकेंड। सब राइड्स टैब में।",
+  "A Simpler Home": "आसान होम",
+  "Join a Ride, Solo Ride and Create Group Ride up top. Everything else is still in the tabs.": "राइड में जुड़ें, सोलो राइड और ग्रुप राइड बनाएं सबसे ऊपर। बाकी सब टैब में ही है।",
+  "New Names": "नए नाम",
+  "Map Mode is now Solo Ride. Ride Mode is now Group Ride.": "मैप मोड अब सोलो राइड है। राइड मोड अब ग्रुप राइड है।",
+  "One Rides Tab": "एक राइड्स टैब",
+  "Group rides, events and Places to Ride in one place.": "ग्रुप राइड, इवेंट और राइड करने की जगहें एक ही जगह।",
+  "Find any setting fast at the top of the You tab.": "आप टैब के ऊपर कोई भी सेटिंग जल्दी खोजें।",
 };
 
 export default dict;

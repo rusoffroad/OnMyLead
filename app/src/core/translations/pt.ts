@@ -4111,6 +4111,16 @@ const dict: Record<string, string> = {
   "Plan and Privacy": "Plano e Privacidade",
   "Create Group Ride": "Criar Passeio em Grupo",
   "Or plan an event": "Ou planeje um evento",
+  "Got a code from your ride leader? Type its three words or scan the QR. Leading the ride? Tap Create Group Ride on Home and share your code.": "Recebeu um código do líder? Digite as três palavras ou escaneie o QR. Vai liderar? Toque em Criar Passeio em Grupo na Início e compartilhe seu código.",
+  "Tap Solo Ride for trails, speed, elevation, recording and offline maps. Map Features show what matters for your activity. Turn any trail into a group ride when friends want in.": "Toque em Passeio Solo para trilhas, velocidade, altitude, gravação e mapas offline. Os Recursos do Mapa mostram o que importa para sua atividade. Transforme qualquer trilha em passeio em grupo quando os amigos quiserem ir.",
+  "Parks, forests and trails near you with rider reviews, plus rallies, poker runs and ride weekends. Both are in the Rides tab.": "Parques, florestas e trilhas perto de você com avaliações, além de ralis, poker runs e fins de semana de passeio. Tudo na aba Passeios.",
+  "A Simpler Home": "Um Início Mais Simples",
+  "Join a Ride, Solo Ride and Create Group Ride up top. Everything else is still in the tabs.": "Entrar em um Passeio, Passeio Solo e Criar Passeio em Grupo no topo. O resto continua nas abas.",
+  "New Names": "Novos Nomes",
+  "Map Mode is now Solo Ride. Ride Mode is now Group Ride.": "Modo Mapa agora é Passeio Solo. Modo Passeio agora é Passeio em Grupo.",
+  "One Rides Tab": "Uma Aba de Passeios",
+  "Group rides, events and Places to Ride in one place.": "Passeios em grupo, eventos e Lugares para Rodar em um só lugar.",
+  "Find any setting fast at the top of the You tab.": "Encontre qualquer ajuste rápido no topo da aba Você.",
 };
 
 export default dict;

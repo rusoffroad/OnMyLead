@@ -4111,6 +4111,16 @@ const dict: Record<string, string> = {
   "Plan and Privacy": "プランとプライバシー",
   "Create Group Ride": "グループライドを作成",
   "Or plan an event": "またはイベントを企画",
+  "Got a code from your ride leader? Type its three words or scan the QR. Leading the ride? Tap Create Group Ride on Home and share your code.": "リーダーからコードをもらった？3つの単語を入力するかQRをスキャン。先導するなら、ホームの「グループライドを作成」をタップしてコードを共有。",
+  "Tap Solo Ride for trails, speed, elevation, recording and offline maps. Map Features show what matters for your activity. Turn any trail into a group ride when friends want in.": "「ソロライド」でトレイル、速度、標高、記録、オフライン地図。地図の表示項目はアクティビティに合わせて表示。仲間が来たいときはどのトレイルもグループライドに。",
+  "Parks, forests and trails near you with rider reviews, plus rallies, poker runs and ride weekends. Both are in the Rides tab.": "近くの公園・森・トレイルとライダーのレビュー、さらにラリー、ポーカーラン、ライド週末も。すべて「ライド」タブに。",
+  "A Simpler Home": "よりシンプルなホーム",
+  "Join a Ride, Solo Ride and Create Group Ride up top. Everything else is still in the tabs.": "ライドに参加、ソロライド、グループライドを作成が上に。そのほかはこれまでどおりタブに。",
+  "New Names": "新しい名前",
+  "Map Mode is now Solo Ride. Ride Mode is now Group Ride.": "マップモードはソロライドに。ライドモードはグループライドに。",
+  "One Rides Tab": "ライドタブにまとめて",
+  "Group rides, events and Places to Ride in one place.": "グループライド、イベント、走れる場所を1か所に。",
+  "Find any setting fast at the top of the You tab.": "「あなた」タブの上部ですぐに設定を検索。",
 };
 
 export default dict;

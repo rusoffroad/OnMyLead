@@ -21,6 +21,12 @@ The Welcome Tour is a short run of cards that shows you around OnMyLead: joining
 - **New to OnMyLead:** the tour opens by itself on Home the first time you open the app, after you sign in and agree to the Rider Safety and Liability Agreement.
 - **Had the app before 4.0:** you see one **What's New in 4.0** card instead. Tap **Take the Tour** on it for the whole tour, or **Got It** to close it.
 
+:::release 5.0
+- **Had the app before 5.0:** you see one **What's New in 5.0** card, even if you've seen the tour or the 4.0 card: **A Simpler Home**, **New Names** (Map Mode is now **Solo Ride** and Ride Mode is now **Group Ride**), **One Rides Tab** and **Search Settings**. It shows once per account. A brand new account gets the tour instead.
+
+The tour's pictures and words match 5.0: Home's **Create Group Ride** tile, three-word ride codes, **Solo Ride**, **Tools** in **Group Ride**, and Places to Ride and Events in the **Rides** tab.
+:::
+
 It shows once per account. If you've seen it on your phone, it won't show again on your iPad or on onmylead.com.
 
 Cards only appear for features you can use. For example, the weather card shows once weather is available in the app.
