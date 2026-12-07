@@ -15,6 +15,7 @@ sources:
   - app/src/core/map-controls.ts
   - app/src/core/mode-exit.ts
   - app/src/components/exit-mode.tsx
+  - app/src/components/map-tool-bar.tsx
   - app/src/components/rider-puck.tsx
   - app/src/components/own-puck.tsx
   - app/src/core/intersections.ts
@@ -228,6 +229,8 @@ Above the panel are two buttons: **Directions** (on the left) for Apple Maps or 
 
 :::release 5.0
 From 5.0, **Tools** at the top right of the panel holds **Full Map**, **Directions** (Apple Maps or Google Maps) and **Add Waypoint** (marks your spot). They no longer float over the map, so more of the map shows. You can still press and hold anywhere on the map to drop a waypoint there.
+
+**Organizers:** while the ride is live, the organizer and co-organizers also see **End Ride for Everyone** in red at the bottom of **Tools**. It's the same as the one under **‹ Exit**: it asks first (**End Ride** or **Keep Riding**), so a bump can't end the ride. Riders don't see it.
 :::
 
 :::release 3.1
@@ -487,6 +490,10 @@ When you aren't sharing, **‹ Exit** still asks once, so the way off the ride i
 
 :::release 3.2
 **Organizers: end the ride from here.** While the ride is live, the organizer and co-organizers also see **End Ride for Everyone** in the Exit sheet, under **Ride over?**. Tap it and confirm with **End Ride**: the ride ends for the whole group, everyone's location sharing stops, and Ride Mode closes. Ending a ride needs service; with no signal you're told to try again when you have it. **Leave Ride** is still right under it if only you are done.
+:::
+
+:::release 5.0
+You can also end it without leaving the map: tap **Tools** on the panel, then **End Ride for Everyone** at the bottom.
 :::
 
 :::release 2.0

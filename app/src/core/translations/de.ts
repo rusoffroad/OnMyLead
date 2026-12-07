@@ -4109,6 +4109,8 @@ const dict: Record<string, string> = {
   "Riding": "Unterwegs",
   "App": "App",
   "Plan and Privacy": "Abo und Datenschutz",
+  "Full Map, Directions, Add Waypoint and End Ride for Everyone": "Vollbildkarte, Route, Wegpunkt Hinzufügen und Tour für alle beenden",
+  "Ride over? Ends it for the whole group and closes Group Ride. Asks first": "Tour vorbei? Beendet sie für die ganze Gruppe und schließt Gruppentour. Fragt vorher nach",
 };
 
 export default dict;
