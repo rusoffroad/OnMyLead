@@ -6,6 +6,7 @@ order: 30
 release: "1.0"
 updated: 2026-12-07
 sources:
+  - supabase/migrations/20261207450000_my_friends_named_first.sql
   - supabase/migrations/20261207200000_ride_invites.sql
   - app/src/core/ride-invites.ts
   - app/src/components/rider-invite.tsx
@@ -78,7 +79,7 @@ Tap **Show QR Code** (or the small QR code) to show it full screen, so riders at
 Organizers can invite riders one by one, right in the app, without sending a link or a code:
 
 1. On the ride page, tap **Invite Riders**.
-2. Under **Invite Riders You Know**, tick your friends and riders you've ridden with. Friends are listed first.
+2. Under **Invite Riders You Know**, tick your friends and riders you've ridden with. Friends are listed first, and riders who haven't picked a ride name yet (shown as **Rider**) are at the end. With a long list, type in **Search by name**.
 3. Tap **Send Invite** (or **Send 3 Invites**).
 
 Each rider gets a notification and a **You're Invited** banner in the app, and joins with one tap. Riders already on the ride, already invited, or who said no thanks aren't listed again. Only riders you know can be invited this way: friends, riders in a riding group with you, and riders you've been on a ride with. See [Join a Ride](/help/join-a-ride).
