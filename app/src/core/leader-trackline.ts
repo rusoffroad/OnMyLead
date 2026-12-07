@@ -9,10 +9,11 @@
  * "old" line and the line from there on is the fresh one, drawn on top. So where two passes share
  * a trail, the bright line is always the newest pass and riders follow the right one.
  *
- * By default the line also clears behind the group: once the last rider in line has passed a part
- * of it, that part is taken off the map, so when the ride comes back over ground it has already
- * covered there is no old line to confuse anyone (TrailTail). The leader can keep the whole line
- * for the ride instead (rides.leader_trackline_mode 'keep').
+ * By default the line also turns old behind the group: once the last rider in line has passed a
+ * part of it, that part is drawn in the same faded, dashed look as an older pass (TrailTail,
+ * tracklineWithPassed), so when the ride comes back over ground it has already covered the bright
+ * line ahead is never confused with it, and the leader can still follow it back out. The leader
+ * can keep the whole line bright for the ride instead (rides.leader_trackline_mode 'keep').
  *
  * Pure, so it is tested without a phone.
  */
@@ -281,6 +282,27 @@ export function tracklineOn(ride: { leader_trackline?: boolean | null } | null |
 }
 
 /**
+ * The trackline with everything before spot `passed` (TrailTail: the part the whole group has
+ * passed) drawn as old. Crossings are looked for only in the part after it, so a pass the group
+ * has already left behind never fades the line ahead; where the leader came back over that part,
+ * the old line simply runs on to where the fresh pass starts. The two share the spot where they
+ * meet, so the line never shows a gap.
+ */
+export function tracklineWithPassed(points: LatLng[] | null | undefined, passed: number): TracklinePieces {
+  if (!points || points.length < 2) return EMPTY;
+  const cut = Math.max(0, Math.min(Math.floor(passed), points.length - 2));
+  if (!cut) return tracklinePieces(points);
+  const ahead = lastCrossing(points.slice(cut));
+  const from = cut + ahead.from;
+  return {
+    fresh: ridden(points.slice(from)),
+    old: ridden(points.slice(0, from + 1)),
+    freshFrom: from,
+    crossings: ahead.crossings,
+  };
+}
+
+/**
  * `next`, but reusing each piece of `prev` that hasn't changed (same length and same end spots), so
  * a map redraws only the piece that grew. Apple Maps takes a line off and puts it back on any
  * change, so new copies of unchanged pieces on every spot would make the whole line flash.
@@ -308,8 +330,9 @@ export function keepSame(prev: TracklinePieces | null | undefined, next: Trackli
 const sameSpot = (a: LatLng, b: LatLng) => a.lat === b.lat && a.lng === b.lng;
 
 /**
- * How long the line stays: 'clear' takes it off behind the last rider in line (the default),
- * 'keep' keeps the whole line for the ride (how it worked before 5.0).
+ * How the line behind the group looks: 'clear' (the default) draws the part the last rider in line
+ * has passed as an old line, faded and dashed; 'keep' keeps the whole line bright for the ride (how
+ * it worked before 5.0). The stored values keep the names they were first shipped to the server with.
  */
 export type TracklineMode = 'clear' | 'keep';
 
@@ -318,7 +341,7 @@ export function tracklineMode(ride: { leader_trackline_mode?: string | null } | 
   return ride?.leader_trackline_mode === 'keep' ? 'keep' : 'clear';
 }
 
-/** This much line stays behind the last rider, so the line visibly runs up to their dot. */
+/** This much line stays bright behind the last rider, so the bright line visibly runs up to their dot. */
 export const TRACKLINE_TAIL_KEEP_M = 60;
 /**
  * A rider whose last spot is older than this (they closed the app, went home without leaving the
@@ -334,7 +357,7 @@ export const TRACKLINE_TAIL_JITTER_M = 50;
 export type TailRider = { id: string; at: LatLng | null; atMs: number | null };
 
 /**
- * Where the line clears to: remembers how far along the leader's trail each rider behind the
+ * Where the line turns old: remembers how far along the leader's trail each rider behind the
  * leader has got, and gives the first trail spot still to draw, just behind the last of them.
  *
  * - Only riders who have been on the leader's trail hold it back. A rider who took another way,
@@ -353,7 +376,7 @@ export class TrailTail {
   private reached: Record<string, number> = {};
   private trailOf: string | null = null;
 
-  /** Index of the first spot of `trail.points` still to draw (0: the whole line). */
+  /** Index of the first spot of `trail.points` still drawn bright (0: the whole line). */
   cut(trail: LeaderTrail | null | undefined, riders: TailRider[], now = Date.now()): number {
     if (!trail || trail.points.length < 2) return 0;
     const key = `${trail.rideId}:${trail.leaderId}`;

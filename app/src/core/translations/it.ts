@@ -3971,12 +3971,7 @@ const dict: Record<string, string> = {
   "The organizer can’t be removed.": "L’organizzatore non può essere tolto.",
   "They’re already off the ride.": "Non fa già più parte dell’uscita.",
   "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "Mantenere tutta la traccia non è ancora disponibile. Funzionerà con il prossimo aggiornamento del server.",
-  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "Mostra dove hai guidato sulla mappa di ogni pilota. Si cancella quando l’ultimo della fila è passato.",
   "Trackline Behind the Group": "Traccia dietro il gruppo",
-  "The whole line stays on the map for the ride.": "Tutta la traccia resta sulla mappa per l’uscita.",
-  "Clears behind the last rider, so old passes don’t confuse anyone.": "Si cancella dietro l’ultimo pilota, così i vecchi passaggi non confondono nessuno.",
-  "Disappearing": "A scomparsa",
-  "Permanent": "Permanente",
   "Create a group ride or an event": "Crea un’uscita di gruppo o un evento",
   "Places": "Posti",
   "{name} is live. Back to Your Ride": "{name} è in corso. Torna alla tua uscita",
@@ -4111,6 +4106,11 @@ const dict: Record<string, string> = {
   "Plan and Privacy": "Piano e Privacy",
   "Full Map, Directions, Add Waypoint and End Ride for Everyone": "Mappa Intera, Indicazioni, Aggiungi Punto e Termina l’uscita per tutti",
   "Ride over? Ends it for the whole group and closes Group Ride. Asks first": "Uscita finita? La termina per tutto il gruppo e chiude Uscita di gruppo. Chiede prima",
+  "Shows where you’ve led on every rider’s map. It fades once the last rider in line has passed.": "Mostra dove hai guidato sulla mappa di ogni pilota. Sbiadisce quando l’ultimo della fila è passato.",
+  "The whole line stays bright for the ride.": "Tutta la traccia resta brillante per l’uscita.",
+  "Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.": "Diventa sbiadita e tratteggiata quando passa l’ultimo pilota: non sembra mai la strada da seguire, ma puoi seguirla per tornare indietro.",
+  "Faded": "Sbiadita",
+  "Bright": "Brillante",
 };
 
 export default dict;

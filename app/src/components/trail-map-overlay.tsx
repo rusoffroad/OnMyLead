@@ -673,14 +673,14 @@ export type TracklineSwitch = {
   on: boolean;
   busy?: boolean;
   onChange: (on: boolean) => void;
-  /** 'clear': the line disappears once the last rider in line has passed it; 'keep': it stays for the ride. */
+  /** 'clear': the line turns old (faded, dashed) once the last rider in line has passed it; 'keep': it stays bright for the ride. */
   mode?: 'clear' | 'keep';
   onMode?: (mode: 'clear' | 'keep') => void;
 };
 
 const TRACKLINE_MODES: { id: 'clear' | 'keep'; name: string }[] = [
-  { id: 'clear', name: 'Disappearing' },
-  { id: 'keep', name: 'Permanent' },
+  { id: 'clear', name: 'Faded' },
+  { id: 'keep', name: 'Bright' },
 ];
 
 /**
@@ -713,7 +713,7 @@ function TracklineRow({ sw }: { sw: TracklineSwitch }) {
           <Text style={[styles.featureName, !sw.on && { color: Colors.textSecondary }]} numberOfLines={1}>{sw.on ? tr('On for Everyone') : tr('Off for Everyone')}</Text>
           <Text style={styles.featureDetail} numberOfLines={3}>
             {sw.on && sw.onMode && sw.mode !== 'keep'
-              ? tr('Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.')
+              ? tr('Shows where you’ve led on every rider’s map. It fades once the last rider in line has passed.')
               : tr('Shows where you’ve led on every rider’s map. Cross back over it and the older pass fades.')}
           </Text>
         </View>
@@ -734,7 +734,7 @@ function TracklineRow({ sw }: { sw: TracklineSwitch }) {
           <View style={{ flex: 1, gap: 1 }}>
             <Text style={styles.switchName}>{tr('Trackline Behind the Group')}</Text>
             <Text style={styles.switchDetail}>
-              {sw.mode === 'keep' ? tr('The whole line stays on the map for the ride.') : tr('Clears behind the last rider, so old passes don’t confuse anyone.')}
+              {sw.mode === 'keep' ? tr('The whole line stays bright for the ride.') : tr('Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.')}
             </Text>
           </View>
           <View style={styles.seg} accessibilityRole="radiogroup" accessibilityLabel={tr('Trackline Behind the Group')}>

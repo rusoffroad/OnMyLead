@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { extendTrail, type LeaderTrail } from '../freeride';
 import type { LatLng } from '../geo';
 import {
-  keepSame, lastCrossing, ridden, TRACKLINE_BREAK_M, TRACKLINE_TAIL_KEEP_M, TRACKLINE_TAIL_STALE_MS, TrailTail, tracklineError, tracklineMode, tracklineOn, tracklinePieces,
+  keepSame, lastCrossing, ridden, TRACKLINE_BREAK_M, TRACKLINE_TAIL_KEEP_M, TRACKLINE_TAIL_STALE_MS, TrailTail, tracklineError, tracklineWithPassed, tracklineMode, tracklineOn, tracklinePieces,
 } from '../leader-trackline';
 import { cumulativeM } from '../route';
 
@@ -286,5 +286,54 @@ describe('clearing behind the group (TrailTail)', () => {
     let other: LeaderTrail | null = null;
     for (const p of path([[0, 100], [3000, 100]])) other = extendTrail(other, 'ride', 'lead2', p, NOW);
     expect(tail.cut(other!, [rider('lead2', at(3000, 100)), rider('a', at(5000, 5000))], NOW)).toBe(0);
+  });
+});
+
+describe('the part behind the group drawn as old (tracklineWithPassed)', () => {
+  it('draws everything before the passed spot faded and the rest fresh, sharing the spot where they meet', () => {
+    const pts = trail(path([[0, 0], [3000, 0]]));
+    const cut = 40;
+    const t = tracklineWithPassed(pts, cut);
+    expect(t.old).toHaveLength(1);
+    expect(t.old[0]).toEqual(pts.slice(0, cut + 1));
+    expect(t.fresh).toHaveLength(1);
+    expect(t.fresh[0]).toEqual(pts.slice(cut));
+    expect(t.freshFrom).toBe(cut);
+  });
+
+  it('with nothing passed it is the plain trackline', () => {
+    const pts = trail(path([[0, 0], [1500, 0], [1500, 8], [0, 8]]));
+    expect(tracklineWithPassed(pts, 0)).toEqual(tracklinePieces(pts));
+    expect(tracklineWithPassed(null, 5)).toEqual(tracklinePieces(null));
+  });
+
+  it('keeps the newest piece fresh even when everything else is passed', () => {
+    const pts = trail(path([[0, 0], [1000, 0]]));
+    const t = tracklineWithPassed(pts, 10_000);
+    expect(t.fresh[0]).toEqual(pts.slice(-2));
+    expect(t.old[0]).toHaveLength(pts.length - 1);
+  });
+
+  it('the leader heading back out over the passed line: old runs on to where the fresh pass starts', () => {
+    // Out 1.5 km and back 1 km; the group has passed the first 1.2 km of the way out.
+    const pts = trail(path([[0, 0], [1500, 0], [1500, 8], [500, 8]]));
+    const cum = cumulativeM(pts);
+    const cut = cum.findIndex((m) => m >= 1200);
+    const t = tracklineWithPassed(pts, cut);
+    // The fresh line is the way back only, and the whole way out reads as old.
+    expect(t.freshFrom).toBeGreaterThan(cut);
+    expect(cum[t.freshFrom]).toBeGreaterThan(1400);
+    expect(t.old.flat().length).toBe(t.freshFrom + 1);
+    expect(t.fresh[0][0]).toEqual(t.old[t.old.length - 1].at(-1));
+  });
+
+  it('a crossing in the part the group already passed never fades the line ahead', () => {
+    // A small loop back over the start early on, then a long straight run.
+    const pts = trail(path([[0, 0], [300, 0], [300, 300], [-100, 300], [-100, 150], [3000, 150]]));
+    const cum = cumulativeM(pts);
+    const cut = cum.findIndex((m) => m >= 1600);
+    const t = tracklineWithPassed(pts, cut);
+    expect(t.freshFrom).toBe(cut);
+    expect(t.crossings).toBe(0);
   });
 });
