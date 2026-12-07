@@ -21,6 +21,8 @@ sources:
 related: [join-a-ride, create-a-ride, place-search, approvals-and-waitlist, scout]
 keywords: [find, search, discover, browse, near me, nearby, local rides, by state, public rides, map]
 screenshots:
+  - file: find-5.webp
+    shows: app/src/app/(tabs)/find.tsx
   - file: find.webp
     shows: app/src/app/(tabs)/find.tsx
 ---
@@ -41,7 +43,13 @@ From 5.0 the **Rides** tab is where you find somewhere to ride. A switch at the 
 :::
 
 
+:::until 5.0
 ![Find a Ride, near you or by state](/help/img/find.webp)
+:::
+
+:::release 5.0
+![The 5.0 Rides tab: Group Rides, Events and Places, with Rides Near You on a map](/help/img/find-5.webp)
+:::
 
 :::release 2.1
 :::until 3.0

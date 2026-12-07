@@ -33,6 +33,9 @@ sources:
   - supabase/migrations/20261102300000_home_feed.sql
 related: [scout, join-a-ride, create-a-ride, find-a-ride, navigation-mode, riding-groups, friends, follow-leaders, badges-and-ranks, use-onmylead-on-a-tablet]
 keywords: [where did out riding now go, riding status, available to ride, availability, create button, group ride or event, you tab, events tab moved, where did events go, where did places to ride go, where are my badges, back to my ride, get back to my ride, your ride bar, return to ride mode, places to ride, create a ride, one screen, home, starlink card, starlink on home, customize home, reorder home, hide sections, out riding now, up next, ride solo, home screen, rides tab, main screen, feed, activity, customize feed, who sees my activity, toolkit, public rides near me, distance, radius, 500 miles, rides left, unlimited, your group]
+screenshots:
+  - file: home-5.webp
+    shows: app/src/app/(tabs)/index.tsx
 ---
 
 :::release 3.0
@@ -146,6 +149,8 @@ When you're signed in at onmylead.com, **Home** is the same home screen.
 :::
 :::release 5.0
 **Home** is the first tab. It's built around the three things riders open the app for: joining a ride, riding, and creating a ride or event. Everything else is one tap away in the tabs.
+
+![The 5.0 Home: Join a Ride with a three-word code, the Solo Ride and Create Group Ride tiles, Riding Status and Up Next](/help/img/home-5.webp)
 
 ## At the Top
 

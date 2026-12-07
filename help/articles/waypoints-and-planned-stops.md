@@ -35,13 +35,21 @@ sources:
 related: [route-builder, leader-sweep-and-tail-gunner, ride-mode, navigation-mode, notification-settings, directions, privacy]
 keywords: [press and hold, long press, tap and hold, waypoint alert, new waypoint notification, map mode waypoint, search, find a place, waypoint, pin, marker, symbol, icon, camp, fuel stop, lunch stop, hazard, viewpoint, parking, gate, trailhead, water crossing, food, restroom, first aid, repair, photo spot, color blind, planned stop, stops]
 screenshots:
+  - file: waypoints-5.webp
+    shows: app/src/app/ride/[id]/waypoints.tsx
   - file: waypoints.webp
     shows: app/src/app/ride/[id]/waypoints.tsx
 ---
 
 Waypoints are named spots you drop on a ride's map, such as camp, fuel, water, a viewpoint, a hazard or parking. Your own waypoints are only for you. The ride's leader can also share waypoints with everyone on the ride, and plan numbered stops the whole group will make.
 
+:::until 5.0
 ![Planned stops and waypoints on a ride](/help/img/waypoints.webp)
+:::
+
+:::release 5.0
+![The ride waypoints map with the route, numbered planned stops and waypoints](/help/img/waypoints-5.webp)
+:::
 
 Waypoints are never public. Shared ones and planned stops show only to riders on that ride.
 
