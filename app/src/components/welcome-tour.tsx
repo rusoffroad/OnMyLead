@@ -13,6 +13,7 @@ import { t, tx } from '@/lib/i18n';
 import { useTourFlags } from '@/lib/welcome-tour';
 import { useFlag } from '@/lib/app-settings';
 
+const WHATS_NEW_IMAGE = require('../../assets/images/tour/whats-new.jpg');
 const IMAGES: Record<TourImage, number> = {
   welcome: require('../../assets/images/tour/welcome.jpg'),
   join: require('../../assets/images/tour/join.jpg'),
@@ -106,7 +107,8 @@ export function TourPager({ mode: start, onClose }: { mode: TourMode; onClose: (
   }, [nav, onClose]);
 
   const card = cards[i];
-  const image = mode === 'news' ? IMAGES.welcome : IMAGES[card.image];
+  // What's New shows today's Home (5.0); the tour's first card keeps its own picture.
+  const image = mode === 'news' ? WHATS_NEW_IMAGE : IMAGES[card.image];
 
   const words =
     mode === 'news' ? (
