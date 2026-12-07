@@ -906,8 +906,9 @@ export default function RideMode() {
   if (trailLeaderId && trailLeaderId !== trailLeader) setTrailLeader(trailLeaderId);
   const trailLeaderAt = trailLeaderId ? spotOf(trailLeaderId) : null;
   const leaderTrail = useLeaderTrail(id, trailLeaderId, trailLeaderAt, keepsTrail);
-  // By default the line clears once the last rider in line has passed it, so coming back over
-  // ground the ride already covered shows no old line; the leader can keep it all for the ride.
+  // By default the part the last rider in line has passed is drawn as an old line (faded, dashed),
+  // so coming back over ground the ride already covered never looks like the way ahead, and the
+  // leader can still follow it back out; the leader can keep it all bright for the ride.
   const keepTrackline = tracklineMode(ride) === 'keep';
   const [trailTail] = useState(() => new TrailTail());
   // Worked out again when a spot or the trail changes, not on every tick of the screen's clock (a

@@ -3971,12 +3971,7 @@ const dict: Record<string, string> = {
   "The organizer can’t be removed.": "不能移除组织者。",
   "They’re already off the ride.": "对方已经不在这次骑行中。",
   "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "保留完整轨迹线暂不可用。下次服务器更新后即可使用。",
-  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "在每位骑手的地图上显示你带过的路线。队伍最后一名骑手经过后即消失。",
   "Trackline Behind the Group": "队伍后方的轨迹线",
-  "The whole line stays on the map for the ride.": "整条线在本次骑行中一直留在地图上。",
-  "Clears behind the last rider, so old passes don’t confuse anyone.": "在最后一名骑手身后消失，旧的路线不会让人困惑。",
-  "Disappearing": "消失",
-  "Permanent": "保留",
   "Create a group ride or an event": "创建群组骑行或活动",
   "Places": "地点",
   "{name} is live. Back to Your Ride": "{name} 正在进行。返回你的骑行",
@@ -4111,6 +4106,11 @@ const dict: Record<string, string> = {
   "Plan and Privacy": "订阅与隐私",
   "Full Map, Directions, Add Waypoint and End Ride for Everyone": "全屏地图、导航、添加路点和为所有人结束骑行",
   "Ride over? Ends it for the whole group and closes Group Ride. Asks first": "骑行结束了？为整个小组结束并关闭群组骑行。会先确认",
+  "Shows where you’ve led on every rider’s map. It fades once the last rider in line has passed.": "在每位骑手的地图上显示你带过的路线。队伍最后一名骑手经过后变淡。",
+  "The whole line stays bright for the ride.": "整条线在本次骑行中保持醒目。",
+  "Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.": "最后一名骑手经过后变成淡色虚线，不会被误认为前方的路，但仍可沿它返回。",
+  "Faded": "变淡",
+  "Bright": "醒目",
 };
 
 export default dict;

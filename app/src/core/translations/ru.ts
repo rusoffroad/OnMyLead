@@ -3971,12 +3971,7 @@ const dict: Record<string, string> = {
   "The organizer can’t be removed.": "Организатора нельзя убрать.",
   "They’re already off the ride.": "Этот участник уже не в поездке.",
   "Keeping the whole trackline isn’t switched on yet. It starts working with the next server update.": "Сохранение всего следа пока недоступно. Заработает со следующим обновлением сервера.",
-  "Shows where you’ve led on every rider’s map. It clears once the last rider in line has passed.": "Показывает на карте каждого участника, где вы вели группу. Исчезает, когда проедет последний в колонне.",
   "Trackline Behind the Group": "След за группой",
-  "The whole line stays on the map for the ride.": "Весь след остаётся на карте до конца поездки.",
-  "Clears behind the last rider, so old passes don’t confuse anyone.": "Исчезает за последним участником, чтобы старые проезды никого не путали.",
-  "Disappearing": "Исчезающий",
-  "Permanent": "Постоянный",
   "Create a group ride or an event": "Создать групповую поездку или событие",
   "Places": "Места",
   "{name} is live. Back to Your Ride": "{name} уже идёт. Вернуться к поездке",
@@ -4111,6 +4106,11 @@ const dict: Record<string, string> = {
   "Plan and Privacy": "Подписка и Конфиденциальность",
   "Full Map, Directions, Add Waypoint and End Ride for Everyone": "Полная Карта, Маршрут, Добавить Точку и Завершить поездку для всех",
   "Ride over? Ends it for the whole group and closes Group Ride. Asks first": "Поездка окончена? Завершает её для всей группы и закрывает групповую поездку. Сначала спросит",
+  "Shows where you’ve led on every rider’s map. It fades once the last rider in line has passed.": "Показывает на карте каждого участника, где вы вели группу. Бледнеет, когда проедет последний в колонне.",
+  "The whole line stays bright for the ride.": "Весь след остаётся ярким до конца поездки.",
+  "Turns faded and dashed once the last rider has passed, so it never looks like the way ahead but you can still follow it back out.": "Становится бледным и пунктирным, когда проедет последний участник: он не похож на путь вперёд, но по нему можно вернуться.",
+  "Faded": "Бледный",
+  "Bright": "Яркий",
 };
 
 export default dict;

@@ -18,7 +18,7 @@ sources:
   - supabase/migrations/20261206600000_leader_trackline_mode.sql
   - app/src/app/ride/[id]/live.tsx
 related: [ride-mode, leader-sweep-and-tail-gunner, map-layers, privacy]
-keywords: [trackline, track line, trail line, breadcrumb, leader line, leader path, where did the leader go, follow the leader, blue line, faded line, dashed line, double back, crossing, disappearing, permanent, clear the line, last rider, old line]
+keywords: [trackline, track line, trail line, breadcrumb, leader line, leader path, where did the leader go, follow the leader, blue line, faded line, dashed line, double back, fade behind group, crossing, disappearing, permanent, clear the line, last rider, old line]
 ---
 
 In Ride Mode, a line follows behind the leader on every rider's map, in the same blue as the leader's dot. It shows exactly where the leader rode, so at a fork, a wash or a faint two-track you can see which way they went.
@@ -26,14 +26,14 @@ In Ride Mode, a line follows behind the leader on every rider's map, in the same
 The line starts when you open Ride Mode and grows as the leader moves. The leader sees it on their own map too.
 
 :::release 5.0
-## The Line Clears Behind the Group
+## The Line Fades Behind the Group
 
-The line disappears once the last rider in line has passed it. It always reaches back to just behind the last rider's dot, so everyone in the group still has the leader's line ahead of them, and when the ride comes back over ground it already covered there's no old line to confuse anyone.
+Once the last rider in line has passed a part of the line, that part turns faded, thinner and dashed, the same look as an older pass. It stays on the map, so the leader can still follow it back out, but it never looks like the way ahead. The bright solid line always reaches back to just behind the last rider's dot, so everyone in the group still has the leader's fresh line in front of them.
 
-- Only riders who have ridden on the leader's line hold it back. A rider who went another way doesn't.
-- A rider who leaves the ride, or whose phone hasn't shared a spot for 15 minutes (the app closed, or they headed home without leaving the ride), stops holding it back. If they share a spot again, the line comes back behind them.
-- Until anyone else is on the line, for example while the group is still at the meeting spot, the whole line stays.
-- The leader can keep the whole line for the ride instead: see **Disappearing or Permanent** below.
+- Only riders who have ridden on the leader's line hold the bright line back. A rider who went another way doesn't.
+- A rider who leaves the ride, or whose phone hasn't shared a spot for 15 minutes (the app closed, or they headed home without leaving the ride), stops holding it back. If they share a spot again, the line turns bright again behind them.
+- Until anyone else is on the line, for example while the group is still at the meeting spot, the whole line stays bright.
+- The leader can keep the whole line bright for the ride instead: see **Faded or Bright** below.
 :::
 
 ## When the Leader Crosses Their Own Line
@@ -50,12 +50,12 @@ The line is on for every ride unless the leader turns it off. Turning it off hid
 2. Under **Leader Trackline**, tap the row to switch between **On for Everyone** and **Off for Everyone**.
 
 :::release 5.0
-### Disappearing or Permanent
+### Faded or Bright
 
-With the line on, **Trackline Behind the Group** under it picks how long the line stays, for everyone on the ride:
+With the line on, **Trackline Behind the Group** under it picks how the line behind the group looks, for everyone on the ride:
 
-- **Disappearing** (the default): the line clears once the last rider in line has passed it.
-- **Permanent**: the whole line stays on the map for the ride.
+- **Faded** (the default): the part the last rider in line has passed turns faded and dashed.
+- **Bright**: the whole line stays bright for the ride. It still fades where the leader crosses back over it.
 :::
 
 The switch shows for the leader and the ride's organizers. If nobody has the Leader role, the organizer leads. Riders see the line but not the switch. With no signal the switch can't save; try again when you have service.
