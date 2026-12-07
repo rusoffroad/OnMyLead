@@ -227,3 +227,10 @@ export const SHOWCASE_REMOVE_RIDER: boolean = false;
  * is in :::release 5.0 blocks).
  */
 export const SHOWCASE_PASS_LEAD: boolean = false;
+
+/**
+ * Riding Availability on Home (Chris 2026-12-07): Available to Ride until a time you pick or Always
+ * On, seen by friends and riders you know. Off until 5.0 is live in both stores; then flip on (help
+ * text is in :::release 5.0 blocks).
+ */
+export const SHOWCASE_RIDING_STATUS: boolean = false;
