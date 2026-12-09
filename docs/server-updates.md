@@ -54,6 +54,9 @@ Fewer emails: GitHub Settings → Notifications → Actions → "Only notify for
 
 ## When something goes wrong
 
+- Servers down (app or Admin Dashboard timing out): see `docs/server-monitor.md`; the Server
+  monitor alerts Chris and restarts Supabase by itself.
+
 - The run's log says which step failed; nothing after it ran. Re-run the job after a fix.
 - Website didn't switch: the run prints the server's last try from
   https://onmylead.com/deploy-status.json (time, build, result, error, free disk). The full log is
