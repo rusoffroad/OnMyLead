@@ -92,6 +92,13 @@ jobs:
       - name: Sign-in session settings (read only)
         run: bash supabase/auth/check-sessions.sh
 
+      - name: Server monitor restart key
+        # The every-minute monitor (supabase/functions/server-alert) restarts Supabase by itself only
+        # while the repo variable MONITOR_AUTO_RESTART is on (Chris's choice, docs/server-monitor.md).
+        env:
+          AUTO_RESTART: ${{ vars.MONITOR_AUTO_RESTART }}
+        run: bash .github/scripts/server-monitor-key.sh
+
       - name: Database migrations
         if: needs.plan.outputs.migrations == 'true'
         run: |
