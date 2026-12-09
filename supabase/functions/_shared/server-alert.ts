@@ -40,7 +40,7 @@ export function serverAlertMessage(a: ServerAlertInput, at: Date = new Date()) {
       `Down since about ${when}: ${failing}.`,
       a.details || '',
       'Riders can\'t load rides or sign in, and the Admin Dashboard says "Network request timed out".',
-      'If the data service is still down on the next check (5 to 15 minutes), the monitor restarts Supabase by itself.',
+      'If the data service is still down after about 10 minutes, the monitor restarts Supabase by itself.',
     ]
     : a.state === 'up' ? [`Back up at ${when}. Every check passes again.`]
     : a.state === 'restarted' ? [`The monitor restarted the Supabase project at ${when}. It takes about 5 minutes to come back; you'll get a "back up" alert when it does.`]
@@ -60,4 +60,56 @@ export function sameToken(a: string, b: string): boolean {
   let d = 0;
   for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return d === 0;
+}
+
+// ------------------------------------------------------------------ every-minute check (pg_cron)
+// pg_cron calls server-alert with {"action":"check"} every minute (server_monitor_tick(), migration
+// 20261209100000). Supabase's scheduler kept running during the 2026-12-09 freeze, unlike GitHub's
+// schedule for this repo (hours late). State lives in server_monitor_state (one row), read and
+// written over a direct database connection, so it works while the data API is frozen.
+
+export interface MonitorState {
+  failStreak: number; // checks in a row with something failing
+  okStreak: number; // checks in a row with everything passing
+  alerted: boolean; // a "down" alert went out and no "up" yet
+  downSince: string | null; // ISO time of the first failing check of this outage
+  lastRestart: string | null; // ISO time of the last automatic restart
+}
+
+export const EMPTY_STATE: MonitorState = { failStreak: 0, okStreak: 0, alerted: false, downSince: null, lastRestart: null };
+
+/** Checks in a row before alerting (about 3 minutes), and before saying it's back. */
+export const DOWN_AFTER = 3;
+export const UP_AFTER = 2;
+/** Minutes down before an automatic restart, and the least time between two restarts. */
+export const RESTART_AFTER_MIN = 10;
+export const RESTART_GAP_MIN = 60;
+
+export type MonitorAction = 'alert_down' | 'alert_up' | 'restart';
+
+/** Supabase-side checks a project restart can fix (not the website server). */
+export const restartFixes = (failing: string[]) => failing.some((f) => f === 'Data API' || f === 'Sign-in');
+
+export function nextMonitorState(prev: MonitorState, failing: string[], now: Date, autoRestart: boolean): { state: MonitorState; actions: MonitorAction[] } {
+  const actions: MonitorAction[] = [];
+  if (!failing.length) {
+    const okStreak = prev.okStreak + 1;
+    if (prev.alerted && okStreak >= UP_AFTER) {
+      actions.push('alert_up');
+      return { state: { ...EMPTY_STATE, lastRestart: prev.lastRestart }, actions };
+    }
+    return { state: { ...prev, okStreak, failStreak: prev.alerted ? prev.failStreak : 0, downSince: prev.alerted ? prev.downSince : null }, actions };
+  }
+  const state: MonitorState = { ...prev, okStreak: 0, failStreak: prev.failStreak + 1, downSince: prev.downSince ?? now.toISOString() };
+  if (!state.alerted && state.failStreak >= DOWN_AFTER) {
+    state.alerted = true;
+    actions.push('alert_down');
+  }
+  const downMin = (now.getTime() - Date.parse(state.downSince!)) / 60_000;
+  const sinceRestart = state.lastRestart ? (now.getTime() - Date.parse(state.lastRestart)) / 60_000 : Infinity;
+  if (autoRestart && state.alerted && restartFixes(failing) && downMin >= RESTART_AFTER_MIN && sinceRestart >= RESTART_GAP_MIN) {
+    state.lastRestart = now.toISOString();
+    actions.push('restart');
+  }
+  return { state, actions };
 }

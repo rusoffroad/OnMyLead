@@ -1,24 +1,24 @@
-# Watches the live OnMyLead servers every 5 minutes and tells Chris when one goes down and when it
-# comes back (Chris 2026-12-09, after the data API froze: "add a monitor to tell me when they go
-# down in the future"). docs/server-monitor.md has the details.
+# Backup for the Server monitor (docs/server-monitor.md). The main monitor runs every minute inside
+# Supabase (pg_cron -> server-alert Edge Function, migration 20261209100000) and emails Chris. This
+# workflow covers the case where Supabase as a whole is down, and sends test alerts. GitHub's
+# schedule for this repo runs late (hours on 2026-12-09), so it is hourly and only a backup.
 #
 # Checks (each tried 3 times, 30 s apart, before it counts as down):
 #   - Data API: the app's first call, POST /rest/v1/rpc/public_app_settings (Supabase PostgREST).
 #   - Sign-in: GET /auth/v1/health (Supabase Auth).
 #   - Website: https://onmylead.com/ and https://onmylead.com/admin.
 #
-# Down: emails Chris and sends a Basecamp push (server-alert Edge Function, the same channels as the
-# Pro signup alerts), and opens one GitHub issue labelled `server-down` that @-mentions him as a
-# backup. Still down: nothing new. Back up: alerts again and closes that issue.
-# Repo variable MONITOR_AUTO_RESTART = on: when the data API or sign-in is still down on the next
-# check after the issue opened (about 5 to 15 minutes), it restarts the Supabase project through
-# the Management API, at most once an hour, and says so on the issue.
+# Down: opens one GitHub issue labelled `server-down` that @-mentions Chris (the email comes from the
+# every-minute monitor). Back up: closes that issue. Repo variable MONITOR_AUTO_RESTART = on: when the
+# data API or sign-in is still down on the next run after the issue opened, it restarts the Supabase
+# project through the Management API, at most once an hour, and says so on the issue.
+# Run workflow -> simulate down/up sends a test email and push through the server-alert function.
 name: Server monitor
 
 on:
   schedule:
     # Off the top of the hour: GitHub drops scheduled runs most often at :00 under load.
-    - cron: '2-59/5 * * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       simulate:
@@ -72,12 +72,12 @@ jobs:
           AUTO_RESTART: ${{ vars.MONITOR_AUTO_RESTART }}
         run: bash .github/scripts/server-monitor-report.sh
 
-  # Email + Basecamp push through the server-alert Edge Function (works while the data API is
-  # frozen); the GitHub issue above is the backup.
+  # Test email + Basecamp push through the server-alert Edge Function. Real outages are emailed by the
+  # every-minute monitor inside Supabase, so they aren't sent twice.
   notify:
     name: Alert Chris
     needs: check
-    if: needs.check.outputs.notify != ''
+    if: needs.check.outputs.notify == 'test'
     runs-on: ubuntu-latest
     environment: production
     timeout-minutes: 5

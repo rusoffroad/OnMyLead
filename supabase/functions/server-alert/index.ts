@@ -1,36 +1,45 @@
-// Delivers the Server monitor's alerts to Chris through the same channels as the Pro signup alerts:
-// a Resend email and the Basecamp push webhook (docs/server-monitor.md). Called only by
-// .github/workflows/server-monitor.yml when a server goes down, comes back, is restarted
-// automatically, or for a test. It runs on Supabase's Edge Functions, which kept working when the
-// data API froze on 2026-12-09; the GitHub issue that @-mentions Chris is the backup when all of
-// Supabase is down.
+// The Server monitor (docs/server-monitor.md). Two ways in:
 //
-// Body: {"state":"down"|"up"|"restarted"|"test","failing":"Data API","details":"- ...","issueUrl":"https://github.com/..."}
-// Auth: header x-monitor-token must equal the SERVER_MONITOR_TOKEN secret. The workflow derives the
-// token from its own Supabase access token and sets the secret through the Management API, so no
-// person ever copies it.
+// 1. {"action":"check"} every minute from pg_cron (server_monitor_tick(), migration 20261209100000),
+//    with the x-onmylead-push-secret header (PUSH_WEBHOOK_SECRET, the same Vault secret as ride chat
+//    push and the web events finder). It checks the data API, sign-in, onmylead.com and /admin,
+//    keeps its state in server_monitor_state over a direct database connection (so it works while
+//    the data API is frozen), and on a change alerts Chris and, after 10 minutes of a data API or
+//    sign-in outage, restarts the Supabase project (at most once an hour). Supabase's scheduler kept
+//    running during the 2026-12-09 freeze; GitHub's schedule for this repo runs hours late.
+// 2. {"state":"down"|"up"|"restarted"|"test",...} from .github/workflows/server-monitor.yml (the
+//    backup for when all of Supabase is down, and the way to send a test), with header
+//    x-monitor-token = SERVER_MONITOR_TOKEN (the workflow derives it from its Supabase access token
+//    and sets the secret itself, so nobody copies it).
+//
+// Alerts go through the Pro signup alert channels: a Resend email and the Basecamp push webhook.
 //
 // Deploy:  supabase functions deploy server-alert --no-verify-jwt
-// Secrets: SERVER_MONITOR_TOKEN   set by the workflow (above)
+// Secrets: PUSH_WEBHOOK_SECRET, SERVER_MONITOR_TOKEN (both above)
+//          MONITOR_MANAGEMENT_TOKEN  Supabase access token for the automatic restart; set by the
+//                                    Update server workflow from its own token. Without it: alerts only.
 //          RESEND_API_KEY, PRO_ALERTS_TO (else CONTACT_TO), EMAIL_FROM   as for the Pro alerts
 //          PRO_ALERTS_WEBHOOK, PRO_ALERTS_WEBHOOK_TOKEN                  Basecamp push, as for the Pro alerts
-import { parseServerAlert, sameToken, serverAlertMessage } from '../_shared/server-alert.ts';
+// SUPABASE_URL and SUPABASE_DB_URL are provided by Supabase.
+import postgres from 'npm:postgres@3.4.5';
+
+import {
+  EMPTY_STATE, nextMonitorState, parseServerAlert, sameToken, serverAlertMessage,
+  type MonitorState, type ServerAlertInput,
+} from '../_shared/server-alert.ts';
 
 const env = (k: string) => Deno.env.get(k) ?? '';
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
-Deno.serve(async (req) => {
-  if (req.method !== 'POST') return json(405, { error: 'POST only' });
-  if (!sameToken(req.headers.get('x-monitor-token') ?? '', env('SERVER_MONITOR_TOKEN'))) return json(401, { error: 'bad token' });
-  const alert = parseServerAlert(await req.json().catch(() => null));
-  if (!alert) return json(400, { error: 'bad body' });
+// The same public key the website ships with: it can only do what a signed-out visitor can.
+const PUBLISHABLE_KEY = 'sb_publishable_RvOJ7J3hFqBhP4CBJuXYow_OzCJ3zV3';
 
-  const msg = serverAlertMessage(alert);
+async function deliver(alert: ServerAlertInput, at?: Date) {
+  const msg = serverAlertMessage(alert, at);
   const key = env('RESEND_API_KEY');
   const to = (env('PRO_ALERTS_TO') || env('CONTACT_TO')).split(',').map((s) => s.trim()).filter(Boolean);
   const hook = env('PRO_ALERTS_WEBHOOK');
-
   const [email, push] = await Promise.all([
     key && to.length
       ? fetch('https://api.resend.com/emails', {
@@ -38,7 +47,7 @@ Deno.serve(async (req) => {
           headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
           body: JSON.stringify({ from: env('EMAIL_FROM') || 'OnMyLead <rides@onmylead.com>', to, subject: msg.subject, text: msg.text }),
           signal: AbortSignal.timeout(10_000),
-        }).then(async (r) => (r.ok ? 'sent' : `failed ${r.status}`), (e) => `failed ${e}`)
+        }).then((r) => (r.ok ? 'sent' : `failed ${r.status}`), (e) => `failed ${e}`)
       : Promise.resolve('not set up'),
     hook.startsWith('https://')
       ? fetch(hook, {
@@ -51,5 +60,88 @@ Deno.serve(async (req) => {
   ]);
   const delivered = email === 'sent' || push === 'sent';
   if (!delivered) console.error('Server alert not delivered', { email, push });
-  return json(delivered ? 200 : 502, { email, push });
+  return { delivered, email, push };
+}
+
+/** One try per check, 12 s each, all at once. Returns the names that failed, with details. */
+async function probe() {
+  const base = env('SUPABASE_URL');
+  const checks: [string, string, RequestInit][] = [
+    ['Data API', `${base}/rest/v1/rpc/public_app_settings`, { method: 'POST', body: '{}' }],
+    ['Sign-in', `${base}/auth/v1/health`, { method: 'GET' }],
+    ['Website', 'https://onmylead.com/', { method: 'GET' }],
+    ['Admin Dashboard page', 'https://onmylead.com/admin', { method: 'GET' }],
+  ];
+  const results = await Promise.all(checks.map(async ([name, url, init]) => {
+    try {
+      const r = await fetch(url, {
+        ...init,
+        headers: { apikey: PUBLISHABLE_KEY, 'content-type': 'application/json' },
+        signal: AbortSignal.timeout(12_000),
+      });
+      await r.body?.cancel();
+      return r.ok ? null : `${name}: ${r.status}`;
+    } catch {
+      return `${name}: no answer in 12 s`;
+    }
+  }));
+  const details = results.filter((x): x is string => !!x);
+  return { failing: details.map((d) => d.split(':')[0]), details };
+}
+
+async function check() {
+  const sql = postgres(env('SUPABASE_DB_URL'), { max: 1, prepare: false, idle_timeout: 5, connect_timeout: 10 });
+  try {
+    const { failing, details } = await probe();
+    const now = new Date();
+    return await sql.begin(async (tx) => {
+      const [row] = await tx`select state from public.server_monitor_state where id = 1 for update`;
+      const prev: MonitorState = { ...EMPTY_STATE, ...(row?.state ?? {}) };
+      const mgmt = env('MONITOR_MANAGEMENT_TOKEN');
+      const { state, actions } = nextMonitorState(prev, failing, now, !!mgmt);
+      const sent: Record<string, unknown> = {};
+      for (const a of actions) {
+        if (a === 'alert_down') {
+          sent.down = await deliver({ state: 'down', failing: failing.join(', '), details: details.map((d) => `- ${d}`).join('\n') }, new Date(state.downSince!));
+        } else if (a === 'alert_up') {
+          sent.up = await deliver({ state: 'up' }, now);
+        } else if (a === 'restart') {
+          const ref = new URL(env('SUPABASE_URL')).hostname.split('.')[0];
+          const r = await fetch(`https://api.supabase.com/v1/projects/${ref}/restart`, {
+            method: 'POST', headers: { authorization: `Bearer ${mgmt}` }, signal: AbortSignal.timeout(30_000),
+          }).then((x) => x.status, () => 0);
+          sent.restart = r;
+          if (r === 200 || r === 201) sent.restarted = await deliver({ state: 'restarted' }, now);
+          else console.error('Automatic restart refused', r);
+        }
+      }
+      await tx`insert into public.server_monitor_state (id, state, checked_at) values (1, ${tx.json(state as never)}, now())
+               on conflict (id) do update set state = excluded.state, checked_at = excluded.checked_at`;
+      return { failing, actions, sent };
+    });
+  } finally {
+    await sql.end({ timeout: 2 });
+  }
+}
+
+Deno.serve(async (req) => {
+  if (req.method !== 'POST') return json(405, { error: 'POST only' });
+  const body = await req.json().catch(() => null);
+
+  if ((body as { action?: string } | null)?.action === 'check') {
+    const secret = env('PUSH_WEBHOOK_SECRET');
+    if (!secret || !sameToken(req.headers.get('x-onmylead-push-secret') ?? '', secret)) return json(401, { error: 'bad secret' });
+    try {
+      return json(200, await check());
+    } catch (e) {
+      console.error('Server monitor check failed', e instanceof Error ? e.message : e);
+      return json(500, { error: 'check failed' });
+    }
+  }
+
+  if (!sameToken(req.headers.get('x-monitor-token') ?? '', env('SERVER_MONITOR_TOKEN'))) return json(401, { error: 'bad token' });
+  const alert = parseServerAlert(body);
+  if (!alert) return json(400, { error: 'bad body' });
+  const r = await deliver(alert);
+  return json(r.delivered ? 200 : 502, { email: r.email, push: r.push });
 });

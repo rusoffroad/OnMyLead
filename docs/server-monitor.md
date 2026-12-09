@@ -1,14 +1,26 @@
 # Server monitor
 
-**Server monitor** (`.github/workflows/server-monitor.yml`) checks the live OnMyLead servers every
-5 minutes and tells Chris when one goes down and when it is back. Added 2026-12-09 after the
-Supabase data API froze (every app request and the Admin Dashboard sign-in timed out with
-"Network request timed out" while the database itself was healthy; a full project restart fixed it).
+The **Server monitor** checks the live OnMyLead servers every minute and tells Chris when one goes
+down and when it is back. Added 2026-12-09 after the Supabase data API froze (every app request and
+the Admin Dashboard sign-in timed out with "Network request timed out" while the database itself was
+healthy; a full project restart fixed it).
+
+## How it runs
+
+- **Every minute, inside Supabase (main):** pg_cron job `onmylead-server-monitor` calls
+  `server_monitor_tick()` (migration `20261209100000_server_monitor.sql`), which posts
+  `{"action":"check"}` through pg_net to the `server-alert` Edge Function with the
+  `x-onmylead-push-secret` header (same Vault secrets as ride chat push and the web events finder).
+  The function runs the checks, keeps its state in `server_monitor_state` over a direct database
+  connection (`SUPABASE_DB_URL`, so it works while the data API is frozen) and decides what to do
+  (`nextMonitorState` in `_shared/server-alert.ts`, deno tests in `server-alert_test.ts`).
+  Supabase's scheduler, Edge Functions and the database kept working during the 2026-12-09 freeze.
+- **Hourly backup, GitHub** (`.github/workflows/server-monitor.yml`): covers Supabase being down as a
+  whole, which the inside monitor can't report. It opens one `server-down` issue that @-mentions
+  `rusoffroad` and closes it when the checks pass. GitHub's schedule for this repo ran hours late on
+  2026-12-09, which is why it is not the main clock. It also sends test alerts.
 
 ## What it checks
-
-Each check is tried 3 times, 30 seconds apart, and only counts as down when all 3 fail
-(`.github/scripts/server-monitor-probe.sh`):
 
 | Check | Request | Catches |
 |---|---|---|
@@ -17,34 +29,31 @@ Each check is tried 3 times, 30 seconds apart, and only counts as down when all 
 | Website | `https://onmylead.com/` | Website server down |
 | Admin Dashboard page | `https://onmylead.com/admin` | Website server down |
 
-It uses only the public key the website already ships with, so it can't change anything.
+The every-minute monitor gives each request 12 seconds and counts a server as down after 3 failed
+minutes in a row, and back up after 2 good minutes. The GitHub backup tries each 3 times, 30 seconds
+apart. Both use only the public key the website already ships with.
 
 ## How Chris hears about it
 
-- **Email and Basecamp push** (the same channels as the Pro signup alerts): the **Alert Chris** job
-  calls the `server-alert` Edge Function, which sends a Resend email to `PRO_ALERTS_TO` (else
-  `CONTACT_TO`) and posts to `PRO_ALERTS_WEBHOOK`. Sent when a server goes down, when it is back
-  up, when the monitor restarts Supabase, and for a test. Edge Functions kept working while the
-  data API was frozen on 2026-12-09. The function only accepts the monitor's token: the job derives
-  it from the production `SUPABASE_ACCESS_TOKEN` and sets it as the function's
-  `SERVER_MONITOR_TOKEN` secret through the Management API the first time it is refused.
-- **Backup, GitHub:** one GitHub issue labelled `server-down`, titled with what failed, that @-mentions
-  `rusoffroad`. GitHub emails it and pushes it to the GitHub app. Later checks that are still down
-  add nothing, so there is one alert per outage.
-- **Back up:** the monitor comments "Back up" and closes the issue.
-- The first test (2026-12-09) showed the GitHub mention lands in Chris's GitHub inbox but its email
-  didn't reach him, which is why email now goes through Resend as well.
-- GitHub's schedule runs every 5 minutes but can start a few minutes late, so an alert usually
-  arrives 5 to 15 minutes after the server goes down.
+- **Email and Basecamp push** (the same channels as the Pro signup alerts): a Resend email to
+  `PRO_ALERTS_TO` (else `CONTACT_TO`) and a post to `PRO_ALERTS_WEBHOOK`, when a server goes down
+  (about 3 minutes in), when it is back, and when the monitor restarts Supabase. One alert per
+  outage. Basecamp answers 400 for `server_*` events until the Basecamp project accepts them.
+- **GitHub issue** from the hourly backup, as above. The first test (2026-12-09) showed GitHub's
+  mention email didn't reach Chris, which is why email goes through Resend.
 
 ## Automatic restart
 
-Chris chose (2026-12-09) "Alert me and auto-restart". With repo variable `MONITOR_AUTO_RESTART` =
-`on`: when the Data API or Sign-in is still down on the check after the issue opened, the
-**Restart Supabase** job calls the Management API (`POST /v1/projects/{ref}/restart`) with the
-`production` environment's `SUPABASE_ACCESS_TOKEN`, then comments on the issue. At most once an
-hour. It never restarts for a website-only outage (a Supabase restart can't fix that). Set the
-variable to anything else to stop restarts; alerts keep working.
+Chris chose (2026-12-09) "Alert me and auto-restart". It is on while repo variable
+`MONITOR_AUTO_RESTART` = `on`: each Update server run (`.github/scripts/server-monitor-key.sh`) then
+gives the function the production `SUPABASE_ACCESS_TOKEN` as its `MONITOR_MANAGEMENT_TOKEN` secret,
+and removes that secret when the variable is anything else (alerts keep working). Changing the
+variable takes effect on the next Update server run (run it by hand to apply it now).
+
+With the key set, when the Data API or Sign-in has been down for 10 minutes the function calls the
+Management API (`POST /v1/projects/{ref}/restart`) and emails Chris that it did. At most once an
+hour. Never for a website-only outage (a Supabase restart can't fix that). The GitHub backup can
+also restart, on its second hourly run of an outage, at most once an hour.
 
 A restart takes about 5 minutes and riders can't load data during it (they couldn't anyway).
 
@@ -56,7 +65,8 @@ the issue quietly.
 
 ## If it goes off
 
-1. Open the issue: it lists what failed and the HTTP status (or "no answer in 15 s").
+1. The email lists what failed and the HTTP status. `select * from server_monitor_state` shows the
+   monitor's state; Edge Function logs for `server-alert` show each check.
 2. Data API or Sign-in: the auto-restart handles it. If restarts are off or it doesn't recover,
    Supabase → Settings → General → Restart project. A Fast database reboot alone did not fix the
    2026-12-09 freeze.
