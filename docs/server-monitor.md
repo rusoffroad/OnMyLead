@@ -21,10 +21,19 @@ It uses only the public key the website already ships with, so it can't change a
 
 ## How Chris hears about it
 
-- **Down:** one GitHub issue labelled `server-down`, titled with what failed, that @-mentions
+- **Email and Basecamp push** (the same channels as the Pro signup alerts): the **Alert Chris** job
+  calls the `server-alert` Edge Function, which sends a Resend email to `PRO_ALERTS_TO` (else
+  `CONTACT_TO`) and posts to `PRO_ALERTS_WEBHOOK`. Sent when a server goes down, when it is back
+  up, when the monitor restarts Supabase, and for a test. Edge Functions kept working while the
+  data API was frozen on 2026-12-09. The function only accepts the monitor's token: the job derives
+  it from the production `SUPABASE_ACCESS_TOKEN` and sets it as the function's
+  `SERVER_MONITOR_TOKEN` secret through the Management API the first time it is refused.
+- **Backup, GitHub:** one GitHub issue labelled `server-down`, titled with what failed, that @-mentions
   `rusoffroad`. GitHub emails it and pushes it to the GitHub app. Later checks that are still down
   add nothing, so there is one alert per outage.
 - **Back up:** the monitor comments "Back up" and closes the issue.
+- The first test (2026-12-09) showed the GitHub mention lands in Chris's GitHub inbox but its email
+  didn't reach him, which is why email now goes through Resend as well.
 - GitHub's schedule runs every 5 minutes but can start a few minutes late, so an alert usually
   arrives 5 to 15 minutes after the server goes down.
 
@@ -41,8 +50,9 @@ A restart takes about 5 minutes and riders can't load data during it (they could
 
 ## Testing the alert
 
-Actions → Server monitor → Run workflow → simulate `down` opens a test issue (nothing is checked
-or restarted; tests never restart), then simulate `up` closes it.
+Actions → Server monitor → Run workflow → simulate `down` opens a test issue and sends a test
+email and push (nothing is checked or restarted; tests never restart), then simulate `up` closes
+the issue quietly.
 
 ## If it goes off
 
