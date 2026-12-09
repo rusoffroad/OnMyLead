@@ -1,0 +1,94 @@
+# Watches the live OnMyLead servers every 5 minutes and tells Chris when one goes down and when it
+# comes back (Chris 2026-12-09, after the data API froze: "add a monitor to tell me when they go
+# down in the future"). docs/server-monitor.md has the details.
+#
+# Checks (each tried 3 times, 30 s apart, before it counts as down):
+#   - Data API: the app's first call, POST /rest/v1/rpc/public_app_settings (Supabase PostgREST).
+#   - Sign-in: GET /auth/v1/health (Supabase Auth).
+#   - Website: https://onmylead.com/ and https://onmylead.com/admin.
+#
+# Down: opens one GitHub issue labelled `server-down` that @-mentions Chris (GitHub emails him and
+# pushes to the GitHub app). Still down: nothing new. Back up: comments and closes that issue.
+# Repo variable MONITOR_AUTO_RESTART = on: when the data API or sign-in is still down on the next
+# check after the issue opened (about 5 to 15 minutes), it restarts the Supabase project through
+# the Management API, at most once an hour, and says so on the issue.
+name: Server monitor
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      simulate:
+        description: 'Test the alert without touching the servers: down (opens the issue) or up (closes it)'
+        type: choice
+        options: ['', down, up]
+        default: ''
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: server-monitor
+  cancel-in-progress: false
+
+env:
+  SUPABASE_URL: https://jeacssxhjzjjmczcorcr.supabase.co
+  # The same public key the website ships with (web.yml); it can only do what a signed-out visitor can.
+  SUPABASE_PUBLISHABLE_KEY: sb_publishable_RvOJ7J3hFqBhP4CBJuXYow_OzCJ3zV3
+  LABEL: server-down
+
+jobs:
+  check:
+    name: Check servers
+    if: github.repository == 'rusoffroad/OnMyLead' || github.repository == 'rusoffroad/onmylead'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      restart: ${{ steps.report.outputs.restart }}
+      issue: ${{ steps.report.outputs.issue }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - id: probe
+        name: Probe
+        env:
+          SIMULATE: ${{ inputs.simulate }}
+        run: bash .github/scripts/server-monitor-probe.sh
+      - id: report
+        name: Open or close the alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DOWN: ${{ steps.probe.outputs.down }}
+          DETAILS: ${{ steps.probe.outputs.details }}
+          AUTO_RESTART: ${{ vars.MONITOR_AUTO_RESTART }}
+        run: bash .github/scripts/server-monitor-report.sh
+
+  restart:
+    name: Restart Supabase
+    needs: check
+    if: needs.check.outputs.restart == 'yes'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 5
+    steps:
+      - name: Restart the project
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ needs.check.outputs.issue }}
+        run: |
+          ref=${SUPABASE_URL#https://}; ref=${ref%%.*}
+          code=$(curl -s -o /tmp/out -w '%{http_code}' -m 60 -X POST \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            "https://api.supabase.com/v1/projects/$ref/restart")
+          if [ "$code" = 200 ] || [ "$code" = 201 ]; then
+            msg="<!-- auto-restart -->Restarted the Supabase project automatically at $(date -u +%H:%MZ). It takes about 5 minutes to come back; this issue closes itself when the checks pass."
+          else
+            msg="<!-- auto-restart -->Tried to restart the Supabase project automatically but Supabase answered $code: $(head -c 300 /tmp/out). Restart it from Supabase → Settings → General → Restart project."
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" -f body="$msg" >/dev/null
+          echo "$msg"
+          [ "$code" = 200 ] || [ "$code" = 201 ]
