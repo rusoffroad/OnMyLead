@@ -4166,6 +4166,10 @@ const dict: Record<string, string> = {
   "Uses {mi} mi of Hard Trail": "Usa {mi} mi de sendero difícil",
   "You’re Sharing Your Location": "Estás compartiendo tu ubicación",
   "Riders on {name} can see you on the map. Sharing stops when the ride ends or you leave it. To stop sooner, tap Stop in Group Ride.": "Los pilotos de {name} pueden verte en el mapa. Se deja de compartir cuando termina la ruta o la abandonas. Para dejarlo antes, toca Detener en Ruta en grupo.",
+  "{name} Is Off": "{name} está desactivado",
+  "{n} Permissions Are Off": "{n} permisos desactivados",
+  "Your group may not see you on the map or get your alerts. Tap to turn them on.": "Puede que tu grupo no te vea en el mapa ni reciba tus alertas. Toca para activarlos.",
+  "Fix Now": "Arreglar ahora",
 };
 
 export default dict;

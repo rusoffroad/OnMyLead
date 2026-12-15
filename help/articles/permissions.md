@@ -4,15 +4,17 @@ summary: See every permission OnMyLead uses in one place, which ones are off, an
 category: troubleshooting
 order: 15
 release: "3.1"
-updated: 2026-12-07
+updated: 2026-12-15
 sources:
   - app/src/app/permissions.tsx
   - app/src/core/permissions.ts
   - app/src/lib/permissions.ts
   - app/src/lib/permissions.web.ts
   - app/src/hooks/use-permissions.ts
+  - app/src/lib/permission-copy.ts
+  - app/src/components/permission-banner.tsx
 related: [troubleshooting, accurate-location, bluetooth-sharing, notification-settings, location-sharing, tilt-and-crash-alert]
-keywords: [permissions, privacy, allow, denied, settings, bluetooth permission, location permission, always, notifications off, camera, motion, nearby devices, troubleshoot]
+keywords: [permissions, permission banner, turned off, don't allow, privacy, allow, denied, settings, bluetooth permission, location permission, always, notifications off, camera, motion, nearby devices, troubleshoot]
 ---
 
 When something doesn't work, like riders not showing over Bluetooth or alerts not arriving, the cause is often a permission that was turned down. **You > Settings > Permissions** lists every permission OnMyLead uses on this device, what your phone says about each one right now, and fixes it with one tap.
@@ -23,6 +25,19 @@ When something doesn't work, like riders not showing over Bluetooth or alerts no
 2. Under **Settings** (**App** from 5.0), tap **Permissions**. The row says whether everything a group ride needs is allowed, or how many permissions need your OK.
 
 The top of the page shows a light for each permission, green when it's allowed and amber when a group ride needs it and it's off, with **Ready to Ride** when nothing is missing.
+
+:::release 5.1
+## When You Turned One Down
+
+If you tapped **Don't Allow** on one of the questions a group ride needs (Location, Location While Locked, Precise Location, Google Location Accuracy, Notifications or Bluetooth), an amber card near the top of **Home** says so, so it's never a mystery why your group can't see you or your alerts don't arrive.
+
+- **One turned down:** the card names it, for example **Notifications Is Off**. Tap it and the phone asks again (**Allow**), or OnMyLead's page in Settings opens (**Open Settings**) when the phone won't ask again.
+- **More than one:** the card says how many (**2 Permissions Are Off**). Tap **Fix Now** to open Permissions, where each one has its own button.
+
+The card goes away by itself once everything is on. Tap **✕** (**Not Now**) to hide it for three days; it comes back sooner if you turn down something else. Questions OnMyLead hasn't asked yet don't count: the app asks for those when you first need them.
+
+On the website the card only shows for the browser's location, and **Fix Now** opens Permissions with how to allow it in your browser.
+:::
 
 ## What Each Permission Is For
 

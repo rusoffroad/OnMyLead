@@ -61,6 +61,12 @@ The first card, over the bottom of the map. It says **Ride Solo**, because Map M
 
 Tap **Open Map Mode**, or the blue round **Map Mode** key in the middle of the tab bar. Recording, Track Line, drawing a custom trail and offline maps are all inside Map Mode. Pro riders can turn a solo ride into a group ride from there with **Make It a Group Ride**. See [Navigate Offroad and Map Your Own Trails](/help/navigation-mode).
 
+:::release 5.1
+## When a Permission Is Off
+
+If you turned down a permission a group ride needs (like Location, Notifications or Bluetooth), an amber card above **Join a Ride** says which one. Tap it to allow it, or **Fix Now** when more than one is off. **✕** hides it for three days. See [Check and Fix App Permissions](/help/permissions).
+:::
+
 ## Join a Ride
 
 The big red card. Type the invite code from the ride leader, like RED-FOX-TRAIL (spaces and small letters are fine), and tap **Join**. You can also open a ride's link, or scan its QR code with your phone's camera (the QR button on the card explains how). Joining is **Unlimited** on every plan. See [Join a Ride](/help/join-a-ride).

@@ -4166,6 +4166,10 @@ const dict: Record<string, string> = {
   "Uses {mi} mi of Hard Trail": "经过 {mi} mi 困难路线",
   "You’re Sharing Your Location": "你正在共享位置",
   "Riders on {name} can see you on the map. Sharing stops when the ride ends or you leave it. To stop sooner, tap Stop in Group Ride.": "{name} 的骑手可以在地图上看到你。骑行结束或你离开时共享会停止。想提前停止，请在群组骑行中点按停止。",
+  "{name} Is Off": "{name}已关闭",
+  "{n} Permissions Are Off": "{n} 项权限已关闭",
+  "Your group may not see you on the map or get your alerts. Tap to turn them on.": "你的队伍可能无法在地图上看到你，也收不到你的提醒。点按即可开启。",
+  "Fix Now": "立即修复",
 };
 
 export default dict;
