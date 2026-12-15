@@ -48,7 +48,7 @@ When you open Group Ride on a live ride and aren't sharing yet, the app asks **S
 :::release 5.1
 When you join a ride that's live, you start sharing your location with the ride right away. You don't have to open Group Ride. If you joined earlier, sharing starts once the organizer starts the ride and you have OnMyLead open (or you get the **is starting** notification). The first time, your phone asks for location access, and a **You're Sharing Your Location** message says who can see you.
 
-Only riders on that ride see you, and sharing stops when the ride ends or you leave it. A ride that hasn't started yet never shares your location.
+Only riders on that ride see you, and sharing stops when the ride ends or you leave it. A ride that hasn't started yet never shares your location, and neither does a ride that was left running long after it was over (started more than a day ago, or past a multi-day ride's planned finish): Group Ride asks you first instead.
 
 If you tap **Stop**, or a timer you picked runs out, the app won't start sharing with that ride again on its own. If you said no to location access, or tapped **Not Now**, Group Ride asks **Share Your Location with This Ride?** instead:
 :::
