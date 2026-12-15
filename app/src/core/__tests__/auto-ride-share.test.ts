@@ -6,6 +6,7 @@ const base: AutoShareInput = {
   ride: { rideId: 'a', live: true },
   sendingRideId: null,
   activeShare: false,
+  sentHere: false,
   endedShare: false,
   declined: false,
   triedThisLaunch: false,
@@ -27,8 +28,13 @@ describe('Share location as soon as riders join', () => {
   });
 
   it('resumes a share that is on when the phone is not sending', () => {
-    expect(autoShareAction({ ...base, activeShare: true })).toBe('resume');
-    expect(autoShareAction({ ...base, activeShare: true, endedShare: true })).toBe('resume');
+    expect(autoShareAction({ ...base, activeShare: true, sentHere: true })).toBe('resume');
+    expect(autoShareAction({ ...base, activeShare: true, sentHere: true, endedShare: true })).toBe('resume');
+  });
+
+  it('never resumes a share started on another device signed in to the same account', () => {
+    expect(autoShareAction({ ...base, activeShare: true })).toBe('none');
+    expect(autoShareAction({ ...base, activeShare: true, endedShare: true })).toBe('none');
   });
 
   it('leaves a phone already sending (this ride or another) alone', () => {

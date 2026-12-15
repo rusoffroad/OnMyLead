@@ -8,7 +8,9 @@
  *   then the first time the app is open (or the "is starting" push arrives) sharing begins.
  * - A rider who stopped sharing with this ride (Stop in Group Ride, a timed share that ran out) or
  *   said Not Now is never started again for it. Group Ride's own Share sheet still lets them.
- * - A share that is on but the phone isn't sending (app closed, phone restarted) resumes.
+ * - A share that is on but the phone isn't sending (app closed, phone restarted) resumes, but only on
+ *   the device that sent for it: a second device signed in to the same account (an iPad at home)
+ *   never takes over the rider's dot just by opening the app. Group Ride on it can still share.
  * - Sharing with another ride already: left alone.
  * - Tried once per app launch per ride, so a declined location prompt never loops.
  */
@@ -22,6 +24,8 @@ export type AutoShareInput = {
   sendingRideId: string | null;
   /** This rider has a share for the ride that is still on. */
   activeShare: boolean;
+  /** This device has sent location for the ride before (the share was started or resumed here). */
+  sentHere: boolean;
   /** This rider had a share for the ride that was stopped or ran out. */
   endedShare: boolean;
   /** The rider tapped Not Now on Group Ride's Share sheet for this ride. */
@@ -33,7 +37,8 @@ export type AutoShareInput = {
 export function autoShareAction(i: AutoShareInput): AutoShareAction {
   if (!i.ride?.live || i.triedThisLaunch) return 'none';
   if (i.sendingRideId != null) return 'none';
-  if (i.activeShare) return 'resume';
+  // On, but started on another device: leave it to that one.
+  if (i.activeShare) return i.sentHere ? 'resume' : 'none';
   if (i.endedShare || i.declined) return 'none';
   return 'start';
 }

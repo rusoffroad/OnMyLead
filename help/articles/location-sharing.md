@@ -102,6 +102,8 @@ Closing Group Ride, or locking your phone, doesn't stop sharing. If the app was 
 
 :::release 5.1
 Closing Group Ride, or locking your phone, doesn't stop sharing. If the app was closed or your phone restarted, opening OnMyLead picks your share back up.
+
+Signed in on more than one device, like a phone on the trail and an iPad at home? Only the device you shared from picks the share back up by itself, so opening the app at home never moves your dot. To share from the other device instead, open Group Ride on it.
 :::
 
 ## Share with Chosen Riders or Family

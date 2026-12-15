@@ -31,7 +31,7 @@ The top of the page shows a light for each permission, green when it's allowed a
 
 If you tapped **Don't Allow** on one of the questions a group ride needs (Location, Location While Locked, Precise Location, Google Location Accuracy, Notifications or Bluetooth), an amber card near the top of **Home** says so, so it's never a mystery why your group can't see you or your alerts don't arrive.
 
-- **One turned down:** the card names it, for example **Notifications Is Off**. Tap it and the phone asks again (**Allow**), or OnMyLead's page in Settings opens (**Open Settings**) when the phone won't ask again.
+- **One turned down:** the card names it, for example **Location Is Off** or **Notifications Are Off for OnMyLead**. Tap it and the phone asks again (**Allow**), or OnMyLead's page in Settings opens (**Open Settings**) when the phone won't ask again.
 - **More than one:** the card says how many (**2 Permissions Are Off**). Tap **Fix Now** to open Permissions, where each one has its own button.
 
 The card goes away by itself once everything is on. Tap **✕** (**Not Now**) to hide it for three days; it comes back sooner if you turn down something else. Questions OnMyLead hasn't asked yet don't count: the app asks for those when you first need them.
