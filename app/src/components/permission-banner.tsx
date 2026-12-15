@@ -61,7 +61,10 @@ export function PermissionBanner({ userId }: { userId: string | null }) {
   const one = missed.length === 1 ? rows.find((r) => r.def.id === missed[0]) ?? null : null;
   const action = one ? permissionAction(one.def.id, one.status, platform) : 'none';
   const copy = one ? permissionCopy(one.def.id, platform) : null;
-  const title = one && copy ? t('{name} Is Off', { name: copy.title }) : t('{n} Permissions Are Off', { n: missed.length });
+  // "Notifications" is plural, so it gets its own (already translated) title.
+  const title = one && copy
+    ? one.def.id === 'notifications' ? t('Notifications Are Off for OnMyLead') : t('{name} Is Off', { name: copy.title })
+    : t('{n} Permissions Are Off', { n: missed.length });
   const body = one && copy
     ? copy.why
     : t('Your group may not see you on the map or get your alerts. Tap to turn them on.');
@@ -84,6 +87,9 @@ export function PermissionBanner({ userId }: { userId: string | null }) {
 
   function notNow() {
     const s = { ids: missed, at: Date.now() };
+    // Read the snooze against the same moment, or a later "at" than Home's first read looks like a
+    // clock that went backwards and the card stays up until the next visit.
+    setCheckedAt(s.at);
     setSnooze(s);
     AsyncStorage.setItem(SNOOZE_KEY, serializeBannerSnooze(s.ids, s.at)).catch(() => {});
   }

@@ -161,6 +161,8 @@ describe('the Home banner for missed permissions', () => {
     const at = 1_000_000;
     const snooze = { ids: ['notifications' as const], at };
     expect(permissionBannerShown(['notifications'], snooze, at + 1000)).toBe(false);
+    // Not Now reads the new snooze against its own moment, so the card hides at once.
+    expect(permissionBannerShown(['notifications'], snooze, at)).toBe(false);
     expect(permissionBannerShown(['notifications'], snooze, at + PERMISSION_BANNER_SNOOZE_MS)).toBe(true);
     // A clock set backwards never hides it for good.
     expect(permissionBannerShown(['notifications'], snooze, at - 1)).toBe(true);
