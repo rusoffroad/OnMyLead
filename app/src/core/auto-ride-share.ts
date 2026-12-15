@@ -13,13 +13,33 @@
  *   never takes over the rider's dot just by opening the app. Group Ride on it can still share.
  * - Sharing with another ride already: left alone.
  * - Tried once per app launch per ride, so a declined location prompt never loops.
+ * - Only a CURRENT live ride starts on its own: started (or meeting) within the last day, or before
+ *   its planned finish plus a few hours for a multi-day ride. A ride left live and forgotten never
+ *   shares a rider's location just because they opened the app at home; Group Ride asks instead.
  */
+
+/** How long after it started (or met) a live ride still counts as current. */
+export const AUTO_SHARE_FRESH_MS = 24 * 3600_000;
+/** Grace after a multi-day ride's planned finish. */
+export const AUTO_SHARE_FINISH_GRACE_MS = 6 * 3600_000;
+
+export type RideTimes = { meetAt?: string | null; startedAt?: string | null; expectedFinishAt?: string | null };
+
+/** A live ride that is really going on now, not one left live and forgotten. */
+export function rideIsCurrent(r: RideTimes, now: number): boolean {
+  const since = Date.parse(r.startedAt ?? '') || Date.parse(r.meetAt ?? '');
+  const finish = Date.parse(r.expectedFinishAt ?? '');
+  if (Number.isFinite(finish) && now <= finish + AUTO_SHARE_FINISH_GRACE_MS) return true;
+  return Number.isFinite(since) && now - since <= AUTO_SHARE_FRESH_MS;
+}
 
 export type AutoShareAction = 'start' | 'resume' | 'none';
 
 export type AutoShareInput = {
   /** The ride the Your Ride bar points at, or null. */
-  ride: { rideId: string; live: boolean } | null;
+  ride: ({ rideId: string; live: boolean } & RideTimes) | null;
+  /** Now, in ms (tests pass a fixed time). */
+  now?: number;
   /** The ride this phone is sending location for right now, or null. */
   sendingRideId: string | null;
   /** This rider has a share for the ride that is still on. */
@@ -40,7 +60,8 @@ export function autoShareAction(i: AutoShareInput): AutoShareAction {
   // On, but started on another device: leave it to that one.
   if (i.activeShare) return i.sentHere ? 'resume' : 'none';
   if (i.endedShare || i.declined) return 'none';
-  return 'start';
+  // A share that is already on keeps going above; a new one starts only on a current ride.
+  return rideIsCurrent(i.ride, i.now ?? Date.now()) ? 'start' : 'none';
 }
 
 /** Only the ride and the phone's state are needed before asking the server anything. */
