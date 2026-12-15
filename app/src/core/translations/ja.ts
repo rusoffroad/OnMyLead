@@ -4164,6 +4164,10 @@ const dict: Record<string, string> = {
   "Faster Route": "速いルート",
   "Uses {mi} mi of Hard or Extreme Trail": "上級・エクストリームのトレイルを {mi} mi 通ります",
   "Uses {mi} mi of Hard Trail": "上級トレイルを {mi} mi 通ります",
+  "{name} Is Off": "{name}がオフです",
+  "{n} Permissions Are Off": "{n}件の許可がオフです",
+  "Your group may not see you on the map or get your alerts. Tap to turn them on.": "グループが地図であなたを見られず、アラートも届かないかもしれません。タップしてオンにしてください。",
+  "Fix Now": "今すぐ直す",
 };
 
 export default dict;
