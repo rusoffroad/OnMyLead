@@ -8,7 +8,7 @@ import { logEvent } from './app-log';
 import { showNotice } from './confirm';
 import { onCurrentRide, refreshCurrentRide } from './current-ride';
 import { t } from './i18n';
-import { requestLocationPermission, sharingRideId, startSendingLocation } from './location';
+import { requestLocationPermission, sentFromThisDevice, sharingRideId, startSendingLocation } from './location';
 import { supabase } from './supabase';
 
 // Share location as soon as riders join (core/auto-ride-share has the rules). Watches the ride the
@@ -57,11 +57,12 @@ async function run(ride: RideToShare): Promise<AutoShareAction> {
     if (!worthChecking(ride, await sharingRideId(), tried.has(rideId))) return 'none';
     const { data } = await supabase.auth.getSession();
     if (!data.session) return 'none';
-    const [shares, declined] = await Promise.all([mySharesForRide(rideId), declinedRides()]);
+    const [shares, declined, sentHere] = await Promise.all([mySharesForRide(rideId), declinedRides(), sentFromThisDevice(rideId)]);
     const action = autoShareAction({
       ride,
       sendingRideId: await sharingRideId(),
       activeShare: !!shares.active,
+      sentHere,
       endedShare: shares.ended,
       declined: declined.includes(rideId),
       triedThisLaunch: tried.has(rideId),

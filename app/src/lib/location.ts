@@ -401,7 +401,30 @@ async function askToShowSharingNotice() {
  * was closed or the phone restarted).
  * @param until when the share ends, epoch ms, or null for open-ended.
  */
+// Rides this device has sent location for (newest first, a few kept). A share started on another
+// device (the rider's phone on the trail) is resumed on its own only where it was started, so an
+// iPad left at home never takes over the rider's dot (lib/auto-ride-share).
+const SENT_HERE_KEY = 'ride.sentHere.v1';
+export async function sentFromThisDevice(rideId: string): Promise<boolean> {
+  try {
+    const v = JSON.parse((await AsyncStorage.getItem(SENT_HERE_KEY)) ?? '[]');
+    return Array.isArray(v) && v.includes(rideId);
+  } catch {
+    return false;
+  }
+}
+async function rememberSentHere(rideId: string) {
+  try {
+    const v = JSON.parse((await AsyncStorage.getItem(SENT_HERE_KEY)) ?? '[]');
+    const list = Array.isArray(v) ? v.filter((x) => typeof x === 'string' && x !== rideId) : [];
+    await AsyncStorage.setItem(SENT_HERE_KEY, JSON.stringify([rideId, ...list].slice(0, 20)));
+  } catch {
+    // Only decides whether a share resumes by itself; Group Ride still resumes it.
+  }
+}
+
 export async function startSendingLocation(rideId: string | null, until: number | null = null) {
+  if (rideId) await rememberSentHere(rideId);
   const prev = await readContext();
   const resuming = prev.rideId === rideId;
   await writeContext({ rideId, lastMovedAt: resuming ? prev.lastMovedAt ?? Date.now() : Date.now(), until });
