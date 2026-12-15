@@ -4,7 +4,7 @@ summary: Join with an invite link, a QR code or a code, or from Find. Learn what
 category: joining
 order: 20
 release: "1.0"
-updated: 2026-12-07
+updated: 2026-12-15
 sources:
   - app/src/lib/current-ride.ts
   - app/src/core/ride-invites.ts
@@ -155,6 +155,10 @@ Still waiting to get in? The same spot says **Request Sent** with **Withdraw**, 
 In Group Ride, tap **‹ Exit** at the top left: **Leave Ride** is at the bottom of the box, under **Done with this ride?**. It's also under the list in **Riders** (tap **Together** or **Separated** at the top), and at the bottom of the **Riders** sidebar on a tablet. You go back to the **Home** tab when you've left.
 
 On onmylead.com, the ride page works the same way.
+:::
+
+:::release 5.1
+Joining a ride that's live starts sharing your location with the ride right away, so the group sees you without you opening Group Ride. On a ride that hasn't started, sharing begins when it starts. See [Share Your Location](/help/location-sharing#share-with-your-ride).
 :::
 
 Leaving always stops your phone sharing your location for that ride, whether or not the ride has started.

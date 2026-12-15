@@ -4,7 +4,7 @@ summary: A line in the leader's blue shows where the leader went in Group Ride. 
 category: ride-mode
 order: 15
 release: "2.1"
-updated: 2026-12-07
+updated: 2026-12-15
 sources:
   - app/src/core/leader-trackline.ts
   - app/src/hooks/use-leader-trackline.ts

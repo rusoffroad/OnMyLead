@@ -4,7 +4,7 @@ summary: What's on your home screen. Joining a ride, riding solo, creating a rid
 category: getting-started
 order: 15
 release: "2.0"
-updated: 2026-12-07
+updated: 2026-12-15
 sources:
   - app/src/components/invite-bar.tsx
   - app/src/lib/current-ride.ts

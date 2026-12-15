@@ -4,7 +4,7 @@ summary: Everything you can do as a ride's organizer, from starting Group Ride a
 category: rides
 order: 40
 release: "1.0"
-updated: 2026-12-07
+updated: 2026-12-15
 sources:
   - app/src/components/rider-list.tsx
   - app/src/components/map-tool-bar.tsx
