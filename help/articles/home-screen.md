@@ -4,7 +4,7 @@ summary: What's on your home screen. Joining a ride, riding solo, creating a rid
 category: getting-started
 order: 15
 release: "2.0"
-updated: 2026-12-07
+updated: 2026-12-15
 sources:
   - app/src/components/invite-bar.tsx
   - app/src/lib/current-ride.ts
@@ -60,6 +60,12 @@ screenshots:
 The first card, over the bottom of the map. It says **Ride Solo**, because Map Mode is your own offroad map: nobody else sees where you are. When location is allowed it shows how many rider trails are near you.
 
 Tap **Open Map Mode**, or the blue round **Map Mode** key in the middle of the tab bar. Recording, Track Line, drawing a custom trail and offline maps are all inside Map Mode. Pro riders can turn a solo ride into a group ride from there with **Make It a Group Ride**. See [Navigate Offroad and Map Your Own Trails](/help/navigation-mode).
+
+:::release 5.1
+## When a Permission Is Off
+
+If you turned down a permission a group ride needs (like Location, Notifications or Bluetooth), an amber card above **Join a Ride** says which one. Tap it to allow it, or **Fix Now** when more than one is off. **✕** hides it for three days. See [Check and Fix App Permissions](/help/permissions).
+:::
 
 ## Join a Ride
 

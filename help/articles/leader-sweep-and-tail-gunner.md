@@ -4,7 +4,7 @@ summary: Who rides up front, who rides at the rear, and how to make someone lead
 category: rides
 order: 50
 release: "1.0"
-updated: 2026-12-07
+updated: 2026-12-15
 sources:
   - app/src/components/rider-list.tsx
   - supabase/migrations/20261206700000_remove_ride_member.sql
