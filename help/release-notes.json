@@ -1,5 +1,19 @@
 [
   {
+    "version": "5.1",
+    "title": "Never Miss a Permission",
+    "intro": "OnMyLead 5.1 makes it obvious when a permission your group ride needs was turned down, and lets you turn it back on with one tap.",
+    "whatsNew": "What's new in 5.1:\n\n• Turned down Location, Notifications or Bluetooth by mistake? Home now shows it in amber. Tap to allow it, or to open Settings when your phone won't ask again.",
+    "apple": null,
+    "google": null,
+    "notes": [
+      {
+        "kind": "new",
+        "text": "Missed a permission? If you turned down one a group ride needs (Location, Location While Locked, Precise Location, Google Location Accuracy, Notifications or Bluetooth), an amber card on Home says which one. Tap it to allow it again, or to open OnMyLead in Settings when your phone won't ask twice. Several off? Fix Now opens Permissions with a button for each. Not Now hides the card for three days."
+      }
+    ]
+  },
+  {
     "version": "5.0",
     "title": "Built From the First Big Group Ride",
     "intro": "OnMyLead 5.0 fixes what riders ran into on the first big group ride and makes the app simpler: open it and start riding, with everything else there when you need it.",

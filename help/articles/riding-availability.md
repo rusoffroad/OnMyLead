@@ -4,7 +4,7 @@ summary: Set Available to Ride from Home so friends know you're free to ride, un
 category: groups
 order: 24
 release: "5.0"
-updated: 2026-12-07
+updated: 2026-12-15
 sources:
   - app/src/app/(tabs)/index.tsx
   - app/src/components/home/availability.tsx

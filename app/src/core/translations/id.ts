@@ -4164,6 +4164,10 @@ const dict: Record<string, string> = {
   "Faster Route": "Rute Lebih Cepat",
   "Uses {mi} mi of Hard or Extreme Trail": "Melewati {mi} mi jalur Sulit atau Ekstrem",
   "Uses {mi} mi of Hard Trail": "Melewati {mi} mi jalur Sulit",
+  "{name} Is Off": "{name} Mati",
+  "{n} Permissions Are Off": "{n} Izin Mati",
+  "Your group may not see you on the map or get your alerts. Tap to turn them on.": "Grupmu mungkin tidak bisa melihatmu di peta atau menerima peringatanmu. Ketuk untuk menyalakannya.",
+  "Fix Now": "Perbaiki Sekarang",
 };
 
 export default dict;

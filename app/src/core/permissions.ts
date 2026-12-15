@@ -162,3 +162,48 @@ export function fromBrowser(state: string | null | undefined): PermissionStatus 
   if (state === 'prompt') return 'undetermined';
   return 'unknown';
 }
+
+/**
+ * The Home banner (Chris 2026-12-15: "If someone does not approve one of the million pop ups ...
+ * show it in the app so that it is obvious"): the essential permissions the rider turned down or
+ * only partly allowed. Never-asked ones (the app still asks for those at the moment they're
+ * needed) and rows waiting on Location (Location is listed instead) don't count, so a brand-new
+ * rider who hasn't been asked anything sees no banner.
+ */
+export function missedPermissions(rows: { def: PermissionDef; status: PermissionStatus }[]): PermissionId[] {
+  return rows
+    .filter((r) => r.def.essential && (r.status === 'denied' || r.status === 'blocked' || r.status === 'limited'))
+    .map((r) => r.def.id);
+}
+
+/** Not Now on the banner hides it this long, unless something else gets turned down. */
+export const PERMISSION_BANNER_SNOOZE_MS = 3 * 24 * 60 * 60 * 1000;
+
+export type PermissionBannerSnooze = { ids: PermissionId[]; at: number };
+
+/** Stored Not Now as written by serializeBannerSnooze; anything unreadable is no snooze. */
+export function parseBannerSnooze(raw: string | null | undefined): PermissionBannerSnooze | null {
+  if (!raw) return null;
+  try {
+    const v = JSON.parse(raw) as Partial<PermissionBannerSnooze>;
+    if (!Array.isArray(v.ids) || typeof v.at !== 'number' || !Number.isFinite(v.at)) return null;
+    return { ids: v.ids.filter((x): x is PermissionId => typeof x === 'string'), at: v.at };
+  } catch {
+    return null;
+  }
+}
+
+export function serializeBannerSnooze(ids: PermissionId[], at: number): string {
+  return JSON.stringify({ ids, at });
+}
+
+/**
+ * Show the banner when something is missed, unless the rider tapped Not Now on exactly these (or
+ * more) within the snooze time. A permission turned down after Not Now shows it again at once.
+ */
+export function permissionBannerShown(missed: PermissionId[], snooze: PermissionBannerSnooze | null, now: number): boolean {
+  if (!missed.length) return false;
+  if (!snooze) return true;
+  if (now - snooze.at >= PERMISSION_BANNER_SNOOZE_MS || now < snooze.at) return true;
+  return missed.some((id) => !snooze.ids.includes(id));
+}

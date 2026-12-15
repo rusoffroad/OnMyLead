@@ -22,6 +22,7 @@ import { SnowNearYouCard } from '@/components/home/snow-card';
 import { Toolkit } from '@/components/home/toolkit';
 import { Icon } from '@/components/icon';
 import { InvitedCard } from '@/components/invite-bar';
+import { PermissionBanner } from '@/components/permission-banner';
 import { rideInvites } from '@/core/ride-invites';
 import { InboxBell } from '@/components/inbox-bell';
 import { InvitePromo } from '@/components/invite-promo';
@@ -388,6 +389,8 @@ export default function HomeScreen() {
       {liveHero}
       {/* You're Invited (2026-12-06): invitations lead Home, one tap to Join or No Thanks. */}
       {session ? <InvitedCard /> : null}
+      {/* Missed permissions (Chris 2026-12-15): amber, one tap to allow what was turned down. */}
+      {session ? <PermissionBanner userId={uid ?? null} /> : null}
       <JoinHero code={code} onCode={setCode} onOpen={openCode} compact={compact} tight={head.tight} activity={activitiesOn ? activity : undefined} />
       <StartTiles
         image={heroUrl}

@@ -6,7 +6,12 @@ import {
   fromBluetoothAuthorization,
   fromBrowser,
   fromExpo,
+  missedPermissions,
   needsAttention,
+  parseBannerSnooze,
+  PERMISSION_BANNER_SNOOZE_MS,
+  permissionBannerShown,
+  serializeBannerSnooze,
   permissionAction,
   permissionsFor,
   platformStatus,
@@ -124,5 +129,54 @@ describe('the summary', () => {
       status: def.id === 'bluetooth' ? ('blocked' as const) : def.id === 'camera' ? ('blocked' as const) : def.id === 'localNetwork' ? ('unknown' as const) : ('granted' as const),
     }));
     expect(needsAttention(rows)).toEqual(['bluetooth']);
+  });
+});
+
+describe('the Home banner for missed permissions', () => {
+  const rowsWith = (statuses: Record<string, Parameters<typeof missedPermissions>[0][number]['status']>) =>
+    permissionsFor('ios').map((def) => ({ def, status: statuses[def.id] ?? ('granted' as const) }));
+
+  it('lists essential permissions turned down or only partly allowed', () => {
+    const rows = rowsWith({ notifications: 'blocked', locationAlways: 'limited', camera: 'blocked', tracking: 'denied' });
+    expect(missedPermissions(rows)).toEqual(['locationAlways', 'notifications']);
+  });
+
+  it('ignores never-asked rows and rows waiting on Location, so a new rider sees nothing', () => {
+    const fresh = rowsWith({ location: 'undetermined', locationAlways: 'needsFirst', preciseLocation: 'needsFirst', notifications: 'undetermined', bluetooth: 'undetermined' });
+    expect(missedPermissions(fresh)).toEqual([]);
+    const noLocation = rowsWith({ location: 'blocked', locationAlways: 'needsFirst', preciseLocation: 'needsFirst' });
+    expect(missedPermissions(noLocation)).toEqual(['location']);
+  });
+
+  it('ignores rows the phone cannot read', () => {
+    expect(missedPermissions(rowsWith({ bluetooth: 'unknown' }))).toEqual([]);
+  });
+
+  it('shows when something is missed and nothing is snoozed', () => {
+    expect(permissionBannerShown([], null, 0)).toBe(false);
+    expect(permissionBannerShown(['location'], null, 0)).toBe(true);
+  });
+
+  it('Not Now hides it for the snooze time, then it comes back', () => {
+    const at = 1_000_000;
+    const snooze = { ids: ['notifications' as const], at };
+    expect(permissionBannerShown(['notifications'], snooze, at + 1000)).toBe(false);
+    expect(permissionBannerShown(['notifications'], snooze, at + PERMISSION_BANNER_SNOOZE_MS)).toBe(true);
+    // A clock set backwards never hides it for good.
+    expect(permissionBannerShown(['notifications'], snooze, at - 1)).toBe(true);
+  });
+
+  it('a newly turned-down permission shows it again at once', () => {
+    const snooze = { ids: ['notifications' as const], at: 0 };
+    expect(permissionBannerShown(['notifications', 'bluetooth'], snooze, 10)).toBe(true);
+    // Fixing one of the snoozed ones keeps it hidden.
+    expect(permissionBannerShown([], snooze, 10)).toBe(false);
+  });
+
+  it('reads back what it stored and ignores junk', () => {
+    expect(parseBannerSnooze(serializeBannerSnooze(['location', 'bluetooth'], 42))).toEqual({ ids: ['location', 'bluetooth'], at: 42 });
+    expect(parseBannerSnooze(null)).toBeNull();
+    expect(parseBannerSnooze('not json')).toBeNull();
+    expect(parseBannerSnooze('{"ids":"x","at":1}')).toBeNull();
   });
 });

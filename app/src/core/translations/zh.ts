@@ -4164,6 +4164,10 @@ const dict: Record<string, string> = {
   "Faster Route": "较快路线",
   "Uses {mi} mi of Hard or Extreme Trail": "经过 {mi} mi 困难或极限路线",
   "Uses {mi} mi of Hard Trail": "经过 {mi} mi 困难路线",
+  "{name} Is Off": "{name}已关闭",
+  "{n} Permissions Are Off": "{n} 项权限已关闭",
+  "Your group may not see you on the map or get your alerts. Tap to turn them on.": "你的队伍可能无法在地图上看到你，也收不到你的提醒。点按即可开启。",
+  "Fix Now": "立即修复",
 };
 
 export default dict;
