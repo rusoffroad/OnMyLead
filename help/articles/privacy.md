@@ -4,7 +4,7 @@ summary: Your location is never public. See what strangers, riders on your ride 
 category: safety-privacy
 order: 30
 release: "1.0"
-updated: 2026-12-07
+updated: 2026-12-15
 sources:
   - app/src/lib/usage.ts
   - app/src/core/usage.ts
@@ -53,6 +53,9 @@ Once you've joined a ride, the other riders on it can see:
 - Your messages in the ride chat, except leader-only messages, which only you and the leader can read.
 - Your status taps and quick replies from Group Ride (and, from 2.0, messages you type there). A status tap carries your phone's location at the moment you tapped it.
 - Your live location, but only while you're sharing with the ride.
+:::release 5.1
+  From 5.1, sharing with a ride starts on its own once you've joined and the ride is live. A ride that hasn't started never shares your location, and tapping **Stop** keeps it off for that ride.
+:::
 
 :::release 2.1
 - If you're the leader, the path you've ridden while sharing, drawn as the [Leader Trackline](/help/leader-trackline). Each rider's phone draws it from the live positions it already gets; nothing extra is uploaded. You can turn it off for the ride.

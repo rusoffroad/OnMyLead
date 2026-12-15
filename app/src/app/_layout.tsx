@@ -31,6 +31,7 @@ import { startAppearance, takeReturnPath, useAppearance } from '@/lib/appearance
 import { startAdTracking } from '@/lib/ad-tracking';
 import { startFoundUs } from '@/lib/found-us';
 import { startOutboxSync } from '@/lib/outbox';
+import { startAutoRideShare } from '@/lib/auto-ride-share';
 import { startAppSettings } from '@/lib/app-settings';
 import { startRadio } from '@/lib/radio';
 import { startEntitlements } from '@/lib/entitlements';
@@ -138,6 +139,8 @@ function RootLayout() {
   useEffect(() => startFoundUs(), []);
   // Taps, a Start Ride Mode or a Leave Ride made with no service go to the server once there is signal.
   useEffect(() => startOutboxSync(), []);
+  // A rider on a live ride shares their location with it without opening Group Ride (Chris 2026-12-15).
+  useEffect(() => startAutoRideShare(), []);
   // Settings, Map Mode trails and Map Mode waypoints follow the account to the rider's other devices.
   useEffect(() => {
     startAppearanceSync();

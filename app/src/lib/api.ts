@@ -434,6 +434,20 @@ export async function myActiveShares(): Promise<ActiveShare[]> {
   return rows.filter((s) => !s.expires_at || Date.parse(s.expires_at) > now);
 }
 
+/**
+ * This rider's shares for one ride, on or not: whether one is on now, and whether one was stopped
+ * or ran out (so the app never starts sharing again on its own, lib/auto-ride-share).
+ */
+export async function mySharesForRide(rideId: string): Promise<{ active: ActiveShare | null; ended: boolean }> {
+  const uid = await currentUserId();
+  const rows = unwrap<ActiveShare[]>(
+    await supabase.from('location_shares').select('*').eq('user_id', uid).eq('scope', 'ride').eq('ride_id', rideId),
+  );
+  const now = Date.now();
+  const on = (s: ActiveShare) => !s.revoked_at && (!s.expires_at || Date.parse(s.expires_at) > now);
+  return { active: rows.find(on) ?? null, ended: rows.some((s) => !on(s)) };
+}
+
 /** People you have been on a ride with, as candidates for personal sharing. */
 export async function ridingFriends(): Promise<{ id: string; name: string }[]> {
   const uid = await currentUserId();

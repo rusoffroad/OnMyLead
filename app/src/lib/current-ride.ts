@@ -48,6 +48,16 @@ function loadNames(list: RideInvite[]) {
     }, () => ids.forEach((id) => names.delete(id)));
 }
 
+/** Called whenever the bar's ride changes (lib/auto-ride-share), and once now. Returns the unsubscribe. */
+export function onCurrentRide(listener: (ride: CurrentRide | null) => void): () => void {
+  const l = () => listener(shown);
+  listeners.add(l);
+  l();
+  return () => {
+    listeners.delete(l);
+  };
+}
+
 /** Home calls this with the rides it just loaded, so the bar never needs a second request. */
 export function rememberMyRides(rows: (MineLike & InviteRowLike)[]) {
   mine = rows;

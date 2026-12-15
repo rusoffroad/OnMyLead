@@ -241,3 +241,6 @@ export const SHOWCASE_NAVIGATE_TO_RIDER: boolean = true;
  * text is in :::release 5.0 blocks).
  */
 export const SHOWCASE_RIDING_STATUS: boolean = true;
+
+/** 5.1: joining a live ride shares your location with it right away (lib/auto-ride-share). Switch on once 5.1 is in both stores. */
+export const SHOWCASE_AUTO_RIDE_SHARE: boolean = false;

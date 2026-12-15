@@ -4,7 +4,7 @@ summary: Choose who sees your location and for how long, from a few hours to unt
 category: safety-privacy
 order: 10
 release: "1.0"
-updated: 2026-12-07
+updated: 2026-12-15
 sources:
   - app/src/app/ride/[id]/live.tsx
   - app/src/app/share.tsx
@@ -16,6 +16,8 @@ sources:
   - app/src/core/freshness.ts
   - app/src/lib/location.ts
   - app/src/lib/api.ts
+  - app/src/lib/auto-ride-share.ts
+  - app/src/core/auto-ride-share.ts
   - supabase/migrations/20261007000000_init.sql
 related: [ride-mode, family-link, privacy, ride-summary-and-ride-again, troubleshooting]
 keywords: [share location, location, gps, tracking, stop sharing, background location, always allow, timer, battery, who can see me, tablet, until I turn it off, forever, end date, calendar]
@@ -39,7 +41,17 @@ On a Freeride, if you're the leader, each rider's phone keeps the path you've ri
 
 ## Share with Your Ride
 
+:::until 5.1
 When you open Group Ride on a live ride and aren't sharing yet, the app asks **Share Your Location with This Ride?**
+:::
+
+:::release 5.1
+When you join a ride that's live, you start sharing your location with the ride right away. You don't have to open Group Ride. If you joined earlier, sharing starts once the organizer starts the ride and you have OnMyLead open (or you get the **is starting** notification). The first time, your phone asks for location access, and a **You're Sharing Your Location** message says who can see you.
+
+Only riders on that ride see you, and sharing stops when the ride ends or you leave it. A ride that hasn't started yet never shares your location.
+
+If you tap **Stop**, or a timer you picked runs out, the app won't start sharing with that ride again on its own. If you said no to location access, or tapped **Not Now**, Group Ride asks **Share Your Location with This Ride?** instead:
+:::
 
 1. Open Group Ride. See [Use Group Ride](/help/ride-mode).
 :::until 1.0.2
@@ -84,7 +96,13 @@ Sharing with a ride stops on its own at the first of these:
 Even **Until I Turn It Off** stops when the ride ends or you leave it. Sharing with a ride never carries on after the ride.
 :::
 
+:::until 5.1
 Closing Group Ride, or locking your phone, doesn't stop sharing. If the app was closed or your phone restarted, opening Group Ride picks your share back up.
+:::
+
+:::release 5.1
+Closing Group Ride, or locking your phone, doesn't stop sharing. If the app was closed or your phone restarted, opening OnMyLead picks your share back up.
+:::
 
 ## Share with Chosen Riders or Family
 

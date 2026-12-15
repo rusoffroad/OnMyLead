@@ -4,7 +4,7 @@ summary: Tap another rider's dot in Group Ride to get a way to them along the tr
 category: routes-maps
 order: 72
 release: "5.0"
-updated: 2026-12-07
+updated: 2026-12-15
 sources:
   - app/src/core/rider-route.ts
   - app/src/hooks/use-rider-route.ts

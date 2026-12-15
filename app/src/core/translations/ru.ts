@@ -4164,6 +4164,8 @@ const dict: Record<string, string> = {
   "Faster Route": "Путь быстрее",
   "Uses {mi} mi of Hard or Extreme Trail": "{mi} mi по сложной или экстремальной трассе",
   "Uses {mi} mi of Hard Trail": "{mi} mi по сложной трассе",
+  "You’re Sharing Your Location": "Вы делитесь местоположением",
+  "Riders on {name} can see you on the map. Sharing stops when the ride ends or you leave it. To stop sooner, tap Stop in Group Ride.": "Участники {name} видят вас на карте. Передача прекращается, когда поездка заканчивается или вы из неё выходите. Чтобы остановить раньше, нажмите «Стоп» в Групповой поездке.",
   "{name} Is Off": "{name}: выключено",
   "{n} Permissions Are Off": "Выключено разрешений: {n}",
   "Your group may not see you on the map or get your alerts. Tap to turn them on.": "Группа может не видеть тебя на карте и не получать твои оповещения. Нажми, чтобы включить.",

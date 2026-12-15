@@ -4164,6 +4164,8 @@ const dict: Record<string, string> = {
   "Faster Route": "더 빠른 경로",
   "Uses {mi} mi of Hard or Extreme Trail": "어려움 또는 익스트림 트레일 {mi} mi 포함",
   "Uses {mi} mi of Hard Trail": "어려움 트레일 {mi} mi 포함",
+  "You’re Sharing Your Location": "위치를 공유하고 있습니다",
+  "Riders on {name} can see you on the map. Sharing stops when the ride ends or you leave it. To stop sooner, tap Stop in Group Ride.": "{name}의 라이더가 지도에서 나를 볼 수 있습니다. 라이드가 끝나거나 나가면 공유가 멈춥니다. 더 일찍 멈추려면 그룹 라이드에서 정지를 누르세요.",
   "{name} Is Off": "{name} 꺼짐",
   "{n} Permissions Are Off": "권한 {n}개 꺼짐",
   "Your group may not see you on the map or get your alerts. Tap to turn them on.": "그룹이 지도에서 당신을 보지 못하거나 알림을 받지 못할 수 있습니다. 탭해서 켜세요.",

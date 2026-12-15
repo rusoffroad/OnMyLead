@@ -1,12 +1,16 @@
 [
   {
     "version": "5.1",
-    "title": "Never Miss a Permission",
-    "intro": "OnMyLead 5.1 makes it obvious when a permission your group ride needs was turned down, and lets you turn it back on with one tap.",
-    "whatsNew": "What's new in 5.1:\n\n• Turned down Location, Notifications or Bluetooth by mistake? Home now shows it in amber. Tap to allow it, or to open Settings when your phone won't ask again.",
+    "title": "Riders Show Up Right Away",
+    "intro": "OnMyLead 5.1 makes group rides easier to start: join a ride that's rolling and your group sees you on the map at once, and a permission you turned down shows on Home with a one-tap fix.",
+    "whatsNew": "What's new in 5.1:\n\n• Join a live ride and the group sees you right away, no need to open Group Ride first.\n• Turned down Location, Notifications or Bluetooth by mistake? Home now shows it in amber. Tap to allow it, or to open Settings when your phone won't ask again.",
     "apple": null,
     "google": null,
     "notes": [
+      {
+        "kind": "improved",
+        "text": "Join a ride that's live and your group sees you on the map right away: your location is shared with the ride without opening Group Ride first. Joined earlier? It starts when the ride does, the next time OnMyLead is open. Only riders on that ride see you, it stops when the ride ends or you leave, and if you tap Stop the app won't turn it back on for that ride. A ride that hasn't started never shares your location."
+      },
       {
         "kind": "new",
         "text": "Missed a permission? If you turned down one a group ride needs (Location, Location While Locked, Precise Location, Google Location Accuracy, Notifications or Bluetooth), an amber card on Home says which one. Tap it to allow it again, or to open OnMyLead in Settings when your phone won't ask twice. Several off? Fix Now opens Permissions with a button for each. Not Now hides the card for three days."

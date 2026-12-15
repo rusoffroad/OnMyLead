@@ -4,7 +4,7 @@ summary: The live group map for ride day. See every rider, who is live and who w
 category: ride-mode
 order: 10
 release: "1.0"
-updated: 2026-12-07
+updated: 2026-12-15
 sources:
   - app/src/core/current-ride.ts
   - app/src/components/your-ride-bar.tsx
@@ -90,7 +90,13 @@ Left Group Ride to check something else? Tap the red **Your Ride** bar on top of
 The map opens centered on you, zoomed in to about 10 miles across so nearby trails show, and clear of the panels over the map. If your phone hasn't found you yet, the map centers on you as soon as it does, unless you've already moved the map yourself. If OnMyLead can't use your location, the map opens on the group, the route or the meeting point instead.
 :::
 
+:::until 5.1
 The first time you open Group Ride on a ride, it asks **Share Your Location with This Ride?** Pick how long to share, or tap **Not Now**. You can see the group without sharing, but the group can't see you. See [Share Your Location](/help/location-sharing).
+:::
+
+:::release 5.1
+You start sharing your location with the ride as soon as you join it while it's live, or once it starts if you joined earlier. You don't need to open Group Ride first. If you stopped sharing with this ride, or said no to location access, Group Ride asks **Share Your Location with This Ride?** Pick how long to share, or tap **Not Now**. You can see the group without sharing, but the group can't see you. See [Share Your Location](/help/location-sharing).
+:::
 
 :::tip
 Your screen stays on while Group Ride is open, so the map is ready when you glance at it. Keep a charger handy on long rides.
@@ -255,7 +261,7 @@ When the leader shares one during the ride, everyone else gets a notification wi
 :::
 See [Get Directions](/help/directions) and [Waypoints and Planned Stops](/help/waypoints-and-planned-stops).
 
-On Android, **Directions** opens Google Maps, and while you share, a **Sharing Your Location** notification stays in the notification shade. Tap it to come back to OnMyLead. If your phone restarted or the app was updated while you were sharing, opening Group Ride starts that notification and your sharing again.
+On Android, **Directions** opens Google Maps, and while you share, a **Sharing Your Location** notification stays in the notification shade. Tap it to come back to OnMyLead. If your phone restarted or the app was updated while you were sharing, opening Group Ride (or, from 5.1, opening OnMyLead) starts that notification and your sharing again.
 
 ## Read the Rider Dots
 

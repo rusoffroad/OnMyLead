@@ -157,6 +157,10 @@ In Group Ride, tap **‹ Exit** at the top left: **Leave Ride** is at the bottom
 On onmylead.com, the ride page works the same way.
 :::
 
+:::release 5.1
+Joining a ride that's live starts sharing your location with the ride right away, so the group sees you without you opening Group Ride. On a ride that hasn't started, sharing begins when it starts. See [Share Your Location](/help/location-sharing#share-with-your-ride).
+:::
+
 Leaving always stops your phone sharing your location for that ride, whether or not the ride has started.
 
 :::release 3.1
