@@ -485,11 +485,14 @@ export default function RideMode() {
   useEffect(() => {
     if (!noShare || ride?.status !== 'live' || autoShareTried.current) return;
     autoShareTried.current = true;
-    autoShareRide({ rideId: id, name: ride.name, live: true }).then((did) => {
+    autoShareRide({
+      rideId: id, name: ride.name, live: true,
+      meetAt: ride.meet_at, startedAt: ride.started_at, expectedFinishAt: ride.expected_finish_at,
+    }).then((did) => {
       if (did === 'start') loadShare();
       else setAskShare(true);
     });
-  }, [noShare, ride?.status, ride?.name, id, loadShare]);
+  }, [noShare, ride?.status, ride?.name, ride?.meet_at, ride?.started_at, ride?.expected_finish_at, id, loadShare]);
   const notNowShare = () => {
     setAskShare(false);
     void declineAutoShare(id);

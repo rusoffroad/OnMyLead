@@ -47,7 +47,7 @@ describe('Back to Your Ride bar', () => {
   });
 
   it('says how long until the meeting', () => {
-    const line = (min: number) => currentRideLine({ rideId: 'a', code: 'A', name: 'A', live: false, href: '', meetsInMin: min });
+    const line = (min: number) => currentRideLine({ rideId: 'a', code: 'A', name: 'A', live: false, href: '', meetsInMin: min, meetAt: '', startedAt: null, expectedFinishAt: null });
     expect(line(0)).toBe('Meeting Now');
     expect(line(-40)).toBe('Meeting Now');
     expect(line(60)).toBe('Meets in 1 h');

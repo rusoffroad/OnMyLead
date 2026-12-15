@@ -16,7 +16,10 @@ export const SOON_BEFORE_MS = 2 * 3600_000;
 /** How long after the meeting time a ride that was never started still shows. */
 export const SOON_AFTER_MS = 12 * 3600_000;
 
-type RideLike = { id: string; invite_code: string; name: string; meet_at: string; status: string };
+type RideLike = {
+  id: string; invite_code: string; name: string; meet_at: string; status: string;
+  started_at?: string | null; expected_finish_at?: string | null;
+};
 export type MineLike = { ride_id: string; status: string; rides: RideLike | null };
 
 export type CurrentRide = {
@@ -28,6 +31,10 @@ export type CurrentRide = {
   href: string;
   /** Minutes until the meeting time (negative once it's passed); null for a live ride. */
   meetsInMin: number | null;
+  /** When the ride meets, was started, and should finish (share on join checks the ride is current). */
+  meetAt: string;
+  startedAt: string | null;
+  expectedFinishAt: string | null;
 };
 
 export function currentRide(mine: readonly MineLike[] | null | undefined, now: number = Date.now()): CurrentRide | null {
@@ -54,6 +61,9 @@ function shape(m: MineLike, live: boolean, now: number): CurrentRide {
     live,
     href: live ? `/ride/${r.id}/live` : `/r/${r.invite_code}`,
     meetsInMin: live ? null : Math.round((Date.parse(r.meet_at) - now) / 60_000),
+    meetAt: r.meet_at,
+    startedAt: r.started_at ?? null,
+    expectedFinishAt: r.expected_finish_at ?? null,
   };
 }
 

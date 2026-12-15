@@ -35,7 +35,7 @@ export async function declineAutoShare(rideId: string) {
   await AsyncStorage.setItem(DECLINED_KEY, JSON.stringify([rideId, ...list].slice(0, 20))).catch(() => {});
 }
 
-type RideToShare = Pick<CurrentRide, 'rideId' | 'name' | 'live'>;
+type RideToShare = Pick<CurrentRide, 'rideId' | 'name' | 'live' | 'meetAt' | 'startedAt' | 'expectedFinishAt'>;
 
 /**
  * Start (or resume) sharing with this ride if the rules allow. Resolves with what it did: 'start',
