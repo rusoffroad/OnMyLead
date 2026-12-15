@@ -96,6 +96,7 @@ import { clearCarPlay, onCarPlayAction, showRideOnCarPlay } from '@/lib/carplay'
 import { confirmAsync, showNotice } from '@/lib/confirm';
 import { openDirections } from '@/lib/directions';
 import { currentPosition, startSendingLocation, stopSendingLocation } from '@/lib/location';
+import { autoShareRide, declineAutoShare } from '@/lib/auto-ride-share';
 import { useFlag } from '@/lib/app-settings';
 import {
   nearbyAvailable, nearbyBridge, onNearbyEvent, setNearbyConditions, setNearbyRelayOnly, setNearbySharing, startNearby, stopNearby, useBluetoothSharingSetting, useNearby,
@@ -249,6 +250,8 @@ export default function RideMode() {
   const [regroup, setRegroup] = useState<RegroupPoint | null>(null);
   const [share, setShare] = useState<ActiveShare | null>(null);
   const [askShare, setAskShare] = useState(false);
+  // No ride share found yet: try starting one on its own before asking (see the effect by loadShare).
+  const [noShare, setNoShare] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const [sosOpen, setSosOpen] = useState(false);
   const [ridersOpen, setRidersOpen] = useState(false);
@@ -468,11 +471,29 @@ export default function RideMode() {
             showNotice(t('Location Is Off'), t('OnMyLead can’t see your location, so your group won’t see you move. Turn on location for OnMyLead in Settings to keep sharing.'));
           });
         }
-        else if (!shareChecked.current) setAskShare(true);
+        // No share: start one on its own when the rules allow (lib/auto-ride-share), else ask.
+        else if (!shareChecked.current) setNoShare(true);
         shareChecked.current = true;
       })
       .catch(() => {}),
   [id]);
+
+  // Joining is sharing (Chris 2026-12-15): once the ride is live, a rider with no share starts one
+  // without being asked. The Share sheet shows only when that didn't happen (they stopped sharing
+  // with this ride before, said Not Now, or location is off).
+  const autoShareTried = useRef(false);
+  useEffect(() => {
+    if (!noShare || ride?.status !== 'live' || autoShareTried.current) return;
+    autoShareTried.current = true;
+    autoShareRide({ rideId: id, name: ride.name, live: true }).then((did) => {
+      if (did === 'start') loadShare();
+      else setAskShare(true);
+    });
+  }, [noShare, ride?.status, ride?.name, id, loadShare]);
+  const notNowShare = () => {
+    setAskShare(false);
+    void declineAutoShare(id);
+  };
 
   // Initial load, then ask to share if this rider has no active ride share.
   useEffect(() => {
@@ -2257,10 +2278,10 @@ export default function RideMode() {
         onClose={() => setWpTarget(null)}
       />
 
-      <SheetModal visible={askShare && ride?.status === 'live'} animationType="slide" transparent onRequestClose={() => setAskShare(false)}>
+      <SheetModal visible={askShare && ride?.status === 'live'} animationType="slide" transparent onRequestClose={notNowShare}>
         <SheetRoot style={[styles.sheetWrap, tablet && styles.sheetWrapTablet]}>
           <KeyboardLift>
-          <SwipeSheet onClose={() => setAskShare(false)} style={[styles.sheet, tablet && styles.sheetTablet]} accessibilityViewIsModal>
+          <SwipeSheet onClose={notNowShare} style={[styles.sheet, tablet && styles.sheetTablet]} accessibilityViewIsModal>
             <ThemedText type="subtitle" style={styles.sheetTitle}>{t('Share Your Location with This Ride?')}</ThemedText>
             <ThemedText type="small" style={styles.sheetBody}>
               {t('Only riders on this ride will see you. Sharing always stops when the ride ends or you leave it.')}
@@ -2274,7 +2295,7 @@ export default function RideMode() {
                 busy={busy}
               />
             </SheetScroll>
-            <Button title={t('Not Now')} kind="secondary" onPress={() => setAskShare(false)} />
+            <Button title={t('Not Now')} kind="secondary" onPress={notNowShare} />
           </SwipeSheet>
           </KeyboardLift>
         </SheetRoot>

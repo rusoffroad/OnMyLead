@@ -23,6 +23,7 @@ import { openGroupChat } from './group-chat';
 import { markReadForPush, refreshInbox } from './inbox';
 import { openDmWith } from './out-riding';
 import { currentNotificationSettings } from './notification-settings';
+import { refreshCurrentRide } from './current-ride';
 import { loadSiren, noteRiderTap, tapTakenBack, onSirenSetting, raiseEmergency, setBackgroundSirenNotifier, silenceEmergency, sirenEnabled, sirenSignedOut, sirenSilenced, sirenWillSound, setSirenSilencedHook, type IncomingEmergency } from './siren';
 import { supabase } from './supabase';
 
@@ -363,6 +364,8 @@ export function useRideChangeReminders() {
       // The bell on the Rides tab picks it up straight away.
       refreshInbox();
       if (data?.type === 'ride' && data.change !== 'live') syncRideReminders(currentNotificationSettings().reminder_minutes);
+      // "Is starting": the Your Ride bar turns live now, and location sharing starts (lib/auto-ride-share).
+      if (data?.type === 'ride' && data.change === 'live') refreshCurrentRide(true);
     });
     return () => sub.remove();
   }, []);

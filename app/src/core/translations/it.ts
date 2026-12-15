@@ -4164,6 +4164,8 @@ const dict: Record<string, string> = {
   "Faster Route": "Percorso più veloce",
   "Uses {mi} mi of Hard or Extreme Trail": "Usa {mi} mi di sentiero difficile o estremo",
   "Uses {mi} mi of Hard Trail": "Usa {mi} mi di sentiero difficile",
+  "You’re Sharing Your Location": "Stai condividendo la tua posizione",
+  "Riders on {name} can see you on the map. Sharing stops when the ride ends or you leave it. To stop sooner, tap Stop in Group Ride.": "I rider di {name} ti vedono sulla mappa. La condivisione si ferma quando l’uscita finisce o la lasci. Per fermarla prima, tocca Stop in Uscita di gruppo.",
 };
 
 export default dict;
