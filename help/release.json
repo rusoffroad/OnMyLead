@@ -118,9 +118,10 @@
       "build": "24",
       "iosBuild": "40",
       "commit": "5b5be3c",
-      "status": "in review",
+      "status": "live",
       "submitted": "2026-12-07",
-      "notes": "Fixes from the first big group ride plus the redesign (Solo Ride and Group Ride, new Home and tabs, cleaner map), Riding Status, Navigate to a Rider, three-word codes, invites, pass the lead, remove a rider, End Ride for Everyone from Tools, faded leader trackline, stay signed in (PRs #405-#443). Submitted early from 69e031f1 on 2026-12-07 03:28Z (iOS 39, Android 23) before the last changes merged; Apple review of 39 cancelled (Chris, 03:47Z) and Play 23 replaced. Two clean test passes on 5b5be3c, installed on Chris's iPhone, then submitted from the Mac thread under Chris's typed OK (03:01Z) and Replace it (03:31Z): Android versionCode 24 to production as a full rollout 05:57Z; iOS build 40 Waiting for Review with automatic release 06:01Z."
+      "notes": "Fixes from the first big group ride plus the redesign (Solo Ride and Group Ride, new Home and tabs, cleaner map), Riding Status, Navigate to a Rider, three-word codes, invites, pass the lead, remove a rider, End Ride for Everyone from Tools, faded leader trackline, stay signed in (PRs #405-#443). Submitted early from 69e031f1 on 2026-12-07 03:28Z (iOS 39, Android 23) before the last changes merged; Apple review of 39 cancelled (Chris, 03:47Z) and Play 23 replaced. Two clean test passes on 5b5be3c, installed on Chris's iPhone, then submitted from the Mac thread under Chris's typed OK (03:01Z) and Replace it (03:31Z): Android versionCode 24 to production as a full rollout 05:57Z; iOS build 40 Waiting for Review with automatic release 06:01Z. Live on Google Play 2026-12-07 (Play page shows 5.0, updated Dec 7) and the App Store 2026-12-15 (Apple released 08:39Z).",
+      "released": "2026-12-15"
     }
   ],
   "unreleased": [

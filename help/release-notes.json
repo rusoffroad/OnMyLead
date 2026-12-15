@@ -4,8 +4,8 @@
     "title": "Built From the First Big Group Ride",
     "intro": "OnMyLead 5.0 fixes what riders ran into on the first big group ride and makes the app simpler: open it and start riding, with everything else there when you need it.",
     "whatsNew": "What's new in 5.0:\n\n\u2022 A simpler Home with Riding Status. Map Mode is now Solo Ride, Ride Mode is now Group Ride.\n\u2022 Tap a rider's dot for a trail route to them, or to pass the lead.\n\u2022 A cleaner map that keeps following you.\n\u2022 Easy three-word ride codes and one-tap invites.\n\u2022 Bigger rider dots, better battery, fewer false Crash Alerts.\n\u2022 The leader's passed trackline fades, and the leader can remove riders.\n\u2022 You stay signed in on bad signal.",
-    "apple": null,
-    "google": null,
+    "apple": "2026-12-15",
+    "google": "2026-12-07",
     "notes": [
       {"kind": "new", "text": "Navigate to a rider: tap another rider's dot in Group Ride and tap Navigate to get a way to them along the trails, drawn on the map with the miles and minutes left. It keeps up as they move. It won't send you down a trail rated Hard just because it's shorter: when the hard way saves real time you get an Easier Route and a Faster Route, each with its time, and you pick."},
       {"kind": "new", "text": "Riding Status on Home: switch on Available to Ride so your friends know you're free to ride, until tonight, the weekend, a day and time you pick, or Always On. The same row shows which friends are out riding right now (Out Riding Now moved here from its own Home section) and which are available. It never shows where you are."},
