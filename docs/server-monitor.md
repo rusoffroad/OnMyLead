@@ -29,7 +29,7 @@ healthy; a full project restart fixed it).
 | Website | `https://onmylead.com/` | Website server down |
 | Admin Dashboard page | `https://onmylead.com/admin` | Website server down |
 
-The every-minute monitor gives each request 12 seconds and counts a server as down after 3 failed
+The every-minute monitor gives each request 12 seconds, tries a failed one once more 2 seconds later, and counts a server as down after 3 failed
 minutes in a row, and back up after 2 good minutes. The GitHub backup tries each 3 times, 30 seconds
 apart. Both use only the public key the website already ships with.
 
@@ -78,3 +78,8 @@ the issue quietly.
   the Data API, Sign-in and the app kept working and nothing was restarted (as designed). No
   website deploy ran then (last deploy 10:33 UTC). The down email wrongly said riders couldn't load
   rides or sign in; a website-only alert now says the app keeps working.
+  Server logs (read from the Mac): the web server was healthy the whole time (its health check
+  answered 200 every 30 s, 85% idle, no restart). 4 of the monitor's 10 page requests from 07:08 to
+  07:12 never reached it and others arrived 7 to 12 s late: a short network problem between
+  Supabase and the server (through Cloudflare), not an outage. Fix: each check now retries once
+  before it counts as failed (PR for 2026-12-16).

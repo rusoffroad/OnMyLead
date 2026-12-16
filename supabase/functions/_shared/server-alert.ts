@@ -62,6 +62,15 @@ export function serverAlertMessage(a: ServerAlertInput, at: Date = new Date()) {
   };
 }
 
+/** Runs one check (null = passed, else what went wrong) and, if it fails, once more after `pauseMs`.
+ *  Returns null when either try passed, else "name: problem" from the second try. */
+export async function checkWithRetry(name: string, tryOnce: () => Promise<string | null>, pauseMs = 2_000): Promise<string | null> {
+  if ((await tryOnce()) === null) return null;
+  await new Promise((r) => setTimeout(r, pauseMs));
+  const second = await tryOnce();
+  return second === null ? null : `${name}: ${second} (tried twice)`;
+}
+
 /** Constant-time string compare for the monitor's token. */
 export function sameToken(a: string, b: string): boolean {
   if (!a || !b || a.length !== b.length) return false;
