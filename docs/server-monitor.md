@@ -71,3 +71,10 @@ the issue quietly.
    Supabase → Settings → General → Restart project. A Fast database reboot alone did not fix the
    2026-12-09 freeze.
 3. Website: check https://onmylead.com/deploy-status.json and the server (docs/server-updates.md).
+
+## Past alerts
+
+- **2026-12-16, 07:08–07:14 UTC (1:08–1:14 AM CST):** Website only (`/` gave no answer in 12 s);
+  the Data API, Sign-in and the app kept working and nothing was restarted (as designed). No
+  website deploy ran then (last deploy 10:33 UTC). The down email wrongly said riders couldn't load
+  rides or sign in; a website-only alert now says the app keeps working.
