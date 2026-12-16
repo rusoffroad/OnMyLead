@@ -27,6 +27,10 @@ export function parseServerAlert(body: unknown): ServerAlertInput | null {
 const central = (at: Date) =>
   at.toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
 
+/** True when only the onmylead.com web server failed (the app's Supabase checks passed). */
+const websiteOnly = (failing?: string) =>
+  !!failing && failing.split(',').map((f) => f.trim()).every((f) => f === 'Website' || f === 'Admin Dashboard page');
+
 export function serverAlertMessage(a: ServerAlertInput, at: Date = new Date()) {
   const when = central(at);
   const failing = a.failing || 'a server';
@@ -39,8 +43,12 @@ export function serverAlertMessage(a: ServerAlertInput, at: Date = new Date()) {
     a.state === 'down' ? [
       `Down since about ${when}: ${failing}.`,
       a.details || '',
-      'Riders can\'t load rides or sign in, and the Admin Dashboard says "Network request timed out".',
-      'If the data service is still down after about 10 minutes, the monitor restarts Supabase by itself.',
+      ...(websiteOnly(a.failing) ? [
+        'Only the onmylead.com web server is affected: the app, rides and sign-in keep working. A Supabase restart can\'t fix this, so the monitor won\'t restart anything.',
+      ] : [
+        'Riders can\'t load rides or sign in, and the Admin Dashboard says "Network request timed out".',
+        'If the data service is still down after about 10 minutes, the monitor restarts Supabase by itself.',
+      ]),
     ]
     : a.state === 'up' ? [`Back up at ${when}. Every check passes again.`]
     : a.state === 'restarted' ? [`The monitor restarted the Supabase project at ${when}. It takes about 5 minutes to come back; you'll get a "back up" alert when it does.`]

@@ -20,6 +20,15 @@ Deno.test('down alert names what failed, the time in Central and the restart', (
   assertEquals(m.push.event, 'server_down');
 });
 
+Deno.test('website-only down alert says the app keeps working and nothing restarts', () => {
+  const m = serverAlertMessage({ state: 'down', failing: 'Website', details: '- Website: no answer in 12 s' }, at);
+  assert(m.text.includes('app, rides and sign-in keep working'));
+  assert(!m.text.includes('restarts Supabase by itself'));
+  assert(!m.text.includes("Riders can't load rides"));
+  const both = serverAlertMessage({ state: 'down', failing: 'Website, Data API' }, at);
+  assert(both.text.includes('restarts Supabase by itself'));
+});
+
 Deno.test('up, restarted and test alerts', () => {
   assertEquals(serverAlertMessage({ state: 'up' }, at).subject, 'OnMyLead server back up');
   assertEquals(serverAlertMessage({ state: 'restarted' }, at).push.event, 'server_restarted');
