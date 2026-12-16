@@ -1,6 +1,6 @@
 import { assert, assertEquals } from 'jsr:@std/assert@1';
 
-import { parseServerAlert, sameToken, serverAlertMessage } from './server-alert.ts';
+import { checkWithRetry, parseServerAlert, sameToken, serverAlertMessage } from './server-alert.ts';
 
 const at = new Date('2026-12-09T20:11:00Z');
 
@@ -80,4 +80,14 @@ Deno.test('no restart for a website-only outage or when switched off', () => {
 Deno.test('a good minute in the middle of an outage does not send back up', () => {
   const { out } = run([['Data API'], ['Data API'], ['Data API'], [], ['Data API'], [], []]);
   assertEquals(out, ['-', '-', 'alert_down', '-', '-', '-', 'alert_up']);
+});
+
+Deno.test('a check that fails once and then passes is not a failure', async () => {
+  let n = 0;
+  assertEquals(await checkWithRetry('Website', async () => (n++ === 0 ? 'no answer in 12 s' : null), 0), null);
+  assertEquals(n, 2);
+  let m = 0;
+  assertEquals(await checkWithRetry('Website', async () => { m++; return null; }, 0), null);
+  assertEquals(m, 1);
+  assertEquals(await checkWithRetry('Website', async () => '502', 0), 'Website: 502 (tried twice)');
 });

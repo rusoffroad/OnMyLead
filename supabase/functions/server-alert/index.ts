@@ -24,7 +24,7 @@
 import postgres from 'npm:postgres@3.4.5';
 
 import {
-  EMPTY_STATE, nextMonitorState, parseServerAlert, sameToken, serverAlertMessage,
+  EMPTY_STATE, checkWithRetry, nextMonitorState, parseServerAlert, sameToken, serverAlertMessage,
   type MonitorState, type ServerAlertInput,
 } from '../_shared/server-alert.ts';
 
@@ -63,7 +63,9 @@ async function deliver(alert: ServerAlertInput, at?: Date) {
   return { delivered, email, push };
 }
 
-/** One try per check, 12 s each, all at once. Returns the names that failed, with details. */
+/** Each check gets up to 2 tries of 12 s, 2 s apart, all checks at once (at most ~26 s, inside
+ *  pg_net's 50 s). One lost request is not an outage: on 2026-12-16 a few requests to onmylead.com
+ *  never reached the (healthy) web server and the monitor alerted. */
 async function probe() {
   const base = env('SUPABASE_URL');
   const checks: [string, string, RequestInit][] = [
@@ -72,7 +74,7 @@ async function probe() {
     ['Website', 'https://onmylead.com/', { method: 'GET' }],
     ['Admin Dashboard page', 'https://onmylead.com/admin', { method: 'GET' }],
   ];
-  const results = await Promise.all(checks.map(async ([name, url, init]) => {
+  const results = await Promise.all(checks.map(([name, url, init]) => checkWithRetry(name, async () => {
     try {
       const r = await fetch(url, {
         ...init,
@@ -80,11 +82,11 @@ async function probe() {
         signal: AbortSignal.timeout(12_000),
       });
       await r.body?.cancel();
-      return r.ok ? null : `${name}: ${r.status}`;
+      return r.ok ? null : `${r.status}`;
     } catch {
-      return `${name}: no answer in 12 s`;
+      return 'no answer in 12 s';
     }
-  }));
+  })));
   const details = results.filter((x): x is string => !!x);
   return { failing: details.map((d) => d.split(':')[0]), details };
 }
