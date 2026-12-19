@@ -54,6 +54,11 @@ class OnMyLeadMusicModule : Module() {
       out
     }
 
+    // Only Notification Access, for You > Permissions and Home's banner (no media session lookup).
+    AsyncFunction("getAccess") {
+      hasAccess()
+    }
+
     AsyncFunction("command") { name: String ->
       val c = controller()
       if (c != null) {

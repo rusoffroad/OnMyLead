@@ -34,6 +34,14 @@ public class OnMyLeadMusicModule: Module {
       return out
     }.runOnQueue(.main)
 
+    // Only the Apple Music permission, for You > Permissions and Home's banner. It never touches the
+    // system music player: asking that what is playing is a call into the Music app, which can hold
+    // the main thread for seconds (Sentry "App Hanging", 5.1). Runs off the main thread.
+    AsyncFunction("getAccess") { () -> String in
+      let auth = MPMediaLibrary.authorizationStatus()
+      return auth == .authorized ? "granted" : auth == .notDetermined ? "ask" : "denied"
+    }
+
     AsyncFunction("requestAccess") { (promise: Promise) in
       MPMediaLibrary.requestAuthorization { status in
         promise.resolve(status == .authorized)
