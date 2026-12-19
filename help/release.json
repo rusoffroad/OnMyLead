@@ -132,6 +132,15 @@
       "submitted": "2026-12-15",
       "notes": "Share location as soon as a rider joins a live ride (no need to open Group Ride; skips forgotten rides and other signed-in devices) and a Home card for missed permissions with tap to allow (PRs #454-#458). Two clean test passes on b4a461b, installed once on Chris's iPhone 17:06Z, then submitted from the Mac thread under Chris's typed OK (2026-12-15 13:56Z): Android versionCode 25 to production as a full rollout 17:07Z; iOS build 41 Waiting for Review with automatic release 17:15Z. Live on Google Play 2026-12-15 (Play page shows 5.1, updated Dec 15) and the App Store 2026-12-16 (Apple released 01:08Z).",
       "released": "2026-12-16"
+    },
+    {
+      "version": "5.1.1",
+      "build": "26",
+      "iosBuild": "42",
+      "commit": "787f5eb",
+      "status": "in review",
+      "submitted": "2026-12-19",
+      "notes": "Two fixes: Home always asks the server for your rides (an Android phone kept showing an old saved list, so a new or joined ride was missing; PR #470), and the iPhone freeze when opening Home (PR #464). Two clean test passes on 787f5eb on Android and iPhone, then submitted from the Mac thread under Chris's OK (2026-12-19 00:37Z, \"Ok to submit once tested\"): Android versionCode 26 to production as a full rollout 04:33Z; iOS build 42 Waiting for Review with automatic release 04:37Z. Installed on Chris's iPhone 04:33Z."
     }
   ],
   "unreleased": [
