@@ -1,5 +1,16 @@
 [
   {
+    "version": "5.1.1",
+    "title": "Smoother Home on iPhone",
+    "intro": "OnMyLead 5.1.1 fixes a short freeze some riders saw when opening Home on iPhone.",
+    "apple": null,
+    "google": null,
+    "whatsNew": "What's new in 5.1.1:\n\n\u2022 Fixed a short freeze when opening Home or coming back to the app on iPhone.",
+    "notes": [
+      {"kind": "fixed", "text": "Fixed a freeze of a few seconds some riders saw on iPhone when opening Home or coming back to OnMyLead. The check behind the missed-permissions card no longer asks the music player what's playing; it only checks whether Apple Music access is allowed."}
+    ]
+  },
+  {
     "version": "5.1",
     "title": "Riders Show Up Right Away",
     "intro": "OnMyLead 5.1 makes group rides easier to start: join a ride that's rolling and your group sees you on the map at once, and a permission you turned down shows on Home with a one-tap fix.",
