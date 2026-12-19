@@ -2,11 +2,15 @@
   {
     "version": "5.1.1",
     "title": "Smoother Home Screen",
-    "intro": "OnMyLead 5.1.1 fixes a short freeze some iPhones had when opening Home or coming back to the app. Everything else works the same as 5.1.",
-    "whatsNew": "What's new in 5.1.1:\n\n• Fixed a short freeze some iPhones had when opening Home or coming back to the app.\n• Everything from 5.1: join a live ride and your group sees you right away, and Home shows any permission you turned down with a one-tap fix.",
+    "intro": "OnMyLead 5.1.1 fixes two things on Home: on some Android phones a ride you just made or joined could be missing, and some iPhones froze for a moment when opening Home. Everything else works the same as 5.1.",
+    "whatsNew": "What's new in 5.1.1:\n\n• Fixed Home on some Android phones not showing a ride you just made or joined.\n• Fixed a short freeze some iPhones had when opening Home or coming back to the app.\n• Everything from 5.1: join a live ride and your group sees you right away, and Home shows any permission you turned down with a one-tap fix.",
     "apple": null,
     "google": null,
     "notes": [
+      {
+        "kind": "fixed",
+        "text": "On some Android phones, Home could keep showing an older list of your rides: a ride you just made, joined or started didn't appear, so there was no Live Now card and no Your Ride bar, and sharing your location with the ride didn't start by itself. Home now always asks the server for your rides."
+      },
       {
         "kind": "fixed",
         "text": "Opening Home or coming back to OnMyLead could freeze the screen for a couple of seconds on some iPhones while the app checked its permissions. It no longer does. Music Controls work the same as before."

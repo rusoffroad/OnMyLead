@@ -3,6 +3,7 @@ import { AppState, Platform } from 'react-native';
 import { addEntry, formatLog, requestLine, type LogEntry, type LogKind } from '@/core/app-log';
 import { rememberScreen } from '@/core/contact';
 import { isNoAnswer, nextRoute, START_ROUTE, type FetchRoute } from '@/core/stuck-connection';
+import { freshAnswerHeader } from '@/core/request-cache';
 import { requestTimeoutMs } from '@/core/request-timeout';
 import { guardRefreshAnswer, isRefreshRequest } from '@/core/session-refresh';
 
@@ -81,7 +82,8 @@ export function startAppLog() {
 /**
  * fetch for the Supabase client: the same, plus a log line when a request fails, plus a time cap
  * on sign-in and database calls (core/request-timeout.ts) so one hung request can't hold the
- * supabase-js session lock and stall every later request.
+ * supabase-js session lock and stall every later request. On phones, reads also carry a header
+ * that keeps the phone's HTTP cache out of it (core/request-cache.ts).
  */
 export const loggedFetch: typeof fetch = async (input, init) => {
   const url = typeof input === 'string' ? input : input instanceof URL ? input.href : (input as Request).url;
@@ -90,6 +92,13 @@ export const loggedFetch: typeof fetch = async (input, init) => {
   const controller = cap != null ? new AbortController() : null;
   const timer = controller && cap != null ? setTimeout(() => controller.abort(), cap) : null;
   const viaAlternate = route.useAlternate && alternateFetch != null;
+  // Phones never answer a Supabase read from their own HTTP cache (core/request-cache.ts).
+  const fresh = freshAnswerHeader(url, method, Platform.OS);
+  if (fresh) {
+    const headers = new Headers(init?.headers ?? (typeof input === 'object' && 'headers' in input ? (input as Request).headers : undefined));
+    headers.set('Cache-Control', fresh);
+    init = { ...init, headers };
+  }
   let res: Response;
   try {
     res = viaAlternate
