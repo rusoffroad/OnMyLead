@@ -11,6 +11,8 @@ import { musicView, type MusicCommand, type MusicView } from '@/core/music';
 
 type MusicNative = {
   getState(): Promise<Record<string, unknown>>;
+  /** Only the access answer (iPhone: 'granted' | 'ask' | 'denied'; Android: boolean). */
+  getAccess?(): Promise<unknown>;
   command(name: MusicCommand): Promise<void>;
   setVolume(value: number): Promise<void>;
   requestAccess(): Promise<boolean>;
@@ -51,7 +53,9 @@ export async function setMusicVolume(v: number): Promise<void> {
 export async function musicAccess(): Promise<'granted' | 'ask' | 'denied' | null> {
   if (!native) return null;
   try {
-    const a = (await native.getState()).access;
+    // getAccess reads only the permission. getState also asks the Music app what is playing,
+    // which can freeze the screen on iPhone, and this runs each time Home comes into view.
+    const a = native.getAccess ? await native.getAccess() : (await native.getState()).access;
     if (Platform.OS === 'ios') return a === 'granted' || a === 'ask' || a === 'denied' ? a : null;
     return a === true ? 'granted' : 'denied';
   } catch {
